@@ -6,6 +6,6 @@ Global scholarship app for students worldwide: personalised scholarship matching
 
 Download `ScholarTips.apk` from this repository (Releases, or the file above), open it on your Android phone and tap Install. If your phone asks, allow installing from your browser. Minimum Android 7.0.
 
-Website: https://scholartips.github.io/
+Website: https://scholartips.eu/
 
 ScholarTips — Education opens doors.
