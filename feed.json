@@ -7422,12 +7422,12 @@
    "afghanEligibilityFa": "بله — صریحاً برای شهروندان افغان مقیم افغانستان، هند، ایران، قزاقستان، قرغیزستان، پاکستان، تاجیکستان، ترکیه یا ازبکستان؛ باید از دانشگاه فرانسه پذیرش داشته باشند و مقیم فرانسه نباشند. ماهانه ۹۰۰ یورو لیسانس/ماستری، معافیت فیس دانشگاه دولتی، تکت و بیمه"
   }
  ],
- "appLatestVersion": "2.2",
- "appVersionCode": 12,
+ "appLatestVersion": "2.3",
+ "appVersionCode": 13,
  "appDownloadUrl": "https://drive.usercontent.google.com/download?id=1iM6xt1YWd_AeoMU0x3WhhEzjrtb5OT89&export=download&confirm=t",
  "appReleaseNotes": {
-  "fa": "نسخهٔ ۲٫۲ — لینک وبسایت اصلی ScholarTips به scholartips.eu اصلاح شد؛ نمای پیش‌فرض افغانستان‌محور و همهٔ امکانات رایگان می‌ماند.",
-  "en": "v2.2 — Main ScholarTips website link corrected to scholartips.eu; Afghan-first default view and free features unchanged."
+  "fa": "نسخهٔ ۲٫۳ — لوگو و دیزاین اپ مطابق وبسایت اصلی scholartips.eu شد و بخش معرفی کوتاه ScholarTips افزوده شد؛ نمای افغانستان‌محور و رایگان بودن همهٔ امکانات سر جایش است.",
+  "en": "v2.3 — App logo and design now match the main website scholartips.eu, with a short About ScholarTips section; Afghan-first view and free features unchanged."
  },
  "sellingEnabled": false
 }
