@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "3.3",
- "appVersionCode": 23,
+ "appLatestVersion": "3.4",
+ "appVersionCode": 24,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
  "appReleaseNotes": {
-  "fa": "فرصت و رویدادهای تازه از منابع اجتماعی پس از بررسی رسمی اضافه شد: بورسیه IMSOGLO، برنامه‌های پژوهشی HZDR و DESY و کورس رایگان NASA در آکادمی.",
-  "en": "New verified opportunities from social sources: IMSOGLO scholarship, HZDR and DESY research programmes, and a free NASA course in the Academy."
+  "fa": "دانلود PDF نمونه‌های CV و CV ساخته‌شده حالا دقیقاً مثل پیش‌نمایش طراحی‌شده است: تایتل‌های بولد، سربرگ سرمه‌ای، رنگ‌ها، عکس و چیپ‌ها.",
+  "en": "Sample and generated CV PDF downloads now match the designed preview exactly: bold titles, navy header, colours, photo and chips."
  },
  "sellingEnabled": false
 }
