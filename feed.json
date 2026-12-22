@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "3.4",
- "appVersionCode": 24,
+ "appLatestVersion": "3.5",
+ "appVersionCode": 25,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
  "appReleaseNotes": {
-  "fa": "دانلود PDF نمونه‌های CV و CV ساخته‌شده حالا دقیقاً مثل پیش‌نمایش طراحی‌شده است: تایتل‌های بولد، سربرگ سرمه‌ای، رنگ‌ها، عکس و چیپ‌ها.",
-  "en": "Sample and generated CV PDF downloads now match the designed preview exactly: bold titles, navy header, colours, photo and chips."
+  "fa": "ترتیب داشبورد: بورسیه‌ها، درخواست‌ها، اسناد، رویدادها، بیشتر. بخش «بیشتر» طرح تازه و خلوت گرفت: فهرست ساده دسته‌بندی‌شده با زیرصفحه آکادمی، پکیج‌ها، تنظیمات، درباره و کمک.",
+  "en": "Dashboard order: Scholarships, Applications, Documents, Events, More. More has a new clean design: a simple grouped list with Academy, Packages, Settings, About and Help sub-screens."
  },
  "sellingEnabled": false
 }
