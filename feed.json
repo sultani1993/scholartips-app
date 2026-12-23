@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "3.5",
- "appVersionCode": 25,
+ "appLatestVersion": "3.6",
+ "appVersionCode": 26,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
  "appReleaseNotes": {
-  "fa": "ترتیب داشبورد: بورسیه‌ها، درخواست‌ها، اسناد، رویدادها، بیشتر. بخش «بیشتر» طرح تازه و خلوت گرفت: فهرست ساده دسته‌بندی‌شده با زیرصفحه آکادمی، پکیج‌ها، تنظیمات، درباره و کمک.",
-  "en": "Dashboard order: Scholarships, Applications, Documents, Events, More. More has a new clean design: a simple grouped list with Academy, Packages, Settings, About and Help sub-screens."
+  "fa": "گزینه وبسایت از بخش «بیشتر» حذف شد، چون دکمه وبسایت در بالای صفحه هست.",
+  "en": "The website row was removed from More because the website button is already at the top."
  },
  "sellingEnabled": false
 }
