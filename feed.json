@@ -11550,12 +11550,12 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "7.2",
- "appVersionCode": 62,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=62",
+ "appLatestVersion": "7.4",
+ "appVersionCode": 64,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=64",
  "appReleaseNotes": {
-  "fa": "نسخه ۷٫۲: هیدر بزرگ فقط در صفحه بورسیه‌ها است؛ درخواست‌ها، اسناد، رویدادها و بیشتر با هیدر کوچک چسبان مستقیم از بالای موضوع خودشان باز می‌شوند و جای اسکرول فهرست بورسیه‌ها حفظ می‌شود.",
-  "en": "Version 7.2: the big header now shows only on the scholarships home; Applications, Documents, Events and More open at the top of their own content with a small sticky section bar, and the scholarships list scroll position is preserved."
+  "fa": "نسخه ۷٫۴: داشبورد مدرن تازه آمد؛ خانه با پیشرفت پروفایل، دسترسی سریع، بورسیه‌های مناسب پروفایل، نزدیک‌ترین مهلت‌ها و رویداد بعدی، جست‌وجو و فیلتر تمیزتر، خلاصه پیگیری درخواست‌ها و طراحی یکدست در همه بخش‌ها.",
+  "en": "Version 7.4: new modern dashboard. Home shows profile progress, quick actions, suitable scholarships, nearest deadlines and the next event; cleaner search and filters, an application tracker summary and one consistent design across all tabs."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
