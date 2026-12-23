@@ -8835,6 +8835,283 @@
     ],
     "funding": "partial"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 161,
+   "slug": "gist-international-undergraduate-scholarship",
+   "nameFa": "بورسیه لیسانس بین‌المللی GIST - کوریای جنوبی",
+   "nameEn": "GIST International Undergraduate Scholarship",
+   "countryFa": "کوریای جنوبی",
+   "countryEn": "South Korea",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "انستیتوت علوم و تکنالوژی گوانگجو (GIST)",
+   "universityEn": "Gwangju Institute of Science and Technology (GIST)",
+   "degree": "bachelor",
+   "fields": "علوم، انجنیری، کمپیوتر و رشته‌های ساینسی GIST",
+   "fieldsEn": "Science, engineering, computing and GIST science programmes",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "travel"
+   ],
+   "stipendText": "فیس تحصیل برای ۸ سمستر کاملاً معاف؛ کمک‌هزینه ماهانه دانشجویی ۱۳۰٬۰۰۰ وون، غذا ۲۷۰٬۰۰۰ وون و بین‌المللی ۱۳۰٬۰۰۰ وون با شرایط نمره و کریدیت، کمک استقرار ۲۰۰٬۰۰۰ وون و تکت یک‌طرفه به کوریا",
+   "stipendTextEn": "Tuition fully waived for 8 semesters; monthly student allowance KRW 130,000, meal allowance KRW 270,000 and international allowance KRW 130,000 subject to credit/GPA conditions, KRW 200,000 settlement subsidy and a one-way flight to Korea",
+   "status": "open",
+   "deadline": "2027-01-29",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست آنلاین و اسناد از ۱ دسمبر ۲۰۲۶ تا ۲۹ جنوری ۲۰۲۷ برای شروع خزان ۲۰۲۷؛ حدود ۱۵ نفر پذیرفته می‌شوند",
+   "deadlineTextEn": "Online application and documents from 1 December 2026 to 29 January 2027 for Fall 2027 entry; about 15 students are selected",
+   "summary": "هر دانشجوی بین‌المللی پذیرفته‌شده لیسانس در GIST بورسیه دولتی کامل فیس و کمک‌هزینه‌های ماهانه می‌گیرد؛ درخواست بورسیه جدا نیست.",
+   "summaryEn": "Every admitted international undergraduate at GIST receives the government-funded full-tuition scholarship with monthly allowances; there is no separate scholarship application.",
+   "conditions": "فارغ مکتب تا ۳۱ جولای ۲۰۲۷، والدین شهروند کوریا نباشند، نمرات قوی ساینسی و سند رسمی زبان انگلیسی لازم است. اسناد باید به انگلیسی باشد و اصل سند فراغت تاییدشده بعداً فرستاده شود.",
+   "conditionsEn": "You must graduate from high school by 31 July 2027, neither parent may be a Korean citizen, and strong science grades plus an official English proficiency score are required. Documents must be in English, with the apostilled or consular-verified diploma sent later.",
+   "visaNote": "فیس و کمک‌هزینه ماهانه اثبات مالی ویزا را بسیار آسان می‌کند، اما فیس خوابگاه شامل نیست؛ برای هزینه خوابگاه و مصارف شخصی موجودی اضافی در نظر بگیرید.",
+   "visaNoteEn": "Full tuition plus monthly allowances make visa proof of funds much easier, but the dormitory fee is not included, so allow extra funds for housing and personal costs.",
+   "warning": "رقابت بسیار شدید است و فقط حدود ۱۵ جای بین‌المللی است؛ افغانستان صریحاً نام برده نشده و متقاضیان بین‌المللی گفته شده است.",
+   "warningEn": "Competition is very strong with only about 15 international places; Afghanistan is not explicitly named and the guide refers to international applicants.",
+   "afghanStatus": "general",
+   "url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline.pdf",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "engineering",
+     "computer-ai",
+     "science"
+    ],
+    "funding": "tuition_stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 162,
+   "slug": "ewha-egpp-scholarship",
+   "nameFa": "بورسیه EGPP دانشگاه زنان ایهوا - کوریای جنوبی",
+   "nameEn": "Ewha Global Partnership Program (EGPP) Scholarship",
+   "countryFa": "کوریای جنوبی",
+   "countryEn": "South Korea",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه زنان ایهوا",
+   "universityEn": "Ewha Womans University",
+   "degree": "both",
+   "fields": "برنامه‌های لیسانس و ماستری دانشگاه زنان ایهوا",
+   "fieldsEn": "Undergraduate and master's programmes at Ewha Womans University",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "فیس کامل تحصیل با فیس پذیرش، فیس خوابگاه برای ساکنان خوابگاه و کمک‌هزینه زندگی؛ لیسانس حداکثر ۸ سمستر و ماستری حداکثر ۴ سمستر. مقدار دقیق کمک‌هزینه در صفحه رسمی نشر نشده است",
+   "stipendTextEn": "Full tuition including the admission fee, dormitory housing fee for dormitory residents and a living stipend; up to 8 semesters for a bachelor's and 4 semesters for a master's. The exact stipend amount is not published on the official page",
+   "status": "next",
+   "deadline": "2027-04-01",
+   "deadlineConfirmed": false,
+   "deadlineText": "دور بهار ۲۰۲۷ بسته شده است؛ برای دور خزان ۲۰۲۷ آماده شوید، درخواست معمولاً مارچ تا اپریل است و تاریخ دقیق هنوز تایید نشده است",
+   "deadlineTextEn": "The Spring 2027 round has closed; prepare for Fall 2027, applications are usually March to April and the exact date is not yet confirmed",
+   "summary": "بورسیه ویژه زنان کشورهای در حال توسعه با توان رهبری؛ از میان متقاضیان پذیرش خاص بین‌المللی لیسانس و ماستری انتخاب می‌شود.",
+   "summaryEn": "A scholarship for women from developing countries with leadership potential, selected from special international admission applicants for bachelor's and master's programmes.",
+   "conditions": "فقط زنان، پذیرش در برنامه لیسانس یا ماستری ایهوا، توان رهبری و حفظ حداقل معدل لازم است. شرط زبان برنامه، انگلیسی یا کوریایی، را در رهنمود همان دور بررسی کنید و فیس درخواست را در نظر بگیرید.",
+   "conditionsEn": "Women only; you must be admitted to an Ewha bachelor's or master's programme, show leadership potential and maintain the minimum GPA. Check the programme language requirement, English or Korean, in that round's guide and allow for the application fee.",
+   "visaNote": "فیس کامل، خوابگاه و کمک‌هزینه اثبات مالی ویزا را قوی می‌کند، اما چون مقدار کمک‌هزینه نشر نشده، برای تکت، بیمه و مصارف اول موجودی اضافی نگه دارید.",
+   "visaNoteEn": "Full tuition, housing and a stipend strengthen visa proof of funds, but as the stipend amount is unpublished, keep extra funds for travel, insurance and initial costs.",
+   "warning": "افغانستان صریحاً نام برده نشده و کشورهای در حال توسعه گفته شده است؛ پیش از پرداخت فیس درخواست، واجد شرایط بودن را از دانشگاه کتباً تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to developing countries; confirm eligibility with the university in writing before paying the application fee.",
+   "afghanStatus": "general",
+   "url": "https://cms.ewha.ac.kr/user/indexSub.action?codyMenuSeq=28122984&siteId=awsewha",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition_stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 163,
+   "slug": "bi-presidential-scholarship-master",
+   "nameFa": "بورسیه ریاست BI برای ماستری - ناروی",
+   "nameEn": "BI Presidential Scholarship for Master's Students",
+   "countryFa": "ناروی",
+   "countryEn": "Norway",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "مکتب تجارت ناروی BI",
+   "universityEn": "BI Norwegian Business School",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری تمام‌وقت تجارت و مدیریت BI",
+   "fieldsEn": "Full-time BI master's programmes in business and management",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "فیس کامل تحصیل تا دو سال و کمک‌هزینه زندگی ۵۰٬۰۰۰ کرون ناروی در هر سمستر برای متقاضیان بین‌المللی، مشروط به پیشرفت تحصیلی لازم",
+   "stipendTextEn": "Full tuition fees for up to two years and a living-expenses stipend of NOK 50,000 per semester for international applicants, subject to academic progression requirements",
+   "status": "open",
+   "deadline": "2027-03-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست پذیرش و بورسیه ماستری برای متقاضیان بین‌المللی ۱ مارچ ۲۰۲۷ است",
+   "deadlineTextEn": "The master's admission and scholarship application deadline for international applicants is 1 March 2027",
+   "summary": "بورسیه شایستگی برای متقاضیان ماستری با ریکارد تحصیلی بسیار قوی؛ متقاضیان این بورسیه برای بورسیه بین‌المللی ماستری BI نیز در نظر گرفته می‌شوند.",
+   "summaryEn": "A merit scholarship for master's applicants with a very strong academic record; applicants are also considered for the BI Master International Scholarship.",
+   "conditions": "پذیرش در برنامه ماستری تمام‌وقت BI و نمرات عالی لازم است؛ بورسیه بر اساس شایستگی است نه نیاز مالی. شرط زبان انگلیسی برنامه را بررسی کنید و پیشرفت کامل ۳۰ ECTS در هر سمستر را حفظ کنید.",
+   "conditionsEn": "You must be admitted to a full-time BI master's programme with excellent grades; the scholarship is merit-based, not need-based. Check the programme English requirement and maintain full progression of 30 ECTS each semester.",
+   "visaNote": "فیس کامل و ۵۰٬۰۰۰ کرون در سمستر کمک بزرگی است، اما ناروی گران است و این کمک‌هزینه به تنهایی ممکن است برای اثبات مالی اجازه اقامت کافی نباشد؛ موجودی بانکی اضافی لازم است.",
+   "visaNoteEn": "Full tuition plus NOK 50,000 per semester helps greatly, but Norway is expensive and the stipend alone may not meet residence-permit proof of funds, so an additional bank balance is needed.",
+   "warning": "افغانستان صریحاً نام برده نشده و متقاضیان بین‌المللی گفته شده است؛ تعداد بورسیه‌ها محدود و رقابت بر نمرات است.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to international applicants; the number of scholarships is limited and competition is grade-based.",
+   "afghanStatus": "general",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/scholarships/bi-presidential-scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "business-economics"
+    ],
+    "funding": "tuition_stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 164,
+   "slug": "konrad-adenauer-international-scholarship",
+   "nameFa": "بورسیه بین‌المللی بنیاد کنراد آدناور - آلمان",
+   "nameEn": "Konrad-Adenauer-Stiftung International Scholarship",
+   "countryFa": "آلمان",
+   "countryEn": "Germany",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "بنیاد کنراد آدناور",
+   "universityEn": "Konrad-Adenauer-Stiftung",
+   "degree": "both",
+   "fields": "بیشتر رشته‌های لیسانس از سمستر دوم و ماستری در دانشگاه‌های آلمان، به جز طب و دندان‌پزشکی دولتی",
+   "fieldsEn": "Most bachelor's programmes from the second semester and master's programmes at German universities, except state-examination medicine and dentistry",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "تا ۹۹۲ یورو در ماه برای لیسانس و ماستری، معمولاً دو سال؛ کمک بیمه صحی تا ۱۲۰ یورو در ماه و بازپرداخت جزئی فیس تا ۷۵۰ یورو در سمستر فقط در موارد استثنایی",
+   "stipendTextEn": "Up to EUR 992 per month for bachelor's and master's students, normally for two years; health-insurance subsidy up to EUR 120 per month and partial tuition reimbursement up to EUR 750 per semester only in exceptional cases",
+   "status": "soon",
+   "deadline": "2027-07-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت انتخاب داخلی آلمان هر سال ۱۵ جولای ساعت ۱۲ ظهر است؛ درخواست از کشور محل اقامت فقط از طریق دفترهای منتخب بنیاد ممکن است",
+   "deadlineTextEn": "The in-Germany selection deadline is 15 July at 12:00 noon each year; applying from your country of residence is only possible through selected foundation offices",
+   "summary": "بورسیه بنیاد آلمانی برای دانشجویان بین‌المللی غیر EU با نمرات قوی، تعهد اجتماعی و ارزش‌های دموکراتیک، برای تحصیل در دانشگاه آلمان.",
+   "summaryEn": "A German foundation scholarship for non-EU international students with strong grades, social commitment and democratic values, to study at a German university.",
+   "conditions": "نمرات بالاتر از متوسط، فعالیت داوطلبانه و آلمانی قوی لازم است؛ حتی برای برنامه انگلیسی باید تا شروع تحصیل به سطح B2 آلمانی برسید. لیسانس فقط پس از سمستر دوم و حداقل مدت فاند چهار سمستر است.",
+   "conditionsEn": "Above-average grades, voluntary engagement and strong German are required; even for an English-taught programme you should reach B2 German by the start of studies. Bachelor's funding is only after the second semester and the minimum funding period is four semesters.",
+   "visaNote": "۹۹۲ یورو در ماه برای اثبات مالی ویزای آلمان کمک مهمی است، اما فیس سمستر و مصارف ثبت شامل نیست و ممکن است موجودی اضافی لازم شود.",
+   "visaNoteEn": "EUR 992 per month is important support for German visa proof of funds, but semester and enrolment fees are not covered and additional funds may be needed.",
+   "warning": "افغانستان صریحاً نام برده نشده؛ فقط دفترهای منتخب هر سال شرکت می‌کنند، پس پیش از آماده‌سازی کامل بررسی کنید دفتر مربوط به کشور محل اقامت شما درخواست می‌پذیرد یا نه. شرط آلمانی B2 جدی است.",
+   "warningEn": "Afghanistan is not explicitly named; only selected offices participate each year, so check whether the office for your country of residence accepts applications before preparing in full. The B2 German requirement is strict.",
+   "afghanStatus": "general",
+   "url": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur/international-talent-development",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition_stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 165,
+   "slug": "groningen-eric-bleumink-fellowship",
+   "nameFa": "بورسیه اریک بلومینک دانشگاه خرونینگن - هالند",
+   "nameEn": "University of Groningen Eric Bleumink Fellowship",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه خرونینگن",
+   "universityEn": "University of Groningen",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری دانشگاه خرونینگن",
+   "fieldsEn": "Master's programmes at the University of Groningen",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance",
+    "travel",
+    "books"
+   ],
+   "stipendText": "فیس ماستری پرداخت می‌شود؛ کمک‌هزینه زندگی ۱٬۲۵۰ یورو در ماه، کمک استقرار ۲۷۵ یورو، ۳۱۰ یورو در سال برای کتاب، بیمه و سفر رفت و برگشت به هالند",
+   "stipendTextEn": "Master's tuition fees are paid; living allowance EUR 1,250 per month, EUR 275 settling allowance, EUR 310 per year for books, insurance and return travel to the Netherlands",
+   "status": "next",
+   "deadline": "2027-12-01",
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست مستقیم بورسیه ممکن نیست؛ درخواست ماستری را پیش از ۱ دسمبر کامل کنید تا برای نامزدی در نظر گرفته شوید. تاریخ دور آینده مورد انتظار است و هنوز تایید نشده است",
+   "deadlineTextEn": "You cannot apply directly for the fellowship; complete your master's application before 1 December to be considered for nomination. The next-cycle date is expected and not yet confirmed",
+   "summary": "بورسیه بسیار محدود برای دانشجویان ماستری کشورهای کم‌توسعه‌یافته؛ افغانستان در فهرست رسمی کشورهای واجد شرایط صریحاً آمده است و هر سال فقط حدود چهار نفر انتخاب می‌شوند.",
+   "summaryEn": "A very limited fellowship for master's students from least developed countries; Afghanistan is explicitly listed among eligible countries and only about four students are selected each year.",
+   "conditions": "پذیرش مشروط ماستری، نمرات عالی لیسانس، انگلیسی عالی مطابق شرط برنامه و نداشتن منبع مالی دیگر لازم است. دفتر پذیرش نامزدها را انتخاب می‌کند و اگر تا ۱ فبروری تماس گرفته نشود، نامزد نشده‌اید.",
+   "conditionsEn": "Provisional master's admission, excellent bachelor's grades, excellent English meeting the programme requirement and no other means of financing are required. The Admission Office selects nominees, and if you are not contacted by 1 February you were not nominated.",
+   "visaNote": "فیس، ۱٬۲۵۰ یورو در ماه، بیمه و سفر اثبات مالی ویزای هالند را بسیار قوی می‌کند و دانشگاه برای MVV و اجازه اقامت اقدام می‌کند؛ هزینه خانواده شامل نیست.",
+   "visaNoteEn": "Tuition, EUR 1,250 per month, insurance and travel make Dutch visa proof of funds very strong and the university applies for the MVV and residence permit; family costs are not covered.",
+   "warning": "درخواست مستقیم وجود ندارد و فقط حدود چهار جای در سال است؛ دانشگاه‌های دارای توافق با خرونینگن ترجیح داده می‌شوند، پس این را فرصت اصلی خود نسازید.",
+   "warningEn": "There is no direct application and only about four places a year; partner universities of Groningen are preferred, so do not make this your only plan.",
+   "afghanStatus": "explicit",
+   "url": "https://www.rug.nl/alumni/support-research-and-education/scholarships-and-awards/eric-bleumink-fund/files/eric-bleumink-fellowship-rules-and-regulations.pdf",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition_stipend"
+   }
   }
  ],
  "events": [
