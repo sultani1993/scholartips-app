@@ -9433,12 +9433,12 @@
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
   }
  ],
- "appLatestVersion": "5.1",
- "appVersionCode": 41,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=41",
+ "appLatestVersion": "5.2",
+ "appVersionCode": 42,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=42",
  "appReleaseNotes": {
-  "fa": "هر عکس حالا بصورت واحد و کامل در صفحه نشان داده می‌شود، نه بخشی از آن: پنل تصویری تمام‌عرض بالای باکس روزانه آمد و متن روزانه زیر آن است. ماشین‌حساب GPA و تبدیل نمره هم در آکادمی ScholarTips اضافه شد: فیصدی افغانستان به GPA از ۴ و ۵، نمره جرمنی، ECTS، درجه بریتانیا و CGPA هند، با مضمون‌ها و کریدت اختیاری.",
-  "en": "Every picture is now shown whole, not cropped: the visual panel is full-width at the top of the daily box with the daily text below it. A GPA calculator and grade conversion was also added in ScholarTips Academy: Afghan percentage to GPA 4.0 and 5.0, German grade, ECTS, UK degree class and India CGPA, with optional subjects and credits."
+  "fa": "قسمت عکس و اعلانات کوتاه‌تر شد تا جای کمتری بگیرد و حالا زودتر عوض می‌شود؛ در آن اعلانات و اخبار، فرصت تازه، فرصت‌هایی که مهلتشان کم مانده، رویداد بعدی و معرفی ScholarTips نمایش داده می‌شود و هر اسلاید قابل لمس است.",
+  "en": "The picture and announcements panel is now shorter, takes less space and changes faster; it shows announcements and news, the newest opportunity, scholarships whose deadline is near, the next event and ScholarTips, and every slide is tappable."
  },
  "sellingEnabled": false
 }
