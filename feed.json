@@ -9816,6 +9816,277 @@
     ],
     "funding": "tuition_stipend"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 176,
+   "slug": "cybersure-erasmus-mundus-master",
+   "nameFa": "ماستری مشترک CYBERSURE امنیت سایبری Erasmus Mundus - اروپا",
+   "nameEn": "CYBERSURE Erasmus Mundus Joint Master in Cybersecurity and Assurance",
+   "countryFa": "اروپا (ناروی و شش کشور دیگر)",
+   "countryEn": "Europe (Norway and six other countries)",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "کنسرسیوم CYBERSURE به رهبری NTNU ناروی",
+   "universityEn": "CYBERSURE consortium led by NTNU, Norway",
+   "degree": "master",
+   "fields": "امنیت سایبری و تضمین سیستم‌ها، به زبان انگلیسی",
+   "fieldsEn": "Cybersecurity and assurance, taught in English",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "travel",
+    "insurance"
+   ],
+   "stipendText": "بورسیه کامل Erasmus Mundus: فیس، مصارف سفر و کمک‌هزینه ماهانه زندگی؛ مبلغ ماهانه در صفحه برنامه چاپ نشده است، کمیسیون اروپا برای بسیاری از برنامه‌های Erasmus Mundus مبلغ ۱٬۴۰۰ یورو در ماه را ذکر می‌کند",
+   "stipendTextEn": "Full Erasmus Mundus scholarship: tuition fees, travel costs and a monthly living allowance; the monthly amount is not printed on the programme page, and the European Commission cites EUR 1,400 per month for many Erasmus Mundus programmes",
+   "status": "open",
+   "deadline": "2027-01-04",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست تا ۴ جنوری ۲۰۲۷ ساعت ۲۳:۵۹ به وقت GMT+1 باز است؛ نتیجه آزمون انگلیسی باید تا ۱۸ جنوری ۲۰۲۷ برسد",
+   "deadlineTextEn": "Applications are open until 4 January 2027 at 23:59 GMT+1; English test results must arrive by 18 January 2027",
+   "summary": "ماستری مشترک دوساله امنیت سایبری در هفت دانشگاه اروپا برای ۲۵ تا ۳۵ دانشجو در سال، با بورسیه کامل و جزئی Erasmus Mundus برای نامزدهای ممتاز از سراسر جهان.",
+   "summaryEn": "A two-year joint master's in cybersecurity across seven European universities for 25-35 students a year, with full and partial Erasmus Mundus scholarships for exceptional candidates worldwide.",
+   "conditions": "سند لیسانس دست‌کم سه‌ساله (معادل ۱۸۰ کریدیت) در کمپیوتر ساینس، فناوری معلومات یا رشته نزدیک، ریکارد تحصیلی قوی و انگلیسی IELTS Academic 6.5 با نوشتار دست‌کم 6.0 یا TOEFL iBT 92 لازم است. متقاضیان بیرون از اتحادیه اروپا باید سند نهایی و ریز نمرات را تا مهلت ۴ جنوری آپلود کنند.",
+   "conditionsEn": "A bachelor's degree of at least three years (180 ECTS equivalent) in computer science, information technology or a related field, a strong academic record and English at IELTS Academic 6.5 with writing at least 6.0 or TOEFL iBT 92 are required. Applicants outside the EU/EEA must upload their final degree certificate and transcripts by the 4 January deadline.",
+   "visaNote": "فیس، سفر و کمک‌هزینه ماهانه اثبات مالی ویزای دانشجویی کشور اول (ناروی) را بسیار قوی می‌کند؛ نامه بورسیه را ارائه کنید.",
+   "visaNoteEn": "Tuition, travel and the monthly allowance make student-visa proof of funds for the first country (Norway) very strong; present the scholarship letter.",
+   "warning": "صفحه رسمی می‌گوید همه ملیت‌ها می‌توانند درخواست بدهند و افغانستان مستثنا نشده است؛ مبلغ دقیق ماهانه در صفحه برنامه چاپ نشده، پس پیش از تعهد آن را در نامه بورسیه تایید کنید. مهلت بسیار نزدیک است.",
+   "warningEn": "The official page says all nationalities may apply and Afghanistan is not excluded; the exact monthly amount is not printed on the programme page, so confirm it in the scholarship letter before committing. The deadline is very near.",
+   "afghanStatus": "general",
+   "url": "https://www.cybersure-master.eu/admission",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "computer-ai",
+     "engineering"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 177,
+   "slug": "multiphase-erasmus-mundus-master",
+   "nameFa": "ماستری مشترک MULTIPHASE سیستم‌های چندفازی Erasmus Mundus - اروپا",
+   "nameEn": "MULTIPHASE Erasmus Mundus Joint Master in Multiphase Systems",
+   "countryFa": "فرانسه، ایتالیا و آلمان",
+   "countryEn": "France, Italy and Germany",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "کنسرسیوم MULTIPHASE: Mines Saint-Etienne، Politecnico di Torino و TU Munich",
+   "universityEn": "MULTIPHASE consortium: Mines Saint-Etienne, Politecnico di Torino and TU Munich",
+   "degree": "master",
+   "fields": "سیستم‌های چندفازی برای انجنیری پایدار و انجنیری کیمیاوی پیشرفته",
+   "fieldsEn": "Multiphase systems for sustainable engineering and advanced chemical engineering",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "۱٬۴۰۰ یورو در ماه، معافیت فیس مشارکت و بیمه رایگان صحی و حادثه؛ به طور متوسط ۲۲ بورسیه Erasmus Mundus در هر دوره",
+   "stipendTextEn": "EUR 1,400 per month, participation-fee waiver and free health and accident insurance; on average 22 Erasmus Mundus scholarships per edition",
+   "status": "open",
+   "deadline": "2027-01-31",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست دوره ۲۰۲۷ از ۲ نومبر ۲۰۲۶ تا ۳۱ جنوری ۲۰۲۷ باز است",
+   "deadlineTextEn": "Applications for the 2027 campaign are open from 2 November 2026 to 31 January 2027",
+   "summary": "ماستری مشترک Erasmus Mundus در سیستم‌های چندفازی برای تربیت متخصصان صنعت کیمیاوی، در سه دانشگاه فرانسه، ایتالیا و آلمان، با بورسیه کامل برای بهترین دانشجویان.",
+   "summaryEn": "An Erasmus Mundus joint master's in multiphase systems training experts for the chemical industry, across universities in France, Italy and Germany, with full scholarships for the best students.",
+   "conditions": "سند لیسانس علوم یا انجنیری مرتبط لازم است؛ دانشجویان سال آخر هم می‌توانند درخواست بدهند و ریز نمرات و ترجمه انگلیسی اسناد را تا مهلت بفرستند. شرط دقیق زبان انگلیسی و اسناد را در راهنمای درخواست رسمی بررسی کنید. کسی که پیشتر بورسیه Erasmus Mundus گرفته واجد شرایط نیست.",
+   "conditionsEn": "A relevant bachelor's degree in science or engineering is required; final-year students may also apply and must send transcripts and English translations by the deadline. Check the exact English-language and document requirements in the official Application Guide. Previous Erasmus Mundus scholarship holders are not eligible.",
+   "visaNote": "معافیت فیس و ۱٬۴۰۰ یورو ماهانه اثبات مالی ویزای دانشجویی فرانسه (کشور اول) را بسیار قوی می‌کند؛ نامه بورسیه را ارائه کنید.",
+   "visaNoteEn": "The fee waiver and EUR 1,400 per month make student-visa proof of funds for France (the first country) very strong; present the scholarship letter.",
+   "warning": "افغانستان صریحاً نام برده نشده و محدودیت ملیت در صفحه رسمی نیامده است؛ سهمیه‌ها میان کشورهای برنامه و کشورهای شریک تقسیم می‌شود و رقابت شدید است.",
+   "warningEn": "Afghanistan is not explicitly named and no nationality restriction is stated on the official page; scholarships are split between programme-country and partner-country students and competition is strong.",
+   "afghanStatus": "general",
+   "url": "https://multiphase-master.eu/scholarships/scholarships-article",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "science"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 178,
+   "slug": "ujaen-talent-attraction-master",
+   "nameFa": "بورسیه جذب استعداد ماستری دانشگاه خائن - هسپانیا",
+   "nameEn": "University of Jaen Talent Attraction Scholarships for Master's Degrees",
+   "countryFa": "هسپانیا",
+   "countryEn": "Spain",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه خائن (University of Jaen)",
+   "universityEn": "University of Jaen",
+   "degree": "master",
+   "fields": "ماستری‌های رسمی فهرست ضمیمه اول، از جمله انجنیری مخابرات به انگلیسی",
+   "fieldsEn": "Official master's degrees in Annex I, including Telecommunications Engineering in English",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "نوع A (۱۸ بورسیه): فیس کامل، مصارف اداری و بیمه مکتب و ۲٬۳۹۰ یورو در سال؛ نوع B (۱۲ بورسیه): فقط فیس کامل. کورس رایگان هسپانیایی برای غیرهسپانیایی‌زبان‌ها",
+   "stipendTextEn": "Type A (18 scholarships): full tuition, administrative fees and school insurance plus EUR 2,390 per year; Type B (12 scholarships): full tuition only. Free Spanish courses for non-Spanish speakers",
+   "status": "open",
+   "deadline": "2027-02-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست آنلاین تا ۱۵ فبروری ۲۰۲۷ ساعت ۲۳:۵۹ به وقت هسپانیا باز است",
+   "deadlineTextEn": "Online applications are open until 15 February 2027 at 23:59 Spanish time",
+   "summary": "۳۰ بورسیه برای دانشجویان بین‌المللی ممتاز که می‌خواهند ماستری را در دانشگاه خائن شروع کنند و اکنون در همان مقطع در این دانشگاه ثبت‌نام نیستند.",
+   "summaryEn": "30 scholarships for excellent international students who wish to start a master's at the University of Jaen and are not currently enrolled there at the same level.",
+   "conditions": "شهروند خارجی، سند لیسانس تا ۳۱ جولای ۲۰۲۷، معدل دست‌کم ۸ از ۱۰ و سند رسمی هسپانیایی B2 برای غیرهسپانیایی‌زبان‌ها لازم است، مگر تحصیل رسمی به هسپانیایی کرده باشید. اعلامیه معادل‌سازی معدل وزارت هسپانیا حتمی است و بدون اسناد لازم درخواست پذیرفته نمی‌شود.",
+   "conditionsEn": "Foreign nationality, a bachelor's degree by 31 July 2027, a minimum average of 8 out of 10 and an official Spanish B2 certificate for non-Spanish speakers are required, unless you completed official studies in Spanish. The Spanish ministry average-mark equivalence declaration is mandatory and applications without the required documents are not accepted.",
+   "visaNote": "فیس کامل و مبلغ سالانه نوع A کمک می‌کند، اما ۲٬۳۹۰ یورو در سال برای اثبات مالی ویزای دانشجویی هسپانیا کافی نیست و موجودی بانکی اضافی لازم است.",
+   "visaNoteEn": "Full tuition and the Type A annual amount help, but EUR 2,390 per year is not enough for Spanish student-visa proof of funds and additional bank funds are needed.",
+   "warning": "افغانستان صریحاً نام برده نشده و شهروندان خارجی گفته شده است؛ مانع اصلی سند هسپانیایی B2 و معدل ۸ از ۱۰ است، پس پیش از هر هزینه این دو شرط را بررسی کنید.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to foreign nationals; the main barriers are the Spanish B2 certificate and the 8-out-of-10 average, so check both before any cost.",
+   "afghanStatus": "general",
+   "url": "https://www.ujaen.es/internacional/en/international-calls/talent-attraction-scholarships-masters-degrees-202728",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "science"
+    ],
+    "funding": "tuition_stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 179,
+   "slug": "leiden-lexs-excellence-master",
+   "nameFa": "بورسیه برتری LExS دانشگاه لیدن - هالند",
+   "nameEn": "Leiden University Excellence Scholarship (LExS)",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه لیدن",
+   "universityEn": "Leiden University",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری تمام‌وقت لیدن، به جز LLM غیرپیشرفته و MSc دانشکده حقوق",
+   "fieldsEn": "Full-time Leiden master's programmes, excluding non-advanced LLM and Law School MSc programmes",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "کاهش فیس به یکی از پنج سطح: ۱۰٬۰۰۰، ۱۵٬۰۰۰، ۱۷٬۵۰۰، ۱۸٬۵۰۰ یا ۱۹٬۰۰۰ یورو برای مدت برنامه؛ کمک‌هزینه زندگی ندارد",
+   "stipendTextEn": "Tuition-fee reduction at one of five levels: EUR 10,000, 15,000, 17,500, 18,500 or 19,000 for the programme duration; no living stipend",
+   "status": "next",
+   "deadline": "2027-12-01",
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت شروع سپتمبر ۲۰۲۷ در ۱ دسمبر ۲۰۲۶ بسته شد؛ دور بعدی انتظار می‌رود ۱ دسمبر ۲۰۲۷ باشد، هنوز تایید نشده است",
+   "deadlineTextEn": "The September 2027 start deadline closed 1 December 2026; the next round is expected 1 December 2027, not yet confirmed",
+   "summary": "بورسیه رقابتی برای دانشجویان ممتاز بیرون از EEA/EFTA که ماستری تمام‌وقت لیدن را از سپتمبر شروع می‌کنند؛ حدود ۲۵ بورسیه در سال در برابر بیش از هزار متقاضی.",
+   "summaryEn": "A competitive scholarship for excellent non-EEA/EFTA students starting a full-time Leiden master's in September; about 25 scholarships a year for over a thousand applicants.",
+   "conditions": "پاسپورت بیرون از EEA/EFTA، نتایج تحصیلی در ده درصد برتر به عنوان نشانه رقابت، درخواست پذیرش و پرداخت فیس درخواست در صورت لزوم و نامه انگیزه حداکثر ۵۰۰ کلمه لازم است. شرط زبان برنامه را بررسی کنید؛ شروع فبروری واجد شرایط نیست.",
+   "conditionsEn": "A non-EEA/EFTA passport, academic results around the top 10% as a competitiveness indicator, an admission application with fee if applicable and a motivation letter of at most 500 words are required. Check the programme language requirement; February starts are not eligible.",
+   "visaNote": "کاهش فیس کمک بزرگی است، اما دانشگاه صریحاً می‌گوید بورسیه کامل نیست و اثبات مالی کافی برای ویزا و اقامت هالند همچنان لازم است؛ موجودی بانکی داشته باشید.",
+   "visaNoteEn": "The tuition reduction helps greatly, but the university states clearly that it is not a full scholarship and proof of sufficient funds for the Dutch visa and residence permit is still required; keep bank funds ready.",
+   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان بیرون از EEA/EFTA گفته شده است؛ سطح جایزه نهایی و غیرقابل مذاکره است و سهم شخصی قابل توجه لازم می‌ماند.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to non-EEA/EFTA students; the award level is final and non-negotiable and a significant personal contribution remains necessary.",
+   "afghanStatus": "general",
+   "url": "https://www.universiteitleiden.nl/en/scholarships/sea/leiden-university-excellence-scholarship-lexs",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 180,
+   "slug": "rosa-luxemburg-international-master",
+   "nameFa": "بورسیه بین‌المللی ماستری بنیاد روزا لوکزامبورگ - آلمان",
+   "nameEn": "Rosa-Luxemburg-Stiftung International Scholarship for Master's Students",
+   "countryFa": "آلمان",
+   "countryEn": "Germany",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "بنیاد روزا لوکزامبورگ",
+   "universityEn": "Rosa-Luxemburg-Stiftung",
+   "degree": "master",
+   "fields": "همه رشته‌های ماستری در دانشگاه دولتی یا شناخته‌شده آلمان",
+   "fieldsEn": "All master's fields at a state or state-recognised German university",
+   "fundingLevel": "stipend",
+   "covers": [
+    "stipend"
+   ],
+   "stipendText": "کمک‌هزینه پایه ماهانه ۹۳۴ یورو برای دانشجویان بین‌المللی، با امکان مکمل‌های اضافی؛ فیس جداگانه ذکر نشده است",
+   "stipendTextEn": "Monthly base scholarship of EUR 934 for international students, with possible additional supplements; no separate tuition payment is stated",
+   "status": "soon",
+   "deadline": "2027-10-01",
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت سالانه ۱ اکتوبر برای بورسیه شروع سمستر تابستانی سال بعد است؛ دور بعدی انتظار می‌رود ۱ اکتوبر ۲۰۲۷ باشد، هنوز تایید نشده است",
+   "deadlineTextEn": "The annual deadline is 1 October for grants beginning in the summer semester of the next year; the next round is expected 1 October 2027, not yet confirmed",
+   "summary": "بورسیه بنیاد روزا لوکزامبورگ برای دانشجویان خارجی ماستری که برای تحصیل در آلمان اقامت دارند، با عملکرد تحصیلی عالی و تعهد اجتماعی یا سیاسی.",
+   "summaryEn": "A Rosa-Luxemburg-Stiftung scholarship for foreign master's students residing in Germany for study, with excellent academic performance and social or political engagement.",
+   "conditions": "فقط شهروندان خارجی ماستری: پذیرش یا ثبت‌نام در دانشگاه دولتی یا شناخته‌شده آلمان، سند لیسانس تکمیل‌شده، آلمانی خوب سطح B2 و اقامت در آلمان برای تحصیل لازم است و هنگام درخواست نباید بیش از ۱۵ ماه در آلمان بوده باشید، مگر استثناهای صفحه رسمی شامل شما شود. ماستری دوم و برنامه پاره‌وقت واجد شرایط نیست.",
+   "conditionsEn": "Foreign master's students only: admission or enrolment at a state or state-recognised German university, a completed bachelor's degree, good German at B2 level and residence in Germany for study are required, and you must not have been in Germany for more than 15 months at application unless an official-page exception applies. A second master's and part-time programmes are not eligible.",
+   "visaNote": "۹۳۴ یورو ماهانه برای تمدید اقامت دانشجویی آلمان کمک قوی است، اما برای ورود نخست و ویزا باید مسیر پذیرش و تمکن مالی را جدا اثبات کنید؛ این بورسیه جای ویزای ورود را نمی‌گیرد.",
+   "visaNoteEn": "EUR 934 per month is strong support for extending a German student residence permit, but first entry and the visa still need a separate admission and proof-of-funds route; this scholarship does not replace the entry visa.",
+   "warning": "افغانستان صریحاً نام برده نشده و شهروندان خارجی گفته شده است؛ شرط اقامت و تحصیل در آلمان و آلمانی B2 مانع اصلی برای متقاضیان بیرون از آلمان است.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to foreign nationals; residence and study in Germany plus German B2 are the main barriers for applicants outside Germany.",
+   "afghanStatus": "general",
+   "url": "https://www.rosalux.de/en/foundation/studienwerk/scholarships/study-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "check",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "stipend"
+   }
   }
  ],
  "events": [
@@ -10429,12 +10700,14 @@
    "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "6.2",
- "appVersionCode": 52,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=52",
+ "appLatestVersion": "6.3",
+ "appVersionCode": 53,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=53",
  "appReleaseNotes": {
-  "fa": "قسمت بیشتر مانند اپ‌های استاندارد دسته‌بندی شد و اشتراک روزانه فرصت‌های جدید و مناسب پروفایل با اعلان محلی، پیش‌نمایش خلاصه امروز و درخواست اشتراک ایمیل و واتس‌اپ اضافه شد.",
-  "en": "More is now grouped like a standard app, and a daily subscription for new profile-suitable opportunities was added with local notification, today digest preview and email/WhatsApp subscription request."
+  "fa": "اشتراک خودکار روزانه ایمیل و اعلان اپ آماده شد؛ سرور ساخته شده و پس از فعال‌سازی حساب‌های ScholarTips روشن می‌شود. تا آن وقت اعلان محلی روزانه کار می‌کند.",
+  "en": "Automatic daily email and app-push subscription is ready; the server is built and switches on after ScholarTips accounts are activated. Until then the daily local notification works."
  },
- "sellingEnabled": false
+ "sellingEnabled": false,
+ "subscriptionEnabled": false,
+ "subscriptionApiUrl": ""
 }
