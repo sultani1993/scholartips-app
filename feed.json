@@ -8565,6 +8565,276 @@
     ],
     "funding": "partial"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 156,
+   "slug": "ceu-gerd-bucerius-history-scholarship",
+   "nameFa": "بورسیه Gerd Bucerius تاریخ در دانشگاه اروپای مرکزی - اتریش",
+   "nameEn": "Gerd Bucerius History Scholarship, Central European University",
+   "countryFa": "اتریش",
+   "countryEn": "Austria",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه اروپای مرکزی (CEU)، ویانا",
+   "universityEn": "Central European University (CEU), Vienna",
+   "degree": "master",
+   "fields": "ماستری یک یا دوساله مطالعات تاریخی؛ مسیر تاریخ یا مطالعات اواخر عهد باستان و قرون وسطی",
+   "fieldsEn": "One- or two-year MA in Historical Studies; History or Late Antique and Medieval Studies track",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "معافیت ۱۰۰٪ فیس تحصیل، معاش ماهانه برای مسکن و هزینه زندگی در ویانا (مبلغ ماهانه در اطلاعیه نشر نشده) و کمک یکباره پژوهشی ۱٬۰۰۰ یورو",
+   "stipendTextEn": "100% tuition waiver, a monthly stipend for accommodation and living costs in Vienna (monthly amount not published in the announcement), and a one-off EUR 1,000 research allowance",
+   "status": "open",
+   "deadline": "2027-02-02",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست ماستری و در نظر گرفتن خودکار برای بورسیه: ۲ فبروری ۲۰۲۷؛ درخواست جداگانه لازم نیست",
+   "deadlineTextEn": "MA application deadline and automatic consideration for the scholarship: 2 February 2027; no separate application is required",
+   "summary": "بورسیه کامل و رقابتی برای آغاز ماستری مطالعات تاریخی در سپتمبر ۲۰۲۷ در ویانا؛ برای همه متقاضیان برنامه باز است و بر اساس شایستگی علمی داده می‌شود.",
+   "summaryEn": "A fully funded, competitive scholarship for starting the MA in Historical Studies in September 2027 in Vienna; open to all applicants to the programme and awarded on academic merit.",
+   "conditions": "درخواست کامل ماستری مطالعات تاریخی تا ۲ فبروری ۲۰۲۷ و برآورده کردن شرایط عمومی پذیرش CEU لازم است؛ برنامه به انگلیسی است و شرط دقیق زبان را در صفحه پذیرش برنامه بررسی کنید. فیس درخواست CEU برای هر دوره ۳۰ یورو است.",
+   "conditionsEn": "A complete MA in Historical Studies application by 2 February 2027 and CEU general admission requirements are required; the programme is in English, so check the exact language requirement on the programme admissions page. CEU charges a EUR 30 application fee per cycle.",
+   "visaNote": "معافیت فیس و معاش ماهانه مسکن و زندگی، پشتوانه قوی برای اجازه اقامت دانشجویی اتریش است؛ اما مبلغ ماهانه نشر نشده، پس پیش از اقدام مبلغ دقیق و کفایت آن برای اثبات تمکن مالی را کتبی از CEU بپرسید.",
+   "visaNoteEn": "The tuition waiver and monthly accommodation/living stipend strongly support an Austrian student residence permit; however, the monthly amount is unpublished, so ask CEU in writing for the exact amount and whether it meets proof-of-funds requirements before committing.",
+   "warning": "فقط برای ماستری مطالعات تاریخی است، نه همه رشته‌ها؛ افغانستان در اطلاعیه صریحاً نام برده نشده و باز بودن برای همه متقاضیان برنامه گفته شده است.",
+   "warningEn": "Only for the MA in Historical Studies, not all fields; Afghanistan is not explicitly named in the announcement, which says it is open to all applicants to the programme.",
+   "afghanStatus": "general",
+   "url": "https://www.ceu.edu/news/2026-12/scholarship-announcement-gerd-bucerius-history-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "history",
+     "humanities"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 157,
+   "slug": "tu-delft-justus-louise-van-effen-excellence",
+   "nameFa": "بورسیه عالی Justus و Louise van Effen دانشگاه TU Delft - هالند",
+   "nameEn": "Justus & Louise van Effen Excellence Scholarships, TU Delft",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه صنعتی دلفت (TU Delft)",
+   "universityEn": "Delft University of Technology (TU Delft)",
+   "degree": "master",
+   "fields": "برنامه‌های منظم دوساله ماستری انجنیری و فناوری در هشت دانشکده TU Delft",
+   "fieldsEn": "Regular two-year MSc programmes in engineering and technology across TU Delft's eight faculties",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "تمام فیس تحصیل دوساله و سهم هزینه زندگی؛ دست‌کم ۱۶ بورسیه در هر سال، دو بورسیه برای هر دانشکده. مبلغ دقیق سهم زندگی در صفحه رسمی صندوق نشر نشده است",
+   "stipendTextEn": "Full tuition fees for two years plus a contribution to living expenses; at least 16 scholarships each year, two per faculty. The exact living contribution is not published on the official fund page",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دوره ورودی سپتمبر ۲۰۲۷ بسته شده است؛ برای دوره بعدی از حالا آماده شوید و مهلت رسمی تازه را در صفحه TU Delft بررسی کنید، چون تاریخ دوره بعدی هنوز نشر نشده است",
+   "deadlineTextEn": "The September 2027 entry round has closed; prepare now for the next round and check the new official deadline on the TU Delft page, as next-round dates are not yet published",
+   "summary": "بورسیه کامل و بسیار رقابتی TU Delft برای دانشجویان بین‌المللی ممتاز ماستری؛ فیس کامل و سهم هزینه زندگی را برای دو سال می‌پردازد.",
+   "summaryEn": "TU Delft's full and highly competitive scholarship for excellent international master's students; it pays full tuition and a living-expenses contribution for two years.",
+   "conditions": "پذیرش یا پذیرش مشروط در برنامه منظم دوساله ماستری TU Delft، سابقه علمی ممتاز و درخواست کامل همراه اسناد بورسیه لازم است؛ برنامه‌های مشترک بین‌المللی شامل نیستند. شرط زبان انگلیسی برنامه انتخابی را بررسی کنید.",
+   "conditionsEn": "Admission or conditional admission to a regular two-year TU Delft MSc, an excellent academic record, and a complete application with scholarship documents are required; International Joint Education Programmes are not included. Check the chosen programme's English requirement.",
+   "visaNote": "فیس کامل و سهم هزینه زندگی برای اجازه اقامت هالند پشتوانه قوی است، اما چون مبلغ سهم زندگی در صفحه صندوق نشر نشده، کفایت آن برای اثبات تمکن مالی را از نامه رسمی بورسیه تایید کنید؛ ممکن است موجودی اضافی لازم شود.",
+   "visaNoteEn": "Full tuition and the living contribution strongly support a Dutch residence permit, but because the living amount is not published on the fund page, confirm from the official award letter whether it meets proof-of-funds requirements; extra bank balance may be needed.",
+   "warning": "برای ورودی سپتمبر ۲۰۲۷ دیگر درخواست تازه گرفته نمی‌شود؛ این مورد برای آماده‌سازی دوره بعدی است و افغانستان صریحاً نام برده نشده، بلکه دانشجویان بین‌المللی گفته شده است.",
+   "warningEn": "No new applications are being taken for September 2027 entry; this entry is for preparing for the next round. Afghanistan is not explicitly named; the page says international students.",
+   "afghanStatus": "general",
+   "url": "https://www.tudelft.nl/en/delft-university-fund/support-us/your-named-fund/justus-louise-van-effen-excellence-scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "technology"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 158,
+   "slug": "politecnico-milano-merit-international-scholarships",
+   "nameFa": "بورسیه‌های شایستگی بین‌المللی Politecnico di Milano - ایتالیا",
+   "nameEn": "Politecnico di Milano Merit-Based International Scholarships",
+   "countryFa": "ایتالیا",
+   "countryEn": "Italy",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه صنعتی میلان (Politecnico di Milano)",
+   "universityEn": "Politecnico di Milano",
+   "degree": "master",
+   "fields": "سال اول برنامه‌های ماستری علوم به زبان انگلیسی در پردیس‌های میلان و دیگر پردیس‌های شامل فراخوان",
+   "fieldsEn": "First year of English-taught Master of Science programmes at the Milan campuses and other campuses included in the call",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "معافیت کامل فیس تحصیل و کمک سالانه ناخالص تا ۱۰٬۰۰۰ یورو؛ در فراخوان ۲۰۲۷-۲۰۲۸ بورسیه Platinum مبلغ ۱۰٬۰۰۰ یورو و Gold میلان ۸٬۰۰۰ یورو بود و سطح‌های پایین‌تر مبلغ کمتر دارند. فیس اداری حدود ۱۷۰ یورو بر عهده دانشجو است",
+   "stipendTextEn": "Full tuition-fee waiver plus a gross annual allowance of up to EUR 10,000; in the 2027-2028 call Platinum was EUR 10,000 and Gold Milan EUR 8,000, with lower tiers paying less. An administrative fee of about EUR 170 is paid by the student",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "فراخوان ۲۰۲۷-۲۰۲۸ فقط برای متقاضیان پذیرش زودهنگام ۱ اکتوبر تا ۱ دسمبر ۲۰۲۶ بود و بسته شده است؛ برای دوره بعدی از اکتوبر ۲۰۲۷ آماده باشید، تاریخ دقیق هنوز نشر نشده است",
+   "deadlineTextEn": "The 2027-2028 call was only for early-bird admission applicants from 1 October to 1 December 2026 and has closed; prepare for the next round from October 2027, exact dates not yet published",
+   "summary": "بورسیه شایستگی برای نامزدهای بین‌المللی ممتاز ماستری علوم به انگلیسی؛ فیس کامل معاف و در سطح‌های بالا کمک زندگی سالانه داده می‌شود.",
+   "summaryEn": "A merit scholarship for talented international candidates admitted to an English-taught Master of Science; full tuition is waived and higher tiers add an annual living allowance.",
+   "conditions": "درخواست پذیرش سال اول ماستری علوم به انگلیسی در دوره زودهنگام، پرداخت فیس درخواست، پذیرش در برنامه و سند معتبر زبان انگلیسی لازم است؛ انتخاب بر اساس GPA، دستاورد علمی و اسناد است.",
+   "conditionsEn": "An early-bird admission application to the first year of an English-taught Master of Science, payment of the application fee, admission to the programme, and a valid English certificate are required; selection is based on GPA, academic achievement and documents.",
+   "visaNote": "کمک ۱۰٬۰۰۰ یورویی Platinum نزدیک به نیاز اثبات تمکن مالی ویزای دانشجویی ایتالیا است اما به تنهایی تضمین نمی‌کند؛ سطح‌های پایین‌تر و فیس اداری نیازمند موجودی بانکی اضافی‌اند. مبلغ دقیق سال درخواست را در فراخوان رسمی بررسی کنید.",
+   "visaNoteEn": "The EUR 10,000 Platinum allowance is close to Italian student-visa proof-of-funds needs but does not by itself guarantee it; lower tiers and the administrative fee require extra bank balance. Check the exact amount in the official call for your application year.",
+   "warning": "دوره ۲۰۲۷-۲۰۲۸ بسته است؛ فقط متقاضیان زودهنگام واجد شرایط بودند. افغانستان صریحاً نام برده نشده و نامزدهای بین‌المللی گفته شده است.",
+   "warningEn": "The 2027-2028 round is closed; only early-bird applicants were eligible. Afghanistan is not explicitly named; the call says international candidates.",
+   "afghanStatus": "general",
+   "url": "https://www2.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships.html",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "technology",
+     "architecture",
+     "design"
+    ],
+    "funding": "tuition_stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 159,
+   "slug": "kth-scholarship-master",
+   "nameFa": "بورسیه KTH برای ماستری - سویدن",
+   "nameEn": "KTH Scholarship (Master's), KTH Royal Institute of Technology",
+   "countryFa": "سویدن",
+   "countryEn": "Sweden",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "موسسه سلطنتی فناوری KTH، استکهلم",
+   "universityEn": "KTH Royal Institute of Technology, Stockholm",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری یک یا دوساله KTH؛ برنامه‌های مشترک مشخص در صفحه رسمی",
+   "fieldsEn": "One- or two-year master's programmes at KTH; specified joint programmes on the official page",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "تمام فیس تحصیل سال اول و دوم ماستری، مشروط به نتیجه رضایت‌بخش سال اول؛ هزینه زندگی، مسکن و بیمه شامل نیست",
+   "stipendTextEn": "The full tuition fee for the first and second years of the master's, subject to satisfactory first-year results; living costs, housing and insurance are not included",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست بورسیه تا ۱۵ جنوری ۲۰۲۷؛ پیش از آن برنامه ماستری را از راه universityadmissions.se به عنوان انتخاب اول درخواست دهید و اسناد را تا ۱ فبروری ۲۰۲۷ کامل کنید",
+   "deadlineTextEn": "Scholarship application by 15 January 2027; first apply for the master's via universityadmissions.se as your first priority and complete documents by 1 February 2027",
+   "summary": "بورسیه فیس کامل KTH برای دانشجویان ماستری مکلف به پرداخت فیس؛ انتخاب بر اساس شایستگی علمی و انگیزه کمک به توسعه پایدار است.",
+   "summaryEn": "KTH's full-tuition scholarship for fee-paying master's students; selection is based on academic excellence and motivation to contribute to sustainable development.",
+   "conditions": "مکلفیت پرداخت فیس، درخواست برنامه ماستری KTH به عنوان انتخاب اول و پرداخت فیس درخواست لازم است؛ برنامه‌های انتخاب دوم تا چهارم و بیشتر برنامه‌های مشترک Erasmus و EIT شامل نیستند. شرط زبان برنامه را بررسی کنید.",
+   "conditionsEn": "You must be fee-paying, have applied to a KTH master's programme as first priority, and have paid the application fee; second to fourth priorities and most joint Erasmus+ and EIT programmes are excluded. Check the programme language requirement.",
+   "visaNote": "فقط فیس پوشش دارد؛ برای اجازه اقامت سویدن باید هزینه زندگی را جدا ثابت کنید و موجودی بانکی لازم است.",
+   "visaNoteEn": "Tuition only; you must separately prove living costs for a Swedish residence permit, so a bank balance is still needed.",
+   "warning": "این بورسیه معاش یا مسکن ندارد و بدون تامین هزینه زندگی برای ویزا کافی نیست؛ افغانستان صریحاً نام برده نشده و دانشجویان مکلف به پرداخت فیس گفته شده است.",
+   "warningEn": "This scholarship has no stipend or housing and is not enough for the visa without separate living-cost funds; Afghanistan is not explicitly named, and the page says fee-paying students.",
+   "afghanStatus": "general",
+   "url": "https://www.kth.se/en/studies/master/mechatronics/2.25746/kth-scholarship-1.72827",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "technology"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 160,
+   "slug": "helsinki-international-master-tuition-waiver",
+   "nameFa": "معافیت فیس ماستری بین‌المللی دانشگاه هلسینکی - فنلند",
+   "nameEn": "University of Helsinki International Master's Tuition Fee Waiver",
+   "countryFa": "فنلند",
+   "countryEn": "Finland",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه هلسینکی",
+   "universityEn": "University of Helsinki",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری بین‌المللی به زبان انگلیسی دانشگاه هلسینکی",
+   "fieldsEn": "International master's programmes taught in English at the University of Helsinki",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "معافیت ۵۰٪ یا ۱۰۰٪ فیس تحصیل برای دو سال؛ بیشتر بورسیه‌ها ۵۰٪ اند. فیس سالانه برنامه‌ها ۱۳٬۰۰۰ تا ۱۸٬۰۰۰ یورو است و هزینه زندگی شامل نیست",
+   "stipendTextEn": "A 50% or 100% tuition-fee waiver for two years; most scholarships are 50%. Annual programme fees are EUR 13,000 to 18,000 and living costs are not included",
+   "status": "soon",
+   "deadline": "2027-01-19",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست برنامه و بورسیه از ۵ تا ۱۹ جنوری ۲۰۲۷ در همان فورم درخواست؛ اسناد تکمیلی تا ۲۶ جنوری ۲۰۲۷",
+   "deadlineTextEn": "Programme and scholarship application from 5 to 19 January 2027 on the same application form; supporting documents by 26 January 2027",
+   "summary": "معافیت رقابتی فیس برای متقاضیان ماستری بیرون از EU/EEA که مکلف به پرداخت فیس اند؛ دانشگاه صریحاً می‌گوید بورسیه هزینه زندگی ندارد.",
+   "summaryEn": "A competitive tuition waiver for master's applicants from outside the EU/EEA who are liable for tuition fees; the university explicitly says it offers no living-cost scholarships.",
+   "conditions": "واجد شرایط بودن برای برنامه ماستری، مکلفیت پرداخت فیس و درخواست معافیت همزمان با درخواست برنامه لازم است؛ ادامه سال دوم مشروط به دست‌کم ۵۵ ECTS در سال اول است. شرط زبان برنامه را بررسی کنید و فیس درخواست ۱۰۰ یورو را در نظر بگیرید.",
+   "conditionsEn": "You must be eligible for the master's programme, liable for tuition fees, and apply for the waiver at the same time as the programme; second-year continuation requires at least 55 ECTS in the first year. Check the programme language requirement and allow for the EUR 100 application fee.",
+   "visaNote": "حتی معافیت ۱۰۰٪ فقط فیس را پوشش می‌دهد؛ برای اجازه اقامت فنلند باید هزینه زندگی و در صورت معافیت ۵۰٪ نیم فیس را جدا ثابت کنید و موجودی بانکی لازم است.",
+   "visaNoteEn": "Even a 100% waiver covers tuition only; for a Finnish residence permit you must separately prove living costs and, with a 50% waiver, the remaining half of tuition, so a bank balance is needed.",
+   "warning": "بیشتر معافیت‌ها ۵۰٪ اند، نه کامل؛ افغانستان صریحاً نام برده نشده و متقاضیان مکلف به پرداخت فیس بیرون از EU/EEA گفته شده است.",
+   "warningEn": "Most waivers are 50%, not full; Afghanistan is not explicitly named, and the page refers to tuition-fee-liable applicants from outside the EU/EEA.",
+   "afghanStatus": "general",
+   "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
   }
  ],
  "events": [
@@ -9163,12 +9433,12 @@
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
   }
  ],
- "appLatestVersion": "5.0",
- "appVersionCode": 40,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=40",
+ "appLatestVersion": "5.1",
+ "appVersionCode": 41,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=41",
  "appReleaseNotes": {
-  "fa": "نوار تبلیغی کوچک حذف شد و عکس کنار متن روزانه دینامیک شد: هر چند ثانیه عوض می‌شود و به ترتیب تصویر دختر، معرفی ScholarTips، اعلان رویداد بعدی و شمار بورسیه‌ها را نشان می‌دهد؛ با سوایپ و نقطه‌ها هم قابل تغییر است.",
-  "en": "The small promo strip is gone and the picture beside the daily text is now dynamic: it rotates every few seconds through the girl illustration, a ScholarTips promo, the next event announcement and the scholarships count; swipe or tap the dots to change it."
+  "fa": "هر عکس حالا بصورت واحد و کامل در صفحه نشان داده می‌شود، نه بخشی از آن: پنل تصویری تمام‌عرض بالای باکس روزانه آمد و متن روزانه زیر آن است. ماشین‌حساب GPA و تبدیل نمره هم در آکادمی ScholarTips اضافه شد: فیصدی افغانستان به GPA از ۴ و ۵، نمره جرمنی، ECTS، درجه بریتانیا و CGPA هند، با مضمون‌ها و کریدت اختیاری.",
+  "en": "Every picture is now shown whole, not cropped: the visual panel is full-width at the top of the daily box with the daily text below it. A GPA calculator and grade conversion was also added in ScholarTips Academy: Afghan percentage to GPA 4.0 and 5.0, German grade, ECTS, UK degree class and India CGPA, with optional subjects and credits."
  },
  "sellingEnabled": false
 }
