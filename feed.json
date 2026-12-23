@@ -8898,12 +8898,12 @@
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
   }
  ],
- "appLatestVersion": "4.7",
- "appVersionCode": 37,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=37",
+ "appLatestVersion": "4.8",
+ "appVersionCode": 38,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=38",
  "appReleaseNotes": {
-  "fa": "لوگو و رنگ‌های اصلی ScholarTips بدون تغییر ماند؛ باکس حرف روز به گرادیان سرمه‌ای و آبی برند با خط باریک نارنجی برگشت. گزینه فارسی/English در گوشه بالا راست است.",
-  "en": "The ScholarTips logo and brand colours are unchanged; the daily-word box is back to the brand navy-to-blue gradient with a thin orange accent. The فارسی/English toggle stays top-right."
+  "fa": "مشکل رویداد بازشده حل شد: عنوان رویداد دیگر حرف‌به‌حرف نمی‌شکند و دکمه «بستن» در پایین کارت در جای روشن است و واقعاً می‌بندد.",
+  "en": "Fixed expanded events: the event title no longer breaks letter by letter, and the Close button sits clearly at the bottom of the card and actually collapses it."
  },
  "sellingEnabled": false
 }
