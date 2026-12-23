@@ -10967,12 +10967,12 @@
    "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "6.7",
- "appVersionCode": 57,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=57",
+ "appLatestVersion": "6.8",
+ "appVersionCode": 58,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=58",
  "appReleaseNotes": {
-  "fa": "داشبورد انگلیسی قطعی اصلاح شد: نام‌های کوتاه Find، Apply، Docs، Events و More در پنج ستون مساوی، بدون چسبیدن یا بیرون‌زدن.",
-  "en": "English dashboard definitively fixed: short Find, Apply, Docs, Events and More labels in five equal columns, with no crowding or overflow."
+  "fa": "بررسی کامل کاربری: تاریخ آخرین به‌روزرسانی در انگلیسی اصلاح شد و تاریخ خلاصه اشتراک میلادی شد.",
+  "en": "Full user QA fixes: last-updated date now correct in English and subscription digest date is Gregorian."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
