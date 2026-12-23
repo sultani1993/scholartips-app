@@ -8029,6 +8029,277 @@
     ],
     "funding": "full"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 146,
+   "slug": "uca-undergraduate-financial-aid",
+   "nameFa": "کمک مالی لیسانس دانشگاه آسیای مرکزی - قرغزستان و تاجیکستان",
+   "nameEn": "University of Central Asia Undergraduate Financial Aid",
+   "countryFa": "قرغزستان و تاجیکستان",
+   "countryEn": "Kyrgyzstan and Tajikistan",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه آسیای مرکزی",
+   "universityEn": "University of Central Asia",
+   "degree": "bachelor",
+   "fields": "چهار برنامه لیسانس به زبان انگلیسی در کمپس‌های نارین و خوروغ",
+   "fieldsEn": "Four English-taught bachelor's programmes at the Naryn and Khorog campuses",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "کمک مالی بر اساس نیاز تا ۶٬۵۰۰ دالر در سال از هزینه مجموعی ۸٬۰۰۰ دالر (فیس، مواد درسی، خوابگاه و غذا)؛ می‌تواند شامل گرانت و پرداخت قسطی درازمدت باشد و پول نقد ماهانه نیست",
+   "stipendTextEn": "Need-based aid of up to USD 6,500 per year towards the USD 8,000 total annual cost (tuition, learning materials, accommodation and meals); it may combine grants and long-term instalment plans and is not a monthly cash stipend",
+   "status": "open",
+   "deadline": "2027-02-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست ۱۵ فبروری ۲۰۲۷ ساعت ۱۸:۰۰ به وقت GMT+6؛ آزمون پذیرش ۶ تا ۷ مارچ ۲۰۲۷",
+   "deadlineTextEn": "Application deadline 15 February 2027 at 18:00 GMT+6; admissions test 6-7 March 2027",
+   "summary": "پذیرش لیسانس دانشگاه آسیای مرکزی برای متقاضیان بین‌المللی، با کمک مالی بر اساس نیاز خانواده؛ بورسیه کامل فقط برای شهروندان تاجیکستان، قرغزستان و قزاقستان است.",
+   "summaryEn": "University of Central Asia bachelor's admission for international applicants, with family-need-based financial aid; full scholarships are only for citizens of Tajikistan, Kyrgyzstan and Kazakhstan.",
+   "conditions": "سال آخر مکتب یا فارغ مکتب؛ آزمون انگلیسی و ریاضی دانشگاه یا نمره‌های معادل (IELTS 7.0 برای ورود مستقیم و 6.0 تا 6.5 برای برنامه آمادگی)؛ ترانسکریپت برای متقاضیان بین‌المللی لازم است. درخواست رایگان است، اما فیس آزمون ۱۵ دالر و در صورت آنلاین ۳۸ دالر هزینه نظارت آنلاین جدا است.",
+   "conditionsEn": "Final year of secondary school or already completed it; UCA English and mathematics test or equivalent scores (IELTS 7.0 for direct entry, 6.0-6.5 for the preparatory programme); transcript required for international applicants. Applying is free, but the admissions test fee is USD 15, plus USD 38 online proctoring if taken online.",
+   "visaNote": "نامه کمک مالی بخشی از هزینه را کم می‌کند، اما دست‌کم تفاوت هزینه سالانه و مصارف سفر و ویزا باید از منابع خود متقاضی تامین شود؛ پذیرفته‌شدگان کمپس نارین که شهروند قرغزستان، روسیه، تاجیکستان، قزاقستان یا بلاروس نیستند باید در پورتال دولتی EduGate نیز ثبت‌نام کنند.",
+   "visaNoteEn": "The aid letter reduces part of the cost, but at least the remaining annual balance plus travel and visa costs must come from the applicant's own resources; admitted Naryn-campus students who are not citizens of Kyrgyzstan, Russia, Tajikistan, Kazakhstan or Belarus must also register on the government EduGate portal.",
+   "warning": "این بورسیه کامل برای افغان‌ها نیست: سقف کمک ۶٬۵۰۰ دالر از ۸٬۰۰۰ دالر هزینه سالانه است و مقدار دقیق بر اساس وضعیت مالی خانواده تعیین می‌شود.",
+   "warningEn": "This is not a full scholarship for Afghans: aid is capped at USD 6,500 of the USD 8,000 annual cost and the exact amount depends on family finances.",
+   "afghanStatus": "general",
+   "url": "https://ucentralasia.org/undergraduate-admissions",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 147,
+   "slug": "ku-leuven-hiw-study-support-allowance",
+   "nameFa": "کمک‌هزینه تحصیلی فلسفه KU Leuven - بلجیم",
+   "nameEn": "KU Leuven HIW Study Support Allowance",
+   "countryFa": "بلجیم",
+   "countryEn": "Belgium",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه KU Leuven، انستیتوت فلسفه",
+   "universityEn": "KU Leuven, Institute of Philosophy",
+   "degree": "both",
+   "fields": "لیسانس، ماستری و ماستری پژوهشی فلسفه در لوون",
+   "fieldsEn": "Bachelor, Master and Research Master of Philosophy in Leuven",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "بازپرداخت کامل فیس تحصیلی به اضافه مبلغ یک‌باره ۱٬۵۰۰ یورو برای کمک به هزینه زندگی، برای یک سال تحصیلی؛ ۹ بورسیه برای ۲۰۲۷-۲۰۲۸",
+   "stipendTextEn": "Full tuition-fee reimbursement plus a one-off lump sum of EUR 1,500 towards living costs, for one academic year; 9 scholarships for 2027-2028",
+   "status": "open",
+   "deadline": "2027-03-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست بورسیه ۱ مارچ ۲۰۲۷ ساعت ۲۳:۵۵ به وقت GMT+1",
+   "deadlineTextEn": "Scholarship application deadline 1 March 2027 at 23:55 GMT+1",
+   "summary": "کمک‌هزینه انستیتوت فلسفه KU Leuven برای دانشجویان لیسانس و ماستری کشورهای غیر EEA که نیاز مالی دارند؛ افغانستان در فهرست رسمی ملیت‌های واجد شرایط نام برده شده است.",
+   "summaryEn": "KU Leuven Institute of Philosophy allowance for bachelor's and master's students from non-EEA countries in financial need; Afghanistan is named in the official list of eligible nationalities.",
+   "conditions": "فقط برای برنامه‌های فلسفه لوون و دانشجویان غیر EEA؛ نخست باید برای برنامه درخواست داده یا پذیرفته شده باشید. CV، معلومات وضعیت مالی و نامه انگیزه لازم است و با بورسیه دولت فلاندرز یا اراسموس موندوس یکجا شده نمی‌تواند. شرط زبان برنامه فلسفه را در صفحه رسمی برنامه بررسی کنید.",
+   "conditionsEn": "Only for the Leuven Philosophy programmes and non-EEA students; you must first have applied to or been admitted to an eligible programme. CV, financial-background information and a motivation letter are required, and it cannot be combined with a Flemish Government or Erasmus Mundus scholarship. Check the Philosophy programme language requirement on its official page.",
+   "visaNote": "بازپرداخت فیس و پرداخت ۱٬۵۰۰ یورو پس از ارائه سند پرداخت فیس انجام می‌شود، پس برای ویزا و آغاز تحصیل هنوز اثبات تمکن مالی و پول پیش‌پرداخت لازم است؛ این کمک به تنهایی هزینه زندگی بلجیم را تامین نمی‌کند.",
+   "visaNoteEn": "Tuition reimbursement and the EUR 1,500 payment are made after proof of tuition payment, so visa proof of funds and upfront money are still needed; this allowance alone does not cover living costs in Belgium.",
+   "warning": "پول پس از پرداخت فیس برگردانده می‌شود، نه پیش از آن؛ برای یک سال است و تمدید خودکار ندارد.",
+   "warningEn": "The money is reimbursed after you pay the tuition fee, not before; it lasts one year with no automatic renewal.",
+   "afghanStatus": "explicit",
+   "url": "https://www.kuleuven.be/scholarships/year/2027-2028/hiw-study-support-allowance",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "arts-media",
+     "law-social"
+    ],
+    "funding": "tuition_stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 148,
+   "slug": "lund-university-global-scholarship",
+   "nameFa": "بورسیه جهانی دانشگاه لوند - سویدن",
+   "nameEn": "Lund University Global Scholarship",
+   "countryFa": "سویدن",
+   "countryEn": "Sweden",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه لوند",
+   "universityEn": "Lund University",
+   "degree": "both",
+   "fields": "برنامه‌های ماستری؛ در لیسانس فقط مطالعات توسعه، ریاضی، فزیک و جغرافیای فزیکی",
+   "fieldsEn": "Master's programmes; at bachelor's level only Development Studies, Mathematics, Physics and Physical Geography",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "بخشی یا تمام فیس تحصیلی، بر اساس بودجه برنامه یا فاکولته؛ هزینه زندگی و معاش شامل نیست",
+   "stipendTextEn": "Part or all of the tuition fee, depending on the programme or faculty budget; living costs and stipend are not included",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست برنامه برای خزان ۲۰۲۷ در universityadmissions.se تا ۱۵ جنوری ۲۰۲۷ و اسناد و فیس درخواست تا ۱ فبروری ۲۰۲۷؛ پورتال بورسیه معمولاً اوایل فبروری باز می‌شود و تاریخ بسته‌شدن ۲۰۲۷ هنوز نشر نشده است",
+   "deadlineTextEn": "Programme application for autumn 2027 on universityadmissions.se by 15 January 2027, with documents and application fee by 1 February 2027; the scholarship portal usually opens in early February and the 2027 closing date is not yet published",
+   "summary": "بورسیه رقابتی و صرفاً بر اساس شایستگی علمی دانشگاه لوند برای شهروندان بیرون EU/EEA و سویس که فیس می‌پردازند.",
+   "summaryEn": "Lund University's competitive, merit-only scholarship for fee-paying citizens from outside the EU/EEA and Switzerland.",
+   "conditions": "برنامه لوند باید انتخاب اول شما در universityadmissions.se باشد؛ نامه انگیزه بورسیه حداکثر ۶۰۰ کلمه لازم است و نیاز مالی در انتخاب نقش ندارد. شرط زبان انگلیسی برنامه را بررسی کنید.",
+   "conditionsEn": "The Lund programme must be your first choice on universityadmissions.se; a scholarship motivation letter of maximum 600 words is required and financial need plays no part in selection. Check the programme's English language requirement.",
+   "visaNote": "فقط فیس را کم یا معاف می‌کند؛ برای اجازه اقامت سویدن باید هزینه زندگی را جدا و با موجودی بانکی اثبات کنید.",
+   "visaNoteEn": "It only reduces or waives tuition; for a Swedish residence permit you must prove living costs separately with bank funds.",
+   "warning": "درصد معافیت از پیش معلوم نیست و می‌تواند جزئی باشد؛ بدون پول زندگی، این بورسیه برای ویزا کافی نیست.",
+   "warningEn": "The waiver percentage is not known in advance and may be partial; without living-cost funds this scholarship is not enough for the visa.",
+   "afghanStatus": "general",
+   "url": "https://www.lunduniversity.lu.se/node/83",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 149,
+   "slug": "ucd-global-excellence-scholarships",
+   "nameFa": "بورسیه‌های تعالی جهانی UCD - ایرلند",
+   "nameEn": "UCD Global Excellence Scholarships",
+   "countryFa": "ایرلند",
+   "countryEn": "Ireland",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "کالج دانشگاهی دوبلین (UCD)",
+   "universityEn": "University College Dublin (UCD)",
+   "degree": "both",
+   "fields": "برنامه‌های واجد شرایط لیسانس و ماستری تدریسی",
+   "fieldsEn": "Eligible undergraduate and graduate taught programmes",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "بورسیه ۱۰۰٪ یا ۵۰٪ فیس تحصیلی؛ تعداد محدود و هزینه زندگی شامل نیست",
+   "stipendTextEn": "100% or 50% tuition-fee scholarships; limited in number and living costs are not included",
+   "status": "open",
+   "deadline": "2027-02-28",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت‌ها منطقه‌ای است: ۲۸ فبروری ۲۰۲۷ برای برخی مناطق و ۳۱ مارچ ۲۰۲۷ برای مناطق دیگر؛ منطقه افغانستان در صفحه رسمی نام برده نشده است، پس تاریخ امن‌تر ۲۸ فبروری ۲۰۲۷ را در نظر بگیرید و از UCD تایید بگیرید",
+   "deadlineTextEn": "Deadlines are regional: 28 February 2027 for some regions and 31 March 2027 for others; Afghanistan's region is not named on the official page, so work to the safer 28 February 2027 date and confirm with UCD",
+   "summary": "بورسیه‌های رقابتی UCD برای دانشجویان بین‌المللی برجسته با فیس غیر EU که در سپتمبر ۲۰۲۷ آغاز می‌کنند.",
+   "summaryEn": "UCD's competitive scholarships for outstanding international students on non-EU fees starting in September 2027.",
+   "conditions": "فقط دانشجویان ورودی با طبقه‌بندی فیس غیر EU؛ پیش از درخواست بورسیه باید پیشنهاد پذیرش یا پیشنهاد مشروط برنامه واجد شرایط را گرفته باشید. برنامه‌های مستثنا در سند رسمی UCD فهرست شده‌اند و شرط زبان برنامه را بررسی کنید.",
+   "conditionsEn": "Only incoming students classed as non-EU for tuition fees; you must first hold an offer or conditional offer for an eligible programme. Excluded programmes are listed in UCD's official document, and you should check the programme language requirement.",
+   "visaNote": "فقط فیس را پوشش می‌دهد؛ برای ویزای تحصیلی ایرلند هزینه زندگی و باقی فیس احتمالی باید با موجودی بانکی اثبات شود.",
+   "visaNoteEn": "It covers tuition only; for an Irish study visa, living costs and any remaining tuition must be proven with bank funds.",
+   "warning": "گرفتن ۵۰٪ به جای ۱۰۰٪ ممکن است و بورسیه خودکار تمدید نمی‌شود؛ پیش از پرداخت هر فیس، منطقه و مهلت خود را از UCD تایید کنید.",
+   "warningEn": "You may receive 50% rather than 100%, and the scholarship is not automatically renewed; confirm your region and deadline with UCD before paying any fee.",
+   "afghanStatus": "general",
+   "url": "https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/scholarships/globalexcellencescholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 150,
+   "slug": "maastricht-nl-high-potential",
+   "nameFa": "بورسیه NL-High Potential دانشگاه ماستریخت - هالند",
+   "nameEn": "Maastricht University NL-High Potential Scholarship",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه ماستریخت",
+   "universityEn": "Maastricht University",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری تمام‌وقت شرکت‌کننده در فهرست رسمی",
+   "fieldsEn": "Participating full-time master's programmes on the official list",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "۱۸ بورسیه کامل در هر سال: معافیت فیس، هزینه زندگی ۲۰٬۱۵۰ یورو برای ۱۳ ماه یا ۳۸٬۷۵۰ یورو برای ۲۵ ماه (ماهانه ۱٬۵۵۰ یورو)، بیمه صحی و مسئولیت ۷۰۰ یورو و هزینه درخواست ویزا؛ تکت هواپیما شامل نیست",
+   "stipendTextEn": "18 full scholarships each year: tuition waiver, living expenses of EUR 20,150 for 13 months or EUR 38,750 for 25 months (EUR 1,550 per month), EUR 700 health and liability insurance and visa application costs; airfare is not included",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "برای ۲۰۲۷-۲۰۲۸ مهلت درخواست کامل برنامه ۱۰ دسمبر ۲۰۲۶ گذشته است؛ برای برنامه‌های ۲۰۲۸-۲۰۲۹ درخواست از ۱ اکتوبر ۲۰۲۷ آغاز می‌شود و مهلت دقیق بورسیه هنوز نشر نشده است",
+   "deadlineTextEn": "For 2027-2028 the complete programme application deadline of 10 December 2026 has passed; applications for 2028-2029 programmes open from 1 October 2027 and the exact scholarship deadline is not yet published",
+   "summary": "بورسیه کامل و بسیار رقابتی دانشگاه ماستریخت برای استعدادهای بیرون EU/EEA در ماستری؛ فقط حدود ۲٪ متقاضیان آن را می‌گیرند.",
+   "summaryEn": "Maastricht University's full and highly competitive scholarship for talented non-EU/EEA master's students; only about 2% of applicants receive it.",
+   "conditions": "شهروندی بیرون EU/EEA، سویس و سورینام، بدون تابعیت دوگانه EU/EEA یا سویس؛ سن حداکثر ۳۵ سال در ۱ سپتمبر سال آغاز، GPA دست‌کم ۷.۵ از ۱۰، نداشتن تحصیل درجه‌محور قبلی در هالند و پذیرش در برنامه شرکت‌کننده. شرط زبان برنامه ماستری را بررسی کنید.",
+   "conditionsEn": "Nationality outside the EU/EEA, Switzerland and Surinam, with no dual EU/EEA or Swiss nationality; aged no more than 35 on 1 September of the start year, GPA of at least 7.5 out of 10, no previous degree-seeking study in the Netherlands, and admission to a participating programme. Check the master's programme language requirement.",
+   "visaNote": "هزینه ویزا و معاش ماهانه ۱٬۵۵۰ یورو برای اجازه اقامت هالند پشتوانه قوی است، اما تکت هواپیما و فیس رسیدگی برنامه را خود متقاضی می‌پردازد و اتاق اختصاص‌یافته بخش اجباری بورسیه است.",
+   "visaNoteEn": "Visa costs and the EUR 1,550 monthly living amount strongly support the Dutch residence permit, but airfare and any programme handling fee are paid by the applicant, and the allocated room is a mandatory part of the scholarship.",
+   "warning": "دوره ۲۰۲۷-۲۰۲۸ برای متقاضی تازه عملاً بسته است، چون درخواست کامل برنامه باید تا ۱۰ دسمبر ۲۰۲۶ داده می‌شد؛ برای دوره بعدی از حالا اسناد و GPA را آماده کنید.",
+   "warningEn": "The 2027-2028 round is effectively closed to new applicants because the complete programme application was due by 10 December 2026; prepare documents and GPA now for the next round.",
+   "afghanStatus": "general",
+   "url": "https://www.maastrichtuniversity.nl/support/your-studies-begin/coming-maastricht-university-abroad/scholarships/maastricht-university#eligible",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "full"
+   }
   }
  ],
  "events": [
