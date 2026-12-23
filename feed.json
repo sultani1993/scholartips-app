@@ -12700,19 +12700,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "8.8",
- "appVersionCode": 78,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=78",
+ "appLatestVersion": "8.9",
+ "appVersionCode": 79,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=79",
  "appReleaseNotes": {
-  "fa": "نسخه ۸٫۸: بخش تحصیل با هزینه شخصی اضافه شد؛ جست‌وجو و فیلتر کشور، رشته، مقطع، زبان و سقف فیس، سورت فیس و مهلت، جزئیات اسناد و ویزا و مقایسه دو تا سه دانشگاه. نمونه آغازین برنامه‌های هسته‌ای آلمان و دانشگاه‌های ایران با منابع رسمی و تاریخ بررسی است.",
-  "en": "Version 8.8: Added self-funded study with search and filters for country, field, level, language and tuition cap, tuition/deadline sorting, document and visa details, and comparison of two to three universities. Seed data covers German nuclear programmes and Iranian universities from official sources with checked dates."
+  "fa": "نسخه ۸٫۹: تحصیل با هزینه شخصی ساده شد؛ فقط یک کشور، مقطع و زبان تحصیل انتخاب و رشته به فارسی یا انگلیسی نوشته می‌شود. دانشگاه‌های همان رشته با فیس، مهلت، اسناد، ویزا و لینک مستقیم رسمی فهرست و بر اساس فیس، مهلت یا نام سورت می‌شوند. مقایسه حذف شد.",
+  "en": "Version 8.9: Self-funded study is simpler: choose one country, level and study language, then type the field in Persian or English. Matching universities list tuition, deadline, documents, visa and the official direct link, sorted by tuition, deadline or name. Comparison was removed."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۸٫۸: بخش تحصیل با هزینه شخصی اضافه شد؛ جست‌وجو و فیلتر کشور، رشته، مقطع، زبان و سقف فیس، سورت فیس و مهلت، جزئیات اسناد و ویزا و مقایسه دو تا سه دانشگاه. نمونه آغازین برنامه‌های هسته‌ای آلمان و دانشگاه‌های ایران با منابع رسمی و تاریخ بررسی است.",
-  "en": "Version 8.8: Added self-funded study with search and filters for country, field, level, language and tuition cap, tuition/deadline sorting, document and visa details, and comparison of two to three universities. Seed data covers German nuclear programmes and Iranian universities from official sources with checked dates."
+  "fa": "نسخه ۸٫۹: تحصیل با هزینه شخصی ساده شد؛ فقط یک کشور، مقطع و زبان تحصیل انتخاب و رشته به فارسی یا انگلیسی نوشته می‌شود. دانشگاه‌های همان رشته با فیس، مهلت، اسناد، ویزا و لینک مستقیم رسمی فهرست و بر اساس فیس، مهلت یا نام سورت می‌شوند. مقایسه حذف شد.",
+  "en": "Version 8.9: Self-funded study is simpler: choose one country, level and study language, then type the field in Persian or English. Matching universities list tuition, deadline, documents, visa and the official direct link, sorted by tuition, deadline or name. Comparison was removed."
  },
  "dailyImage": null,
  "universities": [
