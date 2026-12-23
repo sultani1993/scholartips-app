@@ -10429,12 +10429,12 @@
    "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "6.0",
- "appVersionCode": 50,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=50",
+ "appLatestVersion": "6.1",
+ "appVersionCode": 51,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=51",
  "appReleaseNotes": {
-  "fa": "راهنمای کشورها اضافه شد: اسلواکیا نمونه اول با پروفایل کمیسیون اروپا، نهادهای رسمی، بورسیه‌های مخصوص افغان‌ها و بخش جداگانه موقعیت‌های دکترا؛ کشورهای دیگر با همین روش عمیق اضافه می‌شوند.",
-  "en": "Country guides added: Slovakia as the pilot with the European Commission profile, official institutions, Afghan-eligible scholarships and a separate PhD positions section; other countries follow with the same deep method."
+  "fa": "مشکل بیرون‌زدن نوشته‌ها حل شد و راهنمای همه کشورهای کاتالوگ با لینک‌های رسمی دقیق و معلومات ویزه مخصوص دانشجویان افغانستان اضافه شد.",
+  "en": "Text overflow fixed and country guides for all catalogue countries added with exact official links and Afghan-specific visa information."
  },
  "sellingEnabled": false
 }
