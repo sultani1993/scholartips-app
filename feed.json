@@ -11550,12 +11550,12 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "7.1",
- "appVersionCode": 61,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=61",
+ "appLatestVersion": "7.2",
+ "appVersionCode": 62,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=62",
  "appReleaseNotes": {
-  "fa": "نسخه ۷٫۱: دکمه برگشت با یک فشار کار می‌کند، پنل‌های بخش بیشتر با زدن داشبورد پاک می‌شوند، دکمه اشتراک‌گذاری هر بورسیه اضافه شد و تاریخ مهلت NSP اسلواکیا درست نمایش داده می‌شود.",
-  "en": "Version 7.1: one-press back navigation, More panels reset from the dashboard, share button on each scholarship, and the Slovakia NSP deadline date now shows correctly."
+  "fa": "نسخه ۷٫۲: هیدر بزرگ فقط در صفحه بورسیه‌ها است؛ درخواست‌ها، اسناد، رویدادها و بیشتر با هیدر کوچک چسبان مستقیم از بالای موضوع خودشان باز می‌شوند و جای اسکرول فهرست بورسیه‌ها حفظ می‌شود.",
+  "en": "Version 7.2: the big header now shows only on the scholarships home; Applications, Documents, Events and More open at the top of their own content with a small sticky section bar, and the scholarships list scroll position is preserved."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
