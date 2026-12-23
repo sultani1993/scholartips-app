@@ -10429,12 +10429,12 @@
    "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "6.1",
- "appVersionCode": 51,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=51",
+ "appLatestVersion": "6.2",
+ "appVersionCode": 52,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=52",
  "appReleaseNotes": {
-  "fa": "مشکل بیرون‌زدن نوشته‌ها حل شد و راهنمای همه کشورهای کاتالوگ با لینک‌های رسمی دقیق و معلومات ویزه مخصوص دانشجویان افغانستان اضافه شد.",
-  "en": "Text overflow fixed and country guides for all catalogue countries added with exact official links and Afghan-specific visa information."
+  "fa": "قسمت بیشتر مانند اپ‌های استاندارد دسته‌بندی شد و اشتراک روزانه فرصت‌های جدید و مناسب پروفایل با اعلان محلی، پیش‌نمایش خلاصه امروز و درخواست اشتراک ایمیل و واتس‌اپ اضافه شد.",
+  "en": "More is now grouped like a standard app, and a daily subscription for new profile-suitable opportunities was added with local notification, today digest preview and email/WhatsApp subscription request."
  },
  "sellingEnabled": false
 }
