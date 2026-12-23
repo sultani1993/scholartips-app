@@ -9433,12 +9433,12 @@
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
   }
  ],
- "appLatestVersion": "5.3",
- "appVersionCode": 43,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=43",
+ "appLatestVersion": "5.4",
+ "appVersionCode": 44,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=44",
  "appReleaseNotes": {
-  "fa": "ماشین‌حساب GPA حالا صفحه جداگانه خودش را دارد؛ با باز کردن آن آکادمی باز نمی‌شود و دکمه بازگشت به فهرست «بیشتر» برمی‌گردد.",
-  "en": "The GPA calculator now has its own screen; opening it no longer opens the Academy, and Back returns to the More list."
+  "fa": "موقعیت اسکرول فهرست بورسیه‌ها حفظ می‌شود؛ با باز کردن «معلومات بیشتر» و برگشت، یا با ذخیره کردن، صفحه دیگر به اول برنمی‌گردد.",
+  "en": "The scholarship list now keeps your scroll position; opening More info and going back, or saving, no longer jumps to the top."
  },
  "sellingEnabled": false
 }
