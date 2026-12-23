@@ -11833,12 +11833,12 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "7.5",
- "appVersionCode": 65,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=65",
+ "appLatestVersion": "7.7",
+ "appVersionCode": 67,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=67",
  "appReleaseNotes": {
-  "fa": "نسخه ۷٫۵: کارت‌های نزدیک‌ترین مهلت‌ها در خانه بازطراحی شد؛ عنوان بورسیه حالا تمام عرض کارت را می‌گیرد و کلمه‌ها شکسته نمی‌شوند و شمارش معکوس زیر عنوان می‌آید، در فارسی و انگلیسی.",
-  "en": "Version 7.5: nearest-deadline cards on Home redesigned. Scholarship titles now use the full card width without broken words, and the countdown chip sits below the title, in Persian and English."
+  "fa": "نسخه ۷٫۷: فیلترهای بورسیه‌ها جمع‌وجور شد؛ حالا بالای فهرست فقط جست‌وجو و دکمه فیلترها با تعداد فیلتر فعال است و با زدن آن پنلی از پایین باز می‌شود: مقطع، کشور، رشته، منطقه، وضعیت، پوشش مالی، سورت و فقط قابل درخواست، با پاک‌کردن و دیدن نتایج. فیلترهای فعال زیر جست‌وجو به شکل چیپ دیده و با یک لمس حذف می‌شوند، در فارسی و انگلیسی.",
+  "en": "Version 7.7: Scholarship filters are now compact. Search plus a Filters button with an active count sits above the list; tapping it opens a bottom sheet with level, country, field, region, status, funding, sort and only-apply, with Clear and See results. Active filters show as removable chips under search, in Persian and English."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
