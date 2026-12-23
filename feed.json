@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "3.7",
- "appVersionCode": 27,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
+ "appLatestVersion": "3.8",
+ "appVersionCode": 28,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=28",
  "appReleaseNotes": {
-  "fa": "تاریخ‌ها میلادی شد، کارت‌های بورسیه خلوت و فقط با معلومات ضروری شد و گزینه «پرسش از ScholarTips» با واتس‌اپ و ایمیل اضافه شد.",
-  "en": "Gregorian dates, decluttered scholarship cards with essential info only, and Ask ScholarTips by WhatsApp and email."
+  "fa": "سر صفحه خلوت شد: دکمه وبسایت و شماره ورژن حذف شد و فقط سه عدد بورسیه، هم‌اکنون باز و رویداد در یک ردیف می‌آید. مشکل برگشتن به نسخه قدیمی هم اصلاح شد؛ اپ دیگر نسخه همسان یا قدیمی‌تر را دانلود و نصب نمی‌کند.",
+  "en": "Cleaner header: website button and version removed, only scholarships, open now and events in one row. Fixed returning to an old version: the app never downloads or installs a same or older version."
  },
  "sellingEnabled": false
 }
