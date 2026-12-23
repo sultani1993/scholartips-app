@@ -10700,9 +10700,9 @@
    "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "6.4",
- "appVersionCode": 54,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=54",
+ "appLatestVersion": "6.5",
+ "appVersionCode": 55,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=55",
  "appReleaseNotes": {
   "fa": "داشبورد انگلیسی اصلاح شد؛ نام‌های Scholarships و Applications دیگر از ناوبری پایین بیرون نمی‌زنند.",
   "en": "English dashboard fixed; Scholarships and Applications no longer overflow the bottom navigation."
