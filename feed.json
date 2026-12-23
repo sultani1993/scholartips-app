@@ -7538,8 +7538,8 @@
  "appVersionCode": 27,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
  "appReleaseNotes": {
-  "fa": "تاریخ رویدادها و همه بخش‌های اپ حالا میلادی است: جنوری، فبروری، مارچ و دیگر ماه‌های میلادی؛ نام ماه‌های ایرانی حذف شد.",
-  "en": "Event dates and all dates in the app are now Gregorian: January, February, March and the other Gregorian months."
+  "fa": "تاریخ رویدادها و همه بخش‌های اپ حالا میلادی است و گزینه «پرسش از ScholarTips» با واتس‌اپ و ایمیل در بخش بیشتر و صفحه هر بورسیه اضافه شد.",
+  "en": "All dates are now Gregorian, and an Ask ScholarTips option with WhatsApp and email was added in More and on each scholarship page."
  },
  "sellingEnabled": false
 }
