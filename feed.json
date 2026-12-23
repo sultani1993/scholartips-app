@@ -12700,19 +12700,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "8.9",
- "appVersionCode": 79,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=79",
+ "appLatestVersion": "9.0",
+ "appVersionCode": 80,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=80",
  "appReleaseNotes": {
-  "fa": "نسخه ۸٫۹: تحصیل با هزینه شخصی ساده شد؛ فقط یک کشور، مقطع و زبان تحصیل انتخاب و رشته به فارسی یا انگلیسی نوشته می‌شود. دانشگاه‌های همان رشته با فیس، مهلت، اسناد، ویزا و لینک مستقیم رسمی فهرست و بر اساس فیس، مهلت یا نام سورت می‌شوند. مقایسه حذف شد.",
-  "en": "Version 8.9: Self-funded study is simpler: choose one country, level and study language, then type the field in Persian or English. Matching universities list tuition, deadline, documents, visa and the official direct link, sorted by tuition, deadline or name. Comparison was removed."
+  "fa": "نسخه ۹٫۰: در ابزارهای خانه «تحصیل هزینه شخصی» جای «اشتراک روزانه» را گرفت و شبکه ابزارها هشت گزینه متوازن در دو ردیف شد. اشتراک روزانه همچنان در بخش بیشتر و پروفایل در دسترس است.",
+  "en": "Version 9.0: Self-funded study replaces Daily alerts in the home tools, keeping a balanced eight-tile grid in two rows. Daily subscription remains available in More and profile."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۸٫۹: تحصیل با هزینه شخصی ساده شد؛ فقط یک کشور، مقطع و زبان تحصیل انتخاب و رشته به فارسی یا انگلیسی نوشته می‌شود. دانشگاه‌های همان رشته با فیس، مهلت، اسناد، ویزا و لینک مستقیم رسمی فهرست و بر اساس فیس، مهلت یا نام سورت می‌شوند. مقایسه حذف شد.",
-  "en": "Version 8.9: Self-funded study is simpler: choose one country, level and study language, then type the field in Persian or English. Matching universities list tuition, deadline, documents, visa and the official direct link, sorted by tuition, deadline or name. Comparison was removed."
+  "fa": "نسخه ۹٫۰: در ابزارهای خانه «تحصیل هزینه شخصی» جای «اشتراک روزانه» را گرفت و شبکه ابزارها هشت گزینه متوازن در دو ردیف شد. اشتراک روزانه همچنان در بخش بیشتر و پروفایل در دسترس است.",
+  "en": "Version 9.0: Self-funded study replaces Daily alerts in the home tools, keeping a balanced eight-tile grid in two rows. Daily subscription remains available in More and profile."
  },
  "dailyImage": null,
  "universities": [
