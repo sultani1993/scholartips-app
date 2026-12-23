@@ -10700,12 +10700,12 @@
    "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "6.3",
- "appVersionCode": 53,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=53",
+ "appLatestVersion": "6.4",
+ "appVersionCode": 54,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=54",
  "appReleaseNotes": {
-  "fa": "اشتراک خودکار روزانه ایمیل و اعلان اپ آماده شد؛ سرور ساخته شده و پس از فعال‌سازی حساب‌های ScholarTips روشن می‌شود. تا آن وقت اعلان محلی روزانه کار می‌کند.",
-  "en": "Automatic daily email and app-push subscription is ready; the server is built and switches on after ScholarTips accounts are activated. Until then the daily local notification works."
+  "fa": "داشبورد انگلیسی اصلاح شد؛ نام‌های Scholarships و Applications دیگر از ناوبری پایین بیرون نمی‌زنند.",
+  "en": "English dashboard fixed; Scholarships and Applications no longer overflow the bottom navigation."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
