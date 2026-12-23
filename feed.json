@@ -9163,12 +9163,12 @@
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
   }
  ],
- "appLatestVersion": "4.9",
- "appVersionCode": 39,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=39",
+ "appLatestVersion": "5.0",
+ "appVersionCode": 40,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=40",
  "appReleaseNotes": {
-  "fa": "باکس «امروز به نام یک دختر افغانستان» پیشرفت کرد: تصویر هنری دختر با کتاب در نور صبح، دکمه اشتراک‌گذاری جمله امروز و نوار کوچک ScholarTips با جلسه زنده بعدی و scholartips.eu.",
-  "en": "The daily girl-of-Afghanistan box improved: an artistic illustration of a girl with a book at sunrise, a Share today's sentence button, and a small ScholarTips strip with the next live session and scholartips.eu."
+  "fa": "نوار تبلیغی کوچک حذف شد و عکس کنار متن روزانه دینامیک شد: هر چند ثانیه عوض می‌شود و به ترتیب تصویر دختر، معرفی ScholarTips، اعلان رویداد بعدی و شمار بورسیه‌ها را نشان می‌دهد؛ با سوایپ و نقطه‌ها هم قابل تغییر است.",
+  "en": "The small promo strip is gone and the picture beside the daily text is now dynamic: it rotates every few seconds through the girl illustration, a ScholarTips promo, the next event announcement and the scholarships count; swipe or tap the dots to change it."
  },
  "sellingEnabled": false
 }
