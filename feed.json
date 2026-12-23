@@ -12928,19 +12928,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.1",
- "appVersionCode": 81,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=81",
+ "appLatestVersion": "9.2",
+ "appVersionCode": 82,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=82",
  "appReleaseNotes": {
-  "fa": "نسخه ۹٫۱: بخش تحصیل با هزینه شخصی فعلاً حذف شد تا بعداً با طرح بهتر و داده کامل‌تر برگردد. در ابزارهای خانه «اشتراک روزانه» برگشت و شبکه هشت گزینه متوازن ماند.",
-  "en": "Version 9.1: The self-funded study section has been removed for now and will return later with a better design and fuller data. Daily alerts is back in the balanced eight-tile home tools grid."
+  "fa": "نسخه ۹٫۲: دکمه «ساخت CV و اسناد مخصوص این فرصت» از صفحه جزئیات بورسیه حذف شد. بخش CV و اسناد همچنان در خانه و «بیشتر» در دسترس است.",
+  "en": "Version 9.2: The Build CV & documents for this opportunity button has been removed from scholarship details. CV and documents remain available from Home and More."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۹٫۱: بخش تحصیل با هزینه شخصی فعلاً حذف شد تا بعداً با طرح بهتر و داده کامل‌تر برگردد. در ابزارهای خانه «اشتراک روزانه» برگشت و شبکه هشت گزینه متوازن ماند.",
-  "en": "Version 9.1: The self-funded study section has been removed for now and will return later with a better design and fuller data. Daily alerts is back in the balanced eight-tile home tools grid."
+  "fa": "نسخه ۹٫۲: دکمه «ساخت CV و اسناد مخصوص این فرصت» از صفحه جزئیات بورسیه حذف شد. بخش CV و اسناد همچنان در خانه و «بیشتر» در دسترس است.",
+  "en": "Version 9.2: The Build CV & documents for this opportunity button has been removed from scholarship details. CV and documents remain available from Home and More."
  },
  "dailyImage": null
 }
