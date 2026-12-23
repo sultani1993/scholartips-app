@@ -11833,12 +11833,12 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "7.4",
- "appVersionCode": 64,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=64",
+ "appLatestVersion": "7.5",
+ "appVersionCode": 65,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=65",
  "appReleaseNotes": {
-  "fa": "نسخه ۷٫۴: داشبورد مدرن تازه آمد؛ خانه با پیشرفت پروفایل، دسترسی سریع، بورسیه‌های مناسب پروفایل، نزدیک‌ترین مهلت‌ها و رویداد بعدی، جست‌وجو و فیلتر تمیزتر، خلاصه پیگیری درخواست‌ها و طراحی یکدست در همه بخش‌ها.",
-  "en": "Version 7.4: new modern dashboard. Home shows profile progress, quick actions, suitable scholarships, nearest deadlines and the next event; cleaner search and filters, an application tracker summary and one consistent design across all tabs."
+  "fa": "نسخه ۷٫۵: کارت‌های نزدیک‌ترین مهلت‌ها در خانه بازطراحی شد؛ عنوان بورسیه حالا تمام عرض کارت را می‌گیرد و کلمه‌ها شکسته نمی‌شوند و شمارش معکوس زیر عنوان می‌آید، در فارسی و انگلیسی.",
+  "en": "Version 7.5: nearest-deadline cards on Home redesigned. Scholarship titles now use the full card width without broken words, and the countdown chip sits below the title, in Persian and English."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
