@@ -10245,12 +10245,12 @@
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
   }
  ],
- "appLatestVersion": "5.8",
- "appVersionCode": 48,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=48",
+ "appLatestVersion": "5.9",
+ "appVersionCode": 49,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=49",
  "appReleaseNotes": {
-  "fa": "بخش اسناد پیشرفت کرد: CV بر اساس بخش‌های استاندارد بورسیه ساخته می‌شود، نمونه‌ها به‌روز شدند، دکمه ساخت CV دیگر بریده نمی‌شود و خلاصه تکراری حذف شد.",
-  "en": "Documents improved: the CV now follows standard scholarship sections, samples are updated, the tailor button no longer overflows and the duplicate summary is fixed."
+  "fa": "بخش «درباره» جدا شد: درباره ScholarTips با هدف، فعالیت‌ها، تیم، تماس رسمی و مرجع وبسایت scholartips.eu؛ و درباره اپ جداگانه با امکانات، نسخه و بازخورد.",
+  "en": "About is now split: About ScholarTips with mission, activities, team, official contact and the scholartips.eu website reference; and a separate About the App with features, version and feedback."
  },
  "sellingEnabled": false
 }
