@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "3.8",
- "appVersionCode": 28,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=28",
+ "appLatestVersion": "4.0",
+ "appVersionCode": 30,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=30",
  "appReleaseNotes": {
-  "fa": "سر صفحه خلوت شد: دکمه وبسایت و شماره ورژن حذف شد و فقط سه عدد بورسیه، هم‌اکنون باز و رویداد در یک ردیف می‌آید. مشکل برگشتن به نسخه قدیمی هم اصلاح شد؛ اپ دیگر نسخه همسان یا قدیمی‌تر را دانلود و نصب نمی‌کند.",
-  "en": "Cleaner header: website button and version removed, only scholarships, open now and events in one row. Fixed returning to an old version: the app never downloads or installs a same or older version."
+  "fa": "عنوان سر صفحه در انگلیسی در یک خط می‌آید و در فارسی «بورسیه برای دانشجویان افغانستان» شد. جمله انگیزشی روزانه، لوگوی سمت چپ و قاعده ضد برگشت به نسخه قدیمی سر جایش است.",
+  "en": "Header title now stays on one line in English, and the Persian title reads Scholarships for Students of Afghanistan. Daily motivational quote, left-aligned logo and anti-downgrade protection remain."
  },
  "sellingEnabled": false
 }
