@@ -12106,19 +12106,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "8.6",
- "appVersionCode": 76,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=76",
+ "appLatestVersion": "8.7",
+ "appVersionCode": 77,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=77",
  "appReleaseNotes": {
-  "fa": "نسخه ۸٫۶: سه تصویر هنری اصلی و محترمانه از دختران افغانستان با کتاب، دروازه بسته مکتب و دانشگاه و مسیر امید اضافه شد. عکس هر روز بر اساس تاریخ افغانستان می‌چرخد و ساعت ۱۲ شب کابل همراه جمله روز عوض می‌شود؛ عکس کامل و بدون برش دیده می‌شود و فید می‌تواند عکس تازه روزانه را بفرستد.",
-  "en": "Version 8.6: Three original respectful illustrations of Afghan girls with books, a closed school gate, a closed university and a path of hope were added. The image rotates by the Afghanistan date and changes with the daily sentence at midnight Kabul time; the whole image is shown without cropping, and the feed can supply a fresh daily image."
+  "fa": "نسخه ۸٫۷: هم‌پوشانی خط دوم عنوان فرصت‌ها در کارت اعلانات خانه اصلاح شد. برای عنوان‌های بلند فارسی و انگلیسی فضای کامل دو خط و فاصله روشن با متن زیرین در نظر گرفته شد تا هیچ خطی روی خط دیگر نیفتد.",
+  "en": "Version 8.7: Fixed the second line of opportunity titles overlapping the line below in the home announcement cards. Long Persian and English titles now reserve a full two-line box with clear spacing before the text below."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۸٫۶: سه تصویر هنری اصلی و محترمانه از دختران افغانستان با کتاب، دروازه بسته مکتب و دانشگاه و مسیر امید اضافه شد. عکس هر روز بر اساس تاریخ افغانستان می‌چرخد و ساعت ۱۲ شب کابل همراه جمله روز عوض می‌شود؛ عکس کامل و بدون برش دیده می‌شود و فید می‌تواند عکس تازه روزانه را بفرستد.",
-  "en": "Version 8.6: Three original respectful illustrations of Afghan girls with books, a closed school gate, a closed university and a path of hope were added. The image rotates by the Afghanistan date and changes with the daily sentence at midnight Kabul time; the whole image is shown without cropping, and the feed can supply a fresh daily image."
+  "fa": "نسخه ۸٫۷: هم‌پوشانی خط دوم عنوان فرصت‌ها در کارت اعلانات خانه اصلاح شد. برای عنوان‌های بلند فارسی و انگلیسی فضای کامل دو خط و فاصله روشن با متن زیرین در نظر گرفته شد تا هیچ خطی روی خط دیگر نیفتد.",
+  "en": "Version 8.7: Fixed the second line of opportunity titles overlapping the line below in the home announcement cards. Long Persian and English titles now reserve a full two-line box with clear spacing before the text below."
  },
  "dailyImage": null
 }
