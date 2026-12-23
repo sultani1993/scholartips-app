@@ -6964,6 +6964,284 @@
     ],
     "funding": "full"
    }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 127,
+   "slug": "hit-csc-type-b",
+   "nameFa": "بورسیه ماستری دولت چین در هاربین - چین",
+   "nameEn": "Harbin Institute of Technology Chinese Government Scholarship (Type B)",
+   "countryFa": "چین",
+   "countryEn": "China",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "انستیتوت تکنالوژی هاربین",
+   "universityEn": "Harbin Institute of Technology",
+   "degree": "master",
+   "fields": "انجنیری، ساینس و تکنالوژی",
+   "fieldsEn": "Engineering, science and technology",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "housing",
+    "insurance",
+    "stipend"
+   ],
+   "stipendText": "ماهانه ۳٬۰۰۰ یوان ماستری، فیس و خوابگاه رایگان و بیمه سالانه ۸۰۰ یوان",
+   "stipendTextEn": "CNY 3,000/month for master's, tuition and dormitory covered, insurance CNY 800/year",
+   "status": "open",
+   "deadline": "2027-02-20",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست: ۲۰ فبروری ۲۰۲۷",
+   "deadlineTextEn": "Application deadline: 20 February 2027",
+   "summary": "بورسیه کامل دولت چین (نوع B) برای ماستری در هاربین؛ فیس، خوابگاه داخل دانشگاه، بیمه و معاش ماهانه ۳٬۰۰۰ یوان شامل است. معاش پیش از رسیدن به دانشگاه پرداخت نمی‌شود.",
+   "summaryEn": "Full Chinese Government Scholarship (Type B) for a master's at HIT: tuition, on-campus dormitory, insurance and CNY 3,000/month. No stipend is paid before arrival.",
+   "conditions": "شهروند غیرچینی، سند لیسانس و سن زیر ۳۵ سال. برنامه انگلیسی: IELTS حداقل ۶٫۰ (هیچ بخش کمتر از ۵٫۵) یا TOEFL iBT حداقل ۸۰؛ برنامه چینی: HSK 4 با نمره حداقل ۲۱۰. در سیستم CSC نوع B و کود دانشگاه ۱۰۲۱۳ انتخاب شود و در پورتال HIT نیز درخواست ثبت شود؛ فیس درخواست پرداخت می‌شود.",
+   "conditionsEn": "Non-Chinese citizen with a bachelor's degree, under 35. English-taught: IELTS 6.0 (no band below 5.5) or TOEFL iBT 80; Chinese-taught: HSK 4 with at least 210. Choose Type B and agency code 10213 in the CSC system and also apply on the HIT portal; an application fee applies.",
+   "visaNote": "نامه پذیرش و بورسیه برای ویزای دانشجویی چین لازم است و فاند کامل برای اثبات توان مالی کافی است؛ سفر بین‌المللی شامل نیست و برای هفته‌های نخست پول همراه داشته باشید.",
+   "visaNoteEn": "Admission and scholarship letters support the Chinese student visa and the full package covers proof of funds; international travel is not included, so bring money for the first weeks.",
+   "warning": "فقط مسیر ماستری در این اپ آمده است؛ همین برنامه برای دوکتورا نیز هست اما در این فهرست شامل نیست.",
+   "warningEn": "Only the master's route is listed here; the same scheme also covers PhD, which is not included in this list.",
+   "afghanStatus": "general",
+   "url": "https://studyathit.hit.edu.cn/18340/list.htm",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "CN"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "science"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 128,
+   "slug": "zhejiang-yes-china",
+   "nameFa": "بورسیه ماستری YES چین در ژجیانگ - چین",
+   "nameEn": "Zhejiang University YES China Scholarship (Chinese Government Scholarship)",
+   "countryFa": "چین",
+   "countryEn": "China",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه ژجیانگ",
+   "universityEn": "Zhejiang University",
+   "degree": "master",
+   "fields": "انرژی و قدرت، مطالعات چین، اقتصاد چین",
+   "fieldsEn": "Energy and power engineering, China studies, Chinese economy",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "housing",
+    "insurance",
+    "stipend"
+   ],
+   "stipendText": "فیس و اقامت داخل دانشگاه رایگان، بیمه و معاش طبق معیار CSC (مبلغ دقیق در صفحه رسمی نیامده است)",
+   "stipendTextEn": "Tuition waiver, free on-campus accommodation, insurance and a stipend at the CSC standard (exact amount not stated on the official page)",
+   "status": "open",
+   "deadline": "2027-02-28",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت پیش‌پذیرش ژجیانگ: ۲۸ فبروری ۲۰۲۷؛ پس از آن درخواست CSC تا ۲۹ مارچ ۲۰۲۷",
+   "deadlineTextEn": "Zhejiang pre-admission deadline: 28 February 2027; then CSC application by 29 March 2027",
+   "summary": "بورسیه کامل دولت چین برای سه برنامه ماستری انگلیسی‌زبان در دانشگاه ژجیانگ؛ فیس، اقامت، بیمه و معاش شامل است.",
+   "summaryEn": "Full Chinese Government Scholarship for three English-taught master's programmes at Zhejiang University: tuition, accommodation, insurance and stipend.",
+   "conditions": "شهروند غیرچینی زیر ۴۵ سال، سند لیسانس یا بالاتر و حداقل سه سال تجربه کاری؛ باید از یکی از چهار گروه رسمی باشد (مقام دولتی ارشد، مدیر ارشد نهاد/شرکت، کارمند اداری دانشگاه، یا تجربه در سازمان بین‌المللی). نخست در سیستم ژجیانگ درخواست و فرم را تا ۲۸ فبروری ۲۰۲۷ ایمیل کنید؛ پس از نامه پیش‌پذیرش، درخواست CSC نوع A با کود ۱۵۶۳ تا ۲۹ مارچ ۲۰۲۷ ثبت می‌شود.",
+   "conditionsEn": "Non-Chinese citizen under 45 with a bachelor's degree or above and at least 3 years of work experience, in one of four official categories (senior government official, senior manager, university administrative staff, or international-organisation experience). Apply in the Zhejiang system and email the form by 28 February 2027; after the pre-admission notice, submit the CSC Type A application (agency 1563) by 29 March 2027.",
+   "visaNote": "فاند کامل برای ویزای دانشجویی چین و اثبات توان مالی کافی است؛ سفر بین‌المللی در صفحه رسمی ذکر نشده است.",
+   "visaNoteEn": "The full package supports the Chinese student visa and proof of funds; international travel is not mentioned on the official page.",
+   "warning": "برای فارغان تازه نیست؛ تجربه کاری و گروه شغلی رسمی شرط است. دو برنامه دوساله به شکل ۱+۱ است و سال دوم برای پایان‌نامه در کشور خودتان می‌گذرد.",
+   "warningEn": "Not for fresh graduates: work experience and an official job category are required. Two programmes are 1+1, with the second year for the thesis in your home country.",
+   "afghanStatus": "general",
+   "url": "https://iczu.zju.edu.cn/admissionsen/2023/0118/c95571a3225097/page.htm",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "CN"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "business-economics",
+     "law-social"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 129,
+   "slug": "itc-excellence-twente",
+   "nameFa": "بورسیه ماستری ITC در توونته - هالند",
+   "nameEn": "ITC Excellence Scholarship Programme, University of Twente",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه توونته (ITC)",
+   "universityEn": "University of Twente (ITC)",
+   "degree": "master",
+   "fields": "معلومات جغرافیایی، علوم زمین و انکشاف فضایی",
+   "fieldsEn": "Geo-information science, earth observation and spatial engineering",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "۲۵٬۰۰۰ یورو کمک‌هزینه در ۲۳ ماه + ۳۳٬۱۸۰ یورو تخفیف فیس؛ سهم خودتان ۱۷٬۵۰۰ یورو",
+   "stipendTextEn": "EUR 25,000 support over 23 months plus EUR 33,180 tuition waiver; own contribution EUR 17,500",
+   "status": "open",
+   "deadline": "2027-03-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست بورسیه: ۱ مارچ ۲۰۲۷",
+   "deadlineTextEn": "Scholarship application deadline: 1 March 2027",
+   "summary": "بورسیه جزئی اما بزرگ برای دو ماستری ITC در توونته؛ افغانستان صریحاً در فهرست کشورهای واجد شرایط است. از مجموع هزینه دوساله ۷۵٬۶۸۰ یورو، سهم خودتان ۱۷٬۵۰۰ یورو است.",
+   "summaryEn": "Large partial scholarship for two ITC master's programmes at Twente; Afghanistan is explicitly on the eligible-country list. Of the EUR 75,680 two-year budget, your own contribution is EUR 17,500.",
+   "conditions": "تابعیت و اقامت در کشور واجد شرایط (افغانستان شامل است)، سند لیسانس از بیرون هالند، در میان ۱۰٪ برتر صنف، IELTS حداقل ۶٫۵ و پذیرش در یکی از دو ماستری ITC پیش از درخواست بورسیه. برای سال دوم حداقل ۴۵ کریدت اروپایی از ۶۰ لازم است.",
+   "conditionsEn": "Nationality and residence in an eligible country (Afghanistan included), bachelor's from outside the Netherlands, top-10% academic record, IELTS at least 6.5, and admission to one of the two ITC master's before applying. At least 45 of 60 EC are required before the second year.",
+   "visaNote": "برای ویزا/اقامت هالند باید سهم ۱۷٬۵۰۰ یورو را تا ۱ می ۲۰۲۷ پرداخت و توان مالی باقی هزینه را ثابت کنید؛ بورسیه به تنهایی برای اثبات کامل توان مالی کافی نیست.",
+   "visaNoteEn": "For the Dutch visa/residence permit you must pay the EUR 17,500 own contribution by 1 May 2027 and prove the remaining funds; the scholarship alone is not full proof of funds.",
+   "warning": "بورسیه کامل نیست و بسیار رقابتی است؛ بدون داشتن ۱۷٬۵۰۰ یورو درخواست نکنید.",
+   "warningEn": "This is not a full scholarship and is highly competitive; do not apply without the EUR 17,500 own contribution available.",
+   "afghanStatus": "explicit",
+   "url": "https://www.utwente.nl/en/education/scholarship-finder/itc-excellence-scholarship-programme/",
+   "eligibility": {
+    "citizenships": [
+     "AF"
+    ],
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "check",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "agriculture-environment"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 130,
+   "slug": "sciences-po-emile-boutmy",
+   "nameFa": "بورسیه لیسانس امیل بوتمی ساینس‌پو - فرانسه",
+   "nameEn": "Sciences Po Émile Boutmy Scholarship (Bachelor)",
+   "countryFa": "فرانسه",
+   "countryEn": "France",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "ساینس‌پو پاریس",
+   "universityEn": "Sciences Po Paris",
+   "degree": "bachelor",
+   "fields": "علوم سیاسی، روابط بین‌الملل و علوم اجتماعی",
+   "fieldsEn": "Political science, international relations and social sciences",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "معافیت کامل فیس یا ۹٬۵۰۰ یورو تخفیف فیس در سال؛ کمک‌هزینه زندگی ندارد",
+   "stipendTextEn": "Full tuition exemption or EUR 9,500 off tuition per year; no living allowance",
+   "status": "open",
+   "deadline": "2027-01-13",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت دور بورسیه برای فارغان مکتب‌های خارجی: ۱۳ جنوری ۲۰۲۷",
+   "deadlineTextEn": "Scholarship round deadline for foreign secondary-school applicants: 13 January 2027",
+   "summary": "بورسیه شایستگی ساینس‌پو برای متقاضیان نخستین‌بار از بیرون اتحادیه اروپا در مقطع لیسانس؛ فقط فیس را کم می‌کند و هزینه زندگی با خودتان است.",
+   "summaryEn": "Sciences Po merit scholarship for first-time applicants from outside the EU at bachelor level; it only reduces tuition and living costs are yours.",
+   "conditions": "متقاضی نخستین‌بار از بیرون اتحادیه اروپا با کارنامه عالی؛ بورسیه هنگام درخواست پذیرش لیسانس انتخاب می‌شود و پس از پذیرش قابل درخواست نیست. پذیرش بین‌المللی لیسانس تا ۱ مارچ ۲۰۲۷ باز است اما دور بورسیه زودتر بسته می‌شود؛ سطح زبان برنامه انتخابی را در صفحه رسمی بررسی کنید.",
+   "conditionsEn": "First-time applicant from outside the EU with an excellent record; the scholarship is requested within the bachelor admission application and cannot be requested after admission. International bachelor admission runs to 1 March 2027 but the scholarship round closes earlier; check the language level of your chosen programme on the official page.",
+   "visaNote": "برای ویزای دانشجویی فرانسه باید هزینه زندگی را جدا ثابت کنید؛ این بورسیه به تنهایی برای اثبات توان مالی کافی نیست.",
+   "visaNoteEn": "For the French student visa you must prove living costs separately; this scholarship alone is not enough proof of funds.",
+   "warning": "فقط تخفیف فیس است، نه فاند کامل؛ پیش از پرداخت فیس درخواست، مبلغ نهایی و دور دقیق را در صفحه رسمی تایید کنید.",
+   "warningEn": "Tuition reduction only, not full funding; confirm the final amount and exact round on the official page before paying any application fee.",
+   "afghanStatus": "general",
+   "url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/scholarships-non-european-students/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "law-social"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 131,
+   "slug": "uppsala-global-scholarship",
+   "nameFa": "بورسیه ماستری جهانی اوپسالا - سویدن",
+   "nameEn": "Uppsala University Global Scholarship",
+   "countryFa": "سویدن",
+   "countryEn": "Sweden",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه اوپسالا",
+   "universityEn": "Uppsala University",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری بین‌المللی",
+   "fieldsEn": "International master's programmes",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "فیس کامل ماستری پرداخت می‌شود؛ هزینه زندگی شامل نیست",
+   "stipendTextEn": "Full master's tuition fee covered; living expenses not included",
+   "status": "soon",
+   "deadline": "2027-02-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست بورسیه: ۱۶ جنوری تا ۱ فبروری ۲۰۲۷ (برنامه باید تا ۱۵ جنوری ۲۰۲۷ انتخاب اول باشد)",
+   "deadlineTextEn": "Scholarship application: 16 January to 1 February 2027 (programme must be first priority by 15 January 2027)",
+   "summary": "بورسیه فیس کامل ماستری اوپسالا برای شهروندان بیرون اتحادیه اروپا/EEA و سویس؛ بسیار رقابتی است و حدود ۲٪ متقاضیان می‌گیرند.",
+   "summaryEn": "Full-tuition master's scholarship at Uppsala for citizens outside the EU/EEA and Switzerland; highly competitive, about 2% of applicants receive one.",
+   "conditions": "شهروند بیرون اتحادیه اروپا/EEA و سویس، برنامه ماستری اوپسالا انتخاب اول در University Admissions و درخواست برنامه پیش از مهلت پذیرش؛ شرایط ورود و زبان همان برنامه لازم است. بعضی برنامه‌ها از بورسیه مستثنا هستند.",
+   "conditionsEn": "Citizen outside the EU/EEA and Switzerland, Uppsala master's ranked first priority at University Admissions, programme application submitted before the admissions deadline; the programme entry and language requirements apply. Some programmes are excluded from scholarships.",
+   "visaNote": "برای اجازه اقامت سویدن باید هزینه زندگی را در حساب بانکی ثابت کنید؛ بورسیه فیس به تنهایی برای اثبات توان مالی کافی نیست.",
+   "visaNoteEn": "For the Swedish residence permit you must show living costs in a bank account; the tuition scholarship alone is not enough proof of funds.",
+   "warning": "فقط فیس است و هزینه زندگی ندارد؛ بدون پس‌انداز کافی برای زندگی در سویدن روی آن حساب نکنید.",
+   "warningEn": "Tuition only with no living support; do not rely on it without enough savings for living in Sweden.",
+   "afghanStatus": "general",
+   "url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition"
+   }
   }
  ],
  "events": [
@@ -7534,12 +7812,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "4.5",
- "appVersionCode": 35,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=35",
+ "appLatestVersion": "4.7",
+ "appVersionCode": 37,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=37",
  "appReleaseNotes": {
-  "fa": "حرف روز تازه شد: هر روز به نام یک دختر افغانستان، با یک جمله کوتاه برای او و همه دختران افغانستان.",
-  "en": "New daily word: each day is named for a girl of Afghanistan, with a short sentence for her and all girls of Afghanistan."
+  "fa": "لوگو و رنگ‌های اصلی ScholarTips بدون تغییر ماند؛ باکس حرف روز به گرادیان سرمه‌ای و آبی برند با خط باریک نارنجی برگشت. گزینه فارسی/English در گوشه بالا راست است.",
+  "en": "The ScholarTips logo and brand colours are unchanged; the daily-word box is back to the brand navy-to-blue gradient with a thin orange accent. The فارسی/English toggle stays top-right."
  },
  "sellingEnabled": false
 }
