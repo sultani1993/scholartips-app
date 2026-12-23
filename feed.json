@@ -8300,6 +8300,271 @@
     ],
     "funding": "full"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 151,
+   "slug": "aus-presidents-scholarship",
+   "nameFa": "بورسیه President دانشگاه امریکایی شارجه - امارات متحده عربی",
+   "nameEn": "American University of Sharjah President's Scholarship",
+   "countryFa": "امارات متحده عربی",
+   "countryEn": "United Arab Emirates",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه امریکایی شارجه",
+   "universityEn": "American University of Sharjah",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس دانشگاه امریکایی شارجه برای دانشجویان تازه‌وارد خزان ۲۰۲۷",
+   "fieldsEn": "Bachelor's programmes at AUS for first-time students entering in Fall 2027",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance",
+    "travel"
+   ],
+   "stipendText": "۱۰۰٪ فیس تحصیل و لابراتوار، معافیت فیس درخواست، معاش ماهانه در مدت بورسیه (مبلغ در صفحه رسمی نشر نشده)، مسکن داخل پوهنتون، سه تکت رفت‌وبرگشت در سال‌های تحصیل و بیمه صحی دانشجویی",
+   "stipendTextEn": "100% tuition and lab fees, application fee waiver, a monthly stipend for the duration of the scholarship (amount not published on the official page), on-campus housing, three round-trip tickets during the years of study, and student medical insurance",
+   "status": "open",
+   "deadline": "2027-04-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت خزان ۲۰۲۷: ۱ اپریل ۲۰۲۷، ساعت ۴:۰۰ پس از چاشت؛ اول باید پیشنهاد پذیرش دانشگاه را بگیرید",
+   "deadlineTextEn": "Fall 2027 deadline: 1 April 2027 at 4:00 p.m.; you must first receive an AUS admission offer",
+   "summary": "بورسیه کامل و بسیار رقابتی لیسانس برای فارغان مکتب بیرون از امارات با نمرات بسیار بلند.",
+   "summaryEn": "A full and highly competitive bachelor's scholarship for students who completed secondary school outside the UAE with very high grades.",
+   "conditions": "تکمیل تعلیمات ثانوی بیرون از امارات، پذیرش در دانشگاه، IELTS 7.0 یا TOEFL iBT 94، و برای نظام‌های دیگر معادل ۹۸٪ در صنف‌های ۱۰ و ۱۱ و صنف ۱۲ نهایی همراه با SAT 1400؛ پورتفولیو، ویدیوی سه‌دقیقه‌ای و دو توصیه‌نامه لازم است.",
+   "conditionsEn": "Secondary education completed outside the UAE, an AUS admission offer, IELTS 7.0 or TOEFL iBT 94, and for other education systems the equivalent of 98% in grades 10 and 11 and final grade 12 plus SAT 1400; a portfolio, three-minute video and two recommendation letters are required.",
+   "visaNote": "مسکن، بیمه، تکت و معاش ماهانه پشتوانه قوی برای ویزای دانشجویی امارات است، اما مبلغ معاش نشر نشده و شرایط نهایی ویزا را دانشگاه و اداره مهاجرت تعیین می‌کنند.",
+   "visaNoteEn": "Housing, insurance, tickets and the monthly stipend strongly support a UAE student visa, but the stipend amount is unpublished and final visa terms are set by the university and immigration authorities.",
+   "warning": "شرط نمره و SAT بسیار بلند است؛ پیش از پرداخت هر فیس، واجد شرایط بودن اسناد افغانستان را از دفتر بورسیه به صورت کتبی تایید کنید.",
+   "warningEn": "The grade and SAT thresholds are very high; confirm Afghan document eligibility in writing with the scholarship office before paying any fee.",
+   "afghanStatus": "general",
+   "url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 152,
+   "slug": "stockholm-university-scholarship-scheme",
+   "nameFa": "بورسیه دانشگاه استکهلم برای ماستری - سویدن",
+   "nameEn": "Stockholm University Scholarship Scheme",
+   "countryFa": "سویدن",
+   "countryEn": "Sweden",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه استکهلم",
+   "universityEn": "Stockholm University",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری دانشگاه استکهلم در دور اول بین‌المللی پذیرش",
+   "fieldsEn": "Master's programmes at Stockholm University in the first international admission round",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "تمام فیس تحصیل برنامه ماستری؛ هزینه زندگی، مسکن و بیمه شامل نیست",
+   "stipendTextEn": "The whole tuition fee for the master's programme; living costs, housing and insurance are not included",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست برنامه ماستری در دور اول بین‌المللی تا ۱۵ جنوری ۲۰۲۷؛ فورم بورسیه پس از نشر نتایج پذیرش برای واجدان شرایط فرستاده می‌شود و نتیجه تا آخر اپریل اعلان می‌گردد",
+   "deadlineTextEn": "Apply for the master's programme in the first international round by 15 January 2027; the scholarship form is sent to eligible admitted students after selection results, with results by the end of April",
+   "summary": "بورسیه فیس کامل دانشگاه استکهلم برای دانشجویان ماستری بیرون از EU/EEA و سویس.",
+   "summaryEn": "Stockholm University's full-tuition scholarship for master's students from outside the EU/EEA and Switzerland.",
+   "conditions": "شهروندی بیرون از EU/EEA و سویس، مکلفیت پرداخت فیس، پذیرش ماستری در دور اول بین‌المللی؛ انتخاب بر اساس شایستگی علمی و اولویت برای انتخاب اول بودن دانشگاه استکهلم است. شرط زبان برنامه را بررسی کنید.",
+   "conditionsEn": "Citizenship outside the EU/EEA and Switzerland, liability to pay tuition fees, and admission to a master's programme in the first international round; selection is merit-based with priority for first-choice applicants. Check the programme language requirement.",
+   "visaNote": "فقط فیس پوشش دارد؛ برای اجازه اقامت سویدن باید هزینه زندگی را جدا ثابت کنید و موجودی بانکی لازم است.",
+   "visaNoteEn": "Tuition only; you must separately prove living costs for a Swedish residence permit, so a bank balance is still needed.",
+   "warning": "این بورسیه معاش یا مسکن ندارد و بدون تامین هزینه زندگی برای ویزا کافی نیست.",
+   "warningEn": "This scholarship has no stipend or housing and is not enough for the visa without separate living-cost funds.",
+   "afghanStatus": "general",
+   "url": "https://www.su.se/scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 153,
+   "slug": "tampere-university-tuition-fee-scholarship",
+   "nameFa": "بورسیه فیس تحصیل دانشگاه تامپره - فنلند",
+   "nameEn": "Tampere University Tuition Fee Scholarship",
+   "countryFa": "فنلند",
+   "countryEn": "Finland",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه تامپره",
+   "universityEn": "Tampere University",
+   "degree": "both",
+   "fields": "برنامه‌های لیسانس و ماستری انگلیسی‌زبان دانشگاه تامپره",
+   "fieldsEn": "English-taught bachelor's and master's programmes at Tampere University",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "۵۰٪ فیس تحصیل برای تمام مدت برنامه؛ فیس ۲۰۲۷ لیسانس ۱۰٬۰۰۰ یورو و ماستری ۱۲٬۰۰۰ یورو در سال است؛ هزینه زندگی شامل نیست",
+   "stipendTextEn": "50% of tuition fees for the programme duration; 2027 tuition is EUR 10,000 per year for bachelor's and EUR 12,000 for master's programmes; living costs are not included",
+   "status": "soon",
+   "deadline": "2027-01-21",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست ماستری تا ۷ جنوری ۲۰۲۷ و لیسانس از ۷ تا ۲۱ جنوری ۲۰۲۷ در Studyinfo.fi؛ بورسیه در همان درخواست پذیرش خواسته می‌شود",
+   "deadlineTextEn": "Master's applications close 7 January 2027 and bachelor's applications run 7 to 21 January 2027 on Studyinfo.fi; apply for the scholarship inside the admission application",
+   "summary": "بورسیه بسیار محدود و رقابتی نصف فیس برای بهترین متقاضیان فیس‌پرداز بیرون از EU/EEA و سویس.",
+   "summaryEn": "A very limited, competitive half-tuition scholarship for the best fee-paying applicants from outside the EU/EEA and Switzerland.",
+   "conditions": "شهروندی بیرون از EU/EEA و سویس و مکلفیت پرداخت فیس، درخواست برنامه انگلیسی‌زبان در دوره پذیرش ۲۰۲۷؛ در همه برنامه‌ها داده نمی‌شود و در ۲۰۲۶ فقط ۹ بورسیه داده شد. شرط زبان برنامه را بررسی کنید.",
+   "conditionsEn": "Citizenship outside the EU/EEA and Switzerland with tuition-fee liability, applying to an English-taught programme in the 2027 admission; not awarded in all programmes and only nine were awarded in 2026. Check the programme language requirement.",
+   "visaNote": "نصف فیس و تمام هزینه زندگی بر عهده دانشجو است؛ برای اجازه اقامت فنلند موجودی بانکی جدا لازم است.",
+   "visaNoteEn": "Half the tuition and all living costs remain with the student; a separate bank balance is needed for a Finnish residence permit.",
+   "warning": "بورسیه ۱۰۰٪ وجود ندارد؛ تخفیف early bird فقط ۲٬۰۰۰ یورو برای سال اول است و با این بورسیه یکجا نمی‌شود.",
+   "warningEn": "No 100% scholarship is available; the EUR 2,000 early-bird reduction is first-year only and is not combined with this scholarship.",
+   "afghanStatus": "general",
+   "url": "https://www.tuni.fi/en/tau/financial-matters/tuition-fees-and-scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 154,
+   "slug": "eur-philip-hans-franses-bachelor",
+   "nameFa": "بورسیه Philip Hans Franses دانشگاه اراسموس روتردام - هالند",
+   "nameEn": "Philip Hans Franses Scholarship, Erasmus University Rotterdam (Bachelor)",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه اراسموس روتردام",
+   "universityEn": "Erasmus University Rotterdam",
+   "degree": "bachelor",
+   "fields": "اقتصادسنجی و پژوهش عملیاتی بین‌المللی، اقتصاد و اقتصاد تجارتی بین‌المللی، و لیسانس دوگانه BSc2",
+   "fieldsEn": "International Econometrics and Operations Research, International Economics and Business Economics, and the Double Bachelor BSc2",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "معافیت جزئی فیس ۱۰٬۰۰۰ یورو فقط برای سال اول لیسانس؛ پول نقد، معاش، مسکن و بیمه ندارد و فقط ۴ بورسیه موجود است",
+   "stipendTextEn": "A partial tuition waiver of EUR 10,000 for the first bachelor year only; no cash payment, stipend, housing or insurance, and only 4 scholarships are available",
+   "status": "open",
+   "deadline": "2027-02-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست بورسیه از ۱ دسمبر ۲۰۲۶ تا ۱ فبروری ۲۰۲۷ ساعت ۲۳:۵۹؛ برای اقتصاد و اقتصاد تجارتی بین‌المللی مهلت پذیرش ۱۵ جنوری ۲۰۲۷ است",
+   "deadlineTextEn": "Scholarship applications are open 1 December 2026 to 1 February 2027 at 23:59; admission for International Economics and Business Economics closes 15 January 2027",
+   "summary": "چهار بورسیه جزئی سال اول برای دانشجویان لیسانس بیرون از EEA در سه برنامه اقتصاد اراسموس.",
+   "summaryEn": "Four first-year partial scholarships for non-EEA bachelor students in three Erasmus economics programmes.",
+   "conditions": "تابعیت بیرون از EEA، انتخاب در یکی از سه برنامه، اوسط دست‌کم ۸ از ۱۰ در مکتب، اثبات نیاز مالی و برنامه تامین هزینه زندگی؛ امتحان ریاضی در صورت کمبود تا ۱ اپریل ۲۰۲۷. شرط زبان برنامه را بررسی کنید.",
+   "conditionsEn": "Non-EEA nationality, selection for one of the three programmes, a secondary-school average of at least 8.0 out of 10, demonstrated financial need and a living-cost plan; a mathematics entrance exam by 1 April 2027 if deficient. Check the programme language requirement.",
+   "visaNote": "باقی فیس، سپرده هزینه زندگی و فیس IND باید پیش از ۱۰ جولای ۲۰۲۷ انتقال یابد؛ این بورسیه به تنهایی برای ویزا کافی نیست و موجودی بانکی لازم است.",
+   "visaNoteEn": "The remaining tuition, living-cost deposit and IND fee must be transferred before 10 July 2027; this scholarship alone is not enough for the visa and a bank balance is needed.",
+   "warning": "فقط سال اول و فقط ۱۰٬۰۰۰ یورو است؛ هزینه سال‌های بعد را از اول حساب کنید.",
+   "warningEn": "First year only and EUR 10,000 only; budget for later years from the start.",
+   "afghanStatus": "general",
+   "url": "https://www.eur.nl/en/ese/education/bachelor/fees-and-scholarships/scholarships-and-grants/philip-hans-franses-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "economics"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 155,
+   "slug": "constructor-university-academic-achievement-bachelor",
+   "nameFa": "بورسیه دستاورد علمی دانشگاه کانستراکتر - جرمنی",
+   "nameEn": "Constructor University Academic Achievement Scholarship (Bachelor)",
+   "countryFa": "جرمنی",
+   "countryEn": "Germany",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه کانستراکتر",
+   "universityEn": "Constructor University",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس انگلیسی‌زبان دانشگاه کانستراکتر در برمن",
+   "fieldsEn": "English-taught bachelor's programmes at Constructor University in Bremen",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "تا ۱۰٬۰۰۰ یورو بر اساس اوسط نمرات مکتب؛ فیس ۲۰۲۷/۲۰۲۸ هر سمستر ۱۱٬۹۲۵ یورو است و هزینه زندگی شامل نیست؛ تعویق فیس جدا و بازپرداختی است",
+   "stipendTextEn": "Up to EUR 10,000 based on school GPA; 2027/2028 tuition is EUR 11,925 per semester and living costs are not included; tuition deferral is separate and repayable",
+   "status": "open",
+   "deadline": "2027-02-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "برای بررسی زودهنگام و فرصت‌های خارجی بورسیه، درخواست Early Action تا ۱ فبروری ۲۰۲۷؛ برای خود بورسیه دستاورد علمی درخواست جدا لازم نیست",
+   "deadlineTextEn": "Apply Early Action by 1 February 2027 for early review and external scholarship consideration; no separate application is required for the Academic Achievement Scholarship itself",
+   "summary": "همه متقاضیان لیسانس به صورت خودکار بر اساس اوسط نمرات برای بورسیه تا ۱۰٬۰۰۰ یورو بررسی می‌شوند.",
+   "summaryEn": "All bachelor applicants are automatically considered, based on school GPA, for a scholarship of up to EUR 10,000.",
+   "conditions": "درخواست لیسانس انگلیسی‌زبان و اسناد نمرات ۲ تا ۳ سال اخیر؛ مبلغ پس از پذیرش اعلان می‌شود و تضمین‌شده نیست. شرط زبان انگلیسی برنامه را بررسی کنید.",
+   "conditionsEn": "Application to an English-taught bachelor's programme with grade records from the last 2 to 3 years; the amount is announced after admission and is not guaranteed. Check the programme English requirement.",
+   "visaNote": "بخش بزرگ فیس و هزینه زندگی باقی می‌ماند؛ برای ویزای جرمنی موجودی بانکی و تامین مالی جدا لازم است و تعویق فیس قرض بازپرداختی است، نه بورسیه رایگان.",
+   "visaNoteEn": "Most tuition and living costs remain; separate bank funds are needed for a German visa, and tuition deferral is repayable, not a free scholarship.",
+   "warning": "مبلغ‌های صفحات دانشگاه متفاوت دیده می‌شود؛ مبلغ نهایی را فقط از پیشنهاد رسمی پذیرش و تامین مالی خودتان قبول کنید.",
+   "warningEn": "Amounts differ across university pages; accept only the figure in your official admission and financing offer.",
+   "afghanStatus": "general",
+   "url": "https://constructor.university/admission-aid/financing-undergraduate",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
   }
  ],
  "events": [
