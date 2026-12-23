@@ -9977,12 +9977,12 @@
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
   }
  ],
- "appLatestVersion": "5.6",
- "appVersionCode": 46,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=46",
+ "appLatestVersion": "5.7",
+ "appVersionCode": 47,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=47",
  "appReleaseNotes": {
-  "fa": "تراز باکس روزانه این بار مستقیم در خود صفحه قفل شد: «امروز به نام...» و «برای ... و همه دختران افغانستان» و دکمه اشتراک‌گذاری وسط‌چین، جمله روز از راست به چپ.",
-  "en": "Daily-box alignment is now locked into the page itself: title, dedication line and share button centred; sentence follows reading direction."
+  "fa": "فرصت‌های تازه حالا خودکار می‌آیند: فید هنگام باز کردن و برگشت به اپ و هر ۱۵ دقیقه تازه می‌شود، بدون کلیک. اعلانات هم صف طولانی فرصت‌های مناسب پروفایل شماست که پشت سر هم نمایش داده می‌شود.",
+  "en": "New opportunities now arrive automatically: the feed refreshes on open, on resume and every 15 minutes, no tap needed. Announcements are now a long queue of opportunities suited to your profile, shown one after another."
  },
  "sellingEnabled": false
 }
