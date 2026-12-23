@@ -9647,6 +9647,175 @@
     ],
     "funding": "partial"
    }
+  },
+  {
+   "countryFa": "اسلواکیا",
+   "countryEn": "Slovakia",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "featured": false,
+   "source": "country-guide-slovakia",
+   "lastVerified": "2026-12-23",
+   "slug": "slovakia-talented-students",
+   "nameFa": "بورسیه دانشجویان بااستعداد - اسلواکیا",
+   "nameEn": "Scholarships for Talented Students from Abroad — Slovakia",
+   "university": "دانشگاه‌های دولتی اسلواکیا",
+   "universityEn": "Public higher education institutions in Slovakia",
+   "degree": "both",
+   "fields": "رشته‌های اولویت تخصص هوشمند اسلواکیا (SK RIS3)",
+   "fieldsEn": "Slovak Smart Specialisation (SK RIS3) priority fields",
+   "fundingLevel": "stipend",
+   "covers": [
+    "stipend"
+   ],
+   "stipendText": "ماهانه ۵۰۰ یورو؛ لیسانس تا ۱۵٬۰۰۰ و ماستری تا ۱۰٬۰۰۰ یورو",
+   "stipendTextEn": "500 euros/month; up to 15,000 euros bachelor’s, 10,000 euros master’s",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دوره ۲۰۲۶ بسته شد (۸ سپتمبر ۲۰۲۶)؛ دوره بعدی انتظار می‌رود ۲۰۲۷ اعلان شود (تایید نشده)",
+   "deadlineTextEn": "2026 cycle closed (8 September 2026); next cycle expected to be announced in 2027 (unconfirmed)",
+   "summary": "برای شهروندان همه کشورهای جهان، از جمله افغانستان، در برنامه تمام‌وقت لیسانس، لیسانس+ماستری پیوسته یا ماستری در دانشگاه دولتی اسلواکیا.",
+   "summaryEn": "Open to citizens of all countries, including Afghanistan, for full-time bachelor’s, combined bachelor’s+master’s or master’s study at a Slovak public institution.",
+   "conditions": "تابعیت غیر اسلواکی؛ بدون اقامت در اسلواکیا از ۱ جنوری ۲۰۲۱؛ بدون تحصیل قبلی در اسلواکیا؛ SAT دست‌کم ۱۱۰۰ یا SCIO ریاضی و آمادگی عمومی با میانگین صدک دست‌کم ۶۳؛ درخواست پذیرش دانشگاه دولتی و برنامه واجد شرایط.",
+   "conditionsEn": "Non-Slovak citizenship; no residence in Slovakia since 1 January 2021; no prior study in Slovakia; SAT at least 1100 or SCIO Mathematics + General Study Prerequisites average percentile at least 63; application/admission to an eligible public-institution programme.",
+   "visaNote": "۵۰۰ یورو ماهانه به هزینه زندگی کمک می‌کند، اما فیس برنامه انگلیسی جداگانه است و برای اقامت دانشجویی ممکن است اثبات تمکن بیشتر لازم باشد.",
+   "visaNoteEn": "The 500 euros/month helps with living costs, but English-taught tuition is separate and student residence may still need further proof of funds.",
+   "warning": "این بورسیه فیس دانشگاه را نمی‌پردازد؛ برنامه به زبان اسلواکی در دانشگاه دولتی می‌تواند رایگان باشد. پیش از پرداخت فیس، واجد شرایط بودن رشته را در پورتال رسمی بررسی کنید.",
+   "warningEn": "This scholarship does not pay tuition; Slovak-taught public programmes can be tuition-free. Check programme eligibility on the official portal before paying any fee.",
+   "afghanStatus": "explicit",
+   "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/full-master-study",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [
+     "SK"
+    ],
+    "residence": "check",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "computer-ai",
+     "science",
+     "business-economics"
+    ],
+    "funding": "stipend"
+   }
+  },
+  {
+   "countryFa": "اسلواکیا",
+   "countryEn": "Slovakia",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "featured": false,
+   "source": "country-guide-slovakia",
+   "lastVerified": "2026-12-23",
+   "slug": "slovakia-nsp-mobility-master",
+   "nameFa": "برنامه ملی بورسیه NSP، اقامت تحصیلی - اسلواکیا",
+   "nameEn": "National Scholarship Programme (NSP) Study Stay — Slovakia",
+   "university": "دانشگاه‌های دولتی، خصوصی و دولتی‌نظامی اسلواکیا",
+   "universityEn": "Public, private and state universities in Slovakia",
+   "degree": "master",
+   "fields": "همه رشته‌ها",
+   "fieldsEn": "All fields",
+   "fundingLevel": "stipend",
+   "covers": [
+    "stipend",
+    "travel"
+   ],
+   "stipendText": "ماهانه ۶۲۰ یورو برای هزینه زندگی + کمک‌هزینه سفر نظر به فاصله",
+   "stipendTextEn": "620 euros/month for living costs + distance-based travel allowance",
+   "status": "soon",
+   "deadline": "2027-04-30",
+   "deadlineConfirmed": true,
+   "deadlineText": "۳۰ اپریل ۲۰۲۷، ساعت ۱۶:۰۰ به وقت براتیسلاوا",
+   "deadlineTextEn": "30 April 2027, 16:00 Bratislava time",
+   "summary": "اقامت تحصیلی ۱ تا ۲ سمستر برای دانشجوی ماستری دانشگاه بیرون اسلواکیا؛ شهروندان همه کشورها به جز اسلواکیا، از جمله افغانستان، می‌توانند درخواست دهند.",
+   "summaryEn": "A 1–2 semester study stay for master’s students enrolled outside Slovakia; citizens of any country except Slovakia, including Afghanistan, may apply.",
+   "conditions": "دانشجوی ماستری یا تکمیل دست‌کم ۲٫۵ سال تحصیل دانشگاهی در همان برنامه؛ پذیرش دانشگاه میزبان اسلواکیا برای موبیلیتی؛ اصل نامه پذیرش باید تا ساعت ۱۲ سومین روز کاری پس از مهلت به SAIA برسد.",
+   "conditionsEn": "Master’s student or at least 2.5 years of university study completed in the same programme; acceptance by a Slovak host university for mobility; original acceptance letter must reach SAIA by 12:00 on the third working day after the deadline.",
+   "visaNote": "۶۲۰ یورو ماهانه برای غذا و مسکن است؛ فیس تحصیل را پوشش نمی‌دهد و برای اقامت ممکن است اسناد مالی بیشتر خواسته شود.",
+   "visaNoteEn": "The 620 euros/month covers food and accommodation; it does not cover tuition and residence may require further financial documents.",
+   "warning": "این بورسیه درجه کامل نیست؛ فقط اقامت موبیلیتی در جریان تحصیل بیرون اسلواکیاست. اول میزبان اسلواکیایی پیدا کنید، بعد درخواست دهید.",
+   "warningEn": "This is not a full-degree scholarship; it is a mobility stay during studies outside Slovakia. Secure a Slovak host first, then apply.",
+   "afghanStatus": "explicit",
+   "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [
+     "SK"
+    ],
+    "residence": "check",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "stipend"
+   }
+  },
+  {
+   "countryFa": "اسلواکیا",
+   "countryEn": "Slovakia",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "featured": false,
+   "source": "country-guide-slovakia",
+   "lastVerified": "2026-12-23",
+   "slug": "slovakia-phd-sas-mathematics-informatics",
+   "nameFa": "موقعیت دکترا ریاضی و انفورماتیک آکادمی علوم - اسلواکیا",
+   "nameEn": "PhD Positions in Mathematics & Informatics, Slovak Academy of Sciences — Slovakia",
+   "university": "انستیتوت ریاضی آکادمی علوم اسلواکیا با دانشگاه کومنیوس، دانشگاه تخنیکی اسلواکیا و دانشگاه شافاریک",
+   "universityEn": "Mathematical Institute SAS with Comenius University, Slovak University of Technology and Pavol Jozef Safarik University",
+   "degree": "phd",
+   "fields": "ریاضی کاربردی، ریاضی، انفورماتیک",
+   "fieldsEn": "Applied mathematics, mathematics, informatics",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "تمام‌وقت ماهانه ۱٬۱۷۴٫۵۰ یورو و پس از امتحان دکترا ۱٬۳۶۷٫۵۰ یورو (شرایط اقامت بررسی شود)",
+   "stipendTextEn": "Full-time 1,174.50 euros/month, rising to 1,367.50 euros after the doctoral exam (residence conditions to check)",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دوره ۲۰۲۶/۲۰۲۷ بسته شد؛ تماس با استاد راهنما برای دوره بعدی از اوایل ۲۰۲۷ انتظار می‌رود (تایید نشده)",
+   "deadlineTextEn": "2026/2027 cycle closed; contacting supervisors for the next cycle is expected from early 2027 (unconfirmed)",
+   "summary": "بخش جداگانه دکترا: موقعیت‌های دکترای تمام‌وقت ۴ ساله در انستیتوت ریاضی آکادمی علوم، با درجه از دانشگاه همکار. اول استاد راهنما و موضوع انتخاب می‌شود.",
+   "summaryEn": "Separate PhD section: four-year full-time doctoral positions at the Mathematical Institute SAS, with the degree from a partner university. Supervisor and topic are chosen first.",
+   "conditions": "ماستری مرتبط؛ CV و فهرست مقاله‌ها، انگیزه‌نامه، کاپی دیپلوم لیسانس و ماستری و دو توصیه‌نامه علمی؛ درخواست رسمی دانشگاه فقط پس از تایید استاد راهنما و پذیرش موقت انستیتوت.",
+   "conditionsEn": "Relevant master’s degree; CV with publications, motivation letter, bachelor’s and master’s diplomas and two academic references; formal university application only after supervisor approval and provisional institute acceptance.",
+   "visaNote": "مبلغ ماهانه در صورت تعلق گرفتن برای اقامت پژوهشی/دانشجویی قوی است؛ اما تعلق آن به متقاضی افغان بدون اقامت دایمی اتحادیه اروپا باید پیش از تعهد، کتبی از دانشگاه تایید شود.",
+   "visaNoteEn": "If granted, the monthly amount is strong for residence; but entitlement for an Afghan applicant without EU permanent residence must be confirmed in writing by the university before committing.",
+   "warning": "منابع رسمی درباره شرط اقامت دایمی اتحادیه اروپا یکسان نیستند: Research in Slovakia می‌گوید پذیرفته‌شدگان بیرون اتحادیه اروپا نیز با شرایط واجد شرایط‌اند، صفحه دانشگاه کومنیوس حق بورسیه را به اقامت دایمی اتحادیه اروپا پیوند می‌دهد. حتماً تایید کتبی بگیرید.",
+   "warningEn": "Official sources differ on the EU permanent-residence condition: Research in Slovakia says admitted students from outside the EU/EEA are eligible under conditions, while Comenius University links entitlement to EU permanent residence. Get written confirmation.",
+   "afghanStatus": "check",
+   "url": "https://www.mat.savba.sk/phdstudy.html",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "check",
+    "levels": [
+     "phd"
+    ],
+    "fieldTags": [
+     "science",
+     "computer-ai"
+    ],
+    "funding": "tuition_stipend"
+   }
   }
  ],
  "events": [
@@ -10243,14 +10412,29 @@
    "status": "confirmed",
    "description": "مهلت درخواست بورسیه اراسموس موندوس و EDISS برای ورودی ۲۰۲۷ تا ۲۰۲۹؛ ساعت ۱۵:۰۰ به وقت هلسینکی. ضمایم درخواست ثبت‌شده تا ۱۹ جنوری ۲۰۲۷ به‌روز شده می‌تواند.",
    "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
+  },
+  {
+   "slug": "slovakia-nsp-deadline-2027-04-30",
+   "titleFa": "مهلت برنامه ملی بورسیه اسلواکیا NSP",
+   "titleEn": "Slovakia National Scholarship Programme (NSP) deadline",
+   "date": "2027-04-30",
+   "time": "16:00",
+   "placeFa": "آنلاین — scholarships.sk",
+   "placeEn": "Online — scholarships.sk",
+   "organizerFa": "SAIA",
+   "organizerEn": "SAIA",
+   "type": "deadline",
+   "descFa": "مهلت اقامت تحصیلی و پژوهشی NSP برای سال تحصیلی آینده؛ شهروندان افغانستان نیز می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی.",
+   "descEn": "NSP study/research stay deadline for the next academic year; Afghan citizens may apply with a Slovak host acceptance.",
+   "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "5.9",
- "appVersionCode": 49,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=49",
+ "appLatestVersion": "6.0",
+ "appVersionCode": 50,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=50",
  "appReleaseNotes": {
-  "fa": "بخش «درباره» جدا شد: درباره ScholarTips با هدف، فعالیت‌ها، تیم، تماس رسمی و مرجع وبسایت scholartips.eu؛ و درباره اپ جداگانه با امکانات، نسخه و بازخورد.",
-  "en": "About is now split: About ScholarTips with mission, activities, team, official contact and the scholartips.eu website reference; and a separate About the App with features, version and feedback."
+  "fa": "راهنمای کشورها اضافه شد: اسلواکیا نمونه اول با پروفایل کمیسیون اروپا، نهادهای رسمی، بورسیه‌های مخصوص افغان‌ها و بخش جداگانه موقعیت‌های دکترا؛ کشورهای دیگر با همین روش عمیق اضافه می‌شوند.",
+  "en": "Country guides added: Slovakia as the pilot with the European Commission profile, official institutions, Afghan-eligible scholarships and a separate PhD positions section; other countries follow with the same deep method."
  },
  "sellingEnabled": false
 }
