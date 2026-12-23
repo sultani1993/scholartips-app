@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "4.2",
- "appVersionCode": 32,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=32",
+ "appLatestVersion": "4.3",
+ "appVersionCode": 33,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=33",
  "appReleaseNotes": {
-  "fa": "کارت‌های بورسیه مینیمال شد: عنوان فارسی با نام کشور، عنوان انگلیسی کوچک زیر آن، چیپ‌های رنگی تناسب و مهلت و وضعیت و مقطع و فاند، و دکمه معلومات بیشتر برای جزئیات کامل.",
-  "en": "Scholarship cards are minimal now: Persian title with the country, small English title below, coloured chips for match, deadline, status, level and funding, and a More info button for full details."
+  "fa": "رنگ‌های اپ با رنگ‌های اصلی ScholarTips هماهنگ شد: آبی، سرمه‌ای و نارنجی وبسایت در سر صفحه، کارت‌ها، چیپ‌ها، دکمه‌ها، رویدادها، اسناد و بخش بیشتر، در حالت روشن و تاریک.",
+  "en": "App colours now harmonise with the ScholarTips brand palette: website blue, navy and orange across the header, cards, chips, buttons, events, documents and More, in light and dark mode."
  },
  "sellingEnabled": false
 }
