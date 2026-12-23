@@ -7242,6 +7242,281 @@
     ],
     "funding": "tuition"
    }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 132,
+   "slug": "bilkent-international-undergraduate",
+   "nameFa": "بورسیه لیسانس بین‌المللی بیلکنت - ترکیه",
+   "nameEn": "Bilkent University International Undergraduate Tuition Waiver Scholarships",
+   "countryFa": "ترکیه",
+   "countryEn": "Türkiye",
+   "region": "خاورمیانه",
+   "regionEn": "Middle East",
+   "university": "دانشگاه بیلکنت",
+   "universityEn": "Bilkent University",
+   "degree": "bachelor",
+   "fields": "رشته‌های لیسانس گوناگون",
+   "fieldsEn": "Various undergraduate fields",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "معافیت فیس در پنج سطح ۲۰٪ تا ۱۰۰٪؛ برای شمار محدودی از دانشجویان با معافیت کامل، کمک‌هزینه اقامت نیز ممکن است؛ معاش ماهانه ندارد",
+   "stipendTextEn": "Tuition waiver at five levels from 20% to 100%; a limited number of full-waiver students may also get an accommodation scholarship; no monthly stipend",
+   "status": "soon",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دوره درخواست بعدی انتظار می‌رود فبروری تا جولای ۲۰۲۷ باشد؛ تاریخ دقیق هنوز در صفحه رسمی تایید نشده است",
+   "deadlineTextEn": "Next application round expected February to July 2027; exact dates are not yet confirmed on the official page",
+   "summary": "بورسیه معافیت فیس بیلکنت برای متقاضیان بین‌المللی لیسانس بر اساس نمرات مکتب و امتحان‌های ملی یا بین‌المللی؛ سطح بورسیه از ۲۰٪ تا ۱۰۰٪ فیس است و فاند کامل زندگی نیست.",
+   "summaryEn": "Bilkent tuition-waiver scholarship for international bachelor applicants, judged on school grades and national or international exam scores; the waiver ranges from 20% to 100% of tuition and is not full living funding.",
+   "conditions": "متقاضی بین‌المللی لیسانس که برای کمک مالی درخواست می‌دهد؛ کسی که تابعیت ترکیه دارد یا پیش از این داشته است واجد شرایط نیست. برای حفظ بورسیه حداقل بار درسی و معدل سالانه ۲٫۰۰ از ۴٫۰۰ لازم است و برای کمک‌هزینه اقامت معدل ۲٫۵۰. زبان و شرط هر برنامه را در صفحه رسمی همان برنامه بررسی کنید؛ برنامه آماده‌سازی زبان انگلیسی نیز در دانشگاه وجود دارد.",
+   "conditionsEn": "International bachelor applicant applying for financial assistance; anyone who holds or has held Turkish citizenship is not eligible. Keeping the award requires the minimum course load and an annual GPA of 2.00/4.00, or 2.50 for the accommodation scholarship. Check the language and entry requirements of your programme on its official page; an English Preparatory Program also exists.",
+   "visaNote": "این بورسیه به تنهایی برای اثبات توان مالی ویزا یا اجازه اقامت کافی نیست؛ هزینه زندگی و بخش پرداخت‌نشده فیس را باید با موجودی بانکی ثابت کنید.",
+   "visaNoteEn": "This scholarship alone is not enough proof of funds for the visa or residence permit; you must show living costs and any unpaid tuition share with a bank balance.",
+   "warning": "معاش ماهانه ندارد و معافیت کامل برای همه نیست؛ پیش از درخواست، سطح احتمالی و هزینه باقی‌مانده را واقع‌بینانه حساب کنید.",
+   "warningEn": "No monthly stipend and a full waiver is not guaranteed; work out the likely level and remaining cost realistically before applying.",
+   "afghanStatus": "general",
+   "url": "https://w3.bilkent.edu.tr/international/scholarships-for-international-students/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "TR"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 133,
+   "slug": "nanjing-normal-university-scholarship",
+   "nameFa": "بورسیه لیسانس و ماستری دانشگاه نرمال نانجینگ - چین",
+   "nameEn": "Nanjing Normal University Scholarship",
+   "countryFa": "چین",
+   "countryEn": "China",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه نرمال نانجینگ",
+   "universityEn": "Nanjing Normal University",
+   "degree": "both",
+   "fields": "رشته‌های گوناگون؛ لیسانس فقط برنامه‌های انگلیسی‌زبان",
+   "fieldsEn": "Various fields; bachelor in English-taught programmes only",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "فیس و اقامت داخل دانشگاه رایگان؛ معاش ماهانه ۱٬۰۰۰ یوان لیسانس و ۱٬۵۰۰ یوان ماستری؛ بیمه سالانه ۸۰۰ یوان",
+   "stipendTextEn": "Tuition and on-campus accommodation covered; monthly allowance CNY 1,000 bachelor and CNY 1,500 master; medical insurance CNY 800/year",
+   "status": "open",
+   "deadline": "2027-04-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست: ۱ اپریل ۲۰۲۷",
+   "deadlineTextEn": "Application deadline: 1 April 2027",
+   "summary": "بورسیه دانشگاه نرمال نانجینگ برای لیسانس انگلیسی‌زبان و ماستری؛ فیس، اقامت داخل دانشگاه، بیمه و معاش ماهانه شامل است.",
+   "summaryEn": "Nanjing Normal University scholarship for English-taught bachelor and for master study: tuition, on-campus accommodation, insurance and a monthly allowance.",
+   "conditions": "متقاضی بین‌المللی؛ لیسانس فقط در برنامه‌های انگلیسی‌زبان. برنامه انگلیسی: IELTS حداقل ۶٫۵ یا TOEFL حداقل ۸۵ یا سند تحصیل قبلی به زبان انگلیسی. ماستری چینی‌زبان: HSK 5 با نمره حداقل ۱۸۰. متقاضی ماستری دو توصیه‌نامه، پلان مطالعه و نامه پذیرش استاد راهنما با امضای دستی لازم دارد. درخواست در سیستم آنلاین دانشگاه ثبت می‌شود.",
+   "conditionsEn": "International applicant; bachelor only in English-taught programmes. English-taught: IELTS at least 6.5 or TOEFL at least 85, or proof of previous study in English. Chinese-taught master: HSK 5 with at least 180. Master applicants need two recommendation letters, a study plan and a hand-signed supervisor acceptance letter. Apply in the university online system.",
+   "visaNote": "فاند برای ویزای دانشجویی چین و اثبات توان مالی کمک بزرگی است؛ سفر بین‌المللی شامل نیست و برای هفته‌های نخست پول همراه داشته باشید.",
+   "visaNoteEn": "The package strongly supports the Chinese student visa and proof of funds; international travel is not included, so bring money for the first weeks.",
+   "warning": "در این اپ فقط مسیر لیسانس و ماستری آمده است؛ همین بورسیه برای دوکتورا نیز هست اما در این فهرست شامل نیست. تاریخ آغاز در صفحه رسمی اشتباه تایپی دارد، مهلت پایانی ۱ اپریل ۲۰۲۷ روشن است.",
+   "warningEn": "Only the bachelor and master routes are listed here; the same scholarship also covers PhD, which is not included. The official page has a typo in the start date; the 1 April 2027 closing date is clear.",
+   "afghanStatus": "general",
+   "url": "https://en.njnu.edu.cn/admissions/2027-nanjing-normal-university-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "education"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 134,
+   "slug": "cup-beijing-government-scholarship",
+   "nameFa": "بورسیه لیسانس و ماستری دولت بیجینگ در دانشگاه پترولیم - چین",
+   "nameEn": "China University of Petroleum (Beijing) - Beijing Government Foreign Students Scholarship",
+   "countryFa": "چین",
+   "countryEn": "China",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه پترولیم چین (بیجینگ)",
+   "universityEn": "China University of Petroleum (Beijing)",
+   "degree": "both",
+   "fields": "همه رشته‌های دانشگاه، به‌ویژه پترولیم و انجنیری",
+   "fieldsEn": "All university majors, especially petroleum and engineering",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "سطح اول: فیس و اقامت رایگان، بیمه و ماهانه ۲٬۵۰۰ یوان برای ۱۰ ماه سال؛ سطح دوم: فیس، اقامت و بیمه بدون معاش",
+   "stipendTextEn": "First Class: tuition and accommodation covered, insurance and CNY 2,500/month for 10 months a year; Second Class: tuition, accommodation and insurance with no monthly allowance",
+   "status": "soon",
+   "deadline": "2027-05-15",
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت معمول لیسانس ۱۵ می و ماستری ۳۰ می است؛ سال ۲۰۲۷ انتظار می‌رود و در صفحه رسمی تایید نهایی نشده است",
+   "deadlineTextEn": "Usual deadlines are 15 May for bachelor and 30 May for master; the 2027 cycle is expected and not yet finally confirmed on the official page",
+   "summary": "بورسیه دولت بیجینگ در دانشگاه پترولیم چین برای لیسانس و ماستری در همه رشته‌ها؛ سطح اول فاند کامل با معاش است و سطح دوم معاش ندارد.",
+   "summaryEn": "Beijing Government scholarship at China University of Petroleum for bachelor and master in all majors; First Class is full funding with an allowance, Second Class has no allowance.",
+   "conditions": "شهروند غیرچینی؛ لیسانس فارغ مکتب و زیر ۲۵ سال، ماستری دارای سند لیسانس و زیر ۳۵ سال؛ میانگین نمرات بالاتر از ۷۰٪. برنامه انگلیسی: IELTS حداقل ۶٫۰ لیسانس و ۶٫۵ ماستری یا TOEFL به ترتیب ۷۵ و ۸۰. برنامه چینی: HSK 4 با نمره حداقل ۲۲۲ برای لیسانس و HSK 5 یا بالاتر برای ماستری. درخواست فقط در سیستم آنلاین دانشگاه است.",
+   "conditionsEn": "Non-Chinese citizen; bachelor applicants are school graduates under 25, master applicants hold a bachelor's degree and are under 35; average score above 70%. English-taught: IELTS at least 6.0 bachelor and 6.5 master, or TOEFL 75 and 80 respectively. Chinese-taught: HSK 4 with at least 222 for bachelor and HSK 5 or above for master. Apply only through the university online system.",
+   "visaNote": "سطح اول برای ویزای دانشجویی چین و اثبات توان مالی کافی است؛ در سطح دوم چون معاش ندارد، هزینه زندگی را باید با موجودی بانکی ثابت کنید.",
+   "visaNoteEn": "First Class is enough for the Chinese student visa and proof of funds; with Second Class there is no allowance, so living costs must be shown with a bank balance.",
+   "warning": "سطح اول برای همه تضمین نیست و ارزیابی سالانه دارد؛ در این اپ فقط لیسانس و ماستری آمده است، نه دوکتورا.",
+   "warningEn": "First Class is not guaranteed for everyone and there is an annual assessment; only bachelor and master are listed here, not PhD.",
+   "afghanStatus": "general",
+   "url": "https://www.cup.edu.cn/overseas/Admission/Scholarships/index.htm",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "CN"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "science"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 135,
+   "slug": "vu-fellowship-programme",
+   "nameFa": "بورسیه ماستری VUFP در آمستردام - هالند",
+   "nameEn": "VU Fellowship Programme (VUFP), Vrije Universiteit Amsterdam",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه آزاد آمستردام (VU Amsterdam)",
+   "universityEn": "Vrije Universiteit Amsterdam",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری انگلیسی‌زبان",
+   "fieldsEn": "English-taught master's programmes",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "فیس ماستری پرداخت می‌شود؛ کمک‌هزینه زندگی ندارد. شمار محدودی از برندگان ممکن است NL Scholarship یک‌باره ۵٬۰۰۰ یورو نیز بگیرند",
+   "stipendTextEn": "Master's tuition fees covered; no living allowance. A limited number of awardees may also receive the one-off EUR 5,000 NL Scholarship",
+   "status": "open",
+   "deadline": "2027-02-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت درخواست بورسیه: ۱ فبروری ۲۰۲۷، ساعت ۲۳:۵۹ به وقت اروپای مرکزی",
+   "deadlineTextEn": "Scholarship application deadline: 1 February 2027, 23:59 CET",
+   "summary": "بورسیه شایستگی فیس کامل ماستری VU Amsterdam برای شهروندان بیرون اتحادیه اروپا و EEA؛ بسیار رقابتی است و هزینه زندگی با خودتان است.",
+   "summaryEn": "Merit-based full-tuition master's scholarship at VU Amsterdam for non-EU/EEA citizens; highly competitive and living costs are yours.",
+   "conditions": "پاسپورت بیرون اتحادیه اروپا و EEA، معدل معادل نمره ۸ هالند، و پذیرش مشروط یا قطعی در سال اول ماستری تمام‌وقت انگلیسی‌زبان از سپتمبر ۲۰۲۷. سند قبلی نباید از هالند باشد. دانشگاه توصیه کرده بود درخواست برنامه تا ۱ دسمبر ۲۰۲۶ ثبت شود، پس نخست بررسی کنید پذیرش برنامه هنوز ممکن است یا نه. شرط زبان همان برنامه لازم است.",
+   "conditionsEn": "Non-EU/EEA passport, GPA equivalent to a Dutch 8, and conditional or unconditional admission to the first year of a full-time English-taught master's starting September 2027. The qualifying degree must not be from the Netherlands. The university advised applying for the programme by 1 December 2026, so first check whether programme admission is still possible. The programme language requirement applies.",
+   "visaNote": "برای ویزا و اجازه اقامت هالند باید هزینه زندگی را جدا با موجودی بانکی ثابت کنید؛ بورسیه فیس به تنهایی کافی نیست و NL Scholarship نیز برای همه برندگان نیست.",
+   "visaNoteEn": "For the Dutch visa and residence permit you must prove living costs separately with a bank balance; the tuition scholarship alone is not enough and the NL Scholarship does not go to every awardee.",
+   "warning": "فقط فیس است و شمار بورسیه‌ها کم است؛ بدون پس‌انداز کافی برای زندگی در آمستردام روی آن حساب نکنید.",
+   "warningEn": "Tuition only and few awards are available; do not rely on it without enough savings for living in Amsterdam.",
+   "afghanStatus": "general",
+   "url": "https://vu.nl/en/education/more-about/incoming-master-scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "lastVerified": "2026-12-23",
+   "source": "curated",
+   "id": 136,
+   "slug": "ecole-polytechnique-bachelor-excellence",
+   "nameFa": "بورسیه لیسانس اکسلنس پلی‌تخنیک - فرانسه",
+   "nameEn": "École Polytechnique Bachelor Excellence and Women in Science Scholarships",
+   "countryFa": "فرانسه",
+   "countryEn": "France",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "اکول پلی‌تخنیک",
+   "universityEn": "École Polytechnique",
+   "degree": "bachelor",
+   "fields": "ریاضیات و ساینس؛ لیسانس سه‌ساله انگلیسی‌زبان",
+   "fieldsEn": "Mathematics and science; three-year English-taught Bachelor of Science",
+   "fundingLevel": "partial",
+   "covers": [
+    "stipend"
+   ],
+   "stipendText": "سالانه ۴٬۸۰۰ یورو برای سه سال، در ۱۰ قسط ماهانه؛ فیس و بیشتر هزینه زندگی شامل نیست",
+   "stipendTextEn": "EUR 4,800 per year for three years, in 10 monthly instalments; tuition and most living costs are not included",
+   "status": "open",
+   "deadline": "2027-02-08",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت دور دوم پذیرش لیسانس: ۸ جنوری ۲۰۲۷؛ دور سوم: ۸ فبروری ۲۰۲۷",
+   "deadlineTextEn": "Bachelor admission Round 2 deadline: 8 January 2027; Round 3: 8 February 2027",
+   "summary": "کمک‌هزینه شایستگی اکول پلی‌تخنیک برای بهترین پذیرفته‌شدگان لیسانس ساینس؛ بورسیه اکسلنس فقط برای پذیرش با افتخار است و بورسیه زنان در ساینس برای متقاضیان زن پذیرفته‌شده. مبلغ هر دو سالانه ۴٬۸۰۰ یورو است.",
+   "summaryEn": "École Polytechnique merit aid for top Bachelor of Science admits; the Excellence Scholarship is only for admission with honors and Women in Science is for admitted female candidates. Both pay EUR 4,800 per year.",
+   "conditions": "پذیرش در لیسانس سه‌ساله انگلیسی‌زبان با ریاضیات پیشرفته و دست‌کم یک مضمون ساینسی پیشرفته؛ انگلیسی سطح C1 با IELTS حداقل ۶٫۵ (هیچ بخش کمتر از ۶) یا TOEFL iBT حداقل ۹۰. بورسیه پس از پذیرش درخواست می‌شود و تمدید آن به موفقیت درسی و رفتار نمونه بستگی دارد. کمک‌هزینه نیازمحور جداگانه ممکن است بخشی از فیس را کم کند و قرض بدون سود نیز وجود دارد.",
+   "conditionsEn": "Admission to the three-year English-taught bachelor with advanced mathematics and at least one advanced science subject; English at C1 level with IELTS at least 6.5 (no band below 6) or TOEFL iBT at least 90. The scholarship is applied for after admission and renewal depends on academic success and exemplary conduct. Separate need-based aid may reduce part of the tuition and interest-free loans also exist.",
+   "visaNote": "دانشگاه صریحاً می‌گوید برای ویزای فرانسه پلان مالی واقعی لازم است؛ این کمک‌هزینه به تنهایی برای اثبات توان مالی کافی نیست و بیشتر فیس و هزینه زندگی با خودتان است.",
+   "visaNoteEn": "The university states plainly that a feasible financial plan is required for the French visa; this aid alone is not enough proof of funds and most tuition and living costs remain yours.",
+   "warning": "فاند کامل نیست؛ هزینه اداری سالانه ۱٬۵۰۰ یورو نیز بر عهده همه دانشجویان است. بورسیه کامل جداگانه فقط برای مدال‌آوران المپیادهای بین‌المللی است.",
+   "warningEn": "This is not full funding; the EUR 1,500 annual administration fee is due from all students. The separate full scholarship is only for International Olympiad medalists.",
+   "afghanStatus": "general",
+   "url": "https://programmes.polytechnique.edu/en/bachelor/costs-and-funding/scholarships-and-financial-aid",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering"
+    ],
+    "funding": "partial"
+   }
   }
  ],
  "events": [
