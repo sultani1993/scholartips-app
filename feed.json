@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "4.4",
- "appVersionCode": 34,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=34",
+ "appLatestVersion": "4.5",
+ "appVersionCode": 35,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=35",
  "appReleaseNotes": {
-  "fa": "کلید برگشت استاندارد اندروید شد: از جزئیات و زیرصفحه‌ها یک گام عقب، پنجره و جست‌وجو و فیلتر اول بسته یا پاک می‌شود، از بخش‌های داشبورد به بورسیه‌ها برمی‌گردد و در صفحه اصلی با یک بار برگشت از اپ بیرون می‌رود.",
-  "en": "Standard Android back behaviour: detail and sub-screens go one step back, dialogs/search/filters close or clear first, bottom tabs return to Scholarships, and one back press at home exits."
+  "fa": "حرف روز تازه شد: هر روز به نام یک دختر افغانستان، با یک جمله کوتاه برای او و همه دختران افغانستان.",
+  "en": "New daily word: each day is named for a girl of Afghanistan, with a short sentence for her and all girls of Afghanistan."
  },
  "sellingEnabled": false
 }
