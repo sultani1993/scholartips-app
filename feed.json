@@ -9379,6 +9379,274 @@
     ],
     "funding": "tuition"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 171,
+   "slug": "eth-zurich-esop-excellence-scholarship",
+   "nameFa": "بورسیه برتری ESOP دانشگاه ETH زوریخ - سویس",
+   "nameEn": "ETH Zurich Excellence Scholarship & Opportunity Programme (ESOP)",
+   "countryFa": "سویس",
+   "countryEn": "Switzerland",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه ETH زوریخ",
+   "universityEn": "ETH Zurich",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری ETH زوریخ، به جز MAS",
+   "fieldsEn": "ETH Zurich master's programmes, excluding MAS",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "معافیت فیس و ۱۳٬۵۰۰ فرانک سویس در هر سمستر برای مصارف زندگی و تحصیل، از سمستر خزان ۲۰۲۷، برای مدت عادی ماستری (سه یا چهار سمستر)",
+   "stipendTextEn": "Tuition fee waiver and CHF 13,500 per semester for living and study expenses from autumn semester 2027, for the regular master's duration (three or four semesters)",
+   "status": "next",
+   "deadline": "2027-11-30",
+   "deadlineConfirmed": false,
+   "deadlineText": "دور شروع خزان ۲۰۲۷ از ۱ تا ۳۰ نومبر ۲۰۲۶ بود و بسته شد؛ دور بعدی انتظار می‌رود ۱ تا ۳۰ نومبر ۲۰۲۷ باشد، هنوز تایید نشده است",
+   "deadlineTextEn": "The autumn 2027 start round ran 1-30 November 2026 and has closed; the next round is expected 1-30 November 2027, not yet confirmed",
+   "summary": "بورسیه کامل برای دانشجویان ممتاز ماستری که تمام مصارف تحصیل و زندگی را پوشش می‌دهد و همراه با منتورینگ و شبکه بنیاد ETH است؛ حدود ۶۰ بورسیه برای سال تحصیلی ۲۰۲۷/۲۸.",
+   "summaryEn": "A full scholarship for excellent master's students covering full study and living costs, with mentorship and the ETH Foundation network; about 60 scholarships for 2027/28.",
+   "conditions": "نتیجه لیسانس در ده درصد برتر، درخواست فقط در دور اول پذیرش ماستری از راه eApply، پیش‌طرح پایان‌نامه ماستری و دو معرف استاد تمام لازم است. اگر در ماستری ثبت‌نام کرده‌اید یا سند ماستری دارید واجد شرایط نیستید. شرط زبان برنامه را بررسی کنید و برای مصاحبه فبروری آماده باشید.",
+   "conditionsEn": "A bachelor's result in the top 10%, application only in the first master's admission window via eApply, a master's thesis pre-proposal and two full-professor referees are required. You are not eligible if already enrolled in a master's or holding a master's degree. Check the programme language requirement and be ready for a February interview.",
+   "visaNote": "معافیت فیس و کمک‌هزینه سمستری اثبات مالی ویزای دانشجویی سویس را بسیار قوی می‌کند؛ نامه بورسیه را ارائه کنید.",
+   "visaNoteEn": "The tuition waiver and semester allowance make Swiss student-visa proof of funds very strong; present the scholarship letter.",
+   "warning": "افغانستان صریحاً نام برده نشده و محدودیت ملیت در صفحه رسمی نیامده است؛ رقابت بسیار شدید است و فقط دور اول نومبر برای ESOP حساب می‌شود.",
+   "warningEn": "Afghanistan is not explicitly named and no nationality restriction is stated on the official page; competition is very strong and only the first November window counts for ESOP.",
+   "afghanStatus": "general",
+   "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 172,
+   "slug": "yenching-academy-peking-fellowship",
+   "nameFa": "فلوشیپ آکادمی Yenching دانشگاه پیکنگ - چین",
+   "nameEn": "Yenching Academy Fellowship, Peking University",
+   "countryFa": "چین",
+   "countryEn": "China",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه پیکنگ",
+   "universityEn": "Peking University",
+   "degree": "master",
+   "fields": "ماستری بین‌رشته‌ای مطالعات چین، به زبان انگلیسی",
+   "fieldsEn": "Interdisciplinary master's in China Studies, taught in English",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance",
+    "travel"
+   ],
+   "stipendText": "فیس کامل، مسکن داخل پردیس، کمک‌هزینه ماهانه (مبلغ منتشر نشده)، بیمه طبی، یک سفر رفت و برگشت به بیجینگ و مصارف پژوهش؛ سال دوم با درخواست جدا برای دانشجویان با وضعیت خوب",
+   "stipendTextEn": "Full tuition, on-campus accommodation, a monthly stipend (amount not published), medical insurance, one round trip to Beijing and research expenses; second year by separate application for students in good standing",
+   "status": "next",
+   "deadline": "2027-11-30",
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت گروه ۲۰۲۷ در ۳۰ نومبر ۲۰۲۶ ساعت ۹ صبح به وقت بیجینگ بسته شد؛ دور بعدی انتظار می‌رود سپتمبر تا نومبر ۲۰۲۷ باشد، هنوز تایید نشده است",
+   "deadlineTextEn": "The 2027 cohort deadline closed 30 November 2026 at 9:00 a.m. Beijing time; the next round is expected September-November 2027, not yet confirmed",
+   "summary": "برنامه ماستری دوساله تمام‌فاند مطالعات چین برای حدود ۱۲۰ دانشجو در سال از چین و بیرون؛ همه پذیرفته‌شدگان سال اول فلوشیپ Yenching را می‌گیرند.",
+   "summaryEn": "A fully funded two-year master's in China Studies for about 120 students a year from China and abroad; all admitted students receive the Yenching Fellowship for the first year.",
+   "conditions": "سند لیسانس تا ۳۱ اگست سال ورود، ریکارد تحصیلی عالی، علاقه قوی به مطالعات بین‌رشته‌ای چین و رهبری لازم است. انگلیسی: IELTS 7.0 یا TOEFL iBT 100 یا Cambridge Advanced 185. شهروند غیرچینی با پاسپورت معتبر باشید؛ دانشجویان دانشگاه‌های شریک از راه دانشگاه خود هم درخواست می‌دهند.",
+   "conditionsEn": "A bachelor's degree by 31 August of the enrollment year, an outstanding academic record, strong interest in interdisciplinary China Studies and leadership are required. English: IELTS 7.0, TOEFL iBT 100 or Cambridge Advanced 185. You must be a non-Chinese citizen with a valid passport; partner-university students also apply through their university.",
+   "visaNote": "فیس، مسکن، بیمه، سفر و کمک‌هزینه ماهانه اثبات مالی ویزای دانشجویی چین (X1) را بسیار قوی می‌کند.",
+   "visaNoteEn": "Tuition, housing, insurance, travel and the monthly stipend make Chinese student-visa (X1) proof of funds very strong.",
+   "warning": "افغانستان صریحاً نام برده نشده و شهروندان غیرچینی گفته شده است؛ مبلغ کمک‌هزینه ماهانه منتشر نشده و فاند سال دوم خودکار نیست، برای آن درخواست جدا لازم است.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to non-Chinese citizens; the monthly stipend amount is not published and second-year funding is not automatic, it needs a separate application.",
+   "afghanStatus": "general",
+   "url": "https://isd.pku.edu.cn/en/detail.php?id=756",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 173,
+   "slug": "ubc-international-scholars-program",
+   "nameFa": "برنامه دانشجویان بین‌المللی دانشگاه بریتیش کلمبیا - کانادا",
+   "nameEn": "UBC International Scholars Program",
+   "countryFa": "کانادا",
+   "countryEn": "Canada",
+   "region": "امریکای شمالی",
+   "regionEn": "North America",
+   "university": "دانشگاه بریتیش کلمبیا (UBC)",
+   "universityEn": "University of British Columbia (UBC)",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس UBC، به جز چند برنامه نام‌برده در صفحه رسمی",
+   "fieldsEn": "UBC undergraduate programmes, excluding several programmes named on the official page",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "books"
+   ],
+   "stipendText": "بر اساس نیاز مالی اثبات‌شده، تا تمام هزینه برنامه تحصیلی و زندگی؛ مبلغ ثابت منتشر نشده و برای هر دانشجو جدا سنجیده می‌شود",
+   "stipendTextEn": "Based on demonstrated financial need, up to the full cost of the academic programme and living expenses; no fixed amount is published and it is assessed per student",
+   "status": "next",
+   "deadline": "2027-11-15",
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست شروع سپتمبر ۲۰۲۷ در ۲ دسمبر ۲۰۲۶ بسته شد؛ دور بعدی انتظار می‌رود اواسط نومبر ۲۰۲۷ بسته شود، هنوز تایید نشده است. اسناد و شرط زبان تا ۳۱ جنوری سال ورود",
+   "deadlineTextEn": "Applications for September 2027 entry closed 2 December 2026; the next round is expected to close in mid-November 2027, not yet confirmed. Documents and English requirement by 31 January of the entry year",
+   "summary": "بورسیه نیاز و شایستگی برای دانشجویان بین‌المللی لیسانس با نمرات عالی، رهبری و نیاز مالی جدی که بدون کمک معنادار نمی‌توانند در UBC درس بخوانند؛ چهار جایزه زیر یک درخواست است.",
+   "summaryEn": "A need-and-merit scholarship for international undergraduate students with outstanding grades, leadership and significant financial need who could not attend UBC without meaningful help; four awards under one application.",
+   "conditions": "ورود مستقیم از مکتب معتبر برای نخستین سند لیسانس، نمرات همه A یا معادل، نیاز مالی جدی با اسناد رسمی خانواده، نامزدی مکتب یا سازمان غیرانتفاعی و یک معرف معلم لازم است. شرط زبان انگلیسی UBC را تا ۳۱ جنوری برآورده کنید. اگر برای این برنامه درخواست بدهید برای جایزه‌های شایستگی بررسی نمی‌شوید.",
+   "conditionsEn": "Direct entry from an accredited secondary school for a first undergraduate degree, all A grades or equivalent, significant financial need with official family documents, nomination by your school or a non-profit and one teacher referee are required. Meet UBC's English Language Admission Standard by 31 January. Applying to this programme means you are not considered for merit-based awards.",
+   "visaNote": "پوشش تا تمام هزینه تحصیل و زندگی اثبات مالی اجازه تحصیل کانادا را بسیار قوی می‌کند؛ مبلغ دقیق در نامه جایزه مشخص می‌شود.",
+   "visaNoteEn": "Coverage up to the full cost of study and living makes Canadian study-permit proof of funds very strong; the exact amount is set in the award letter.",
+   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان بین‌المللی گفته شده است؛ نامزدی مکتب یا سازمان غیرانتفاعی شرط حتمی است و بدون آن درخواست کامل نمی‌شود، پس از سپتمبر با مکتب خود هماهنگ کنید.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to international students; school or non-profit nomination is mandatory and the application cannot be completed without it, so coordinate with your school from September.",
+   "afghanStatus": "general",
+   "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 174,
+   "slug": "chalmers-avancez-ipoet-scholarships",
+   "nameFa": "بورسیه‌های Avancez و IPOET دانشگاه چالمرز - سویدن",
+   "nameEn": "Chalmers Avancez and IPOET Scholarships",
+   "countryFa": "سویدن",
+   "countryEn": "Sweden",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه فناوری چالمرز، گوتنبرگ",
+   "universityEn": "Chalmers University of Technology, Gothenburg",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری انگلیسی‌زبان چالمرز",
+   "fieldsEn": "English-taught Chalmers master's programmes",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "کاهش ۷۵ درصد فیس تحصیل برای ماستری دوساله؛ دانشجویان ممتاز سال اول ممکن است در سال دوم کاهش بیشتر بگیرند. کمک‌هزینه زندگی ندارد",
+   "stipendTextEn": "75% tuition fee reduction for the two-year master's; excellent first-year students may receive a larger reduction in the second year. No living stipend",
+   "status": "open",
+   "deadline": "2027-02-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "اول برای برنامه ماستری تا ۱۵ جنوری ۲۰۲۷ در universityadmissions.se درخواست بدهید، بعد درخواست بورسیه را تا ۱ فبروری ۲۰۲۷ تکمیل کنید",
+   "deadlineTextEn": "First apply for a master's programme by 15 January 2027 on universityadmissions.se, then complete the scholarship application by 1 February 2027",
+   "summary": "بورسیه رقابتی برای دانشجویان فیس‌پرداز ممتاز بیرون از اتحادیه اروپا که برای ماستری چالمرز درخواست می‌دهند؛ فقط برای دانشجویان آینده است، نه دانشجویان فعلی.",
+   "summaryEn": "A competitive scholarship for excellent fee-paying students from outside the EU applying for a Chalmers master's; for prospective students only, not current students.",
+   "conditions": "درخواست برنامه ماستری و شماره درخواست شخصی universityadmissions.se لازم است؛ بدون آن برای بورسیه درخواست داده نمی‌شود. شرط زبان انگلیسی برنامه را بررسی کنید و فیس درخواست پذیرش را در نظر بگیرید.",
+   "conditionsEn": "A master's programme application and your personal application number from universityadmissions.se are required; you cannot apply for the scholarship without it. Check the programme English requirement and allow for the admission application fee.",
+   "visaNote": "کاهش ۷۵ درصد فیس کمک بزرگی است، اما ۲۵ درصد باقی فیس و تمام هزینه زندگی سویدن باید با موجودی بانکی اثبات شود؛ این بورسیه به تنهایی برای ویزا کافی نیست.",
+   "visaNoteEn": "A 75% tuition reduction helps greatly, but the remaining 25% of tuition and all Swedish living costs must be shown with bank funds; this scholarship alone is not enough for the visa.",
+   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان فیس‌پرداز گفته شده است؛ این فاند کامل نیست و کمک‌هزینه زندگی ندارد.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to fee-paying students; this is not full funding and has no living stipend.",
+   "afghanStatus": "general",
+   "url": "https://www.chalmers.se/en/education/application-and-admission/scholarships-for-fee-paying-students/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 175,
+   "slug": "epfl-master-excellence-fellowship",
+   "nameFa": "فلوشیپ برتری ماستری EPFL - سویس",
+   "nameEn": "EPFL Master Excellence Fellowship",
+   "countryFa": "سویس",
+   "countryEn": "Switzerland",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "EPFL، لوزان",
+   "universityEn": "EPFL, Lausanne",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری EPFL",
+   "fieldsEn": "EPFL master's programmes",
+   "fundingLevel": "partial",
+   "covers": [
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "۱۰٬۰۰۰ فرانک سویس در هر سمستر، حداکثر چهار سمستر، همراه با مسکن تضمینی؛ تمدید سال دوم با حداقل ۵۰ کریدیت و معدل ۵ از ۶",
+   "stipendTextEn": "CHF 10,000 per semester, maximum four semesters, with guaranteed housing; second-year renewal requires at least 50 ECTS credits and an average of 5.0/6",
+   "status": "next",
+   "deadline": "2027-12-15",
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت دور ۲۰۲۷ برای متقاضیان بیرونی ۱۵ دسمبر ۲۰۲۶ بود و بسته شد؛ دور بعدی انتظار می‌رود ۱۵ دسمبر ۲۰۲۷ باشد، هنوز تایید نشده است",
+   "deadlineTextEn": "The 2027 round deadline for external applicants was 15 December 2026 and has closed; the next round is expected 15 December 2027, not yet confirmed",
+   "summary": "فلوشیپ محدود برای دانشجویان ممتاز شروع ماستری با نتایج تحصیلی درخشان و فعالیت‌های بیرون از درس؛ هم برای فارغان EPFL و هم فارغان دانشگاه‌های دیگر.",
+   "summaryEn": "A limited fellowship for outstanding students beginning a master's with remarkable academic results and extracurricular distinction; for EPFL graduates and graduates of other institutions alike.",
+   "conditions": "درخواست فقط در دور اول پذیرش ماستری و با تیک زدن گزینه فلوشیپ در فرم درخواست ماستری داده می‌شود؛ درخواست دیرتر برای فلوشیپ بررسی نمی‌شود. شرط زبان برنامه را بررسی کنید.",
+   "conditionsEn": "Apply only in the first master's application window by ticking the fellowship box on the master's application form; later applications are not eligible for the fellowship. Check the programme language requirement.",
+   "visaNote": "۱۰٬۰۰۰ فرانک در سمستر و مسکن تضمینی اثبات مالی ویزای دانشجویی سویس را قوی می‌کند، اما مصارف اضافی را خودتان در نظر بگیرید.",
+   "visaNoteEn": "CHF 10,000 per semester and guaranteed housing make Swiss student-visa proof of funds strong, but allow for extra costs yourself.",
+   "warning": "افغانستان صریحاً نام برده نشده و همه متقاضیان ماستری EPFL گفته شده است؛ تعداد فلوشیپ‌ها محدود است و مهلت ۱۵ دسمبر برای متقاضیان بیرونی حتمی است.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to all EPFL master's applicants; fellowship numbers are limited and the 15 December deadline is strict for external applicants.",
+   "afghanStatus": "general",
+   "url": "https://www.epfl.ch/education/master/master-excellence-fellowships/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
   }
  ],
  "events": [
