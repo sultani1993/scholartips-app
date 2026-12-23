@@ -12106,12 +12106,12 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "8.2",
- "appVersionCode": 72,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=72",
+ "appLatestVersion": "8.3",
+ "appVersionCode": 73,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=73",
  "appReleaseNotes": {
-  "fa": "نسخه ۸٫۲: فیلترها ساده‌تر شد؛ اول فقط مقطع، کشور و «فقط بورسیه‌هایی که می‌توانم درخواست بدهم» دیده می‌شود و رشته، منطقه، وضعیت، پوشش مالی و سورت زیر «فیلترهای پیشرفته» با شمار فیلتر فعال پنهان است، در فارسی و انگلیسی.",
-  "en": "Version 8.2: Filters are simpler. Level, country and only-ones-I-can-apply-to show first; field, region, status, funding and sort sit under Advanced filters with an active count, in Persian and English."
+  "fa": "نسخه ۸٫۳: خانه جمع‌وجورتر شد؛ دسترسی سریع و ابزارها در یک بخش بدون تکرار ادغام شد. در فیلترها مقطع، پوشش مالی، سورت و فقط قابل درخواست بیرون است و جست‌وجوی کشور، رشته، منطقه و وضعیت زیر فیلترهای پیشرفته رفت؛ دکمه نتایج کوتاه و داخل پنل است، در فارسی و انگلیسی.",
+  "en": "Version 8.3: Home is more compact; quick actions and tools merged into one section with no duplicates. Filters show level, funding, sort and only-apply first; country, field, region and status moved under Advanced filters. The results button is short and stays inside the panel, in Persian and English."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
