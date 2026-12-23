@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "3.6",
- "appVersionCode": 26,
+ "appLatestVersion": "3.7",
+ "appVersionCode": 27,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
  "appReleaseNotes": {
-  "fa": "گزینه وبسایت از بخش «بیشتر» حذف شد، چون دکمه وبسایت در بالای صفحه هست.",
-  "en": "The website row was removed from More because the website button is already at the top."
+  "fa": "تاریخ رویدادها و همه بخش‌های اپ حالا میلادی است: جنوری، فبروری، مارچ و دیگر ماه‌های میلادی؛ نام ماه‌های ایرانی حذف شد.",
+  "en": "Event dates and all dates in the app are now Gregorian: January, February, March and the other Gregorian months."
  },
  "sellingEnabled": false
 }
