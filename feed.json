@@ -11833,12 +11833,12 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "7.8",
- "appVersionCode": 68,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=68",
+ "appLatestVersion": "7.9",
+ "appVersionCode": 69,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=69",
  "appReleaseNotes": {
-  "fa": "نسخه ۷٫۸: فیلترهای بورسیه‌ها چیپی شد؛ مقطع، وضعیت، پوشش مالی و سورت با چیپ انتخاب می‌شود و کشور، رشته و منطقه جست‌وجوپذیر است. دکمه پایین پنل کوتاه شد «دیدن نتیجه‌ها» و دیگر از صفحه بیرون نمی‌زند، در فارسی و انگلیسی.",
-  "en": "Version 7.8: Scholarship filters are now chips. Level, status, funding and sort are selectable chips, and country, field and region are searchable. The sheet footer button is short (View N results) and no longer overflows, in Persian and English."
+  "fa": "نسخه ۷٫۹: بخش خانه جمع‌وجورتر شد؛ کارت پروفایل ساده مثل قبل با درصد، نوار پیشرفت، قدم بعدی و دکمه تکمیل. در نزدیک‌ترین مهلت‌ها نام کشور زیر تاریخ آمد و عنوان حداکثر دو خط است تا کارت‌ها کوتاه‌تر شوند، در فارسی و انگلیسی.",
+  "en": "Version 7.9: Home is more compact. The profile card is simple again with percent, progress bar, next step and complete button. In nearest deadlines the country sits under the date and titles are at most two lines, in Persian and English."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
