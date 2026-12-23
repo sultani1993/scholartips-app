@@ -9112,6 +9112,273 @@
     ],
     "funding": "tuition_stipend"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 166,
+   "slug": "duke-kunshan-global-leaders-full-scholarship",
+   "nameFa": "بورسیه کامل رهبران جهانی Duke Kunshan - چین",
+   "nameEn": "Duke Kunshan Global Leaders Full Scholarship Award",
+   "countryFa": "چین",
+   "countryEn": "China",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه Duke Kunshan",
+   "universityEn": "Duke Kunshan University",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس Duke Kunshan",
+   "fieldsEn": "Duke Kunshan undergraduate programmes",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance",
+    "travel",
+    "books"
+   ],
+   "stipendText": "فیس کامل برای چهار سال لیسانس؛ کمک هزینه مسکن در پردیس، غذا، کتاب، بیمه محلی، تکت رفت و برگشت سالانه، کمک یک‌باره لپ‌تاپ و سمستر مطالعه در Duke امریکا",
+   "stipendTextEn": "Full tuition for four years of undergraduate study; campus housing subsidy, meal stipend, books, local health insurance, annual round-trip airfare, one-time laptop stipend and a study-away semester at Duke in the USA",
+   "status": "open",
+   "deadline": "2027-01-04",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست پذیرش دور عادی تا ۴ جنوری ۲۰۲۷، اسناد مالی CSS Profile تا ۱۵ جنوری و فرم بورسیه کامل تا ۱ فبروری ۲۰۲۷؛ حداکثر سه بورسیه برای صنف ۲۰۳۱",
+   "deadlineTextEn": "Regular Decision admission application by 4 January 2027, CSS Profile financial documents by 15 January and the full-scholarship form by 1 February 2027; up to three awards for the Class of 2031",
+   "summary": "بورسیه کامل برای دانشجویان بین‌المللی سال اول با نیاز مالی شدید، نمرات عالی و توان رهبری؛ متقاضیان همه ملیت‌ها در نظر گرفته می‌شوند.",
+   "summaryEn": "A full scholarship for first-year international students with significant financial hardship, academic excellence and leadership potential; candidates from all nationalities are considered.",
+   "conditions": "پذیرش خزان ۲۰۲۷، اثبات درآمد پایین و نیاز مالی کامل، ریکارد عالی و قرار گرفتن در ده درصد برتر متقاضیان لازم است. شرط زبان انگلیسی پذیرش را بررسی کنید و مصاحبه دعوتی را آماده باشید.",
+   "conditionsEn": "Fall 2027 entry, evidence of low income and full financial need, an excellent record and a place in the top 10% of the applicant pool are required. Check the admission English requirement and be ready for an invited interview.",
+   "visaNote": "فیس، مسکن، غذا، بیمه و سفر اثبات مالی ویزای دانشجویی چین را بسیار قوی می‌کند؛ مصارف شخصی اضافی را خودتان در نظر بگیرید.",
+   "visaNoteEn": "Tuition, housing, meals, insurance and travel make Chinese student-visa proof of funds very strong; allow for extra personal costs yourself.",
+   "warning": "فقط حداکثر سه جای است و رقابت بسیار شدید است؛ اگر نیاز مالی شما تایید شود ولی بورسیه را نگیرید، دانشگاه شما را نمی‌پذیرد. افغانستان صریحاً نام برده نشده و همه ملیت‌ها گفته شده است.",
+   "warningEn": "Only up to three places and competition is very strong; if your financial hardship is confirmed but you are not selected, the university will not admit you. Afghanistan is not explicitly named and the page says all nationalities.",
+   "afghanStatus": "general",
+   "url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 167,
+   "slug": "ualberta-presidents-international-distinction",
+   "nameFa": "بورسیه تمایز بین‌المللی ریاست دانشگاه آلبرتا - کانادا",
+   "nameEn": "University of Alberta President's International Distinction Scholarship",
+   "countryFa": "کانادا",
+   "countryEn": "Canada",
+   "region": "امریکای شمالی",
+   "regionEn": "North America",
+   "university": "دانشگاه آلبرتا",
+   "universityEn": "University of Alberta",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس دانشگاه آلبرتا",
+   "fieldsEn": "University of Alberta undergraduate programmes",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "تا ۱۲۰٬۰۰۰ دالر کانادایی در چهار سال برای هر یک از ۲۵ دانشجوی بین‌المللی سال اول؛ کمک‌هزینه زندگی جداگانه اعلام نشده است",
+   "stipendTextEn": "Up to CAD 120,000 over four years for each of 25 first-year international students; no separate living stipend is stated",
+   "status": "open",
+   "deadline": "2027-01-10",
+   "deadlineConfirmed": true,
+   "deadlineText": "اول برای پذیرش لیسانس درخواست بدهید، بعد درخواست واحد بورسیه‌های ورودی را تا ۱۰ جنوری ۲۰۲۷ تکمیل کنید",
+   "deadlineTextEn": "Apply for undergraduate admission first, then complete the single entrance-scholarship application by 10 January 2027",
+   "summary": "بورسیه رقابتی ورودی برای دانشجویان بین‌المللی با معدل پذیرش بسیار بالا و رهبری آشکار که با اجازه تحصیل در کانادا سال اول لیسانس را شروع می‌کنند.",
+   "summaryEn": "A competitive entrance scholarship for international students with a superior admission average and demonstrated leadership entering the first year of an undergraduate degree on a study permit.",
+   "conditions": "معدل عالی مکتب، رهبری و پذیرش لیسانس لازم است. شرط زبان انگلیسی برنامه را بررسی کنید؛ فیس درخواست پذیرش را نیز در نظر بگیرید.",
+   "conditionsEn": "Excellent school grades, leadership and undergraduate admission are required. Check the programme English requirement and allow for the admission application fee.",
+   "visaNote": "این مبلغ کمک بزرگی برای فیس است، اما فاند کامل نیست؛ برای باقی فیس و هزینه زندگی کانادا موجودی بانکی قابل توجه هنوز لازم است.",
+   "visaNoteEn": "This is a large contribution towards tuition but it is not full funding; a substantial bank balance is still needed for the remaining tuition and Canadian living costs.",
+   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان بین‌المللی گفته شده است؛ دانشگاه بورسیه کامل برای همه مصارف نمی‌دهد، پس این را فاند کامل حساب نکنید.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to international students; this does not cover all costs, so do not treat it as full funding.",
+   "afghanStatus": "general",
+   "url": "https://www.ualberta.ca/en/admissions/tuition-and-scholarships/international-entrance-scholarships/index.html",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 168,
+   "slug": "york-pise-scholarship",
+   "nameFa": "بورسیه برتری بین‌المللی ریاست دانشگاه یورک - کانادا",
+   "nameEn": "York University President's International Scholarship of Excellence (PISE)",
+   "countryFa": "کانادا",
+   "countryEn": "Canada",
+   "region": "امریکای شمالی",
+   "regionEn": "North America",
+   "university": "دانشگاه یورک",
+   "universityEn": "York University",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس دانشگاه یورک",
+   "fieldsEn": "York University undergraduate programmes",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "۴۵٬۰۰۰ دالر کانادایی در هر سال تحصیلی، قابل تمدید تا مجموع ۱۸۰٬۰۰۰ دالر کانادایی در چهار سال با حفظ معدل و بار درسی لازم",
+   "stipendTextEn": "CAD 45,000 per academic year, renewable up to CAD 180,000 over four years subject to GPA and course-load requirements",
+   "status": "open",
+   "deadline": "2027-01-27",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست پذیرش را زود بدهید تا شماره مرجع یورک بگیرید؛ فرم بورسیه تا ۲۷ جنوری ۲۰۲۷ ساعت ۱۱:۵۹ شب به وقت شرق امریکا",
+   "deadlineTextEn": "Apply for admission early to receive your York Reference Number; scholarship form by 27 January 2027 at 11:59 p.m. Eastern Time",
+   "summary": "بورسیه بزرگ ورودی برای دانشجویان بین‌المللی لیسانس با نمرات عالی و رهبری در فعالیت‌های بیرون از صنف و جامعه.",
+   "summaryEn": "A major entrance scholarship for international undergraduate students with outstanding grades and leadership through extracurricular and community involvement.",
+   "conditions": "معدل A یا معادل آن در مکتب و رهبری آشکار لازم است؛ برای تمدید حداقل معدل B و حداقل ۲۴ کریدیت در سال را حفظ کنید. شرط زبان انگلیسی برنامه را بررسی کنید.",
+   "conditionsEn": "An A average or equivalent at school and demonstrated leadership are required; to renew, maintain at least a B GPA and at least 24 credits each year. Check the programme English requirement.",
+   "visaNote": "۴۵٬۰۰۰ دالر در سال اثبات مالی ویزای تحصیل کانادا را بسیار قوی می‌کند، اما اگر فیس و زندگی تورنتو بیشتر شود موجودی اضافی لازم است.",
+   "visaNoteEn": "CAD 45,000 a year makes Canadian study-permit proof of funds much stronger, but extra funds are needed if Toronto tuition and living costs exceed it.",
+   "warning": "افغانستان صریحاً نام برده نشده است؛ شماره مرجع یورک چهار تا پنج روز کاری پس از درخواست پذیرش صادر می‌شود، پس پذیرش را به روزهای آخر نگذارید.",
+   "warningEn": "Afghanistan is not explicitly named; the York Reference Number is issued four to five business days after the admission application, so do not leave admission to the last days.",
+   "afghanStatus": "general",
+   "url": "https://futurestudents.yorku.ca/pise",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 169,
+   "slug": "griffith-vice-chancellors-international-scholarship",
+   "nameFa": "بورسیه بین‌المللی معاون دانشگاه گریفیت - استرالیا",
+   "nameEn": "Griffith University Vice Chancellor's International Scholarship",
+   "countryFa": "استرالیا",
+   "countryEn": "Australia",
+   "region": "اقیانوسیه",
+   "regionEn": "Oceania",
+   "university": "دانشگاه گریفیت",
+   "universityEn": "Griffith University",
+   "degree": "both",
+   "fields": "برنامه‌های لیسانس و ماستری کورس‌محور گریفیت، به جز برنامه‌های مستثنا در شرایط رسمی",
+   "fieldsEn": "Griffith undergraduate and postgraduate coursework programmes, excluding programmes listed in the official terms",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "۵۰ درصد فیس تحصیل برای تمام مدت برنامه، مشروط به پیشرفت و ثبت‌نام تمام‌وقت؛ کمک‌هزینه زندگی ندارد",
+   "stipendTextEn": "50% of tuition fees for the whole programme, subject to progression and full-time enrolment; no living stipend",
+   "status": "open",
+   "deadline": "2027-04-10",
+   "deadlineConfirmed": true,
+   "deadlineText": "برای شروع سمستر دوم ۲۰۲۷ تا ۱۰ اپریل ۲۰۲۷ درخواست بورسیه بدهید؛ اول باید پیشنهاد پذیرش برنامه را گرفته باشید",
+   "deadlineTextEn": "For Trimester 2 2027 entry, apply for the scholarship by 10 April 2027; you must first have received a programme offer",
+   "summary": "بورسیه رقابتی برای دانشجویان بین‌المللی ممتاز لیسانس و ماستری کورس‌محور که شهروند استرالیا یا نیوزیلند نیستند.",
+   "summaryEn": "A competitive scholarship for exceptional international undergraduate and postgraduate coursework students who are not citizens of Australia or New Zealand.",
+   "conditions": "معدل حداقل ۶ از ۷ یا معادل آن، پیشنهاد پذیرش، تحصیل تمام‌وقت و برآورده کردن شرط‌های تحصیلی و زبان انگلیسی برنامه لازم است. برنامه آنلاین، پژوهشی و چند برنامه نام‌برده مستثنا است.",
+   "conditionsEn": "A minimum GPA of 6.0 on a 7-point scale or equivalent, a programme offer, full-time study and meeting the programme academic and English requirements are required. Online, research and several named programmes are excluded.",
+   "visaNote": "نیم فیس کمک می‌کند، اما نیم دیگر فیس و تمام هزینه زندگی استرالیا باید با موجودی بانکی اثبات شود؛ این بورسیه به تنهایی برای ویزا کافی نیست.",
+   "visaNoteEn": "Half tuition helps, but the other half of tuition and all Australian living costs must be shown with bank funds; this scholarship alone is not enough for the visa.",
+   "warning": "افغانستان صریحاً نام برده نشده و شهروندان کشورهای غیر از استرالیا و نیوزیلند گفته شده است؛ تعداد بورسیه‌ها محدود است.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to citizens of countries other than Australia and New Zealand; scholarship numbers are limited.",
+   "afghanStatus": "general",
+   "url": "https://www.griffith.edu.au/international/scholarships-finance/scholarships/vice-chancellors-international-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 170,
+   "slug": "john-cabot-global-explorer-scholarship",
+   "nameFa": "بورسیه Global Explorer دانشگاه جان کبوت - ایتالیا",
+   "nameEn": "John Cabot University Global Explorer Scholarship",
+   "countryFa": "ایتالیا",
+   "countryEn": "Italy",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه جان کبوت، روم",
+   "universityEn": "John Cabot University, Rome",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس دانشگاه جان کبوت",
+   "fieldsEn": "John Cabot University undergraduate programmes",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "فیس کامل لیسانس برای حداکثر سه دانشجو در هر صنف ورودی خزان؛ مسکن، سفر، کتاب و مصارف شخصی شامل نیست",
+   "stipendTextEn": "Full tuition for up to three students in each incoming Fall class; housing, travel, books and personal costs are not covered",
+   "status": "open",
+   "deadline": "2027-03-01",
+   "deadlineConfirmed": false,
+   "deadlineText": "صفحه رسمی بورسیه مهلت جدا اعلام نکرده است؛ با پذیرش خزان درخواست بدهید و دور عادی پذیرش را هدف بگیرید، تاریخ ۱ مارچ ۲۰۲۷ هنوز در صفحه بورسیه تایید نشده است",
+   "deadlineTextEn": "The official scholarship page states no separate deadline; apply with Fall admission and aim for the Regular Decision round, the 1 March 2027 date is not confirmed on the scholarship page",
+   "summary": "بورسیه رقابتی فیس کامل برای دانشجویان ورودی خزان با موفقیت تحصیلی عالی، توان رهبری و تعهد به اثر مثبت در جهان.",
+   "summaryEn": "A competitive full-tuition scholarship for incoming Fall students with outstanding academic achievement, leadership potential and a commitment to making a positive impact.",
+   "conditions": "پذیرش لیسانس خزان و درخواست بورسیه شایستگی لازم است؛ کمیته فقط یک بورسیه شایستگی با بالاترین ارزش می‌دهد. شرط زبان انگلیسی برنامه را بررسی کنید.",
+   "conditionsEn": "Fall undergraduate admission and the merit-scholarship application are required; the committee awards only one merit scholarship, the highest-value one. Check the programme English requirement.",
+   "visaNote": "فیس کامل کمک بزرگی است، اما برای مسکن و زندگی روم و اثبات مالی ویزای ایتالیا موجودی بانکی جدا لازم است.",
+   "visaNoteEn": "Full tuition helps greatly, but separate bank funds are needed for Rome housing and living costs and Italian visa proof of funds.",
+   "warning": "فقط حداکثر سه جای در هر صنف خزان است و افغانستان صریحاً نام برده نشده است؛ پیش از پرداخت فیس، مهلت دقیق دور خود را از دانشگاه کتباً تایید کنید.",
+   "warningEn": "Only up to three places in each Fall class and Afghanistan is not explicitly named; confirm your exact round deadline with the university in writing before paying any fee.",
+   "afghanStatus": "general",
+   "url": "https://www.johncabot.edu/admissions/financial-aid/undergraduate",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "tuition"
+   }
   }
  ],
  "events": [
