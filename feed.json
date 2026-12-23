@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T23:05:00+01:00",
+ "updatedAt": "2026-12-23T23:31:00+01:00",
  "items": [
   {
    "slug": "chevening-uk",
@@ -3921,61 +3921,6 @@
      "general"
     ],
     "funding": "partial"
-   }
-  },
-  {
-   "afghanStatus": "general",
-   "conditions": "",
-   "countryFa": "کوریای جنوبی",
-   "covers": [
-    "tuition",
-    "stipend",
-    "housing"
-   ],
-   "deadline": null,
-   "deadlineConfirmed": false,
-   "deadlineText": "دوره آینده حدود مارچ تا اپریل ۲۰۲۷ انتظار می‌رود",
-   "degree": "both",
-   "featured": false,
-   "fields": "",
-   "fundingLevel": "full",
-   "id": 53,
-   "lastVerified": "2026-12-22",
-   "nameEn": "Ewha Global Partnership Program (EGPP)",
-   "nameFa": "بورسیه Ewha Global Partnership Program (EGPP)",
-   "region": "آسیا",
-   "slug": "ewha-egpp",
-   "source": "curated",
-   "status": "soon",
-   "stipendText": "",
-   "summary": "بورسیه ویژه دختران کشورهای در حال توسعه در دانشگاه زنان ایهوا. این فرصت در بانک بورسیه ScholarTips ثبت شده است؛ لینک رسمی و جزئیات کامل را در بانک و صفحه رسمی برنامه بررسی کنید.",
-   "university": "Ewha Womans University",
-   "url": "http://www.ewha.kr/ewhaen/bachelor/scholarship-iss.do",
-   "visaNote": "",
-   "warning": null,
-   "countryEn": "South Korea",
-   "regionEn": "Asia",
-   "universityEn": "Ewha Womans University",
-   "fieldsEn": null,
-   "stipendTextEn": null,
-   "deadlineTextEn": "Next cycle expected around March to April 2027",
-   "summaryEn": "Special scholarship for girls from developing countries at Ewha Womans University. This opportunity is registered in the ScholarTips Scholarship Bank; check the official link and full details in the bank and on the programme's official page.",
-   "conditionsEn": null,
-   "visaNoteEn": null,
-   "warningEn": null,
-   "eligibility": {
-    "citizenships": "all",
-    "verifiedCitizenships": [],
-    "excludedCitizenships": [],
-    "residence": "any",
-    "levels": [
-     "bachelor",
-     "master"
-    ],
-    "fieldTags": [
-     "arts-media"
-    ],
-    "funding": "full"
    }
   },
   {
@@ -12063,6 +12008,289 @@
      "general"
     ],
     "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 211,
+   "slug": "nusa-putra-berlian-indonesia",
+   "nameFa": "بورسیه لیسانس برلیان دانشگاه نوسا پوترا - اندونیزیا",
+   "nameEn": "Berlian Scholarship, Nusa Putra University",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه نوسا پوترا",
+   "universityEn": "Nusa Putra University",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس هشت فاکولته دانشگاه",
+   "fieldsEn": "Bachelor's programmes across the university's eight faculties",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "معافیت ۱۰۰٪ فیس تحصیل برای چهار سال (هشت سمستر) و صنف زبان اندونیزیایی BIPA. کمک ماهانه زندگی، مسکن، بیمه و هزینه ویزا شامل نیست",
+   "stipendTextEn": "100% tuition waiver for four years (eight semesters) plus BIPA Indonesian language classes. No monthly living allowance, housing, insurance or visa fees are included",
+   "status": "open",
+   "deadline": "2026-12-31",
+   "deadlineConfirmed": true,
+   "deadlineText": "ثبت‌نام دوره ۲۰۲۷/۲۰۲۸ تا ۳۱ دسمبر ۲۰۲۶ باز است؛ آزمون و مصاحبه آنلاین در جنوری ۲۰۲۷ و نتیجه ۱ فبروری ۲۰۲۷ اعلام می‌شود",
+   "deadlineTextEn": "Registration for 2027/2028 is open until 31 December 2026; online test and interviews follow in January 2027 and results are announced on 1 February 2027",
+   "summary": "بورسیه فیس کامل لیسانس برای متقاضیان بین‌المللی با نمرات قوی؛ مصارف زندگی را خودتان می‌پردازید.",
+   "summaryEn": "A full-tuition bachelor's scholarship for international applicants with strong transcripts; you pay your own living costs.",
+   "conditions": "فارغ‌التحصیل مکتب، حداکثر ۲۶ ساله و دارای ترانسکریپت قوی باشید. پاسپورت با دست‌کم ۱۸ ماه اعتبار، سند انگلیسی (TOEFL، IELTS، Duolingo یا گواهی زبان تدریس مکتب)، CV و نامه توصیه لازم است؛ حداقل نمره دقیق انگلیسی در صفحه رسمی نوشته نشده است.",
+   "conditionsEn": "Be a high-school graduate aged at most 26 with strong transcripts. A passport valid at least 18 months, English proof (TOEFL, IELTS, Duolingo or a school medium-of-instruction certificate), a CV and a recommendation letter are required; no exact minimum English score is stated on the official page.",
+   "visaNote": "فیس کامل به تنهایی برای اجازه اقامت دانشجویی اندونیزیا کافی نیست؛ مسکن، بیمه، هزینه ویزا و مصارف زندگی باید با موجودی بانکی اثبات شود.",
+   "visaNoteEn": "Full tuition alone is not enough for an Indonesian student stay permit; housing, insurance, visa fees and living costs must be proven with bank funds.",
+   "warning": "افغانستان صریح نام برده نشده و متقاضیان بین‌المللی گفته شده است؛ تکت طیاره، پاسپورت و معاینه طبی شامل نیست و مهلت نزدیک است.",
+   "warningEn": "Afghanistan is not explicitly named and the scheme is for international applicants; flights, passport and medical checks are not covered and the deadline is near.",
+   "afghanStatus": "general",
+   "url": "https://admission.nusaputra.ac.id/en/international-undergraduate-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "business",
+     "health",
+     "science"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 212,
+   "slug": "nusa-putra-islamic-boarding-indonesia",
+   "nameFa": "بورسیه لیسانس شبانه‌روزی اسلامی دانشگاه نوسا پوترا - اندونیزیا",
+   "nameEn": "International Islamic Boarding Scholarship, Nusa Putra University",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه نوسا پوترا",
+   "universityEn": "Nusa Putra University",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس هشت فاکولته با اقامت در خوابگاه اسلامی دانشگاه",
+   "fieldsEn": "Bachelor's programmes across eight faculties with residence in the university Islamic boarding school",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "معافیت ۱۰۰٪ فیس چهار سال، کمک ماهانه زندگی (مبلغ در صفحه رسمی نشر نشده)، اقامت کامل در خوابگاه اسلامی، بیمه صحی، صنف BIPA و حمایت اجازه تحصیل و ویزای اقامت KITAS C316",
+   "stipendTextEn": "100% tuition waiver for four years, a monthly living allowance (amount not published on the official page), full boarding residence, health insurance, BIPA classes and study-permit and KITAS C316 stay-visa sponsorship",
+   "status": "open",
+   "deadline": "2026-12-31",
+   "deadlineConfirmed": true,
+   "deadlineText": "ثبت‌نام دوره ۲۰۲۷/۲۰۲۸ تا ۳۱ دسمبر ۲۰۲۶ باز است؛ مصاحبه ۱۴ تا ۱۹ جنوری و تلاوت قرآن ۲۰ تا ۲۳ جنوری ۲۰۲۷ آنلاین برگزار می‌شود و نتیجه ۱ فبروری ۲۰۲۷ اعلام می‌شود",
+   "deadlineTextEn": "Registration for 2027/2028 is open until 31 December 2026; interviews run online on 14-19 January and Quran recitation on 20-23 January 2027, with results on 1 February 2027",
+   "summary": "بورسیه جامع لیسانس برای دانشجویان مسلمان بین‌المللی با فیس کامل، خوابگاه اسلامی و کمک زندگی.",
+   "summaryEn": "A comprehensive bachelor's scholarship for international Muslim students with full tuition, Islamic boarding residence and living support.",
+   "conditions": "فارغ‌التحصیل مکتب، حداکثر ۲۲ ساله، مسلمان عامل به دین و آماده اقامت تمام‌وقت در خوابگاه اسلامی در تمام دوره تحصیل باشید. پاسپورت با دست‌کم ۱۸ ماه اعتبار، سند انگلیسی، CV و نامه توصیه لازم است؛ حداقل نمره دقیق انگلیسی نشر نشده است.",
+   "conditionsEn": "Be a high-school graduate aged at most 22, a practising Muslim, and ready to live full-time in the Islamic boarding dormitory throughout your studies. A passport valid at least 18 months, English proof, a CV and a recommendation letter are required; no exact minimum English score is published.",
+   "visaNote": "دانشگاه اجازه تحصیل و ویزای اقامت را حمایت می‌کند؛ با این حال مبلغ کمک ماهانه نشر نشده، پس پیش از سفر موجودی بانکی برای مصارف آغازین نگه دارید.",
+   "visaNoteEn": "The university sponsors the study permit and stay visa; because the monthly allowance amount is unpublished, keep bank funds for initial costs before travelling.",
+   "warning": "افغانستان صریح نام برده نشده است؛ اقامت در خوابگاه اسلامی اجباری است و تکت طیاره، پاسپورت و معاینه طبی شامل نیست. مهلت نزدیک است.",
+   "warningEn": "Afghanistan is not explicitly named; residence in the Islamic boarding school is mandatory and flights, passport and medical checks are not covered. The deadline is near.",
+   "afghanStatus": "general",
+   "url": "https://admission.nusaputra.ac.id/en/international-undergraduate-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "business",
+     "health",
+     "science"
+    ],
+    "funding": "full"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 213,
+   "slug": "sunway-art-design-malaysia",
+   "nameFa": "بورسیه لیسانس هنر و دیزاین دانشگاه سان‌وی - مالیزیا",
+   "nameEn": "Sunway University Art and Design Scholarship",
+   "countryFa": "مالیزیا",
+   "countryEn": "Malaysia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه سان‌وی",
+   "universityEn": "Sunway University",
+   "degree": "bachelor",
+   "fields": "ارتباطات دیزاین و معماری داخلی در مقطع لیسانس",
+   "fieldsEn": "Bachelor's in Design Communication and Interior Architecture",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "کاهش ۱۰۰٪ فیس تحصیل در برنامه‌های هنر و دیزاین؛ ادامه آن هر سال با درخواست دوباره و تلاش برای حفظ معدل دست‌کم ۳٫۰۰ بررسی می‌شود. کمک زندگی و مسکن شامل نیست",
+   "stipendTextEn": "100% tuition fee deduction in Art and Design programmes; continuation is reapplied for yearly with an expected CGPA of at least 3.00. No living allowance or housing is included",
+   "status": "open",
+   "deadline": "2027-03-29",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت‌ها ۲۹ مارچ ۲۰۲۷ و ۹ آگست ۲۰۲۷ است؛ مصاحبه انتخابی در آغاز اپریل و آغاز سپتمبر برگزار می‌شود",
+   "deadlineTextEn": "Deadlines are 29 March 2027 and 9 August 2027; selection interviews take place in early April and early September",
+   "summary": "بورسیه فیس کامل لیسانس هنر و دیزاین برای شهروندان مالیزیا و دانشجویان بین‌المللی تمام‌وقت.",
+   "summaryEn": "A full-tuition bachelor's scholarship in Art and Design for Malaysian and full-time international students.",
+   "conditions": "برای لیسانس دست‌کم معادل STPM با معدل C، A-Level با ۸ نمره، IB با ۲۴ نمره یا معادل آن لازم است. پورتفولیوی ۶ تا ۱۰ اثر دیجیتالی برای ارتباطات دیزاین یا نقشه‌های دستی و دیجیتالی برای معماری داخلی و مصاحبه لازم است؛ شرط دقیق انگلیسی برنامه را در صفحه پذیرش بررسی کنید.",
+   "conditionsEn": "For the degree you need at least STPM average C, A-Level 8 points, IB 24 points or equivalent. A portfolio of 6-10 digital works for Design Communication, or manual and digital drawings for Interior Architecture, plus an interview are required; check the programme's exact English requirement on its admission page.",
+   "visaNote": "فیس کامل به تنهایی برای اجازه دانشجویی مالیزیا کافی نیست؛ مسکن و مصارف زندگی و هزینه‌های عمومی و ویزا باید با موجودی بانکی اثبات شود.",
+   "visaNoteEn": "Full tuition alone is not enough for a Malaysian student pass; housing, living costs, general fees and visa costs must be proven with bank funds.",
+   "warning": "افغانستان صریح نام برده نشده و شهروند بین‌المللی گفته شده است؛ فقط برنامه‌های هنر و دیزاین واجد شرایط است و بورسیه هر سال دوباره درخواست می‌شود.",
+   "warningEn": "Afghanistan is not explicitly named and the terms refer to international citizens; only Art and Design programmes are eligible and the scholarship is reapplied for each year.",
+   "afghanStatus": "general",
+   "url": "https://scholarship.sunway.edu.my/scholarship/sunway-university-art-and-design-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "arts",
+     "design",
+     "architecture"
+    ],
+    "funding": "tuition"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 214,
+   "slug": "unhas-presidential-master-indonesia",
+   "nameFa": "بورسیه ماستری پژوهشی ریاست دانشگاه حسن‌الدین - اندونیزیا",
+   "nameEn": "Hasanuddin University Presidential Scholarship for Research Master's Students",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه حسن‌الدین (Unhas)",
+   "universityEn": "Hasanuddin University (Unhas)",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری پژوهشی در رشته‌های گوناگون",
+   "fieldsEn": "Research master's programmes in various fields",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "هزینه توسعه و فیس تحصیل برای سه سمستر ماستری پژوهشی، و بودجه پژوهش اگر گروه پژوهشی استاد راهنما فراهم کند. سمسترهای بعدی با نرخ عادی است و کمک ماهانه زندگی ذکر نشده است",
+   "stipendTextEn": "Development fee and tuition for three semesters of a research master's, plus research funding where the supervisor's Thematic Research Group provides it. Later semesters are at the regular rate and no monthly living allowance is stated",
+   "status": "open",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت ثابت در صفحه رسمی نشر نشده است؛ دست‌کم پنج ماه پیش از آغاز مورد نظر درخواست بدهید و تاریخ امسال را از تیم پذیرش بپرسید",
+   "deadlineTextEn": "No fixed deadline is published on the official page; apply at least five months before your intended start and ask the admissions team for this year's dates",
+   "summary": "بورسیه فیس دانشگاه حسن‌الدین برای ماستری پژوهشی متقاضیان همه کشورها، با شرط ارائه و نشر مقاله.",
+   "summaryEn": "A Hasanuddin University fee scholarship for research master's applicants from any country, with conference presentation and publication requirements.",
+   "conditions": "پیش از درخواست با استاد راهنمای احتمالی تماس بگیرید و طرح پژوهش تا ۱۰ صفحه آماده کنید. انگلیسی IELTS دست‌کم ۵٫۰ یا TOEFL iBT دست‌کم ۳۵ یا TOEFL ITP دست‌کم ۴۵۰ در دو سال اخیر، یا گواهی زبان اندونیزیایی با نمره دست‌کم ۴۵۰ لازم است. در دوره ماستری باید در کنفرانس بین‌المللی ارائه کنید و دست‌کم یک مقاله در ژورنال نمایه‌شده Scopus یا Web of Science نشر کنید.",
+   "conditionsEn": "Contact a potential supervisor before applying and prepare a research plan of up to 10 pages. English at IELTS at least 5.0, TOEFL iBT at least 35 or TOEFL ITP at least 450 within the last two years, or an Indonesian certificate scoring at least 450, is required. During the master's you must present at an international conference and publish at least one article in a Scopus- or Web of Science-indexed journal.",
+   "visaNote": "برای ویزای دانشجویی E30B صورت‌حساب بانکی سه ماه اخیر با دست‌کم ۲٬۰۰۰ دالر امریکایی لازم است؛ کار با معاش در ویزای دانشجویی مجاز نیست و هزینه ویزا و اقامت بر عهده دانشجو است.",
+   "visaNoteEn": "The E30B student visa requires a bank statement for the last three months showing at least USD 2,000; paid work is not allowed on the student visa and visa and stay-permit fees are student-paid.",
+   "warning": "افغانستان صریح نام برده نشده و متقاضیان همه کشورها گفته شده است؛ فیس فقط سه سمستر پوشش دارد، پس هزینه سمستر پایانی و زندگی را از پیش حساب کنید.",
+   "warningEn": "Afghanistan is not explicitly named and the scheme is open to applicants from any country; fees are covered for three semesters only, so budget for the final semester and living costs in advance.",
+   "afghanStatus": "general",
+   "url": "https://www.unhas.ac.id/international-students/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "engineering",
+     "health",
+     "business"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 215,
+   "slug": "uin-malang-iss-indonesia",
+   "nameFa": "بورسیه لیسانس و ماستری دانشجویان بین‌المللی دانشگاه اسلامی مالانگ - اندونیزیا",
+   "nameEn": "UIN Maulana Malik Ibrahim Malang International Student Scholarship (ISS)",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه اسلامی دولتی مولانا مالک ابراهیم مالانگ",
+   "universityEn": "UIN Maulana Malik Ibrahim Malang",
+   "degree": "both",
+   "fields": "۳۰ برنامه لیسانس و ۱۲ برنامه ماستری، از جمله انجنیری، علوم، روان‌شناسی، مدیریت و مطالعات اسلامی",
+   "fieldsEn": "30 bachelor's and 12 master's programmes, including engineering, science, psychology, management and Islamic studies",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "فیس کامل تحصیل، هزینه ثبت‌نام و امتحان، خوابگاه دانشجویی و برنامه آماده‌سازی زبان اندونیزیایی BIPA. کمک ماهانه زندگی شامل نیست",
+   "stipendTextEn": "Full tuition, registration and examination fees, student dormitory housing and the BIPA Indonesian preparatory programme. No monthly living allowance is included",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "ثبت‌نام دوره ۲۰۲۶/۲۰۲۷ در ۳۰ نومبر ۲۰۲۶ بسته شد؛ این برنامه در سال‌های گذشته تکرار شده و فراخوان بعدی در سال ۲۰۲۷ انتظار می‌رود، اما تاریخ آن تایید نشده است",
+   "deadlineTextEn": "Registration for 2026/2027 closed on 30 November 2026; the programme has run in previous years and the next call is expected in 2027, but its date is unconfirmed",
+   "summary": "بورسیه فیس کامل و خوابگاه برای لیسانس و ماستری شهروندان غیر اندونیزیایی در دانشگاه اسلامی مالانگ.",
+   "summaryEn": "A full-tuition and dormitory scholarship for bachelor's and master's study by non-Indonesian citizens at UIN Malang.",
+   "conditions": "شهروند غیر اندونیزیایی باشید؛ برای ماستری سند لیسانس لازم است و اسناد باید به انگلیسی یا اندونیزیایی با ترجمه رسمی باشد. شرط دقیق زبان و سن هر مقطع را در رهنمود فراخوان بعدی بررسی کنید، چون صفحه فعلی فقط بسته‌شدن ثبت‌نام را نشان می‌دهد.",
+   "conditionsEn": "Be a non-Indonesian citizen; a bachelor's degree is required for master's entry and documents must be in English or Indonesian with certified translation. Check the exact language and age requirements in the next call's guidelines, as the current page only shows that registration has closed.",
+   "visaNote": "خوابگاه و فیس پوشش دارد، اما غذا و مصارف زندگی و هزینه ویزا شامل نیست و باید با موجودی بانکی برای اجازه اقامت دانشجویی اثبات شود.",
+   "visaNoteEn": "Dormitory and tuition are covered, but food, living costs and visa fees are not and must be proven with bank funds for the student stay permit.",
+   "warning": "افغانستان صریح نام برده نشده و شهروندان غیر اندونیزیایی گفته شده است؛ تا فراخوان رسمی بعدی چیزی پرداخت نکنید و تاریخ مورد انتظار را قطعی ندانید.",
+   "warningEn": "Afghanistan is not explicitly named and the scheme is for non-Indonesian citizens; pay nothing until the next official call and do not treat the expected timing as confirmed.",
+   "afghanStatus": "general",
+   "url": "https://malikigateway.uin-malang.ac.id/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "science",
+     "humanities",
+     "business"
+    ],
+    "funding": "tuition"
    }
   }
  ],
