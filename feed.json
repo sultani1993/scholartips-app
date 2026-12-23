@@ -10087,6 +10087,273 @@
     ],
     "funding": "stipend"
    }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 181,
+   "slug": "twente-uts-kipaji-master",
+   "nameFa": "بورسیه ماستری UTS و Kipaji دانشگاه توونته - هالند",
+   "nameEn": "University of Twente Scholarship (UTS) with Kipaji Top-Up for Master's Students",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه توونته",
+   "universityEn": "University of Twente",
+   "degree": "master",
+   "fields": "ماستری‌های واجد شرایط توونته به جز برنامه‌های ITC، از جمله کمپیوتر ساینس، انجنیری، تجارت و روان‌شناسی",
+   "fieldsEn": "Qualifying University of Twente master's programmes except ITC programmes, including computer science, engineering, business and psychology",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "UTS کمک‌هزینه جزئی مصارف تحصیل است و فیس را مستقیم نمی‌پردازد؛ برای افغان‌ها Kipaji تا ۱۲٬۰۰۰ یورو اضافی می‌تواند بدهد تا بورسیه کامل شود، اما تضمینی نیست",
+   "stipendTextEn": "UTS is a partial contribution to study costs and does not pay tuition directly; for Afghans the Kipaji top-up can add up to EUR 12,000 and can make the award full, but it is not guaranteed",
+   "status": "open",
+   "deadline": "2027-04-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "مهلت Kipaji و درخواست UTS برای شروع سپتمبر ۲۰۲۷ تا ۱ اپریل ۲۰۲۷ است؛ نتیجه UTS هفته اول می ۲۰۲۷ اعلام می‌شود",
+   "deadlineTextEn": "The Kipaji and UTS deadline for September 2027 starts is 1 April 2027; UTS results are announced in the first week of May 2027",
+   "summary": "بورسیه ماستری برای دانشجویان ممتاز بیرون از EU/EEA در دانشگاه توونته، با کمک اضافی Kipaji برای کشورهای کم‌درآمد که افغانستان صریحاً در فهرست آن است.",
+   "summaryEn": "A master's scholarship for excellent non-EU/EEA students at the University of Twente, with the Kipaji top-up for low-income countries, where Afghanistan is explicitly listed.",
+   "conditions": "پذیرش مشروط یا قطعی در ماستری واجد شرایط شروع سپتمبر ۲۰۲۷ و نمبر دانشجویی توونته لازم است. UTS برای دانشجویان EU/EEA، دانشجویان فعلی توونته، برنامه‌های ITC و پری‌ماستری نیست. برای Kipaji: تابعیت کشور DAC مانند افغانستان، لیسانس از کشور خود یا همسایه، گرفتن UTS و ذکر علاقه به Kipaji در نامه انگیزه UTS لازم است؛ دانشکده نامزد می‌کند. شرط زبان برنامه را بررسی کنید.",
+   "conditionsEn": "Conditional or full admission to a qualifying master's starting September 2027 and a University of Twente student number are required. UTS is not for EU/EEA students, current UT students, ITC programmes or the pre-master. For Kipaji: DAC-country nationality such as Afghanistan, a bachelor's from your home or a neighbouring country, a UTS award and stating Kipaji interest in the UTS motivation are required; the faculty nominates. Check the programme language requirement.",
+   "visaNote": "UTS به تنهایی کامل نیست و دانشگاه می‌گوید باید باقی مصارف را خودتان بپردازید؛ فقط ترکیب UTS و Kipaji می‌تواند اثبات مالی ویزای هالند را قوی کند و موجودی بانکی احتیاطی لازم است.",
+   "visaNoteEn": "UTS alone is not full and the university says you must pay the remaining costs yourself; only UTS plus Kipaji can make Dutch visa proof of funds strong, and precautionary bank funds are still needed.",
+   "warning": "افغانستان صریحاً در فهرست Kipaji آمده است، اما Kipaji بدون گرفتن UTS ممکن نیست و مبلغ نهایی در نامه جایزه مشخص می‌شود؛ پیش از پرداخت فیس درخواست، توان پرداخت باقی مصارف را حساب کنید.",
+   "warningEn": "Afghanistan is explicitly on the Kipaji list, but Kipaji is impossible without a UTS award and the final amount is set in the award letter; calculate your ability to pay the remaining costs before paying any application fee.",
+   "afghanStatus": "explicit",
+   "url": "https://www.utwente.nl/en/education/scholarship-finder/kipaji-scholarship",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "computer-ai",
+     "business",
+     "science"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 182,
+   "slug": "friedrich-ebert-international-master",
+   "nameFa": "بورسیه بین‌المللی لیسانس و ماستری بنیاد فریدریش ابرت - آلمان",
+   "nameEn": "Friedrich-Ebert-Stiftung Basic Funding for International Bachelor's and Master's Students",
+   "countryFa": "آلمان",
+   "countryEn": "Germany",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "بنیاد فریدریش ابرت",
+   "universityEn": "Friedrich-Ebert-Stiftung",
+   "degree": "master",
+   "fields": "همه رشته‌های لیسانس و ماستری در دانشگاه دولتی یا شناخته‌شده آلمان",
+   "fieldsEn": "All bachelor's and master's fields at a state or state-recognised German university",
+   "fundingLevel": "stipend",
+   "covers": [
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "۹۹۲ یورو در ماه و پرداخت هزینه بیمه صحی؛ برای دانشجوی دارای فرزند ۲۵۵ یورو اضافی در ماه، بدون بازپرداخت",
+   "stipendTextEn": "EUR 992 per month plus health-insurance costs; an extra EUR 255 per month for students with a child, with no repayment",
+   "status": "soon",
+   "deadline": "2027-05-31",
+   "deadlineConfirmed": false,
+   "deadlineText": "برای ماستری سمستر تابستانی مهلت معمول ۳۱ می ۲۰۲۷ گزارش شده و هنوز در صفحه رسمی بازشده تایید نشده است؛ درخواست باید زود و در آغاز تحصیل باشد",
+   "deadlineTextEn": "For a summer-semester master's the usual deadline is reported as 31 May 2027 and is not yet confirmed on the official page opened; apply early, at the start of study",
+   "summary": "بورسیه بنیاد فریدریش ابرت برای دانشجویان بین‌المللی لیسانس و ماستری در آلمان، با توجه به عملکرد تحصیلی و تعهد اجتماعی.",
+   "summaryEn": "A Friedrich-Ebert-Stiftung scholarship for international bachelor's and master's students in Germany, valuing academic performance and social engagement.",
+   "conditions": "نخستین نمرات رسمی تحصیلی و آلمانی خوب سطح B2 لازم است، حتی اگر برنامه به انگلیسی باشد؛ سند B2 حتی بدون سرتیفیکیت پذیرفته می‌شود. درخواست از آلمان یا بیرون از آلمان رسماً ممکن است، اما تحصیل در دانشگاه آلمان و اقامت برای شروع فاند لازم می‌شود. تعهد اجتماعی یا سیاسی را نشان دهید.",
+   "conditionsEn": "First graded academic results and good German at B2 level are required, even for English-taught programmes; B2 evidence is accepted even without a certificate. Applying from Germany or abroad is formally possible, but study at a German university and residence are needed for funding to start. Show social or political engagement.",
+   "visaNote": "۹۹۲ یورو ماهانه برای اقامت دانشجویی آلمان کمک قوی است، اما ویزای ورود نخست و تمکن مالی پیش از شروع فاند جدا لازم است؛ این بورسیه جای ویزا را نمی‌گیرد.",
+   "visaNoteEn": "EUR 992 per month is strong support for a German student residence permit, but first entry visa and proof of funds before funding starts are separate; this scholarship does not replace the visa.",
+   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان بین‌المللی گفته شده است؛ مانع اصلی آلمانی B2 و داشتن نمرات رسمی نخست است. مهلت دقیق دور خود را در پورتال رسمی تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to international students; the main barriers are German B2 and having first graded results. Confirm the exact deadline for your round in the official portal.",
+   "afghanStatus": "general",
+   "url": "https://www.fes.de/studienfoerderung/stipendium/grundfoerderung-fuer-auslaender-innen",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "check",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "stipend"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 183,
+   "slug": "linnaeus-university-scholarship-master",
+   "nameFa": "بورسیه ماستری دانشگاه لینئوس - سویدن",
+   "nameEn": "Linnaeus University Scholarship for Master's Students",
+   "countryFa": "سویدن",
+   "countryEn": "Sweden",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه لینئوس",
+   "universityEn": "Linnaeus University",
+   "degree": "master",
+   "fields": "ماستری‌های دانشگاه لینئوس که انتخاب اول در University Admissions باشد",
+   "fieldsEn": "Linnaeus University master's programmes ranked as first choice on University Admissions",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "۵۰٪ فیس تحصیل، نخست برای یک سمستر و قابل تمدید با پیشرفت رضایت‌بخش؛ مصارف زندگی، مسکن و سفر ندارد",
+   "stipendTextEn": "50% of the tuition fee, first for one semester and extendable with satisfactory progress; no living, housing or travel costs",
+   "status": "soon",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست برنامه تا ۱۵ جنوری ۲۰۲۷ و اسناد و فیس درخواست تا ۱ فبروری ۲۰۲۷؛ دور بورسیه انتظار می‌رود اوایل فبروری ۲۰۲۷ باز شود و تاریخ دقیق هنوز اعلام نشده است",
+   "deadlineTextEn": "Programme application by 15 January 2027 and documents and application fee by 1 February 2027; the scholarship round is expected to open in early February 2027 and exact dates are not yet published",
+   "summary": "شمار بسیار محدود بورسیه برای دانشجویان ماستری فیس‌پرداز در دانشگاه لینئوس، با رقابت شدید و انتخاب بر اساس شایستگی تحصیلی.",
+   "summaryEn": "A very limited number of scholarships for fee-paying master's students at Linnaeus University, with high competition and selection on academic merit.",
+   "conditions": "باید فیس‌پرداز در سویدن باشید، ماستری لینئوس را انتخاب اول کرده باشید، شرایط ورود برنامه را داشته باشید و معدل لیسانس دست‌کم معادل B یا Second Class Honours Upper Division باشد. شرط زبان انگلیسی برنامه را بررسی کنید. درخواست بورسیه جدا از پذیرش است و لینک آن با ایمیل فرستاده می‌شود.",
+   "conditionsEn": "You must be fee-paying in Sweden, rank a Linnaeus master's first, meet the programme entry requirements and have a bachelor's average of at least a B or Second Class Honours Upper Division equivalent. Check the programme English requirement. The scholarship application is separate from admission and its link is sent by email.",
+   "visaNote": "نصف فیس کمک می‌کند، اما نصف دیگر فیس و همه مصارف زندگی برای اقامت دانشجویی سویدن باید با موجودی بانکی اثبات شود؛ دانشگاه می‌گوید بدون اتکا به بورسیه بودجه‌بندی کنید.",
+   "visaNoteEn": "Half the tuition helps, but the other half and all living costs for a Swedish student residence permit must be proven with bank funds; the university says to budget without relying on a scholarship.",
+   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان فیس‌پرداز گفته شده است؛ شمار بورسیه بسیار محدود است و حتی متقاضی ممتاز ممکن است نگیرد.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to fee-paying students; the number of scholarships is very limited and even an excellent applicant may not receive one.",
+   "afghanStatus": "general",
+   "url": "https://www.lnu.se/en/education/study-at-linnaeus-university/scholarships/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 184,
+   "slug": "malmo-university-masters-scholarship",
+   "nameFa": "بورسیه ماستری دانشگاه مالمو - سویدن",
+   "nameEn": "Malmo University Master's Scholarship",
+   "countryFa": "سویدن",
+   "countryEn": "Sweden",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه مالمو",
+   "universityEn": "Malmo University",
+   "degree": "master",
+   "fields": "ماستری‌های انگلیسی‌زبان دانشگاه مالمو که انتخاب اول باشد",
+   "fieldsEn": "English-taught Malmo University master's programmes ranked as first choice",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "بخشی یا تا تمام فیس تحصیل؛ مصارف زندگی ندارد. در برنامه دوساله با پیشرفت لازم برای سال دوم می‌ماند",
+   "stipendTextEn": "Part or up to the full tuition fee; no living expenses. Retained for the second year of a two-year programme with required progression",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "دور اول پذیرش بین‌المللی تا ۱۵ جنوری ۲۰۲۷ بسته می‌شود؛ پذیرفته‌شدگان بعد از نتیجه انتخاب معلومات بورسیه را می‌گیرند و برندگان تا پایان اپریل خبر می‌شوند",
+   "deadlineTextEn": "The first international admissions round closes 15 January 2027; admitted students receive scholarship information after the selection results and winners are notified by the end of April",
+   "summary": "شمار محدود بورسیه برای دانشجویان ماستری بیرون از EU/EEA و سویس در دانشگاه مالمو، بر اساس شایستگی تحصیلی، تجربه و انگیزه.",
+   "summaryEn": "A limited number of scholarships for master's students from outside the EU/EEA and Switzerland at Malmo University, based on academic merit, experience and motivation.",
+   "conditions": "باید در دور اول پذیرش، ماستری انگلیسی‌زبان مالمو را انتخاب اول کرده و در همان برنامه پذیرفته شده باشید و فیس‌پرداز در سویدن باشید. فیس درخواست University Admissions را بپردازید. شرط زبان انگلیسی برنامه را بررسی کنید. برای ماندن بورسیه در سال دوم دست‌کم ۲۲٫۵ کریدیت در هر سمستر و ۴۵ کریدیت در سال لازم است.",
+   "conditionsEn": "You must apply in the first admissions round, rank an English-taught Malmo master's first, be admitted to that programme and be fee-paying in Sweden. Pay the University Admissions application fee. Check the programme English requirement. Keeping the scholarship in year two requires at least 22.5 credits per semester and 45 credits per year.",
+   "visaNote": "حتی فیس کامل، مصارف زندگی برای اقامت دانشجویی سویدن را پوشش نمی‌دهد و موجودی بانکی جدا لازم است؛ مهلت پرداخت فیس ۱۰ می است.",
+   "visaNoteEn": "Even a full tuition award does not cover living costs for a Swedish student residence permit and separate bank funds are needed; the tuition payment deadline is 10 May.",
+   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان بیرون از EU/EEA و سویس گفته شده است؛ فقط چند نفر در سال می‌گیرند و درصد فیس تضمینی نیست.",
+   "warningEn": "Afghanistan is not explicitly named and the page refers to students from outside the EU/EEA and Switzerland; only a few students receive it each year and the tuition percentage is not guaranteed.",
+   "afghanStatus": "general",
+   "url": "https://mau.se/en/education/scholarships",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-23",
+   "id": 185,
+   "slug": "antwerp-master-mind-master",
+   "nameFa": "بورسیه Master Mind ماستری دانشگاه انتورپ - بلجیم",
+   "nameEn": "Master Mind Scholarship at the University of Antwerp",
+   "countryFa": "بلجیم",
+   "countryEn": "Belgium",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه انتورپ",
+   "universityEn": "University of Antwerp",
+   "degree": "master",
+   "fields": "ماستری‌های واجد شرایط دانشگاه انتورپ در فهرست رسمی برنامه",
+   "fieldsEn": "Qualifying University of Antwerp master's programmes on the official programme list",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "کمک یک‌باره ۵٬۳۷۵ یورو و پرداخت فقط فیس استاندارد EEA برای هر سال، ۱٬۲۲۹٫۷۰ یورو برای ۲۰۲۷-۲۰۲۸؛ پنج بورسیه در سال در انتورپ",
+   "stipendTextEn": "A one-time grant of EUR 5,375 and only the standard EEA tuition fee each year, EUR 1,229.70 for 2027-2028; five scholarships a year at Antwerp",
+   "status": "open",
+   "deadline": "2027-02-01",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست برنامه و بورسیه تا ۱ فبروری ۲۰۲۷؛ فهرست کوتاه اوایل اپریل و نتیجه نهایی در می ۲۰۲۷",
+   "deadlineTextEn": "Programme and scholarship application by 1 February 2027; shortlisting in early April and final results in May 2027",
+   "summary": "بورسیه وزارت آموزش فلاندرز برای دانشجویان ممتاز ماستری در دانشگاه انتورپ، با کمک یک‌باره و فیس کاهش‌یافته EEA برای دانشجویان بیرون از EEA.",
+   "summaryEn": "A Flemish Ministry of Education scholarship for outstanding master's students at the University of Antwerp, with a one-time grant and reduced EEA tuition for non-EEA students.",
+   "conditions": "همه ملیت‌ها به جز شهروندان روسیه می‌توانند درخواست بدهند؛ سند قبلی باید بیرون از فلاندرز باشد، ماستری نخست باشد و شرایط تحصیلی و زبان برنامه را داشته باشید. در درخواست، گزینه Master Mind را علامت بزنید و در نامه انگیزه دلیل بورسیه را روشن بنویسید؛ بدون آن بررسی نمی‌شود. پذیرش انتورپ پیش‌شرط است.",
+   "conditionsEn": "All nationalities except Russian citizens may apply; the previous degree must be from outside Flanders, it must be a first master's and you must meet the programme academic and language requirements. Tick the Master Mind box in the application and state your scholarship motivation clearly in the motivation letter; without it you will not be considered. Antwerp admission is a precondition.",
+   "visaNote": "فیس بسیار پایین و کمک یک‌باره اثبات مالی ویزای بلجیم را آسان‌تر می‌کند، اما مصارف زندگی سالانه هنوز موجودی بانکی می‌خواهد؛ این بورسیه با بورسیه دیگر دولت فلاندرز یا Erasmus Mundus جمع نمی‌شود.",
+   "visaNoteEn": "Very low tuition and the one-time grant make Belgian visa proof of funds easier, but annual living costs still need bank funds; this scholarship cannot be combined with another Flemish Government or Erasmus Mundus scholarship.",
+   "warning": "افغانستان مستثنا نشده و همه ملیت‌ها به جز روسیه گفته شده است؛ هر برنامه فقط ۱ تا ۲ نامزد را به فهرست کوتاه می‌فرستد و رقابت شدید است.",
+   "warningEn": "Afghanistan is not excluded and the page refers to all nationalities except Russia; each programme shortlists only 1-2 candidates and competition is strong.",
+   "afghanStatus": "general",
+   "url": "https://www.uantwerpen.be/en/study/scholarships/scholarships-with-uantwerp-participation/master-mind/",
+   "eligibility": {
+    "citizenships": "all",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "partial"
+   }
   }
  ],
  "events": [
@@ -10700,12 +10967,12 @@
    "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)"
   }
  ],
- "appLatestVersion": "6.6",
- "appVersionCode": 56,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=56",
+ "appLatestVersion": "6.7",
+ "appVersionCode": 57,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=57",
  "appReleaseNotes": {
-  "fa": "اصلاح اجباری داشبورد انگلیسی و نام کشورها: ناوبری پایین بدون چسبیدن، کشورها فقط به زبان انتخابی و به ترتیب حروف الفبا.",
-  "en": "Forced fix for English dashboard and country names: bottom navigation fits, countries single-language and alphabetical."
+  "fa": "داشبورد انگلیسی قطعی اصلاح شد: نام‌های کوتاه Find، Apply، Docs، Events و More در پنج ستون مساوی، بدون چسبیدن یا بیرون‌زدن.",
+  "en": "English dashboard definitively fixed: short Find, Apply, Docs, Events and More labels in five equal columns, with no crowding or overflow."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
