@@ -2521,7 +2521,7 @@
   {
    "afghanStatus": "explicit",
    "conditions": "",
-   "countryFa": "Russia",
+   "countryFa": "روسیه",
    "covers": [
     "tuition",
     "stipend"
@@ -2576,7 +2576,7 @@
   {
    "afghanStatus": "explicit",
    "conditions": "",
-   "countryFa": "South Korea",
+   "countryFa": "کوریای جنوبی",
    "covers": [
     "tuition",
     "stipend"
@@ -7534,12 +7534,12 @@
    "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   }
  ],
- "appLatestVersion": "4.0",
- "appVersionCode": 30,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=30",
+ "appLatestVersion": "4.1",
+ "appVersionCode": 31,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=31",
  "appReleaseNotes": {
-  "fa": "عنوان سر صفحه در انگلیسی در یک خط می‌آید و در فارسی «بورسیه برای دانشجویان افغانستان» شد. جمله انگیزشی روزانه، لوگوی سمت چپ و قاعده ضد برگشت به نسخه قدیمی سر جایش است.",
-  "en": "Header title now stays on one line in English, and the Persian title reads Scholarships for Students of Afghanistan. Daily motivational quote, left-aligned logo and anti-downgrade protection remain."
+  "fa": "کارت‌های بورسیه منظم شد: عنوان فارسی در خط خودش، نام رسمی انگلیسی کوچک زیر آن، و درصد تناسب در ردیف پایین کارت کنار مهلت و کمک‌هزینه.",
+  "en": "Scholarship cards are tidier: Persian title on its own line, official English name small below it, and the match percentage moved to the bottom row with deadline and stipend."
  },
  "sellingEnabled": false
 }
