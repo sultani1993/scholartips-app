@@ -13738,19 +13738,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.5",
- "appVersionCode": 85,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=85",
+ "appLatestVersion": "9.6",
+ "appVersionCode": 86,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=86",
  "appReleaseNotes": {
-  "fa": "نسخه ۹٫۵: جای دقیق اسکرول حفظ می‌شود؛ با برگشت از جزئیات بورسیه یا ابزارها، صفحه خانه و فهرست بورسیه‌ها در همان بخش قبلی می‌ماند و به هدر نمی‌پرد.",
-  "en": "Version 9.5: Exact scroll position is restored. Returning from a scholarship detail or a tool keeps Home and the scholarship list where you left them instead of jumping to the header."
+  "fa": "نسخه ۹٫۶: دکمه ثابت «ذخیره پیشرفت» در پروفایل، کارت‌های ساده‌تر و استفاده بهتر از عرض صفحه، تم خودکار گوشی به صورت پیش‌فرض با انتخاب دستی روشن/تاریک/خودکار گوشی، و حرکت‌های یکدست و سریع. لوگو، رنگ‌های ScholarTips و دکمه زبان بالا تغییر نکرده است.",
+  "en": "Version 9.6: sticky Save progress in the profile, flatter cards with better use of screen width, System theme by default with manual Light/Dark/System choice, and standardized fast transitions. The ScholarTips logo, brand colours and top language toggle are unchanged."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۹٫۵: جای دقیق اسکرول حفظ می‌شود؛ با برگشت از جزئیات بورسیه یا ابزارها، صفحه خانه و فهرست بورسیه‌ها در همان بخش قبلی می‌ماند و به هدر نمی‌پرد.",
-  "en": "Version 9.5: Exact scroll position is restored. Returning from a scholarship detail or a tool keeps Home and the scholarship list where you left them instead of jumping to the header."
+  "fa": "نسخه ۹٫۶: دکمه ثابت «ذخیره پیشرفت» در پروفایل، کارت‌های ساده‌تر و استفاده بهتر از عرض صفحه، تم خودکار گوشی به صورت پیش‌فرض با انتخاب دستی روشن/تاریک/خودکار گوشی، و حرکت‌های یکدست و سریع. لوگو، رنگ‌های ScholarTips و دکمه زبان بالا تغییر نکرده است.",
+  "en": "Version 9.6: sticky Save progress in the profile, flatter cards with better use of screen width, System theme by default with manual Light/Dark/System choice, and standardized fast transitions. The ScholarTips logo, brand colours and top language toggle are unchanged."
  },
  "dailyImage": null
 }
