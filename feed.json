@@ -13738,19 +13738,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.4",
- "appVersionCode": 84,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=84",
+ "appLatestVersion": "9.5",
+ "appVersionCode": 85,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=85",
  "appReleaseNotes": {
-  "fa": "نسخه ۹٫۴: خوانایی حالت شب در همه بخش‌های اپ اصلاح شد؛ متن‌ها، دکمه‌ها، چیپ‌ها، فیلترها و منوی پایین کنتراست روشن‌تر گرفتند. حالت روشن و رنگ‌های ScholarTips تغییر نکرد.",
-  "en": "Version 9.4: Dark-mode readability has been fixed across the app, with clearer contrast for text, buttons, chips, filters and bottom navigation. Light mode and ScholarTips colours are unchanged."
+  "fa": "نسخه ۹٫۵: جای دقیق اسکرول حفظ می‌شود؛ با برگشت از جزئیات بورسیه یا ابزارها، صفحه خانه و فهرست بورسیه‌ها در همان بخش قبلی می‌ماند و به هدر نمی‌پرد.",
+  "en": "Version 9.5: Exact scroll position is restored. Returning from a scholarship detail or a tool keeps Home and the scholarship list where you left them instead of jumping to the header."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۹٫۴: خوانایی حالت شب در همه بخش‌های اپ اصلاح شد؛ متن‌ها، دکمه‌ها، چیپ‌ها، فیلترها و منوی پایین کنتراست روشن‌تر گرفتند. حالت روشن و رنگ‌های ScholarTips تغییر نکرد.",
-  "en": "Version 9.4: Dark-mode readability has been fixed across the app, with clearer contrast for text, buttons, chips, filters and bottom navigation. Light mode and ScholarTips colours are unchanged."
+  "fa": "نسخه ۹٫۵: جای دقیق اسکرول حفظ می‌شود؛ با برگشت از جزئیات بورسیه یا ابزارها، صفحه خانه و فهرست بورسیه‌ها در همان بخش قبلی می‌ماند و به هدر نمی‌پرد.",
+  "en": "Version 9.5: Exact scroll position is restored. Returning from a scholarship detail or a tool keeps Home and the scholarship list where you left them instead of jumping to the header."
  },
  "dailyImage": null
 }
