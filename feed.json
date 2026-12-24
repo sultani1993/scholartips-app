@@ -13738,19 +13738,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.8",
- "appVersionCode": 88,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=88",
+ "appLatestVersion": "9.9",
+ "appVersionCode": 89,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=89",
  "appReleaseNotes": {
-  "fa": "نسخه ۹٫۸: بریده‌شدن کارت‌های مسیر یادگیری در آکادمی اصلاح شد؛ کارت‌ها در فارسی و انگلیسی و صفحه‌های باریک کامل داخل صفحه می‌مانند و متن آن‌ها درست می‌شکند. فیلترها فقط با اسکرول افقی عمدی حرکت می‌کنند.",
-  "en": "Version 9.8: Fixed clipped Academy learning-path cards. Cards now stay fully inside narrow Persian and English screens with proper text wrapping; filters scroll horizontally only when swiped."
+  "fa": "نسخه ۹٫۹: تکرار بنر دانلود و به‌روزرسانی اصلاح شد. هر نسخه تازه فقط یک بار خودکار نشان داده می‌شود؛ اگر «بعداً» را بزنید یا آن را ببینید، با تازه‌شدن فید دوباره نمی‌آید. فقط نسخه بالاتر بعدی دوباره خبر می‌دهد و بررسی دستی در تنظیمات همچنان ممکن است.",
+  "en": "Version 9.9: Fixed repeated download/update prompts. Each new version is shown automatically only once; seeing it or tapping Later prevents feed refreshes from showing it again. Only a higher version prompts again, and manual checking in Settings still works."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۹٫۸: بریده‌شدن کارت‌های مسیر یادگیری در آکادمی اصلاح شد؛ کارت‌ها در فارسی و انگلیسی و صفحه‌های باریک کامل داخل صفحه می‌مانند و متن آن‌ها درست می‌شکند. فیلترها فقط با اسکرول افقی عمدی حرکت می‌کنند.",
-  "en": "Version 9.8: Fixed clipped Academy learning-path cards. Cards now stay fully inside narrow Persian and English screens with proper text wrapping; filters scroll horizontally only when swiped."
+  "fa": "نسخه ۹٫۹: تکرار بنر دانلود و به‌روزرسانی اصلاح شد. هر نسخه تازه فقط یک بار خودکار نشان داده می‌شود؛ اگر «بعداً» را بزنید یا آن را ببینید، با تازه‌شدن فید دوباره نمی‌آید. فقط نسخه بالاتر بعدی دوباره خبر می‌دهد و بررسی دستی در تنظیمات همچنان ممکن است.",
+  "en": "Version 9.9: Fixed repeated download/update prompts. Each new version is shown automatically only once; seeing it or tapping Later prevents feed refreshes from showing it again. Only a higher version prompts again, and manual checking in Settings still works."
  },
  "dailyImage": null
 }
