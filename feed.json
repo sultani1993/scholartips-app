@@ -13738,19 +13738,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.6",
- "appVersionCode": 86,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=86",
+ "appLatestVersion": "9.7",
+ "appVersionCode": 87,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=87",
  "appReleaseNotes": {
-  "fa": "نسخه ۹٫۶: دکمه ثابت «ذخیره پیشرفت» در پروفایل، کارت‌های ساده‌تر و استفاده بهتر از عرض صفحه، تم خودکار گوشی به صورت پیش‌فرض با انتخاب دستی روشن/تاریک/خودکار گوشی، و حرکت‌های یکدست و سریع. لوگو، رنگ‌های ScholarTips و دکمه زبان بالا تغییر نکرده است.",
-  "en": "Version 9.6: sticky Save progress in the profile, flatter cards with better use of screen width, System theme by default with manual Light/Dark/System choice, and standardized fast transitions. The ScholarTips logo, brand colours and top language toggle are unchanged."
+  "fa": "نسخه ۹٫۷: آکادمی ScholarTips بازطراحی شد؛ مسیرهای انگلیسی و IELTS/TOEFL، آلمانی A1 تا C2، اسناد و نگارش، مهارت مطالعه، برنامه‌نویسی و کورس‌های دانشگاهی، با جست‌وجو، فیلتر سطح و رایگان، ذخیره و پیشرفت روی گوشی. ESLBridge و Deutsch Plus پس از بررسی سایت رسمی اضافه شدند.",
+  "en": "Version 9.7: ScholarTips Academy redesigned with English and IELTS/TOEFL, German A1 to C2, documents and writing, study skills, coding and university-course paths, plus search, level/free filters, bookmarks and on-phone progress. ESLBridge and Deutsch Plus were added after checking their official sites."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۹٫۶: دکمه ثابت «ذخیره پیشرفت» در پروفایل، کارت‌های ساده‌تر و استفاده بهتر از عرض صفحه، تم خودکار گوشی به صورت پیش‌فرض با انتخاب دستی روشن/تاریک/خودکار گوشی، و حرکت‌های یکدست و سریع. لوگو، رنگ‌های ScholarTips و دکمه زبان بالا تغییر نکرده است.",
-  "en": "Version 9.6: sticky Save progress in the profile, flatter cards with better use of screen width, System theme by default with manual Light/Dark/System choice, and standardized fast transitions. The ScholarTips logo, brand colours and top language toggle are unchanged."
+  "fa": "نسخه ۹٫۷: آکادمی ScholarTips بازطراحی شد؛ مسیرهای انگلیسی و IELTS/TOEFL، آلمانی A1 تا C2، اسناد و نگارش، مهارت مطالعه، برنامه‌نویسی و کورس‌های دانشگاهی، با جست‌وجو، فیلتر سطح و رایگان، ذخیره و پیشرفت روی گوشی. ESLBridge و Deutsch Plus پس از بررسی سایت رسمی اضافه شدند.",
+  "en": "Version 9.7: ScholarTips Academy redesigned with English and IELTS/TOEFL, German A1 to C2, documents and writing, study skills, coding and university-course paths, plus search, level/free filters, bookmarks and on-phone progress. ESLBridge and Deutsch Plus were added after checking their official sites."
  },
  "dailyImage": null
 }
