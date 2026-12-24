@@ -13738,19 +13738,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.7",
- "appVersionCode": 87,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=87",
+ "appLatestVersion": "9.8",
+ "appVersionCode": 88,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=88",
  "appReleaseNotes": {
-  "fa": "نسخه ۹٫۷: آکادمی ScholarTips بازطراحی شد؛ مسیرهای انگلیسی و IELTS/TOEFL، آلمانی A1 تا C2، اسناد و نگارش، مهارت مطالعه، برنامه‌نویسی و کورس‌های دانشگاهی، با جست‌وجو، فیلتر سطح و رایگان، ذخیره و پیشرفت روی گوشی. ESLBridge و Deutsch Plus پس از بررسی سایت رسمی اضافه شدند.",
-  "en": "Version 9.7: ScholarTips Academy redesigned with English and IELTS/TOEFL, German A1 to C2, documents and writing, study skills, coding and university-course paths, plus search, level/free filters, bookmarks and on-phone progress. ESLBridge and Deutsch Plus were added after checking their official sites."
+  "fa": "نسخه ۹٫۸: بریده‌شدن کارت‌های مسیر یادگیری در آکادمی اصلاح شد؛ کارت‌ها در فارسی و انگلیسی و صفحه‌های باریک کامل داخل صفحه می‌مانند و متن آن‌ها درست می‌شکند. فیلترها فقط با اسکرول افقی عمدی حرکت می‌کنند.",
+  "en": "Version 9.8: Fixed clipped Academy learning-path cards. Cards now stay fully inside narrow Persian and English screens with proper text wrapping; filters scroll horizontally only when swiped."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۹٫۷: آکادمی ScholarTips بازطراحی شد؛ مسیرهای انگلیسی و IELTS/TOEFL، آلمانی A1 تا C2، اسناد و نگارش، مهارت مطالعه، برنامه‌نویسی و کورس‌های دانشگاهی، با جست‌وجو، فیلتر سطح و رایگان، ذخیره و پیشرفت روی گوشی. ESLBridge و Deutsch Plus پس از بررسی سایت رسمی اضافه شدند.",
-  "en": "Version 9.7: ScholarTips Academy redesigned with English and IELTS/TOEFL, German A1 to C2, documents and writing, study skills, coding and university-course paths, plus search, level/free filters, bookmarks and on-phone progress. ESLBridge and Deutsch Plus were added after checking their official sites."
+  "fa": "نسخه ۹٫۸: بریده‌شدن کارت‌های مسیر یادگیری در آکادمی اصلاح شد؛ کارت‌ها در فارسی و انگلیسی و صفحه‌های باریک کامل داخل صفحه می‌مانند و متن آن‌ها درست می‌شکند. فیلترها فقط با اسکرول افقی عمدی حرکت می‌کنند.",
+  "en": "Version 9.8: Fixed clipped Academy learning-path cards. Cards now stay fully inside narrow Persian and English screens with proper text wrapping; filters scroll horizontally only when swiped."
  },
  "dailyImage": null
 }
