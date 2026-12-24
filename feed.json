@@ -13738,19 +13738,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.3",
- "appVersionCode": 83,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=83",
+ "appLatestVersion": "9.4",
+ "appVersionCode": 84,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=84",
  "appReleaseNotes": {
-  "fa": "بخش جدیدترین‌ها در خانه اضافه شد: پنج بورسیه تازه با کشور، مقطع، فاند و مهلت؛ دکمه همه فهرست را با ترتیب تازه‌ترین‌ها باز می‌کند.",
-  "en": "Latest additions added to Home: five newest scholarships with country, level, funding and deadline; See all opens the list sorted newest first."
+  "fa": "نسخه ۹٫۴: خوانایی حالت شب در همه بخش‌های اپ اصلاح شد؛ متن‌ها، دکمه‌ها، چیپ‌ها، فیلترها و منوی پایین کنتراست روشن‌تر گرفتند. حالت روشن و رنگ‌های ScholarTips تغییر نکرد.",
+  "en": "Version 9.4: Dark-mode readability has been fixed across the app, with clearer contrast for text, buttons, chips, filters and bottom navigation. Light mode and ScholarTips colours are unchanged."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "بخش جدیدترین‌ها در خانه اضافه شد: پنج بورسیه تازه با کشور، مقطع، فاند و مهلت؛ دکمه همه فهرست را با ترتیب تازه‌ترین‌ها باز می‌کند.",
-  "en": "Latest additions added to Home: five newest scholarships with country, level, funding and deadline; See all opens the list sorted newest first."
+  "fa": "نسخه ۹٫۴: خوانایی حالت شب در همه بخش‌های اپ اصلاح شد؛ متن‌ها، دکمه‌ها، چیپ‌ها، فیلترها و منوی پایین کنتراست روشن‌تر گرفتند. حالت روشن و رنگ‌های ScholarTips تغییر نکرد.",
+  "en": "Version 9.4: Dark-mode readability has been fixed across the app, with clearer contrast for text, buttons, chips, filters and bottom navigation. Light mode and ScholarTips colours are unchanged."
  },
  "dailyImage": null
 }
