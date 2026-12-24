@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T09:23:00+01:00",
+ "updatedAt": "2026-12-24T19:41:29.580395+00:00",
  "items": [
   {
    "featured": false,
@@ -13738,19 +13738,37 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "9.9",
- "appVersionCode": 89,
- "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=89",
+ "appLatestVersion": "10.0",
+ "appVersionCode": 90,
+ "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk?v=90",
  "appReleaseNotes": {
-  "fa": "نسخه ۹٫۹: تکرار بنر دانلود و به‌روزرسانی اصلاح شد. هر نسخه تازه فقط یک بار خودکار نشان داده می‌شود؛ اگر «بعداً» را بزنید یا آن را ببینید، با تازه‌شدن فید دوباره نمی‌آید. فقط نسخه بالاتر بعدی دوباره خبر می‌دهد و بررسی دستی در تنظیمات همچنان ممکن است.",
-  "en": "Version 9.9: Fixed repeated download/update prompts. Each new version is shown automatically only once; seeing it or tapping Later prevents feed refreshes from showing it again. Only a higher version prompts again, and manual checking in Settings still works."
+  "fa": "نسخه ۱۰٫۰: جمله‌های روزانه طولانی‌تر، انگیزشی‌تر و پرمفهوم‌تر شدند و چهار جمله انتخابی برای ۲۵ تا ۲۸ دسمبر به وقت کابل زمان‌بندی شد.",
+  "en": "Version 10.0: Daily sentences are longer, more motivational and more meaningful, with four chosen sentences scheduled for 25-28 December Kabul time."
  },
  "sellingEnabled": false,
  "subscriptionEnabled": false,
  "subscriptionApiUrl": "",
  "appUpdateNotes": {
-  "fa": "نسخه ۹٫۹: تکرار بنر دانلود و به‌روزرسانی اصلاح شد. هر نسخه تازه فقط یک بار خودکار نشان داده می‌شود؛ اگر «بعداً» را بزنید یا آن را ببینید، با تازه‌شدن فید دوباره نمی‌آید. فقط نسخه بالاتر بعدی دوباره خبر می‌دهد و بررسی دستی در تنظیمات همچنان ممکن است.",
-  "en": "Version 9.9: Fixed repeated download/update prompts. Each new version is shown automatically only once; seeing it or tapping Later prevents feed refreshes from showing it again. Only a higher version prompts again, and manual checking in Settings still works."
+  "fa": "نسخه ۱۰٫۰: جمله‌های روزانه طولانی‌تر، انگیزشی‌تر و پرمفهوم‌تر شدند و چهار جمله انتخابی برای ۲۵ تا ۲۸ دسمبر به وقت کابل زمان‌بندی شد.",
+  "en": "Version 10.0: Daily sentences are longer, more motivational and more meaningful, with four chosen sentences scheduled for 25-28 December Kabul time."
  },
- "dailyImage": null
+ "dailyImage": null,
+ "dailySentenceOverrides": {
+  "2026-12-25": {
+   "fa": "از صنف دور هستی، اما از رؤیایت نه؛ هر قدم کوچک تو را به دانشگاه نزدیک‌تر می‌کند.",
+   "en": "You are away from the classroom, but not from your dream; every small step brings you closer to university."
+  },
+  "2026-12-26": {
+   "fa": "دروازه مکتب بسته است، اما آینده بسته نیست؛ هر صفحه‌ای که می‌خوانی، کلیدی برای فردای توست.",
+   "en": "The school gate is closed, but the future is not; every page you read is a key to your tomorrow."
+  },
+  "2026-12-27": {
+   "fa": "بورسیه پاداش صبر و تلاش توست؛ امروز یک قدم بردار، حتی اگر کوچک باشد.",
+   "en": "A scholarship is the reward for your patience and effort; take one step today, even if it is small."
+  },
+  "2026-12-28": {
+   "fa": "آینده تو با کتاب، زبان و شجاعت ساخته می‌شود، نه با تسلیم‌شدن.",
+   "en": "Your future is built with books, language and courage, not by giving up."
+  }
+ }
 }
