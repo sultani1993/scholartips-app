@@ -1,6 +1,303 @@
 {
- "updatedAt": "2026-12-25T19:16:01+00:00",
+ "updatedAt": "2026-12-25T19:40:05+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 261,
+   "slug": "polsri-scholarship-bachelor-indonesia",
+   "nameFa": "بورسیه پولی‌تخنیک دولتی سریویجایا (POLSRI) - اندونیزیا",
+   "nameEn": "POLSRI Scholarship Admission, Politeknik Negeri Sriwijaya, Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "پولی‌تخنیک دولتی سریویجایا (POLSRI)، پالمبانگ",
+   "universityEn": "Politeknik Negeri Sriwijaya (POLSRI), Palembang",
+   "degree": "bachelor",
+   "fields": "برنامه‌های دیپلوم سه‌ساله و لیسانس کاربردی چهارساله تخنیکی و کاربردی؛ فهرست دقیق رشته‌ها در صفحه اکادمیک دانشگاه است و بورسیه برای ماستری کاربردی نیست",
+   "fieldsEn": "Three-year Diploma III and four-year Applied Bachelor technical programmes; the exact programme list is on the university academic page and the scholarship is not available for the Applied Master",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "معافیت کامل فیس تحصیل و کمک زندگی ماهانه دست‌کم ۳٬۰۰۰٬۰۰۰ روپیه برای دانشجویان بین‌المللی تازه؛ مسکن، بیمه و تکت در صفحه رسمی ذکر نشده است",
+   "stipendTextEn": "Full tuition waiver and a monthly stipend of at least IDR 3,000,000 for new international students; housing, insurance and airfare are not stated on the official page",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دوره ۲۰۲۶ از ۱ فبروری تا ۲۹ اپریل ۲۰۲۶ بود و بسته شده است؛ دوره بعدی به صورت مورد انتظار در حدود فبروری تا اپریل ۲۰۲۷ باز می‌شود، اما تاریخ رسمی ۲۰۲۷ هنوز نشر نشده است",
+   "deadlineTextEn": "The 2026 round ran from 1 February to 29 April 2026 and has closed; the next round is expected around February to April 2027, but official 2027 dates are not yet published",
+   "summary": "بورسیه تخنیکی لیسانس با فیس کامل و کمک زندگی ماهانه خوب برای فارغان مکتب غیر اندونیزیایی.",
+   "summaryEn": "Technical bachelor's scholarship with full tuition and a good monthly living stipend for non-Indonesian school graduates.",
+   "conditions": "شهروند غیر اندونیزیایی و فارغ مکتب یا دانشجوی سمستر آخر مکتب باشید؛ سن تا ۱ جولای سال درخواست حداکثر ۲۱ سال در دوره ۲۰۲۶ بود. سند انگلیسی TOEFL ITP دست‌کم ۴۵۰ یا معادل آن و مصاحبه ویدیویی لازم است و اسناد با ایمیل به دفتر بین‌المللی فرستاده می‌شود.",
+   "conditionsEn": "Be a non-Indonesian citizen and a senior high school graduate or final-semester student; the 2026 round required age 21 or under by 1 July of the application year. An English certificate of at least TOEFL ITP 450 or equivalent and a video interview are required, and documents are emailed to the International Office.",
+   "visaNote": "کمک زندگی دست‌کم سه میلیون روپیه در ماه برای ویزای دانشجویی سند مالی قوی است، اما هزینه ویزا، سفر و مسکن در صفحه رسمی پوشش داده نشده است؛ برای شروع موجودی بانکی یا پول اضافی در نظر بگیرید و کافی بودن نامه بورسیه برای اثبات تمکن را کتبی تایید کنید.",
+   "visaNoteEn": "A stipend of at least IDR 3,000,000 per month is strong financial evidence for the student visa, but visa, travel and housing costs are not covered on the official page; allow extra funds for the start and confirm in writing that the award letter suffices as proof of funds.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://internationaloffice.polsri.ac.id/politeknik-negeri-sriwijaya-scholarship-addmission-2026/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "engineering",
+     "computer-ai",
+     "science",
+     "general"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-25T19:40:04+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 262,
+   "slug": "bth-unggul-international-bachelor-indonesia",
+   "nameFa": "بورسیه BTH Unggul دانشجویان بین‌المللی، دانشگاه بکتی توناس هوسادا - اندونیزیا",
+   "nameEn": "BTH Unggul Scholarship for International Students, Universitas Bakti Tunas Husada, Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بکتی توناس هوسادا (UBTH)، تاسیک‌مالایا",
+   "universityEn": "Universitas Bakti Tunas Husada (UBTH), Tasikmalaya",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس صحت، فارمسی، تکنالوژی و تجارت دانشگاه؛ فهرست دقیق رشته‌های شامل بورسیه در صفحه رسمی جدا نشده است، پس رشته خود را پیش از درخواست کتبی تایید کنید",
+   "fieldsEn": "Bachelor's programmes in health, pharmacy, technology and business at the university; the official page does not itemise scholarship-funded programmes, so confirm your programme in writing before applying",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "فیس کامل دوره، هزینه لابراتوار، امتحان و پروژه پایانی، کمک زندگی ماهانه با مبلغ ثابت اما نشرنشده، مسکن دانشگاهی با خدمات، دوره آماده‌سازی زبان اندونزیایی BIPA و بیمه صحی و کمک ویزا و اجازه اقامت؛ صفحه رسمی می‌گوید مزایا تابع شرایط است",
+   "stipendTextEn": "Full degree tuition, laboratory, examination and final-project costs, a fixed monthly living allowance whose amount is not published, campus housing including utilities, a fully covered BIPA Indonesian preparatory course, health insurance and visa and residence-permit assistance; the official page says benefits are subject to terms and conditions",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دوره اول در صفحه رسمی از ۸ تا ۱۳ دسمبر ۲۰۲۶ و بسته نشان داده شده است؛ دوره بعدی هنوز اعلان نشده است و تاریخ‌های سایت‌های دیگر با صفحه رسمی نمی‌خواند، پس فقط صفحه رسمی را دنبال کنید",
+   "deadlineTextEn": "Batch 1 is shown on the official page as 8 to 13 December 2026 and closed; the next batch is not yet announced and dates on other sites conflict with the official page, so follow only the official page",
+   "summary": "بورسیه لیسانس با پوشش بسیار کامل شامل فیس، مسکن، کمک زندگی و دوره زبان برای دانشجویان بین‌المللی برتر.",
+   "summaryEn": "Very complete bachelor's scholarship covering tuition, housing, a living allowance and a language course for outstanding international students.",
+   "conditions": "انتخاب بر اساس سابقه اکادمیک، ارزیابی مضامین، ارزیابی زبان و مصاحبه است؛ حداقل نمره IELTS یا TOEFL و حد سن در صفحه رسمی نشر نشده است و برای نیازمندان دوره آماده‌سازی زبان اندونزیایی داده می‌شود.",
+   "conditionsEn": "Selection is based on academic record, subject assessment, language proficiency evaluation and interview; no IELTS or TOEFL minimum or age limit is published on the official page, and Indonesian preparation is provided for those who need it.",
+   "visaNote": "فیس کامل، مسکن و کمک زندگی ماهانه برای ویزا کمک بزرگ است، اما چون مبلغ کمک زندگی نشر نشده است ممکن است صورت‌حساب بانکی هم خواسته شود؛ شرایط کامل بورسیه را پیش از هر پرداخت کتبی بگیرید.",
+   "visaNoteEn": "Full tuition, housing and a monthly living allowance help greatly for the visa, but because the allowance amount is unpublished a bank statement may still be requested; get the full award terms in writing before any payment.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://universitas-bth.ac.id/jalur/bth-unggul-scholarship-for-international-students?lang=en",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "medicine-health",
+     "computer-ai",
+     "business",
+     "general"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-25T19:40:03+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 263,
+   "slug": "persian-gulf-university-scholarships-iran",
+   "nameFa": "بورسیه‌های دانشگاه خلیج فارس (PGU)، بوشهر - ایران",
+   "nameEn": "Persian Gulf Scholarships, Persian Gulf University (PGU), Iran",
+   "countryFa": "ایران",
+   "countryEn": "Iran",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه خلیج فارس (PGU)، بوشهر",
+   "universityEn": "Persian Gulf University (PGU), Bushehr",
+   "degree": "both",
+   "fields": "رشته‌های لیسانس و ماستری دانشگاه در علوم انسانی، انجنیری، علوم، زراعت، تجارت و علوم بحری؛ محدودیت رشته در صفحه رسمی ذکر نشده است",
+   "fieldsEn": "Bachelor's and master's programmes at the university in humanities, engineering, sciences, agriculture, business and marine fields; no field restriction is stated on the official page",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "نوع اول: فیس تحصیل، خوابگاه و غذا پوشش دارد؛ نوع دوم: فقط فیس تحصیل؛ نوع سوم فقط ۷۰ فیصد فیس است و کامل نیست. بیمه طبی بر عهده دانشجو است و کمک نقدی ماهانه ذکر نشده است، پس سطح دریافتی برای همه تضمین‌شده نیست",
+   "stipendTextEn": "Type 1 covers tuition, dormitory and dining; Type 2 covers tuition only; Type 3 is only 70% of tuition and is not full. Medical insurance is paid by the student and no monthly cash stipend is stated, so the level received is not guaranteed for everyone",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست در دوره‌های تکراری مارچ تا می و آگست تا اکتوبر هر سال برای سمستر بعدی گرفته می‌شود؛ دوره بعدی به صورت مورد انتظار مارچ تا می ۲۰۲۷ است و تاریخ دقیق ۲۰۲۷ هنوز نشر نشده است",
+   "deadlineTextEn": "Applications are taken in recurring March to May and August to October windows each year for the next semester; the next window is expected in March to May 2027 and exact 2027 dates are not yet published",
+   "summary": "بورسیه دانشگاهی ایران با سطح برتر شامل فیس، خوابگاه و غذا برای لیسانس و ماستری بین‌المللی.",
+   "summaryEn": "Iranian university scholarship whose top level covers tuition, dormitory and dining for international bachelor's and master's students.",
+   "conditions": "درخواست‌کننده بین‌المللی و غیر ایرانی با اسناد اکادمیک توسط کمیته بین‌المللی دانشگاه انتخاب می‌شود و پس از آن ثبت‌نام در سامانه سازمان امور دانشجویان برای کد رهگیری لازم است. صفحه رسمی می‌گوید متقاضیان کشورهای فارسی‌زبان مانند افغانستان به سند زبان فارسی نیاز ندارند؛ حد سن و معدل در این صفحه نشر نشده است.",
+   "conditionsEn": "International non-Iranian applicants are selected by the university International Committee on their academic documents, after which registration in the Student Affairs Organization system for a tracking code is required. The official page says applicants from Persian-speaking countries such as Afghanistan do not need a Persian-language certificate; no age or GPA threshold is published on this page.",
+   "visaNote": "نوع اول با خوابگاه و غذا بخش بزرگ هزینه زندگی را پوشش می‌دهد، اما مبلغ ثابت موجودی بانکی نشر نشده است و نوع دوم باید خوابگاه، غذا و بیمه را خود بپردازد؛ ویزای دانشجویی پس از تایید دانشگاه و سازمان امور دانشجویان صادر می‌شود.",
+   "visaNoteEn": "Type 1 with dormitory and dining covers most living costs, but no fixed bank-balance amount is published and Type 2 holders must pay dormitory, food and insurance themselves; the student visa follows university and Student Affairs Organization approval.",
+   "warning": "افغانستان در صفحه رسمی فقط برای معافیت سند زبان فارسی نام برده شده است و یک اعلان سهمیه وزارت در گذشته افغانستان را شامل نمی‌شد؛ پیش از پرداخت هر فیس کتبی تایید کنید که افغان‌ها برای نوع اول و دوم دوره بعدی در نظر گرفته می‌شوند.",
+   "warningEn": "Afghanistan is named on the official page only for the Persian-language certificate exemption, and a past ministry quota call excluded Afghanistan; before paying any fee, confirm in writing that Afghan applicants are considered for Type 1 and Type 2 in the next window.",
+   "afghanStatus": "not_named",
+   "url": "https://intl.pgu.ac.ir/en/apply",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "IR"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "science",
+     "business",
+     "humanities"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-25T19:40:02+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 264,
+   "slug": "iuj-nakayama-memorial-master-japan",
+   "nameFa": "بورسیه یادبود ناکایاما، دانشگاه بین‌المللی جاپان (IUJ) - جاپان",
+   "nameEn": "S. Nakayama Memorial Scholarship, International University of Japan (IUJ), Japan",
+   "countryFa": "جاپان",
+   "countryEn": "Japan",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بین‌المللی جاپان (IUJ)، نیگاتا",
+   "universityEn": "International University of Japan (IUJ), Niigata",
+   "degree": "master",
+   "fields": "ماستری‌های انگلیسی‌زبان روابط بین‌الملل، توسعه بین‌المللی، مدیریت و پالیسی عامه، توسعه جهانی جاپان، پالیسی عامه بین‌المللی، تجارت و تحول دیجیتال؛ برخی برنامه‌های یک‌ساله سابقه کاری می‌خواهد",
+   "fieldsEn": "English-taught master's in international relations, international development, public management and policy, Japan-global development, international public policy, business administration and digital transformation; some one-year programmes require work experience",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "سطح Premium رقابتی: معافیت کامل فیس تحصیل و کمک زندگی ۱۰۰٬۰۰۰ ین در ماه و معافیت بخش بزرگ فیس پذیرش؛ سطح Nakayama 100 فقط فیس کامل است و سطح‌های پایین‌تر جزئی است، پس کمک زندگی برای همه تضمین‌شده نیست",
+   "stipendTextEn": "Competitive Premium level: full tuition exemption plus a living stipend of JPY 100,000 per month and most of the admission fee exempted; the Nakayama 100 level is full tuition only and lower levels are partial, so living support is not guaranteed for everyone",
+   "status": "open",
+   "deadline": "2027-04-14",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست برای ورود سپتمبر ۲۰۲۷ باز است؛ دوره دوم تا ۱۱ فبروری ۲۰۲۷ و دوره سوم تا ۱۴ اپریل ۲۰۲۷ است و بخش بورسیه در همان درخواست آنلاین تکمیل می‌شود",
+   "deadlineTextEn": "Applications for September 2027 entry are open; the second round closes on 11 February 2027 and the third on 14 April 2027, and the scholarship section is completed in the same online application",
+   "summary": "ماستری تخصصی انگلیسی‌زبان با سطح برتر شامل فیس کامل و کمک زندگی ماهانه برای متقاضیان غیر جاپانی.",
+   "summaryEn": "Specialist English-taught master's whose top level covers full tuition and a monthly living stipend for non-Japanese applicants.",
+   "conditions": "سند لیسانس یا ۱۶ سال تحصیل تا ۳۱ آگست ۲۰۲۷ و آزمون زبان انگلیسی لازم است؛ نمره توصیه‌شده IELTS 6.5 یا TOEFL iBT 80 است و تحصیل قبلی به انگلیسی با سند معافیت می‌دهد. برای مکتب تجارت GMAT یا GRE یا آزمون ریاضی دانشگاه هم لازم است و بورسیه یک‌ساله با عملکرد قابل تمدید است.",
+   "conditionsEn": "A bachelor's degree or 16 years of schooling by 31 August 2027 and an English test are required; the recommended score is IELTS 6.5 or TOEFL iBT 80, with exemption for a previous degree taught in English with evidence. The business school also requires GMAT, GRE or the university maths test, and the one-year scholarship is renewable on performance.",
+   "visaNote": "کمک زندگی سطح Premium از برآورد هزینه زندگی خود دانشگاه بیشتر است و برای هزینه‌های پوشش‌داده‌شده اثبات مالی جداگانه لازم نیست؛ اما سطح فقط‌فیس همچنان حدود ۱٬۲۰۰٬۰۰۰ ین در سال اثبات هزینه زندگی برای سند واجد شرایط اقامت می‌خواهد.",
+   "visaNoteEn": "The Premium stipend exceeds the university own living-cost estimate and no separate proof is needed for covered expenses; but the tuition-only level still requires about JPY 1,200,000 per year of living-cost proof for the certificate of eligibility.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.iuj.ac.jp/admissions/cost/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "JP"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "law-social",
+     "business",
+     "general",
+     "computer-ai"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-25T19:40:01+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 265,
+   "slug": "auis-saad-t-hasan-bachelor-iraq",
+   "nameFa": "بورسیه سعد تی. حسن، دانشگاه امریکایی عراق در سلیمانیه (AUIS) - عراق",
+   "nameEn": "Saad T. Hasan Scholarship, American University of Iraq, Sulaimani (AUIS), Iraq",
+   "countryFa": "عراق",
+   "countryEn": "Iraq",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه امریکایی عراق، سلیمانیه (AUIS)",
+   "universityEn": "American University of Iraq, Sulaimani (AUIS)",
+   "degree": "bachelor",
+   "fields": "همه رشته‌های لیسانس دانشگاه امریکایی عراق در سلیمانیه به زبان انگلیسی؛ محدودیت رشته در صفحه رسمی بورسیه ذکر نشده است",
+   "fieldsEn": "All bachelor's programmes at the American University of Iraq in Sulaimani, taught in English; no field restriction is stated on the official scholarship page",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "فیس تحصیل کامل برای حداکثر پنج دانشجوی تازه یا فعلی در هر سال، سالانه و قابل تمدید تا فراغت با شرایط اکادمیک و مالی؛ خوابگاه، غذا و کمک زندگی در صفحه رسمی ذکر نشده است",
+   "stipendTextEn": "Full tuition for up to five new or current students each year, awarded annually and renewable until graduation subject to academic and financial requirements; dormitory, food and living stipend are not stated on the official page",
+   "status": "soon",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "بورسیه سالانه است و مهلت دقیق آن در صفحه رسمی نشر نشده است؛ درخواست از دفتر بورسیه انجام می‌شود و پذیرش لیسانس برای دوره بهار تا ۳۰ جنوری ۲۰۲۷ ذکر شده است، پس مهلت بورسیه را پیش از درخواست کتبی بپرسید",
+   "deadlineTextEn": "The scholarship is annual and its exact deadline is not published on the official page; application is through the Scholarship Office and bachelor's admission for the spring term is listed to 30 January 2027, so ask for the scholarship deadline in writing before applying",
+   "summary": "بورسیه رقابتی فیس کامل لیسانس بر اساس نیاز و شایستگی، با اولویت برای دانشجویان دختر.",
+   "summaryEn": "Competitive full-tuition bachelor's scholarship based on need and merit, with preference given to female students.",
+   "conditions": "دانشجوی تازه نمره بکلوریا دست‌کم ۷۰، نیاز مالی اثبات‌شده و نداشتن بورسیه یا حامی دیگر لازم دارد و هر سال برای تمدید دوباره درخواست می‌دهد. ورود مستقیم به لیسانس IELTS 6 یا TOEFL iBT 72 می‌خواهد و نمره پایین‌تر به برنامه آماده‌سازی می‌رود.",
+   "conditionsEn": "New students need a Baccalaureate score of at least 70, demonstrated financial need and no other scholarship or sponsorship, and must reapply each year to renew. Direct bachelor's entry requires IELTS 6 or TOEFL iBT 72, with lower scores going to the preparatory programme.",
+   "visaNote": "این بورسیه فقط فیس را پوشش می‌دهد؛ خوابگاه، هزینه زندگی و اقامت در اقلیم کردستان بر عهده دانشجو است و مبلغ ثابت اثبات تمکن نشر نشده است، پس موجودی بانکی یا حامی مالی در نظر بگیرید.",
+   "visaNoteEn": "This scholarship covers tuition only; dormitory, living and residency costs in the Kurdistan Region are the student's and no fixed proof-of-funds amount is published, so allow for a bank balance or sponsor.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، معادل‌سازی دیپلوم افغان، مسیر اقامت اقلیم کردستان و واجد شرایط بودن افغان‌ها را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan diploma equalisation, the Kurdistan Region residency route and Afghan eligibility with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.auis.edu.krd/saad-t-hasan-scholarship",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "business",
+     "engineering",
+     "computer-ai",
+     "humanities"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-25T19:40:00+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
