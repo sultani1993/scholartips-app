@@ -1,6 +1,307 @@
 {
- "updatedAt": "2026-12-25T15:40:05+00:00",
+ "updatedAt": "2026-12-25T16:40:05+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 246,
+   "slug": "umm-summit-international-bachelor-master-indonesia",
+   "nameFa": "بورسیه بین‌المللی لیسانس و ماستری دانشگاه محمدیه مالانگ (sUMMit) - اندونیزیا",
+   "nameEn": "sUMMit UMM Scholarship for International Students, Universitas Muhammadiyah Malang, Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه محمدیه مالانگ (UMM)",
+   "universityEn": "Universitas Muhammadiyah Malang (UMM)",
+   "degree": "both",
+   "fields": "۳۱ برنامه لیسانس و ۱۱ برنامه ماستری، از جمله روابط بین‌المللی، روان‌شناسی، حقوق، مدیریت، حسابداری، انجنیری، انفورماتیک و زراعت",
+   "fieldsEn": "31 bachelor's and 11 master's programmes, including international relations, psychology, law, management, accounting, engineering, informatics and agriculture",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "کتگوری A: فیس تحصیل و کمک هزینه زندگی برای هشت سمستر لیسانس یا چهار سمستر ماستری، با برنامه زبان اندونزیایی BIPA؛ رقم کمک ماهانه در صفحه رسمی نشر نشده است. کتگوری B فقط فیس و BIPA را پوشش می‌دهد و کمک زندگی ندارد",
+   "stipendTextEn": "Category A: tuition fees and a living allowance for eight bachelor's or four master's semesters, plus the BIPA Indonesian language programme; the monthly allowance amount is not published on the official page. Category B covers tuition and BIPA only, with no living allowance",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دور ۲۰۲۶ بسته شده است (دسته اول ۹ فبروری تا ۱ اپریل و دسته دوم ۲۵ می تا ۲۵ جون ۲۰۲۶)؛ دور بعدی حدود فبروری ۲۰۲۷ انتظار می‌رود اما تاریخ آن تایید نشده است",
+   "deadlineTextEn": "The 2026 cycle has closed (Batch 1 from 9 February to 1 April and Batch 2 from 25 May to 25 June 2026); the next cycle is expected around February 2027 but its dates are unconfirmed",
+   "summary": "بورسیه دانشگاهی برای شهروندان آسیا و افریقا، با فیس کامل و در کتگوری A کمک زندگی و دوره زبان اندونزیایی.",
+   "summaryEn": "University scholarship for citizens of Asian and African countries, with full tuition and, in Category A, a living allowance and Indonesian language programme.",
+   "conditions": "شهروند یک کشور آسیایی یا افریقایی باشید، شهروند یا مقیم دایمی اندونیزیا نباشید و در اندونیزیا کار نکنید. سن لیسانس حداکثر ۲۱ و ماستری حداکثر ۳۵ سال است؛ دارنده لیسانس برای بورسیه لیسانس و دارنده ماستری برای بورسیه ماستری واجد شرایط نیست. سند تحصیلی و ترانسکریپت انگلیسی، پاسپورت با دست‌کم دو سال اعتبار و سند صحی لازم است؛ آزمون روان‌شناسی آنلاین و مصاحبه علمی و بورسیه برگزار می‌شود و پس از فراغت بازگشت به کشور انتظار می‌رود.",
+   "conditionsEn": "Be a citizen of an Asian or African country, not an Indonesian citizen or permanent resident, and not working in Indonesia. Maximum age is 21 for bachelor's and 35 for master's; bachelor's holders cannot take the bachelor's award and master's holders cannot take the master's award. English academic certificate and transcripts, a passport valid for at least two years and a health certificate are required; there is an online psychological test plus academic and scholarship interviews, and return home after graduation is expected.",
+   "visaNote": "کتگوری A با فیس و کمک زندگی برای ویزای دانشجویی کمک می‌کند، اما رقم کمک نشر نشده است؛ رقم دقیق را در نامه بورسیه کتبی بگیرید. در کتگوری B برای زندگی و اثبات تمکن موجودی بانکی جداگانه لازم است.",
+   "visaNoteEn": "Category A with tuition and living allowance helps for the student visa, but the allowance amount is unpublished; get the exact amount in the award letter in writing. In Category B, separate bank funds are needed for living costs and proof of funds.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید. صفحه رسمی شهروندان آسیا و افریقا را می‌گوید و افغانستان در این دسته قرار می‌گیرد. بیشتر برنامه‌ها به زبان اندونزیایی است و BIPA دو سمستر برای نیازمندان برگزار می‌شود؛ زبان رشته را پیش از هر پرداخت کتبی بپرسید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing. The official page says citizens of Asian and African countries, which includes Afghanistan by category. Most programmes are Indonesian-medium with a two-semester BIPA course for those who need it; confirm your programme's language in writing before any payment.",
+   "afghanStatus": "not_named",
+   "url": "https://iro.umm.ac.id/summit-2026/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "computer-ai",
+     "business",
+     "law-social",
+     "education"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-25T16:40:04+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 247,
+   "slug": "ahlul-bayt-international-bachelor-master-iran",
+   "nameFa": "بورسیه لیسانس و ماستری دانشگاه بین‌المللی اهل بیت تهران - ایران",
+   "nameEn": "Ahlul Bayt International University Scholarships, Tehran, Iran",
+   "countryFa": "ایران",
+   "countryEn": "Iran",
+   "region": "خاورمیانه",
+   "regionEn": "Middle East",
+   "university": "دانشگاه بین‌المللی اهل بیت (ع)، تهران",
+   "universityEn": "Ahlul Bayt International University, Tehran",
+   "degree": "both",
+   "fields": "لیسانس: حقوق، اداره تجارت، انجنیری ساختمان، انجنیری کمپیوتر و انجنیری معماری. ماستری: اداره تجارت بین‌المللی، روابط بین‌المللی، انجنیری‌ها، هوش مصنوعی، ارتباطات اجتماعی و مطالعات زنان، بیشتر به فارسی و برخی به فارسی و انگلیسی",
+   "fieldsEn": "Bachelor's: law, business administration, civil, computer and architectural engineering. Master's: international business, international relations, engineering fields, artificial intelligence, social communications and women's studies, mostly in Persian and some in Persian and English",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "در رهنمود رسمی خزان ۲۰۲۶ برای هر سمستر: ماستری نوع A فیس و خوابگاه رایگان، نوع B فیس رایگان و خوابگاه ۱۰۰ دالر؛ لیسانس نوع B فیس رایگان و خوابگاه ۱۰۰ دالر. نوع C فیس کاهش‌یافته دارد. کمک ماهانه گفته نشده است و غذا، فیس اسناد و ثبت‌نام و ویزا بر عهده دانشجو است",
+   "stipendTextEn": "On the official Fall 2026 guidelines, per semester: master's Type A free tuition and free dormitory, Type B free tuition and USD 100 dormitory; bachelor's Type B free tuition and USD 100 dormitory. Type C has reduced tuition. No monthly stipend is stated and food, document, registration and visa fees are the student's responsibility",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت اسناد دور خزان ۲۰۲۶ در ۶ آگست ۲۰۲۶ بسته شد؛ دور بعدی برای خزان ۲۰۲۷ حدود آگست ۲۰۲۷ انتظار می‌رود اما تاریخ و شرایط آن تایید نشده است",
+   "deadlineTextEn": "The Fall 2026 document deadline closed on 6 August 2026; the next cycle for Fall 2027 is expected around August 2027 but its dates and terms are unconfirmed",
+   "summary": "بورسیه دانشگاهی برای دانشجویان غیرایرانی با فیس رایگان و خوابگاه رایگان یا ارزان؛ افغان‌ها در رهنمود رسمی صریح نام برده شده‌اند.",
+   "summaryEn": "University scholarship for non-Iranian students with free tuition and free or low-cost dormitory; Afghans are explicitly named in the official guidelines.",
+   "conditions": "شهروند ایران نباشید. برای بورسیه نمره دست‌کم ۱۷ از ۲۰ (۸۰ از ۱۰۰) در تحصیل قبلی و سن حداکثر ۲۴ سال لیسانس و ۲۸ سال ماستری لازم است و استثنا برای شرایط خاص ممکن است. اسناد باید تایید وزارت‌های معارف یا تحصیلات عالی و خارجه و نماینده ایران را داشته باشد و ثبت‌نام در سامانه ADAB و admission.abu.ac.ir انجام می‌شود. خوابگاه متاهلی نیست و در هر اتاق سه تا چهار نفر است. اگر معدل سمستری نوع A زیر ۱۷ شود، فیس کامل آن سمستر پرداخت می‌شود.",
+   "conditionsEn": "Do not hold Iranian citizenship. The scholarship needs at least 17 out of 20 (80 out of 100) in previous studies and maximum age 24 for bachelor's and 28 for master's, with possible exceptions for special qualifications. Documents must be authenticated by the home education and foreign ministries and the Iranian representation, with registration in the ADAB system and at admission.abu.ac.ir. There is no married dormitory and rooms hold three to four students. If a Type A semester GPA falls below 17, full tuition for that term is payable.",
+   "visaNote": "فیس رایگان و خوابگاه رایگان یا ۱۰۰ دالری بار اثبات تمکن را بسیار کم می‌کند، اما ویزا بر عهده دانشجو است، دانشگاه در رد ویزا مسوولیت نمی‌گیرد و فیس‌ها پس داده نمی‌شود؛ برای غذا، سفر و هزینه‌های آغازین موجودی جداگانه آماده کنید.",
+   "visaNoteEn": "Free tuition and free or USD 100 dormitory make the proof-of-funds burden very low, but the visa is the student's responsibility, the university accepts no liability for visa rejection and fees are non-refundable; prepare separate funds for food, travel and starting costs.",
+   "warning": "افغان‌ها صریح نام برده شده‌اند: دانشجویان کشورهای دیگر غیر از افغانستان باید دست‌کم هفت ماه دوره زبان فارسی بگیرند، پس افغان فارسی‌زبان از این شرط معاف است. پیش از پرداخت ۲۰۰ دالر ثبت‌نام و ویزا و فیس‌های دیگر، نوع بورسیه و رشته را کتبی تایید کنید، چون همه فیس‌ها پس‌دادنی نیست.",
+   "warningEn": "Afghans are explicitly named: students from countries other than Afghanistan must take at least seven months of Persian language courses, so Persian-speaking Afghans are exempt from that requirement. Before paying the USD 200 registration and visa fee and other fees, confirm your scholarship type and programme in writing, because the fees are non-refundable.",
+   "afghanStatus": "explicit",
+   "url": "https://abu.ac.ir/wp-content/uploads/2026/06/newregistrationen1405.pdf",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [
+     "IR"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "law-social",
+     "business",
+     "engineering",
+     "computer-ai",
+     "humanities"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-25T16:40:03+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 248,
+   "slug": "nailekhanim-khazar-master-azerbaijan",
+   "nameFa": "بورسیه کامل ماستری نایله‌خانم دانشگاه خزر باکو برای دختران - آذربایجان",
+   "nameEn": "Nailekhanim Foundation Full Master's Scholarship, Khazar University, Azerbaijan",
+   "countryFa": "آذربایجان",
+   "countryEn": "Azerbaijan",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه خزر، باکو",
+   "universityEn": "Khazar University, Baku",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری دانشگاه خزر به زبان انگلیسی؛ فقط برای یک دانشجوی دختر برگزیده در هر سال",
+   "fieldsEn": "Khazar University master's programmes taught in English; for one selected female student each year",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "travel"
+   ],
+   "stipendText": "یک بورسیه کامل سالانه: فیس تحصیل، هزینه‌های زندگی و کمک ماهانه به گفته خبر رسمی دانشگاه؛ رقم کمک ماهانه در صفحه رسمی نشر نشده است",
+   "stipendTextEn": "One full scholarship a year: tuition fees, living expenses and a monthly stipend according to the university's official news; the monthly stipend amount is not published on the official page",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت دور ۲۰۲۶/۲۰۲۷ در ۳۰ جون ۲۰۲۶ بسته شد؛ دانشگاه گفته است درخواست سال تحصیلی بعدی در بهار ۲۰۲۷ باز می‌شود و مهلت آن تایید نشده است",
+   "deadlineTextEn": "The 2026/27 deadline closed on 30 June 2026; the university says applications for the next academic year will open in spring 2027 and its deadline is unconfirmed",
+   "summary": "بورسیه کامل ماستری برای یک دختر با استعداد، بدون توجه به پیشینه ملی و شهروندی.",
+   "summaryEn": "Full master's scholarship for one gifted female student, regardless of national background and citizenship.",
+   "conditions": "دختر باشید، سابقه علمی برجسته و معدل دست‌کم ۳٫۷ از ۴٫۰ (A- یا ۹۰ تا ۹۲) داشته باشید، مقاله انگیزشی درباره رهبری زنان بنویسید و انگلیسی علمی کافی برای پژوهش داشته باشید. نامزدهای فهرست کوتاه مصاحبه می‌شوند و پذیرش دانشگاه خزر نیز لازم است.",
+   "conditionsEn": "Be female, have an outstanding academic record with a GPA of at least 3.7 out of 4.0 (A- or 90 to 92), write a motivational essay on female leadership and have enough academic English for research. Shortlisted candidates are interviewed and Khazar University admission is also required.",
+   "visaNote": "فیس با هزینه زندگی و کمک ماهانه برای ویزا و اقامت دانشجویی آذربایجان قوی است، اما رقم کمک نشر نشده است؛ رقم دقیق را پیش از تکیه بر آن برای اثبات تمکن کتبی بگیرید.",
+   "visaNoteEn": "Tuition with living expenses and a monthly stipend is strong for an Azerbaijani student visa and residence, but the stipend amount is unpublished; get the exact amount in writing before relying on it for proof of funds.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید. صفحه رسمی می‌گوید بدون توجه به پیشینه ملی و شهروندی. فقط یک بورسیه در سال است و رقابت بسیار سخت است؛ پیش از پرداخت هر فیس پذیرش، شرایط دور بهار ۲۰۲۷ را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing. The official page says regardless of national background and citizenship. There is only one scholarship a year and competition is extremely strong; confirm the spring 2027 round's terms in writing before paying any admission fee.",
+   "afghanStatus": "not_named",
+   "url": "https://international.khazar.org/en/page/international-scholarship-program",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "business",
+     "law-social"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-25T16:40:02+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 249,
+   "slug": "talents-4-unito-master-italy",
+   "nameFa": "بورسیه ماستری تلنتس فور یونیتو دانشگاه تورین - ایتالیا",
+   "nameEn": "Talents 4 UniTo Master's Scholarships, University of Turin, Italy",
+   "countryFa": "ایتالیا",
+   "countryEn": "Italy",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه تورین (UniTo)",
+   "universityEn": "University of Turin (UniTo)",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری به زبان انگلیسی بدون جای محدود؛ در دور ۲۰۲۶/۲۰۲۷ چهل بورسیه، دو بورسیه برای هر برنامه",
+   "fieldsEn": "English-taught master's programmes without restricted places; 40 scholarships in 2026/27, two per programme",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "۲۰٬۰۰۰ یورو ناخالص برای دو سال (۱۰٬۰۰۰ یورو در سال) و معافیت فیس تحصیل به جز قسط اول ثبت‌نام هر سال؛ پرداخت پس از ثبت‌نام در ایتالیا انجام می‌شود و با بورسیه دیگر ایتالیایی یا خارجی یکجا نمی‌شود",
+   "stipendTextEn": "EUR 20,000 gross over two years (EUR 10,000 a year) and tuition exemption except the first enrolment instalment each year; payment follows enrolment in Italy and it cannot be combined with another Italian or foreign scholarship",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "فراخوان ۲۰۲۶/۲۰۲۷ بسته شده است و فراخوان ۲۰۲۷/۲۰۲۸ هنوز نشر نشده است؛ تاریخ دور بعدی تایید نشده است و نباید به تاریخ‌های غیررسمی تکیه کرد",
+   "deadlineTextEn": "The 2026/27 call has closed and the 2027/28 call is not yet published; next-cycle dates are unconfirmed and unofficial dates should not be relied on",
+   "summary": "بورسیه ماستری برای دانشجویان بین‌المللی سال اول با سند تحصیلی بیرونی و برنامه انگلیسی.",
+   "summaryEn": "Master's scholarship for first-year international students with a foreign qualification in an English-taught programme.",
+   "conditions": "شهروند ایتالیا نباشید، در ایتالیا مقیم نباشید و سند دانشگاهی بیرونی معتبر برای ماستری داشته باشید. انگلیسی دست‌کم B2 لازم است؛ از راه Apply@UniTo حداکثر برای دو برنامه درخواست می‌کنید و فرم جدا بورسیه نیست. ادامه بورسیه به واحد و نمره‌های تعیین‌شده بسته است و تغییر رشته یا انتقال می‌تواند بازپرداخت بخشی از پول را لازم کند.",
+   "conditionsEn": "Do not hold Italian citizenship, do not reside in Italy and hold a foreign university degree valid for master's admission. English at least B2 is required; you apply through Apply@UniTo to at most two programmes with no separate scholarship form. Continuation depends on set credit and grade thresholds and changing programme or transferring can require repaying part of the money.",
+   "visaNote": "۱۰٬۰۰۰ یورو ناخالص در سال به تنهایی از رقم اثبات تمکن ویزای تحصیلی ایتالیا (حدود ۱۰٬۱۷۹٫۸۵ یورو در سال) کمتر است و پس از رسیدن پرداخت می‌شود؛ برای ویزا موجودی بانکی یا حامی مالی جداگانه آماده کنید.",
+   "visaNoteEn": "EUR 10,000 gross a year alone is below Italy's study-visa proof-of-funds figure (about EUR 10,179.85 a year) and is paid after arrival; prepare separate bank funds or sponsorship for the visa.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید. صفحه رسمی دانشجویان بین‌المللی با سند بیرونی را می‌گوید و تنها شهروندی ایتالیا را مستثنا می‌کند. پذیرش بدون بورسیه نیز ممکن است و هزینه آن بر عهده دانشجو است؛ پیش از پرداخت، جای بورسیه را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing. The official page says international students with a foreign qualification and excludes only Italian citizenship. Admission without a scholarship is also possible at the student's cost; confirm a scholarship place in writing before paying.",
+   "afghanStatus": "not_named",
+   "url": "https://en.unito.it/studying-unito/scholarships-international-students",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "IT"
+    ],
+    "residence": "check",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "engineering",
+     "computer-ai",
+     "business"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-25T16:40:01+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-25",
+   "id": 250,
+   "slug": "aub-merit-bachelor-lebanon",
+   "nameFa": "بورسیه شایستگی لیسانس دانشگاه امریکایی بیروت - لبنان",
+   "nameEn": "AUB Merit Scholarship, American University of Beirut, Lebanon",
+   "countryFa": "لبنان",
+   "countryEn": "Lebanon",
+   "region": "خاورمیانه",
+   "regionEn": "Middle East",
+   "university": "دانشگاه امریکایی بیروت (AUB)",
+   "universityEn": "American University of Beirut (AUB)",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس دانشگاه؛ ده بورسیه برای هر دوره پذیرفته‌شدگان تازه",
+   "fieldsEn": "The university's bachelor's programmes; ten scholarships for each newly admitted cohort",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "۱۰۰٪ فیس تحصیل برای دوره عادی تحصیل و یک سمستر اضافی؛ کمک زندگی، مسکن، غذا، سفر و بیمه در صفحه رسمی گفته نشده است",
+   "stipendTextEn": "100% of tuition fees for the normal study period plus one additional term; living allowance, housing, food, travel and insurance are not stated on the official page",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست جدا بورسیه نیست و برگزیدگان از پذیرفته‌شدگان تازه انتخاب می‌شوند؛ مهلت عادی خزان ۲۰۲۷/۲۰۲۸ در ۲۰ دسمبر ۲۰۲۶ بسته شد و دور بعدی بهار یا خزان بعدی است و تاریخ آن تایید نشده است",
+   "deadlineTextEn": "There is no separate scholarship application and recipients are selected from newly admitted students; the regular Fall 2027/28 deadline closed on 20 December 2026 and the next spring or fall round's dates are unconfirmed",
+   "summary": "ده بورسیه فیس کامل لیسانس برای پذیرفته‌شدگان تازه با دستاورد علمی برجسته، بدون درخواست جدا.",
+   "summaryEn": "Ten full-tuition bachelor's scholarships for newly admitted students with outstanding academic qualifications, with no separate application.",
+   "conditions": "در لیسانس تازه پذیرفته شوید؛ انتخاب بر دستاورد علمی است و برای ادامه معدل دست‌کم ۳٫۵ در هر سمستر لازم است. پذیرش رقابتی است، نمره SAT و معادل‌سازی سند مکتب خارجی ممکن است لازم شود و برنامه‌ها تقریبا همه به انگلیسی است و شرط آمادگی انگلیسی AUB باید برآورده شود.",
+   "conditionsEn": "Be newly admitted to a bachelor's programme; selection is on academic achievement and keeping the award needs a GPA of at least 3.5 per term. Admission is competitive, SAT scores and foreign school-certificate equivalence may be required, programmes are almost entirely in English and AUB's English readiness requirement must be met.",
+   "visaNote": "فقط فیس پوشش دارد؛ برای مسکن، زندگی، بیمه و اثبات تمکن اقامت دانشجویی لبنان موجودی بانکی جداگانه لازم است و نامه بورسیه به تنهایی کافی نیست.",
+   "visaNoteEn": "Only tuition is covered; separate bank funds are needed for housing, living costs, insurance and Lebanese student-residence proof of funds and the scholarship letter alone is not enough.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید. صفحه رسمی محدودیت شهروندی نمی‌گوید. پیش از پرداخت فیس پذیرش یا تایید جای، واجد شرایط بودن افغان‌ها و راه ویزای دانشجوی عادی دانشگاهی را از AUB و سفارت لبنان کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing. The official page states no nationality restriction. Before paying admission or place-confirmation fees, confirm Afghan eligibility and the ordinary university-student visa route with AUB and the Lebanese embassy in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.aub.edu/Registrar/catalogue2025-26/ug/Pages/financial-aid.aspx",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "engineering",
+     "business",
+     "humanities"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-25T16:40:00+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
