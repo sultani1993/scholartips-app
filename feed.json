@@ -1,6 +1,298 @@
 {
- "updatedAt": "2026-12-25T22:40:00+00:00",
+ "updatedAt": "2026-12-25T23:44:00+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 281,
+   "slug": "ueh-fulltime-international-scholarship-vietnam",
+   "nameFa": "بورسیه برنامه تمام‌وقت دانشجویان بین‌المللی دانشگاه اقتصاد هوشی‌مین (UEH) - ویتنام",
+   "nameEn": "UEH Full-Time Program Scholarship for International Students (Bachelor's and Master's), Vietnam",
+   "countryFa": "ویتنام",
+   "countryEn": "Vietnam",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه اقتصاد شهر هوشی‌مین (UEH)",
+   "universityEn": "University of Economics Ho Chi Minh City (UEH)",
+   "degree": "both",
+   "fields": "لیسانس و ماستری تمام‌وقت در برنامه‌های UEH؛ برنامه‌های ویتنامی یا نیمه‌انگلیسی و برنامه‌های کاملا انگلیسی",
+   "fieldsEn": "Full-time bachelor's and master's programmes at UEH, in Vietnamese or partial-English and in full-English programmes",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "فیس صد فیصد برای تمام مدت رسمی برنامه، اقامتگاه رایگان در دوره آمادگی ویتنامی و مدت تحصیل، کمک زندگی ۲٬۶۰۰٬۰۰۰ دونگ در ماه (حدود ۱۰۰ دالر، فقط ماه‌های سمستر رسمی) و فیس کامل دوره آمادگی زبان ویتنامی؛ صد بورسیه است: ۳۰ برای آسیای جنوب شرقی و کشورهای کم‌درآمد و ۷۰ برای کشورهای دیگر. فیس خدمات اکادمیک، تکرار مضمون و مضامین بیرون از نصاب پوشش داده نمی‌شود",
+   "stipendTextEn": "One hundred percent tuition for the whole official study period, free dormitory during the Vietnamese preparatory course and the degree, a living allowance of VND 2,600,000 per month (about USD 100, official-semester months only) and full Vietnamese preparatory tuition; one hundred scholarships: thirty for Southeast Asian and low-income countries and seventy for other countries. Academic service fees, course retakes and courses outside the curriculum are not covered",
+   "status": "open",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت ثابت در صفحه رسمی نشر نشده است؛ درخواست بیرون از دوره‌های رسمی پذیرش نیز گرفته و برای دوره پذیرش بعدی بررسی می‌شود، پس تاریخ دقیق دوره خود را از بخش امور دانشجویان کتبی بپرسید",
+   "deadlineTextEn": "No fixed deadline is published on the official page; applications outside official admission periods are still received and considered for the next admission cycle, so ask the Department of Student Affairs in writing for your exact intake dates",
+   "summary": "بورسیه کامل هوشی‌مین با فیس، اقامتگاه و کمک ماهانه برای دانشجویان بین‌المللی لیسانس و ماستری.",
+   "summaryEn": "Complete scholarship in Ho Chi Minh City with tuition, dormitory and a monthly allowance for international bachelor's and master's students.",
+   "conditions": "دانشجوی بین‌المللی پذیرفته‌شده و ثبت‌نام‌شده تمام‌وقت باشید و زیر بورسیه موافقت‌نامه دولتی نباشید؛ نتیجه دوره قبلی عالی (حدود ۸ از ۱۰) یا مطابق شرط پذیرش برنامه باشد. برای برنامه ویتنامی سند B2 ویتنامی لازم است و اگر ندارید دوره آمادگی رایگان داده می‌شود؛ برای برنامه کاملا انگلیسی IELTS دست‌کم 5.5 و در برخی برنامه‌ها 6.0 خواسته می‌شود. انتخاب به ترتیب رسیدن درخواست است و در صورت زیاد بودن متقاضی، مصاحبه و GPA تعیین می‌کند. ترک برنامه به دلیل شخصی بازپرداخت کامل حمایت را دارد.",
+   "conditionsEn": "Be an admitted, officially enrolled full-time international student and not on a Government Agreement scholarship; previous-level results should be Excellent (about 8.0 of 10) or meet the programme admission requirement. Vietnamese programmes need a B2 Vietnamese certificate, with a free preparatory course if you do not hold one; full-English programmes need IELTS at least 5.5, and 6.0 for some programmes. Awards are first-come, first-served, ranked by interview and GPA if oversubscribed. Leaving for personal reasons requires repaying the full support.",
+   "visaNote": "فیس، اقامتگاه و کمک ماهانه سند مالی قوی برای ویزای دانشجویی ویتنام است، اما دانشگاه نگفته است که همین به تنهایی اثبات مالی ویزا را کامل می‌کند؛ پیش از سفر کتبی بپرسید که موجودی بانکی جداگانه لازم است یا نه.",
+   "visaNoteEn": "Tuition, dormitory and the monthly allowance are strong financial evidence for the Vietnamese student visa, but the university does not state that this alone completes visa proof of funds; ask in writing before travelling whether a separate bank balance is needed.",
+   "warning": "افغانستان صریح نام برده نشده است و روشن نیست افغان‌ها در سهمیه ۳۰ کشور کم‌درآمد می‌آیند یا سهمیه ۷۰ کشور دیگر؛ پیش از پرداخت هر فیس این را و رشته انتخابی را کتبی از UEH تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named and it is unclear whether Afghans fall in the thirty low-income-country awards or the seventy other-country awards; before paying any fee, confirm this and your chosen programme with UEH in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://ueh.edu.vn/en/outreach/students/admissions/international-scholarship/graduate-scholarship/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "VN"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "business-economics",
+     "business"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-25T23:42:04+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 282,
+   "slug": "hcmcou-full-scholarship-bachelor-vietnam",
+   "nameFa": "بورسیه کامل لیسانس دانشجویان بین‌المللی دانشگاه آزاد شهر هوشی‌مین (HCMCOU) - ویتنام",
+   "nameEn": "Full Scholarship for International Bachelor's Students, Ho Chi Minh City Open University (HCMCOU), Vietnam",
+   "countryFa": "ویتنام",
+   "countryEn": "Vietnam",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه آزاد شهر هوشی‌مین (HCMCOU)",
+   "universityEn": "Ho Chi Minh City Open University (HCMCOU)",
+   "degree": "bachelor",
+   "fields": "لیسانس چهارساله در برنامه‌های دانشگاه (۴۱ برنامه معیاری و ۱۷ برنامه پیشرفته در اعلان ۲۰۲۶؛ رشته‌های مشمول بورسیه در صفحه رسمی نام برده نشده است)",
+   "fieldsEn": "Four-year bachelor's programmes at the university (41 standard and 17 advanced undergraduate programmes in the 2026 announcement; scholarship-eligible majors are not named on the official page)",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "سی بورسیه کامل لیسانس در اعلان رسمی ۲۰۲۶: فیس صد فیصد برای تمام چهار سال، فیس صد فیصد دوره زبان ویتنامی برای کسانی که شرط زبان را ندارند و کمک زندگی ۵٬۰۰۰٬۰۰۰ دونگ در ماه در دوره زبان و تمام چهار سال لیسانس؛ مسکن، بیمه، سفر و فیس ویزا در صفحه رسمی گفته نشده و نباید پوشش‌یافته دانسته شود",
+   "stipendTextEn": "Thirty full bachelor's scholarships in the official 2026 announcement: one hundred percent tuition for the whole four years, one hundred percent Vietnamese language course tuition for students who do not yet meet the language requirement, and living support of VND 5,000,000 per month during the language course and throughout the four-year bachelor's; housing, insurance, travel and visa fees are not stated on the official page and must not be assumed covered",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "اعلان رسمی برای پذیرش ۲۰۲۶ است و مهلت درخواست و فراخوان ۲۰۲۷ هنوز در صفحه‌های رسمی نشر نشده است؛ برای دوره بعدی آماده شوید و تاریخ و شرط‌های تازه را از دفتر پذیرش بین‌المللی کتبی بگیرید",
+   "deadlineTextEn": "The official announcement is for 2026 admission and no application deadline or 2027 call is yet published on the official pages; prepare for the next cycle and get the new dates and criteria from the international admission office in writing",
+   "summary": "سی بورسیه کامل لیسانس هوشی‌مین با فیس چهارساله و کمک ماهانه پنج میلیون دونگ.",
+   "summaryEn": "Thirty complete bachelor's scholarships in Ho Chi Minh City with four-year tuition and monthly support of five million dong.",
+   "conditions": "دانشجوی بین‌المللی لیسانس باشید؛ GPA، نمره زبان، سن و فهرست ملیت‌ها در اعلان رسمی نشر نشده است، پس شرط‌های دقیق دوره بعدی را پیش از آماده‌سازی اسناد از دانشگاه کتبی بگیرید و به ارقام سایت‌های واسطه اعتماد نکنید.",
+   "conditionsEn": "Be an international bachelor's student; GPA, language score, age and citizenship list are not published in the official announcement, so get the exact next-cycle criteria from the university in writing before preparing documents and do not rely on intermediary-site figures.",
+   "visaNote": "فیس کامل و کمک ماهانه پنج میلیون دونگ برای ویزای دانشجویی ویتنام سند قوی است، اما مسکن گفته نشده است؛ هزینه اقامت و اثبات مالی ویزا را جداگانه کتبی روشن کنید.",
+   "visaNoteEn": "Full tuition and monthly support of five million dong are strong evidence for the Vietnamese student visa, but housing is not stated; clarify accommodation costs and visa proof of funds separately in writing.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://en.ou.edu.vn/scholarships/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "VN"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-25T23:42:03+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 283,
+   "slug": "ntou-international-student-scholarship-taiwan",
+   "nameFa": "بورسیه دانشجویان بین‌المللی دانشگاه ملی اقیانوس تایوان (NTOU) لیسانس و ماستری - تایوان",
+   "nameEn": "NTOU Scholarship for International Students (Bachelor's and Master's), National Taiwan Ocean University, Taiwan",
+   "countryFa": "تایوان",
+   "countryEn": "Taiwan",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه ملی اقیانوس تایوان (NTOU)، کیلونگ",
+   "universityEn": "National Taiwan Ocean University (NTOU), Keelung",
+   "degree": "both",
+   "fields": "لیسانس و ماستری در برنامه‌های دانشگاه، به ویژه علوم دریایی، انجنیری، ماهیگیری، کشتیرانی و علوم زیستی؛ لیسانس در پذیرش بهار نیست",
+   "fieldsEn": "Bachelor's and master's programmes at the university, especially marine science, engineering, fisheries, shipping and life sciences; bachelor's degrees are not available for Spring intake",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "معافیت کامل فیس و کمک ماهانه ۸٬۰۰۰ دالر تایوانی (حدود ۲۶۰ دالر امریکایی)؛ دانشگاه صریح می‌گوید مبلغ ثابت نیست و هر سال کمیته بورسیه تصمیم می‌گیرد. بورسیه جداگانه نخبگان آسیای جنوب شرقی و افریقا و بورسیه ICDF در همان صفحه برای افغان‌ها نیست و این بورسیه نیست",
+   "stipendTextEn": "Full tuition waiver and a monthly allowance of NT$8,000 (about USD 260); the university states plainly that the amount is not fixed and the scholarship committee decides every year. The separate Southeast Asia and Africa Elite award and the ICDF award on the same page are not for Afghans and are not this scholarship",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "پذیرش بهار ۲۰۲۷ از ۱۵ جولای تا ۳۱ اکتوبر ۲۰۲۶ بود و بسته شده است و لیسانس در بهار نیست؛ تاریخ پذیرش خزان بعدی در صفحه رسمی نشر نشده است، پس برای دوره بعدی آماده شوید و تاریخ دقیق را از دفتر بین‌المللی کتبی بپرسید",
+   "deadlineTextEn": "Spring 2027 admission ran from 15 July to 31 October 2026 and is closed, and bachelor's degrees are not offered in Spring; the next Fall admission dates are not published on the official page, so prepare for the next cycle and ask the international office in writing for exact dates",
+   "summary": "بورسیه فیس کامل و کمک ماهانه کیلونگ برای لیسانس و ماستری بین‌المللی، با مبلغ سالانه نامشخص.",
+   "summaryEn": "Full-tuition scholarship with a monthly allowance in Keelung for international bachelor's and master's students, with the amount set yearly.",
+   "conditions": "شهروند تایوان نباشید و وضعیت دانشجوی چینی خارج از کشور، دیپلوم مکتب تایوانی به حیث دانشجوی بین‌المللی، اخراج از دانشگاه تایوان و ملیت هنگ‌کنگ، ماکائو یا چین را نداشته باشید؛ برای لیسانس سند مکتب و برای ماستری سند لیسانس لازم است. سند زبان چینی A2 یا انگلیسی B1 خواسته می‌شود و درخواست بورسیه همراه پذیرش فرستاده می‌شود. دانشگاه مستقیم درخواست می‌گیرد و به واسطه نمی‌دهد.",
+   "conditionsEn": "Do not hold Taiwan nationality, overseas-Chinese student status, a Taiwan high-school diploma taken as an international student, expulsion from a Taiwan university, or Hong Kong, Macau or mainland China nationality; a high-school diploma is needed for bachelor's and a bachelor's degree for master's. A Chinese A2 or English B1 certificate is required and the scholarship application is sent with admission. The university takes applications directly and does not outsource them.",
+   "visaNote": "با وجود معافیت فیس و کمک ماهانه، دانشگاه صورت حساب بانکی دست‌کم ۴٬۰۰۰ دالر امریکایی یا ۱۲۰٬۰۰۰ دالر تایوانی می‌خواهد؛ این موجودی را از پیش آماده کنید، چون کمک ماهانه به تنهایی اثبات مالی را کامل نمی‌کند.",
+   "visaNoteEn": "Despite the tuition waiver and monthly allowance, the university requires a financial statement of at least USD 4,000 or NT$120,000; prepare that balance in advance, because the allowance alone does not complete proof of funds.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://oia.ntou.edu.tw/p/412-1022-7231.php?Lang=en",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "TW",
+     "CN",
+     "HK",
+     "MO"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "agriculture-environment",
+     "general"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-25T23:42:02+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 284,
+   "slug": "bangkok-university-global-talent-bachelor-thailand",
+   "nameFa": "بورسیه استعداد جهانی لیسانس دانشگاه بانکوک - تایلند",
+   "nameEn": "Global Talent Scholarship (Bachelor's), Bangkok University, Thailand",
+   "countryFa": "تایلند",
+   "countryEn": "Thailand",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بانکوک",
+   "universityEn": "Bangkok University",
+   "degree": "bachelor",
+   "fields": "همه برنامه‌های لیسانس تایلندی و بین‌المللی دانشگاه بانکوک",
+   "fieldsEn": "All Thai and International bachelor's programmes at Bangkok University",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "پوشش صد فیصد فیس تحصیل و فیس سمستر؛ فیس‌های دیگر بر عهده دانشجو است و کمک زندگی و مسکن گفته نشده است. مدت و تمدید بورسیه در صفحه رسمی روشن نیست و باید پیش از قبول کتبی تایید شود. عنوان صفحه استعداد جهانی است اما متن آن را بورسیه سفیر جهانی می‌نامد",
+   "stipendTextEn": "One hundred percent coverage of tuition and the semester fee; other fees remain with the student and no living allowance or housing is stated. The duration and renewal of the scholarship are not clear on the official page and must be confirmed in writing before accepting. The page title says Global Talent while its text calls it the Global Ambassador Scholarship",
+   "status": "open",
+   "deadline": "2027-03-31",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست آنلاین از ۲ نومبر ۲۰۲۶ تا ۳۱ مارچ ۲۰۲۷ در ساعت‌های رسمی گرفته می‌شود؛ فهرست مصاحبه ۱۹ اپریل، مصاحبه ۲۰ تا ۲۳ اپریل، نتیجه ۲۷ اپریل و ثبت‌نام ۳۰ اپریل ۲۰۲۷ است",
+   "deadlineTextEn": "Online applications are accepted from 2 November 2026 to 31 March 2027 during office hours; interview shortlist 19 April, interviews 20 to 23 April, results 27 April and registration 30 April 2027",
+   "summary": "بورسیه فیس کامل لیسانس بانکوک برای همه برنامه‌ها، باز تا پایان مارچ ۲۰۲۷.",
+   "summaryEn": "Full-tuition bachelor's scholarship in Bangkok for all programmes, open until the end of March 2027.",
+   "conditions": "شهروند تایلند، غیر تایلندی یا بی‌تابعیت باشید؛ در صنف دوازدهم باشید یا سند مکتب یا معادل آن را داشته باشید، GPA پنج سمستر دست‌کم 3.00 یا GED دست‌کم 660 با هر مضمون دست‌کم 165. انگلیسی IELTS 6.0 در همه بخش‌ها، TOEFL iBT 60، Duolingo 100 یا معادل B2 در دو سال اخیر لازم است و برای برنامه جاپانی N2 و چینی HSK4 خواسته می‌شود. توصیه‌نامه و پورتفولیو نیز فرستاده می‌شود.",
+   "conditionsEn": "Be a Thai national, a non-Thai national or a stateless person; be in the final school year or hold a high-school diploma or equivalent, with a five-semester GPA of at least 3.00 or GED at least 660 with at least 165 in each subject. English at IELTS 6.0 in all bands, TOEFL iBT 60, Duolingo 100 or B2 equivalent within the last two years is required, with Japanese N2 or Chinese HSK4 for those-medium programmes. A recommendation letter and portfolio are also sent.",
+   "visaNote": "این بورسیه فقط فیس را پوشش می‌دهد؛ برای ویزای تحصیلی تایلند اثبات جداگانه هزینه زندگی و مسکن در بانکوک لازم است، پس موجودی بانکی در نظر بگیرید و مدت بورسیه را نیز کتبی روشن کنید.",
+   "visaNoteEn": "This scholarship covers tuition only; separate proof of Bangkok living and housing costs is required for the Thai study visa, so allow a bank balance and also clarify the scholarship duration in writing.",
+   "warning": "صفحه رسمی غیر تایلندی و بی‌تابعیت را صریح شامل می‌کند، اما نام افغانستان نیست؛ پیش از پرداخت هر فیس، مدت بورسیه و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "The official page explicitly includes non-Thai nationals and stateless persons, but Afghanistan is not named; before paying any fee, confirm the scholarship duration and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.bu.ac.th/en/scholarship/95",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "business",
+     "computer-ai",
+     "arts-media"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-25T23:42:01+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 285,
+   "slug": "zhejiang-sustainable-smart-cities-bachelor-china",
+   "nameFa": "بورسیه درجه اول لیسانس انجنیری شهرهای پایدار و هوشمند دانشگاه ژجیانگ - چین",
+   "nameEn": "First-Class Scholarship, International Bachelor of Engineering in Sustainable and Smart Cities, Zhejiang University, China",
+   "countryFa": "چین",
+   "countryEn": "China",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "کالج انجنیری عمرانی و معماری، دانشگاه ژجیانگ، هانگژو",
+   "universityEn": "College of Civil Engineering and Architecture, Zhejiang University, Hangzhou",
+   "degree": "bachelor",
+   "fields": "لیسانس کاملا انگلیسی‌زبان انجنیری عمرانی (شهرهای پایدار و هوشمند) و معماری (شهرهای پایدار و هوشمند)",
+   "fieldsEn": "Fully English-taught bachelor's in Civil Engineering (Sustainable and Smart Cities) and Architecture (Sustainable and Smart Cities)",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "سطح درجه اول: معافیت کامل فیس برای تمام مدت تحصیل؛ سطح درجه دوم فقط پنجاه فیصد فیس است. هر دو سطح فقط فیس را پوشش می‌دهد و مسکن، بیمه، کتاب و هزینه زندگی بر عهده دانشجو است. کالج می‌کوشد به همه دانشجویان برنامه بین‌المللی بورسیه بدهد و رتبه‌بندی بر اساس ارزیابی جامع است، پس سطح دقیق تضمین‌شده نیست",
+   "stipendTextEn": "First-Class level: full tuition waived for the entire duration of study; Second-Class level is fifty percent tuition only. Both levels cover tuition only and housing, insurance, textbooks and living costs remain with the student. The college aims to give scholarships to all international-programme students ranked by comprehensive assessment, so the exact level is not guaranteed",
+   "status": "open",
+   "deadline": "2027-02-28",
+   "deadlineConfirmed": true,
+   "deadlineText": "دوره اصلی درخواست تا ۲۸ فبروری ۲۰۲۷ و دوره تکمیلی تا ۳۱ می ۲۰۲۷ به وقت بیجینگ است؛ درخواست جداگانه بورسیه نیست و ارزیابی همراه پذیرش انجام می‌شود",
+   "deadlineTextEn": "The main application round closes on 28 February 2027 and the supplementary round on 31 May 2027 Beijing time; there is no separate scholarship application and assessment is done with admission",
+   "summary": "بورسیه فیس کامل لیسانس انگلیسی‌زبان انجنیری و معماری در هانگژو، با سطح پنجاه فیصد نیز ممکن.",
+   "summaryEn": "Full-tuition scholarship for the English-taught engineering and architecture bachelor's in Hangzhou, with a fifty percent level also possible.",
+   "conditions": "در برنامه بین‌المللی شهرهای پایدار و هوشمند رسما پذیرفته و در وقت معین ثبت‌نام کنید؛ ارزیابی بر اساس نتیجه مکتب، آزمون‌های معیاری، انگلیسی، مصاحبه و عوامل جامع است و سطح بورسیه در سند پذیرش نوشته می‌شود. بورسیه سالانه ثبت می‌شود و ادامه آن به پیشرفت تحصیلی وابسته است.",
+   "conditionsEn": "Be formally admitted to the Sustainable and Smart Cities international programme and register on time; assessment is based on high-school performance, standardised tests, English, interview and comprehensive factors, and the scholarship level is written in the admission documents. The scholarship is recorded by academic year and continuation depends on academic progress.",
+   "visaNote": "این بورسیه فقط فیس را پوشش می‌دهد و سطح آن نیز رقابتی است؛ برای ویزای دانشجویی چین اثبات جداگانه مسکن، بیمه و هزینه زندگی لازم است و اگر سطح درجه دوم داده شود نصف فیس نیز بر عهده شما می‌ماند.",
+   "visaNoteEn": "This scholarship covers tuition only and its level is competitive; separate proof of housing, insurance and living costs is required for the Chinese student visa, and if the Second-Class level is awarded half the tuition also remains with you.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://iczu.zju.edu.cn/admissionsen/2026/1209/c95568a3237022/page.htm",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "CN"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "engineering",
+     "architecture",
+     "science"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-25T23:42:00+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
@@ -16881,7 +17173,5 @@
    "ctaEn": "View scholarships",
    "url": ""
   }
- ],
- "appReleaseNotesFa": "رنگ دکمه تغییر زبان با طرح کلی اسکالر‌تیپس هماهنگ شد.",
- "appReleaseNotesEn": "Language switch colours now match the overall ScholarTips design."
+ ]
 }
