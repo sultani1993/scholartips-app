@@ -7,7 +7,7 @@ function cleanPrefs(p={}){
   const channels=['email','push','both'].includes(p.channel)?p.channel:'email';
   const time=/^([01]\d|2[0-3]):[0-5]\d$/.test(p.time||'')?p.time:'08:00';
   let tz='Asia/Kabul'; try{Intl.DateTimeFormat('en',{timeZone:p.timezone});tz=p.timezone;}catch(e){}
-  return {channel:channels,frequency:['daily','weekly','near_deadline'].includes(p.frequency)?p.frequency:'daily',time,timezone:tz,lang:p.lang==='en'?'en':'fa',
+  return {channel:channels,frequency:['daily','weekly','monthly'].includes(p.frequency)?p.frequency:(p.frequency==='near_deadline'?'monthly':'daily'),time,timezone:tz,lang:p.lang==='en'?'en':'fa',
     onlySuitable:p.onlySuitable!==false,
     profile:{citizenship:String(p.profile?.citizenship||'AF').slice(0,3).toUpperCase(),
       residence:String(p.profile?.residence||'AF').slice(0,3).toUpperCase(),
@@ -47,8 +47,8 @@ function buildDigest(items,prefs,{now=new Date(),sentSlugs=new Set(),limit=5}={}
   let rows=items.filter(it=>it.status!=='closed'&&it.url&&!sentSlugs.has(it.slug))
     .map(it=>({item:it,...scoreItem(it,profile,now)}))
     .filter(r=>r.eligibility!=='ineligible');
-  if(prefs.frequency==='near_deadline')rows=rows.filter(r=>{const d=new Date(r.item.deadline||'');return !isNaN(d)&&d>=now&&(d-now)<=14*864e5;});
-  else {const days=prefs.frequency==='weekly'?7:2;rows=rows.filter(r=>{const a=new Date(r.item.addedAt||r.item.lastVerified||'');return !isNaN(a)&&(now-a)>=0&&(now-a)<=days*864e5;});}
+  const days=prefs.frequency==='monthly'?31:prefs.frequency==='weekly'?7:2;
+  rows=rows.filter(r=>{const a=new Date(r.item.addedAt||r.item.lastVerified||'');return !isNaN(a)&&(now-a)>=0&&(now-a)<=days*864e5;});
   if(prefs.onlySuitable)rows=rows.filter(r=>r.score>=55&&(!profile.level||itemLevels(r.item).includes(profile.level)));
   // Prefer not-yet-sent, then new, then score, then nearest deadline.
   rows.sort((a,b)=>(b.isNew-a.isNew)||(b.score-a.score)
@@ -58,26 +58,40 @@ function buildDigest(items,prefs,{now=new Date(),sentSlugs=new Set(),limit=5}={}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function digestContent(rows,prefs,{unsubscribeUrl='',date=new Date()}={}){
   const en=prefs.lang==='en';const day=date.toISOString().slice(0,10);
-  const subject=en?`ScholarTips daily digest — ${rows.length} suitable opportunities`
-                  :`خلاصه روزانه ScholarTips — ${rows.length} فرصت مناسب`;
+  const freqFa={daily:'روزانه',weekly:'هفتگی',monthly:'ماهانه'}[prefs.frequency]||'روزانه';
+  const freqEn={daily:'daily',weekly:'weekly',monthly:'monthly'}[prefs.frequency]||'daily';
+  const subject=en?`Your ${freqEn} ScholarTips digest — ${rows.length} suitable ${rows.length===1?'opportunity':'opportunities'} for you`
+                  :`خلاصه ${freqFa} اسکالر‌تیپس — ${rows.length} فرصت مناسب برای شما`;
+  const hello=en?'Hello dear friend,':'سلام دوست عزیز،';
+  const intro=en?`We searched the newest scholarships for your profile and found ${rows.length} suitable ${rows.length===1?'opportunity':'opportunities'} for you. Take a look — one of them may be the door you have been waiting for.`
+                 :`تازه‌ترین بورسیه‌ها را برای پروفایل شما بررسی کردیم و ${rows.length} فرصت مناسب برای‌تان پیدا شد. نگاهی بیندازید؛ شاید یکی از همین‌ها همان دری باشد که منتظرش بودید.`;
+  const closing=en?'We are with you on this journey. Keep going — your future is worth it.'
+                   :'در این مسیر کنار شما هستیم. ادامه بدهید؛ آینده شما ارزشش را دارد.';
+  const sign=en?'With warm wishes,\nScholarTips':'با آرزوی موفقیت،\nاسکالر‌تیپس';
   const lines=rows.map((r,i)=>{const it=r.item;
     return `${i+1}. ${en?(it.nameEn||it.nameFa):(it.nameFa||it.nameEn)} — ${en?(it.countryEn||it.countryFa):(it.countryFa||it.countryEn)} · ${r.score}% ${en?'match':'تناسب'}${r.isNew?(en?' · new':' · تازه'):''}\n${en?'Deadline: ':'مهلت: '}${(en?it.deadlineTextEn:it.deadlineText)||it.deadline||(en?'on official page':'در صفحه رسمی')}\n${it.url}`;});
-  const text=[subject,'',...(lines.length?lines:[en?'No new suitable opportunity today.':'امروز فرصت مناسب تازه‌ای نیست.']),'',
-    en?'App: https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk'
+  const text=[hello,'',intro,'',...(lines.length?lines:[en?'No new suitable opportunity this time.':'این بار فرصت مناسب تازه‌ای پیدا نشد.']),'',
+    en?'See all opportunities in the app: https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk'
       :'دیدن همه فرصت‌ها در اپ: https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk',
+    '',closing,'',sign,
     unsubscribeUrl?(en?`Unsubscribe: ${unsubscribeUrl}`:`لغو اشتراک: ${unsubscribeUrl}`):''].join('\n\n');
-  const html=`<!doctype html><html lang="${en?'en':'fa'}" dir="${en?'ltr':'rtl'}"><body style="font-family:Tahoma,Arial,sans-serif;color:#163b4e;max-width:640px;margin:auto;padding:20px">`
-    +`<h2 style="color:#10364c">${esc(subject)}</h2>`
-    +rows.map(r=>{const it=r.item;return `<div style="border:1px solid #dfe6e6;border-inline-start:4px solid #ef5b26;border-radius:12px;padding:14px;margin:12px 0">`
-      +`<b>${esc(en?(it.nameEn||it.nameFa):(it.nameFa||it.nameEn))}</b> — ${esc(en?(it.countryEn||it.countryFa):(it.countryFa||it.countryEn))} · ${r.score}%`
+  const html=`<!doctype html><html lang="${en?'en':'fa'}" dir="${en?'ltr':'rtl'}"><body style="font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px">`
+    +`<div style="max-width:640px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26">`
+    +`<div style="font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">·</span> اسکالر‌تیپس</div>`
+    +`<h2 style="color:#10364c;margin:18px 0 8px">${esc(subject)}</h2>`
+    +`<p style="line-height:1.9">${esc(hello)}</p><p style="line-height:1.9">${esc(intro)}</p>`
+    +rows.map(r=>{const it=r.item;return `<div style="border:1px solid #dfe6e6;border-inline-start:4px solid #ef5b26;border-radius:12px;padding:14px;margin:12px 0;line-height:1.8">`
+      +`<b>${esc(en?(it.nameEn||it.nameFa):(it.nameFa||it.nameEn))}</b> — ${esc(en?(it.countryEn||it.countryFa):(it.countryFa||it.countryEn))} · ${r.score}% ${en?'match':'تناسب'}`
       +`<div>${en?'Deadline: ':'مهلت: '}${esc((en?it.deadlineTextEn:it.deadlineText)||it.deadline||'')}</div>`
-      +`<a href="${esc(it.url)}" style="color:#075f98">${en?'Official link':'لینک رسمی'}</a></div>`;}).join('')
-    +`<p><a href="https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk" style="display:inline-block;background:#075f98;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none">${en?'See all opportunities in the app':'دیدن همه فرصت‌ها در اپ'}</a></p>`
-    +(unsubscribeUrl?`<p><a href="${esc(unsubscribeUrl)}">${en?'Unsubscribe':'لغو اشتراک'}</a></p>`:'')
-    +`<p>ScholarTips · scholartips.eu</p></body></html>`;
-  const pushTitle=en?'Your suitable opportunities today':'فرصت‌های مناسب امروز شما';
-  const pushBody=rows.length?`${rows.length} ${en?'suitable; top:':'فرصت مناسب؛ بهترین:'} ${en?(rows[0].item.nameEn||rows[0].item.nameFa):(rows[0].item.nameFa||rows[0].item.nameEn)} (${rows[0].score}%)`
-                            :(en?'No new suitable opportunity today.':'امروز فرصت مناسب تازه‌ای نیست.');
+      +`<a href="${esc(it.url)}" style="color:#075f98;font-weight:700">${en?'Official link':'لینک رسمی'}</a></div>`;}).join('')
+    +`<p style="text-align:center;margin:22px 0"><a href="https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk" style="display:inline-block;background:#075f98;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700">${en?'See all opportunities in the app':'دیدن همه فرصت‌ها در اپ'}</a></p>`
+    +`<p style="line-height:1.9">${esc(closing)}</p>`
+    +`<p style="line-height:1.9">${esc(sign).replace('\n','<br>')}</p>`
+    +(unsubscribeUrl?`<p style="font-size:13px;color:#6b7f8a"><a href="${esc(unsubscribeUrl)}" style="color:#6b7f8a">${en?'Unsubscribe':'لغو اشتراک'}</a> · scholartips.eu</p>`:`<p style="font-size:13px;color:#6b7f8a">scholartips.eu</p>`)
+    +`</div></body></html>`;
+  const pushTitle=en?'Suitable opportunities for you':'فرصت‌های مناسب برای شما';
+  const pushBody=rows.length?`${rows.length} ${en?'suitable opportunities; best:':'فرصت مناسب؛ بهترین:'} ${en?(rows[0].item.nameEn||rows[0].item.nameFa):(rows[0].item.nameFa||rows[0].item.nameEn)} (${rows[0].score}%) — ScholarTips`
+                            :(en?'No new suitable opportunity this time. — ScholarTips':'این بار فرصت مناسب تازه‌ای نیست. — اسکالر‌تیپس');
   return{subject,text,html,pushTitle,pushBody,day};
 }
 function localParts(date,timezone){
@@ -89,6 +103,10 @@ function isDue(prefs,now,lastSentDay){
   const lp=localParts(now,prefs.timezone);
   if(lp.day===lastSentDay||lp.time<prefs.time)return null;
   if(prefs.frequency==='weekly'&&lastSentDay&&(new Date(lp.day)-new Date(lastSentDay))<7*864e5)return null;
+  if(prefs.frequency==='monthly'&&lastSentDay){
+    const last=new Date(lastSentDay+'T00:00:00Z');
+    const next=new Date(Date.UTC(last.getUTCFullYear(),last.getUTCMonth()+1,last.getUTCDate()));
+    if(new Date(lp.day+'T00:00:00Z')<next)return null;}
   return lp.day;
 }
 async function sha256Hex(s){
@@ -97,7 +115,6 @@ async function sha256Hex(s){
 }
 function newToken(){const a=new Uint8Array(32);crypto.getRandomValues(a);
   return[...a].map(b=>b.toString(16).padStart(2,'0')).join('');}
-
 // Brevo transactional email + Firebase Cloud Messaging HTTP v1 adapters.
 // Both return {ok, skipped?, status?, detail?}; never throw on provider errors.
 async function sendBrevoEmail(env,{to,subject,text,html},fetchFn=fetch){
@@ -141,11 +158,10 @@ async function sendFcmPush(env,{deviceToken,title,body,data={}},fetchFn=fetch){
       {method:'POST',headers:{authorization:`Bearer ${auth.token}`,'content-type':'application/json'},
        body:JSON.stringify({message:{token:deviceToken,notification:{title,body},
          data:Object.fromEntries(Object.entries(data).map(([k,v])=>[k,String(v)])),
-         android:{priority:'normal'}}})});
+         android:{priority:'normal',notification:{channel_id:'scholartips_daily'}}}})});
     return{ok:r.ok,status:r.status,detail:r.ok?'sent':(await r.text()).slice(0,300)};
   }catch(e){return{ok:false,detail:String(e).slice(0,300)};}
 }
-
 // ScholarTips subscription backend — Cloudflare Worker + D1.
 // Routes: GET /health, POST /subscribe, GET /confirm?token=, GET /unsubscribe?token=,
 // POST /unsubscribe, GET/POST /preferences?token=, POST /push-token, POST /run-daily (admin).
@@ -182,11 +198,23 @@ async function handleSubscribe(req,env,deps={}){
       await sha256Hex(manageToken),CONSENT_VERSION,t,t,t).run();
   const confirmUrl=`${base(env)}/confirm?token=${confirmToken}`;
   const en=prefs.lang==='en';
+  const freqFa={daily:'هر روز',weekly:'هر هفته',monthly:'هر ماه'}[prefs.frequency]||'هر روز';
+  const freqEn={daily:'every day',weekly:'every week',monthly:'every month'}[prefs.frequency]||'every day';
   const mail=await sendEmail(env,{to:email,
-    subject:en?'Confirm your ScholarTips daily subscription':'اشتراک روزانه ScholarTips را تایید کنید',
-    text:(en?`Confirm your daily suitable-opportunities subscription:\n${confirmUrl}\nIf you did not request this, ignore this email.`
-            :`برای تایید اشتراک روزانه فرصت‌های مناسب روی لینک بزنید:\n${confirmUrl}\nاگر شما درخواست نداده‌اید، این ایمیل را نادیده بگیرید.`),
-    html:`<p><a href="${confirmUrl}">${en?'Confirm subscription':'تایید اشتراک'}</a></p>`});
+    subject:en?'Welcome to ScholarTips — please confirm your subscription':'به اسکالر‌تیپس خوش آمدید — اشتراک‌تان را تایید کنید',
+    text:en?`Hello dear friend,\n\nWelcome to ScholarTips! You asked to receive suitable scholarship opportunities ${freqEn}, chosen for your profile.\n\nPlease tap the link below to confirm your subscription:\n${confirmUrl}\n\nAfter confirmation, we will send you up to 5 suitable opportunities with match percentage, deadline and official link. If nothing suitable is found, we will not disturb you.\n\nIf you did not request this, simply ignore this email.\n\nWith warm wishes,\nScholarTips`
+            :`سلام دوست عزیز،\n\nبه اسکالر‌تیپس خوش آمدید! شما خواسته‌اید فرصت‌های مناسب بورسیه را ${freqFa} و بر اساس پروفایل‌تان دریافت کنید.\n\nلطفا برای تایید اشتراک روی لینک زیر بزنید:\n${confirmUrl}\n\nبعد از تایید، حداکثر ۵ فرصت مناسب با درصد تناسب، مهلت و لینک رسمی برای‌تان می‌فرستیم. اگر فرصت مناسبی پیدا نشود، مزاحم‌تان نمی‌شویم.\n\nاگر شما این درخواست را نداده‌اید، این ایمیل را نادیده بگیرید.\n\nبا آرزوی موفقیت،\nاسکالر‌تیپس`,
+    html:`<!doctype html><html lang="${en?'en':'fa'}" dir="${en?'ltr':'rtl'}"><body style="font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div style="max-width:600px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26">`
+      +`<div style="font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">·</span> اسکالر‌تیپس</div>`
+      +`<h2 style="color:#10364c">${en?'Welcome, dear friend':'خوش آمدید، دوست عزیز'}</h2>`
+      +`<p style="line-height:1.9">${en?`You asked to receive suitable scholarship opportunities <b>${freqEn}</b>, chosen for your profile. Please confirm your subscription with the button below.`
+                                     :`شما خواسته‌اید فرصت‌های مناسب بورسیه را <b>${freqFa}</b> و بر اساس پروفایل‌تان دریافت کنید. لطفا با دکمه زیر اشتراک‌تان را تایید کنید.`}</p>`
+      +`<p style="text-align:center;margin:24px 0"><a href="${confirmUrl}" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">${en?'Confirm my subscription':'تایید اشتراک من'}</a></p>`
+      +`<p style="line-height:1.9">${en?'After confirmation, we will send you up to 5 suitable opportunities with match percentage, deadline and official link. If nothing suitable is found, we will not disturb you.'
+                                     :'بعد از تایید، حداکثر ۵ فرصت مناسب با درصد تناسب، مهلت و لینک رسمی برای‌تان می‌فرستیم. اگر فرصت مناسبی پیدا نشود، مزاحم‌تان نمی‌شویم.'}</p>`
+      +`<p style="line-height:1.9">${en?'With warm wishes,<br><b>ScholarTips</b>':'با آرزوی موفقیت،<br><b>اسکالر‌تیپس</b>'}</p>`
+      +`<p style="font-size:13px;color:#6b7f8a">${en?'If you did not request this, ignore this email.':'اگر شما این درخواست را نداده‌اید، این ایمیل را نادیده بگیرید.'} · scholartips.eu</p>`
+      +`</div></body></html>`});
   // manageToken returned once to the app so it can save preferences / register push later.
   return json({ok:true,status:'pending_confirmation',emailSent:!!mail.ok,
     emailSkipped:!!mail.skipped,manageToken,consentVersion:CONSENT_VERSION});
@@ -198,7 +226,7 @@ async function handleConfirm(url,env){
     return page('لینک معتبر نیست','این لینک تایید منقضی شده یا قبلاً استفاده شده است. از اپ دوباره درخواست اشتراک بدهید.');
   await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,confirm_token_hash=NULL,updated_at=? WHERE id=?")
     .bind(nowIso(),nowIso(),row.id).run();
-  return page('اشتراک شما تایید شد ✅','از فردا خلاصه روزانه فرصت‌های مناسب پروفایل شما ارسال می‌شود. لغو اشتراک در هر ایمیل و در اپ ممکن است.');
+  return page('اشتراک شما تایید شد ✅','خوش آمدید دوست عزیز! از این پس خلاصه فرصت‌های مناسب پروفایل شما طبق تنظیمات‌تان ارسال می‌شود. لغو اشتراک در هر ایمیل و در اپ ممکن است.<br><br>با آرزوی موفقیت،<br><b>اسکالر‌تیپس</b>');
 }
 async function handleUnsubscribe(req,url,env){
   let token=url.searchParams.get('token')||'';
@@ -210,7 +238,7 @@ async function handleUnsubscribe(req,url,env){
     .bind(nowIso(),nowIso(),row.id).run();
   await env.DB.prepare('DELETE FROM push_tokens WHERE subscriber_id=?').bind(row.id).run();
   return req.method==='POST'?json({ok:true,status:'unsubscribed'})
-                             :page('اشتراک لغو شد','دیگر خلاصه روزانه برای شما ارسال نمی‌شود.');
+                             :page('اشتراک لغو شد','اشتراک شما لغو شد و دیگر خلاصه‌ای برای‌تان ارسال نمی‌شود. هر وقت خواستید، در اپ دوباره فعالش کنید.<br><br>با آرزوی موفقیت،<br><b>اسکالر‌تیپس</b>');
 }
 async function handlePreferences(req,url,env){
   const row=await byManageToken(env,url.searchParams.get('token')||'');

@@ -15939,16 +15939,16 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "10.6",
- "appVersionCode": 96,
+ "appLatestVersion": "10.7",
+ "appVersionCode": 97,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "اصلاح پروفایل، گزینه همه برای رشته و کشور مقصد و پیشنهاد بورسیه بر اساس پروفایل.",
+ "appReleaseNotes": "اعلان گوشی Firebase فعال شد؛ اشتراک ساده ایمیل و اعلان گوشی با انتخاب روزانه، هفتگی یا ماهانه.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "مشکل باز نشدن «درخواست‌های من» از بخش بیشتر اصلاح شد؛ درخواست‌های ذخیره‌شده و در حال پیگیری اکنون در هر دو مسیر دیده می‌شوند.",
-  "en": "Fixed My applications not opening from More; saved and tracked applications now appear from both routes."
+  "fa": "اعلان گوشی Firebase فعال شد؛ اشتراک ساده ایمیل و اعلان گوشی با انتخاب روزانه، هفتگی یا ماهانه.",
+  "en": "Firebase phone notifications are active; simple email and phone-notification subscription with daily, weekly or monthly choice."
  },
  "dailyImage": {
   "date": "2026-12-26",
