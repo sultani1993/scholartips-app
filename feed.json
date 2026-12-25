@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T18:44:52+00:00",
+ "updatedAt": "2026-12-25T19:16:01+00:00",
  "items": [
   {
    "featured": false,
@@ -15647,8 +15647,8 @@
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
  "appReleaseNotes": "اصلاح پروفایل، گزینه همه برای رشته و کشور مقصد و پیشنهاد بورسیه بر اساس پروفایل.",
  "sellingEnabled": false,
- "subscriptionEnabled": false,
- "subscriptionApiUrl": "",
+ "subscriptionEnabled": true,
+ "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
   "fa": "مشکل باز نشدن «درخواست‌های من» از بخش بیشتر اصلاح شد؛ درخواست‌های ذخیره‌شده و در حال پیگیری اکنون در هر دو مسیر دیده می‌شوند.",
   "en": "Fixed My applications not opening from More; saved and tracked applications now appear from both routes."
