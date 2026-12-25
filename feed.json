@@ -15939,16 +15939,19 @@
    "status": "confirmed"
   }
  ],
- "appLatestVersion": "10.7",
- "appVersionCode": 97,
+ "appLatestVersion": "10.8",
+ "appVersionCode": 98,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "اعلان گوشی Firebase فعال شد؛ اشتراک ساده ایمیل و اعلان گوشی با انتخاب روزانه، هفتگی یا ماهانه.",
+ "appReleaseNotes": {
+  "fa": "مشکل دکمه نصب آپدیت اصلاح شد؛ اعلان گوشی و اشتراک ساده روزانه، هفتگی یا ماهانه.",
+  "en": "Fixed the update install button; phone notifications and simple daily, weekly or monthly subscription."
+ },
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "اعلان گوشی Firebase فعال شد؛ اشتراک ساده ایمیل و اعلان گوشی با انتخاب روزانه، هفتگی یا ماهانه.",
-  "en": "Firebase phone notifications are active; simple email and phone-notification subscription with daily, weekly or monthly choice."
+  "fa": "مشکل دکمه نصب آپدیت اصلاح شد؛ اعلان گوشی و اشتراک ساده روزانه، هفتگی یا ماهانه.",
+  "en": "Fixed the update install button; phone notifications and simple daily, weekly or monthly subscription."
  },
  "dailyImage": {
   "date": "2026-12-26",
