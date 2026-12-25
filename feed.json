@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T17:40:05+00:00",
+ "updatedAt": "2026-12-25T18:35:00+00:00",
  "items": [
   {
    "featured": false,
@@ -382,7 +382,7 @@
    "degree": "both",
    "fields": "لیسانس: حقوق، اداره تجارت، انجنیری ساختمان، انجنیری کمپیوتر و انجنیری معماری. ماستری: اداره تجارت بین‌المللی، روابط بین‌المللی، انجنیری‌ها، هوش مصنوعی، ارتباطات اجتماعی و مطالعات زنان، بیشتر به فارسی و برخی به فارسی و انگلیسی",
    "fieldsEn": "Bachelor's: law, business administration, civil, computer and architectural engineering. Master's: international business, international relations, engineering fields, artificial intelligence, social communications and women's studies, mostly in Persian and some in Persian and English",
-   "fundingLevel": "tuition_stipend",
+   "fundingLevel": "tuition",
    "covers": [
     "tuition",
     "housing"
@@ -424,7 +424,7 @@
      "computer-ai",
      "humanities"
     ],
-    "funding": "tuition_stipend"
+    "funding": "tuition"
    },
    "addedAt": "2026-12-25T16:40:03+00:00"
   },
@@ -790,7 +790,7 @@
    "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید. صفحه رسمی دانشجویان بیرون از اتحادیه اروپا مقیم خارج را می‌گوید. پذیرش بدون بورسیه نیز ممکن است و فیس و زندگی آن بر عهده خود دانشجو است؛ پیش از پرداخت، جای بورسیه را کتبی تایید کنید.",
    "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing. The official call says non-EU students residing abroad. Admission without a scholarship is also possible with fees and living costs on the student; confirm a scholarship place in writing before paying.",
    "afghanStatus": "not_named",
-   "url": "https://www.unical.it/",
+   "url": "https://www.unical.it/internazionale/intenational-students/unical-admission/",
    "eligibility": {
     "citizenships": "check",
     "verifiedCitizenships": [],
@@ -1736,7 +1736,7 @@
    "degree": "bachelor",
    "fields": "برنامه‌های لیسانس به زبان انگلیسی و ویتنامی",
    "fieldsEn": "Bachelor's programmes taught in English and Vietnamese",
-   "fundingLevel": "tuition_stipend",
+   "fundingLevel": "tuition",
    "covers": [
     "tuition",
     "housing"
@@ -1772,7 +1772,7 @@
      "business",
      "computer-ai"
     ],
-    "funding": "tuition_stipend"
+    "funding": "tuition"
    },
    "addedAt": "2026-12-25T07:30:01+00:00"
   },
@@ -2216,7 +2216,7 @@
    "degree": "bachelor",
    "fields": "لیسانس تکنالوژی در رشته‌های انجنیری و کمپیوتر",
    "fieldsEn": "BTech programmes in engineering and computing fields",
-   "fundingLevel": "tuition_stipend",
+   "fundingLevel": "tuition",
    "covers": [
     "tuition",
     "housing",
@@ -2252,7 +2252,7 @@
      "computer-ai",
      "science"
     ],
-    "funding": "tuition_stipend"
+    "funding": "tuition"
    },
    "addedAt": "2026-12-24T00:12:51+00:00"
   },
@@ -3369,7 +3369,7 @@
    "warning": "بدون معرفی مکتب نمی‌توانید درخواست بدهید و دانشجویان فعلی تحصیلات عالی واجد شرایط نیستند.",
    "warningEn": "You cannot apply without a school nomination, and current post-secondary students are ineligible.",
    "afghanStatus": "general",
-   "url": "http://future.utoronto.ca/pearson-scholarships?qt-footer_social=0",
+   "url": "https://future.utoronto.ca/pearson-scholarships",
    "lastVerified": "2026-12-22",
    "featured": false,
    "source": "global-seed",
@@ -9875,7 +9875,7 @@
    "warning": "افغانستان در صفحه رسمی نام برده نشده است و تاریخ دوره بعدی تأیید نشده است؛ به هیچ واسطه‌ای پول ندهید.",
    "warningEn": "Afghanistan is not named on the official page and next-round dates are unconfirmed; do not pay any intermediary.",
    "afghanStatus": "not_named",
-   "url": "http://dar.ksu.edu.sa/en/overseas",
+   "url": "https://dar.ksu.edu.sa/en/overseas",
    "eligibility": {
     "citizenships": "check",
     "verifiedCitizenships": [],
@@ -13897,7 +13897,7 @@
    "warning": "کمک‌هزینه زندگی برای همه تضمین نیست.",
    "warningEn": "Living stipend is not guaranteed for all recipients.",
    "afghanStatus": "not_named",
-   "url": "http://chrm.unej.ac.id/scholarship-opportunity/",
+   "url": "https://chrm.unej.ac.id/scholarship-opportunity/",
    "lastVerified": "2026-12-23",
    "featured": false,
    "source": "official-full-tuition-priority",
@@ -14689,7 +14689,7 @@
    "warning": "افغانستان صریح نام برده نشده و شهروندان غیر اندونیزیایی گفته شده است؛ تا فراخوان رسمی بعدی چیزی پرداخت نکنید و تاریخ مورد انتظار را قطعی ندانید.",
    "warningEn": "Afghanistan is not explicitly named and the scheme is for non-Indonesian citizens; pay nothing until the next official call and do not treat the expected timing as confirmed.",
    "afghanStatus": "general",
-   "url": "https://malikigateway.uin-malang.ac.id/",
+   "url": "https://io.uin-malang.ac.id/en/iss-2027/",
    "eligibility": {
     "citizenships": "all",
     "verifiedCitizenships": [],
