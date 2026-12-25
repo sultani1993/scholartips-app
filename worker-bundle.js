@@ -20,7 +20,8 @@ function cleanPrefs(p = {}) {
     frequency: ["daily", "weekly", "monthly"].includes(p.frequency) ? p.frequency : p.frequency === "near_deadline" ? "monthly" : "daily",
     time,
     timezone: tz,
-    lang: p.lang === "en" ? "en" : "fa",
+    lang: (p.lang || p.language) === "en" ? "en" : "fa",
+    language: (p.lang || p.language) === "en" ? "en" : "fa",
     onlySuitable: p.onlySuitable !== false,
     profile: {
       citizenship: String(p.profile?.citizenship || "AF").slice(0, 3).toUpperCase(),
@@ -222,10 +223,21 @@ async function sendFcmPush(env, { deviceToken, title, body, data = {} }, fetchFn
 
 // src/worker.js
 var json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
-var page = (title, body) => new Response(
-  `<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:Tahoma,Arial,sans-serif;color:#163b4e;max-width:560px;margin:40px auto;padding:20px"><h2 style="direction:rtl;text-align:right;color:#10364c">${title}</h2><p>${body}</p><p><a href="https://scholartips.eu">scholartips.eu</a></p></body></html>`,
-  { headers: { "content-type": "text/html; charset=utf-8" } }
-);
+var page = (title, body, lang = "fa") => {
+  const en = lang === "en", dir = en ? "ltr" : "rtl", align = en ? "left" : "right";
+  return new Response(
+    `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${dir}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body dir="${dir}" style="direction:${dir};text-align:${align};font-family:Tahoma,Arial,sans-serif;color:#163b4e;max-width:560px;margin:40px auto;padding:20px"><h2 style="direction:${dir};text-align:${align};color:#10364c">${title}</h2><p style="direction:${dir};text-align:${align};line-height:1.9">${body}</p><p><a href="https://scholartips.eu">scholartips.eu</a></p></body></html>`,
+    { headers: { "content-type": "text/html; charset=utf-8" } }
+  );
+};
+var rowLang = (row) => {
+  try {
+    const p = JSON.parse(row.prefs_json || "{}");
+    return (p.lang || p.language) === "en" ? "en" : "fa";
+  } catch (e) {
+    return "fa";
+  }
+};
 var nowIso = () => (/* @__PURE__ */ new Date()).toISOString();
 var base = (env) => (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
 async function byManageToken(env, token) {
@@ -266,7 +278,7 @@ async function handleSubscribe(req, env, deps = {}) {
     t,
     t
   ).run();
-  const confirmUrl = `${base(env)}/confirm?token=${confirmToken}`;
+  const confirmUrl = `${base(env)}/confirm?token=${confirmToken}&lang=${prefs.lang}`;
   const en = prefs.lang === "en";
   const freqFa = { daily: "\u0647\u0631 \u0631\u0648\u0632", weekly: "\u0647\u0631 \u0647\u0641\u062A\u0647", monthly: "\u0647\u0631 \u0645\u0627\u0647" }[prefs.frequency] || "\u0647\u0631 \u0631\u0648\u0632";
   const freqEn = { daily: "every day", weekly: "every week", monthly: "every month" }[prefs.frequency] || "every day";
@@ -313,10 +325,11 @@ async function handleConfirm(url, env) {
   const token = url.searchParams.get("token") || "";
   const h = await sha256Hex(token);
   const row = await env.DB.prepare("SELECT * FROM subscribers WHERE confirm_token_hash=?").bind(h).first();
+  const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
   if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso())
-    return page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u06CC\u06CC\u062F \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u0627\u0632 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0634\u062A\u0631\u0627\u06A9 \u0628\u062F\u0647\u06CC\u062F.");
+    return lang === "en" ? page("This link is not valid", "This confirmation link has expired or was already used. Please subscribe again from the app.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u06CC\u06CC\u062F \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u0627\u0632 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0634\u062A\u0631\u0627\u06A9 \u0628\u062F\u0647\u06CC\u062F.", "fa");
   await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,confirm_token_hash=NULL,updated_at=? WHERE id=?").bind(nowIso(), nowIso(), row.id).run();
-  return page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>");
+  return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! From now on, suitable opportunities for your profile will be sent according to your settings. You can unsubscribe in every email and in the app.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handleUnsubscribe(req, url, env) {
   let token = url.searchParams.get("token") || "";
@@ -327,10 +340,11 @@ async function handleUnsubscribe(req, url, env) {
     }
   }
   const row = await byManageToken(env, token);
-  if (!row) return req.method === "POST" ? json({ ok: false, error: "not_found" }, 404) : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.");
+  const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
+  if (!row) return req.method === "POST" ? json({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
   await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso(), nowIso(), row.id).run();
   await env.DB.prepare("DELETE FROM push_tokens WHERE subscriber_id=?").bind(row.id).run();
-  return req.method === "POST" ? json({ ok: true, status: "unsubscribed" }) : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>");
+  return req.method === "POST" ? json({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handlePreferences(req, url, env) {
   const row = await byManageToken(env, url.searchParams.get("token") || "");
@@ -385,7 +399,7 @@ async function runDaily(env, deps = {}) {
     }
     const unsubscribeToken = newToken();
     await env.DB.prepare("UPDATE subscribers SET unsubscribe_token_hash=? WHERE id=?").bind(await sha256Hex(unsubscribeToken), row.id).run();
-    const content = digestContent(rows, prefs, { unsubscribeUrl: `${base(env)}/unsubscribe?token=${unsubscribeToken}`, date: now });
+    const content = digestContent(rows, prefs, { unsubscribeUrl: `${base(env)}/unsubscribe?token=${unsubscribeToken}&lang=${prefs.lang}`, date: now });
     const slugs = rows.map((r) => r.item.slug);
     let anyOk = false;
     if (prefs.channel === "email" || prefs.channel === "both") {
