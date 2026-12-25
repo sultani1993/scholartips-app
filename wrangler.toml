@@ -16,3 +16,5 @@ PUBLIC_BASE_URL = "https://scholartips-subscription.alem-sultani786.workers.dev"
 binding = "DB"
 database_name = "scholartips-subscription"
 database_id = "3d05a09e-3072-4a9c-b269-deeeb624c4cb"
+
+# Trigger Cloudflare Workers build (comment only, no functional change).
