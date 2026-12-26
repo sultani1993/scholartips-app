@@ -1,6 +1,307 @@
 {
- "updatedAt": "2026-12-26T00:43:00+00:00",
+ "updatedAt": "2026-12-26T10:36:30+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 291,
+   "slug": "ie-foundation-parents-young-talented-leaders-bachelor-spain",
+   "nameFa": "بورسیه رهبران جوان بااستعداد بنیاد IE لیسانس - اسپانیا",
+   "nameEn": "IE Foundation - Parents Young Talented Leaders Scholarship (Bachelor's), IE University, Spain",
+   "countryFa": "اسپانیا",
+   "countryEn": "Spain",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه IE، مادرید و سگوبیا",
+   "universityEn": "IE University, Madrid and Segovia",
+   "degree": "bachelor",
+   "fields": "همه برنامه‌های لیسانس دانشگاه IE؛ صفحه رسمی آن را جهانی و باز برای متقاضیان همه رشته‌ها می‌گوید",
+   "fieldsEn": "All bachelor's degree programmes at IE University; the official page labels it Global and open to candidates of all degree programmes",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "صد فیصد فیس تحصیل، هزینه‌های آموزشی دیگر، هزینه زندگی و مسکن برای تمام مدت درجه لیسانس. مبلغ نقدی کمک زندگی در صفحه رسمی نشر نشده و تعداد بورسیه‌ها محدود و رقابت بسیار شدید است",
+   "stipendTextEn": "One hundred percent of tuition fees, other educational expenses, living costs and accommodation for the duration of the bachelor's degree. No cash amount for living costs is published on the official page, and the number of awards is limited with very strong competition",
+   "status": "open",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "صفحه رسمی بورسیه مهلت دقیق نشر نکرده است و خودش می‌گوید تاریخ و شرط‌ها در سایت کمک مالی IE بررسی شود؛ نخست پذیرش لیسانس و سپس درخواست کمک مالی لازم است، پس مهلت دوره خود را پیش از هر پرداخت کتبی بگیرید",
+   "deadlineTextEn": "The official scholarship page publishes no exact deadline and itself says dates and conditions must be verified on the IE Financial Aid website; bachelor's admission comes first and then the financial-aid application, so get your intake deadline in writing before any payment",
+   "summary": "بورسیه کامل لیسانس اسپانیا با فیس، هزینه زندگی و مسکن برای تمام دوره.",
+   "summaryEn": "Complete bachelor's scholarship in Spain with tuition, living costs and accommodation for the whole degree.",
+   "conditions": "در تحصیل و شخصیت برجسته باشید؛ آستانه GPA یا نمره زبان در صفحه رسمی بورسیه نشر نشده است و شرط پذیرش هر رشته جداگانه اعمال می‌شود. صفحه رسمی محدودیت ملیت نمی‌گوید و آن را جهانی نامیده است.",
+   "conditionsEn": "Excel both academically and personally; no GPA threshold or language score is published on the official scholarship page, and each programme's admission requirements apply separately. The official page states no nationality restriction and labels the award Global.",
+   "visaNote": "پوشش فیس، زندگی و مسکن در نامه رسمی بورسیه سند مالی بسیار قوی برای ویزای دانشجویی اسپانیا است، اما مبلغ نقدی نشر نشده است؛ پیش از درخواست ویزا از دانشگاه بخواهید پوشش دقیق را در نامه بورسیه روشن بنویسد و احتمال موجودی بانکی جداگانه را در نظر بگیرید.",
+   "visaNoteEn": "Tuition, living-cost and accommodation coverage in the official award letter is very strong financial evidence for a Spanish student visa, but no cash amount is published; before applying for the visa, ask the university to state the exact coverage in the award letter and allow for a possible separate bank balance.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.ie.edu/ie-foundation/our-pillars/scholarships-and-talent-development/undergraduate-scholarship-programs/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "business",
+     "law-social",
+     "humanities"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T10:36:04+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 292,
+   "slug": "iubat-international-scholarship-bachelor-master-bangladesh",
+   "nameFa": "بورسیه دانشجویان بین‌المللی دانشگاه IUBAT لیسانس و ماستری - بنگلادش",
+   "nameEn": "Scholarship for International Students (Bachelor's and Master's), IUBAT, Bangladesh",
+   "countryFa": "بنگلادش",
+   "countryEn": "Bangladesh",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بین‌المللی تجارت، کشاورزی و تکنالوژی (IUBAT)، داکا",
+   "universityEn": "International University of Business Agriculture and Technology (IUBAT), Dhaka",
+   "degree": "both",
+   "fields": "لیسانس در مدیریت تجارت، علوم کمپیوتر و انجنیری، انجنیری عمران، میکانیک و برق و الکترونیک، اقتصاد، انگلیسی، علوم زراعت، گردشگری و مهمانداری و نرسنگ؛ ماستری مدیریت تجارت",
+   "fieldsEn": "Bachelor's in Business Administration, Computer Science and Engineering, Civil, Mechanical and Electrical and Electronics Engineering, Economics, English, Agricultural Sciences, Tourism and Hospitality Management and Nursing; master's in Business Administration",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "فیس کامل تحصیل، فیس پذیرش و ثبت‌نام و بیمه صحی. خوراک، مسکن، فیس ویزا، سفر و هزینه‌های شخصی پوشش داده نمی‌شود، پس این بورسیه کمک زندگی ندارد",
+   "stipendTextEn": "Full tuition fees, admission fees, registration and health insurance. Food, accommodation, visa fees, travel fares and out-of-pocket expenses are not covered, so this scholarship has no living allowance",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "در صفحه رسمی جای تاریخ آغاز و مهلت تابستان خالی مانده است؛ تاریخ دوره بعدی تایید نشده است، پس پیش از پرداخت هر فیس تاریخ دقیق را از دفتر بورسیه دانشگاه کتبی بگیرید",
+   "deadlineTextEn": "The official page leaves the start date and summer deadline blank; next-cycle dates are unconfirmed, so get the exact dates from the university scholarship office in writing before paying any fee",
+   "summary": "بورسیه فیس کامل داکا برای لیسانس و ماستری؛ افغانستان در فهرست رسمی صریح نام برده شده است.",
+   "summaryEn": "Full-tuition scholarship in Dhaka for bachelor's and master's study; Afghanistan is explicitly named in the official list.",
+   "conditions": "تابعیت غیر بنگلادشی و از کشورهای کم‌درآمد یا با درآمد متوسط پایین فهرست‌شده باشید؛ افغانستان صریح در فهرست است. برای لیسانس دوازده سال تحصیل و نمره بالاتر از ۸۰ فیصد و برای ماستری سند لیسانس با نمره بالاتر از ۸۰ فیصد لازم است. نمره SAT یا ACT و TOEFL یا IELTS خواسته می‌شود و برای MBA نمره GMAT ممکن است. ادامه بورسیه به حفظ CGPA دست‌کم 3.00 وابسته است.",
+   "conditionsEn": "Hold non-Bangladeshi nationality from a listed low- or lower-middle-income country; Afghanistan is explicitly in the list. Bachelor's entry needs twelve years of education with over 80 percent marks, and master's entry a bachelor's degree with over 80 percent marks. SAT or ACT and TOEFL or IELTS scores are requested, and MBA candidates may submit a GMAT score. Keeping the scholarship requires a CGPA of at least 3.00.",
+   "visaNote": "دانشگاه نامه پذیرش و نامه درخواست ویزا می‌دهد، اما چون خوراک و مسکن پوشش داده نمی‌شود، هزینه زندگی و اثبات مالی ویزای دانشجویی بنگلادش باید جداگانه نشان داده شود؛ موجودی بانکی در نظر بگیرید.",
+   "visaNoteEn": "The university issues an acceptance letter and a visa-request letter, but because food and accommodation are not covered, living costs and Bangladesh student-visa proof of funds must be shown separately; allow a bank balance.",
+   "warning": "افغانستان صریح نام برده شده است، اما تاریخ دوره در صفحه رسمی خالی است؛ پیش از پرداخت هر فیس، تاریخ، رشته و نمره‌های لازم را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is explicitly named, but the cycle dates are blank on the official page; before paying any fee, confirm the dates, programme and required test scores with the university in writing.",
+   "afghanStatus": "explicit",
+   "url": "https://iubat.edu/sis/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [
+     "BD"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "business",
+     "engineering",
+     "computer-ai",
+     "agriculture",
+     "medicine-health"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-26T10:36:03+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 293,
+   "slug": "uin-raden-intan-lampung-rectors-bachelor-indonesia",
+   "nameFa": "بورسیه رئیس دانشگاه UIN رادن اینتان لامپونگ لیسانس - اندونیزیا",
+   "nameEn": "Rector's Scholarship for International Undergraduate Students, UIN Raden Intan Lampung, Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه اسلامی دولتی رادن اینتان لامپونگ",
+   "universityEn": "State Islamic University Raden Intan Lampung (UIN Raden Intan Lampung)",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس بین‌المللی دانشگاه؛ فهرست رشته‌ها در صفحه رسمی به صورت تصویر است و نام رشته‌ها در متن صفحه خوانده نمی‌شود",
+   "fieldsEn": "International bachelor's programmes at the university; the programme list on the official page is shown as images and programme names cannot be read in the page text",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "معافیت فیس تحصیل، کمک هزینه زندگی، حمایت مسکن، مجوز اقامت محدود (ITAS) و برنامه زبان اندونیزیایی (BIPA) برای پذیرفته‌شدگان منتخب تازه. مبلغ کمک زندگی و مسکن در صفحه رسمی نشر نشده است",
+   "stipendTextEn": "Tuition fee waiver, living allowance, boarding house support, Limited Stay Permit (ITAS) and Indonesian Language Program (BIPA) for selected newly admitted students. The living-allowance and housing amounts are not published on the official page",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دوره ۲۰۲۶ از ۱۴ مارچ تا ۱۴ جون ۲۰۲۶ بود و گذشته است؛ تاریخ دوره بعدی هنوز اعلام نشده است، پس برای دوره بعدی آماده شوید و تاریخ دقیق را کتبی بپرسید",
+   "deadlineTextEn": "The 2026 round ran from 14 March to 14 June 2026 and has passed; next-cycle dates are not yet announced, so prepare for the next cycle and ask for the exact dates in writing",
+   "summary": "بورسیه لیسانس لامپونگ با فیس، کمک زندگی، مسکن و ITAS برای دانشجویان بین‌المللی منتخب.",
+   "summaryEn": "Bachelor's scholarship in Lampung with tuition, living allowance, housing and ITAS for selected international students.",
+   "conditions": "دانشجوی لیسانس بین‌المللی تازه پذیرفته‌شده از سراسر جهان باشید؛ سن حداکثر ۲۳ سال، سند مکتب در سه سال اخیر با ترجمه و قانونی‌سازی، پاسپورت با اعتبار دست‌کم هجده ماه، نمره آزمون انگلیسی یا عربی یا BIPA و توصیه‌نامه سفارت لازم است. آستانه نمره زبان در صفحه رسمی گفته نشده است.",
+   "conditionsEn": "Be a newly admitted international undergraduate student from around the world; maximum age 23, a high-school diploma from the last three years translated and legalised, a passport valid for at least eighteen months, an English, Arabic or BIPA test score and an embassy recommendation letter are required. No language-score threshold is stated on the official page.",
+   "visaNote": "با وجود بورسیه، صفحه رسمی صریح اثبات مالی با صورت حساب بانکی دست‌کم ۲٬۰۰۰ دالر امریکایی می‌خواهد؛ این مبلغ را جدا از بورسیه آماده داشته باشید.",
+   "visaNoteEn": "Despite the scholarship, the official page explicitly requires proof of funds with a bank statement of at least USD 2,000; have this amount ready separately from the scholarship.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://pmb.radenintan.ac.id/international-students/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "humanities",
+     "education",
+     "law-social"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T10:36:02+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 294,
+   "slug": "uin-fatmawati-sukarno-bengkulu-iss-bachelor-master-indonesia",
+   "nameFa": "بورسیه دانشجویان بین‌المللی (ISS) دانشگاه UIN فاطماواتی سوکارنو بنگکولو - اندونیزیا",
+   "nameEn": "International Student Scholarship (ISS) (Bachelor's and Master's), UIN Fatmawati Sukarno Bengkulu, Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه اسلامی دولتی فاطماواتی سوکارنو بنگکولو",
+   "universityEn": "State Islamic University Fatmawati Sukarno Bengkulu (UIN Fatmawati Sukarno Bengkulu)",
+   "degree": "both",
+   "fields": "لیسانس در ۲۴ برنامه از جمله اقتصاد و بانکداری اسلامی، تعلیم و تربیه اسلامی، آموزش زبان انگلیسی و عربی، حقوق و آموزش علوم و ریاضی؛ ماستری در ۷ برنامه از جمله اقتصاد اسلامی، تعلیم و تربیه اسلامی و حقوق خانواده اسلامی",
+   "fieldsEn": "Bachelor's in twenty-four programmes including Sharia Economics and Banking, Islamic Education, English and Arabic Language Education, Law and Science and Mathematics Education; master's in seven programmes including Sharia Economics, Islamic Education and Islamic Family Law",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "فیس ثبت‌نام، برنامه زبان اندونیزیایی (BIPA) دو سمستر، فیس تحصیل، فیس امتحان و مسکن دانشجویی؛ لیسانس هشت سمستر و ماستری چهار سمستر. صفحه رسمی صریح می‌گوید کمک هزینه زندگی و هزینه روزانه شامل نیست، پس با وجود نام کامل در صفحه، این بورسیه فیس و مسکن است نه کمک زندگی",
+   "stipendTextEn": "Registration fees, a two-semester Indonesian Language Program (BIPA), tuition fees, examination fees and student accommodation; eight semesters for bachelor's and four for master's. The official page explicitly says no living allowance or daily living expenses are included, so despite the fully funded label on the page this is tuition and housing, not living support",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "صفحه سال تحصیلی ۲۰۲۶ است و سن‌ها تا ۱ اپریل ۲۰۲۶ حساب شده‌اند؛ مهلت بستن نشر نشده و دوره بعدی هنوز اعلام نشده است، پس برای دوره بعدی آماده شوید و تاریخ را کتبی بپرسید",
+   "deadlineTextEn": "The page is for academic year 2026 with ages calculated as of 1 April 2026; no closing date is published and the next cycle is not yet announced, so prepare for the next cycle and ask for the dates in writing",
+   "summary": "بورسیه فیس و مسکن بنگکولو برای لیسانس و ماستری بین‌المللی، بدون کمک هزینه زندگی.",
+   "summaryEn": "Tuition-and-housing scholarship in Bengkulu for international bachelor's and master's students, with no living allowance.",
+   "conditions": "شهروند خارجی با عملکرد اکادمیک قوی باشید؛ سن لیسانس حداکثر ۲۱ و ماستری حداکثر ۳۰ سال در دوره ۲۰۲۶، توصیه‌نامه سفارت یا کنسولگری اندونیزیا، سند عدم سوء پیشینه و سند مهارت عربی یا انگلیسی لازم است. ادامه بورسیه به حفظ GPA دست‌کم 2.50 و ارزیابی سالانه وابسته است.",
+   "conditionsEn": "Be a foreign citizen with strong academic performance; in the 2026 round the age limit was 21 for bachelor's and 30 for master's, and an Indonesian embassy or consulate recommendation, a police clearance certificate and proof of Arabic or English proficiency are required. Keeping the scholarship depends on a GPA of at least 2.50 and annual evaluation.",
+   "visaNote": "فیس و مسکن پوشش داده می‌شود اما هزینه روزانه و زندگی با دانشجو است؛ برای ویزای دانشجویی اندونیزیا اثبات مالی جداگانه و موجودی بانکی در نظر بگیرید.",
+   "visaNoteEn": "Tuition and housing are covered but daily and living costs fall on the student; allow separate proof of funds and a bank balance for the Indonesian student visa.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://admisiinternasional.uinfasbengkulu.ac.id/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "humanities",
+     "education",
+     "law-social",
+     "business"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T10:36:01+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 295,
+   "slug": "tsuull-inclusive-education-support-bachelor-master-uzbekistan",
+   "nameFa": "حمایت آموزش فراگیر دانشگاه TSUULL لیسانس و ماستری - ازبکستان",
+   "nameEn": "Inclusive Education Support for Economically Disadvantaged International Students (Bachelor's and Master's), TSUULL, Uzbekistan",
+   "countryFa": "ازبکستان",
+   "countryEn": "Uzbekistan",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه دولتی زبان و ادبیات ازبکی علیشیر نوایی تاشکند (TSUULL)",
+   "universityEn": "Alisher Navoiy Tashkent State University of Uzbek Language and Literature (TSUULL)",
+   "degree": "both",
+   "fields": "لیسانس و ماستری در برنامه‌های دانشگاه؛ فهرست رشته‌ها و زبان آموزش در صفحه رسمی حمایت نام برده نشده است و این دانشگاه زبان و ادبیات ازبکی است، پس رشته دقیق را پیشاپیش کتبی روشن کنید",
+   "fieldsEn": "Bachelor's and master's programmes at the university; eligible programmes and language of instruction are not named on the official support page, and this is a university of Uzbek language and literature, so clarify the exact programme in writing first",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "دانشجوی پذیرفته‌شده فیس تحصیل نمی‌پردازد و در خوابگاه دانشگاه رایگان زندگی می‌کند و دانشگاه ویزای سالانه و ثبت اقامت را می‌پردازد؛ کمک خوراک و رفت‌وآمد نظر به وضعیت ممکن است اما برای همه تضمین نشده است. حمایت برای تمام دوره تحصیل ادامه دارد اگر امتحان‌ها پاس و حاضری حفظ شود",
+   "stipendTextEn": "An accepted student does not pay tuition and lives in the university dormitory free of charge, and the university pays the annual visa and residence registration; help with meals and transport is possible depending on the situation but not guaranteed for everyone. Support continues for the full study period if exams are passed and attendance is kept",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت یا پنجره درخواست در صفحه رسمی نشر نشده است و سیاست هر سال بازبینی می‌شود؛ این حمایت نهادی تکرارشونده است اما تاریخ دقیق تایید نشده است، پس تاریخ را از دفتر پذیرش کتبی بگیرید",
+   "deadlineTextEn": "No deadline or application window is published on the official page and the policy is reviewed every year; this is recurring institutional support but exact dates are unconfirmed, so get the dates from the Admission Office in writing",
+   "summary": "حمایت فیس و خوابگاه رایگان تاشکند برای دانشجویان کم‌درآمد کشورهای کم‌درآمد؛ افغانستان در صفحه رسمی نام برده شده است.",
+   "summaryEn": "Free tuition and dormitory support in Tashkent for low-income students from low-income countries; Afghanistan is named on the official page.",
+   "conditions": "شهروند کشور کم‌درآمد یا با درآمد متوسط پایین بر اساس طبقه‌بندی بانک جهانی، از خانواده کم‌درآمد و نخستین فرد خانواده با تحصیلات عالی باشید و شرط پذیرش برنامه را برآورده کنید. سند درآمد خانواده، ترکیب خانواده و تحصیلات والدین لازم است؛ در صورت رقابت، یتیمان، افراد دارای معلولیت، پناهندگان و زنان جوان روستایی اولویت دارند. صفحه رسمی می‌گوید دانشگاه سه سال از دانشجویان افغانستان حمایت کامل کرده است، اما مثال گفته‌شده دکتورا است.",
+   "conditionsEn": "Be a citizen of a World Bank low- or lower-middle-income country, from a low-income family and the first in your family to receive higher education, and meet the programme admission requirements. Family-income, family-composition and parents-education documents are required; if oversubscribed, orphans, students with disabilities, refugees and young women from rural areas have priority. The official page says the university has fully supported students from Afghanistan for three years, but the example given is doctoral students.",
+   "visaNote": "فیس، خوابگاه رایگان و پرداخت ویزا و ثبت اقامت توسط دانشگاه سند مالی قوی برای ویزای دانشجویی ازبکستان است، اما خوراک و هزینه روزانه تضمین نشده است؛ برای زندگی بودجه و موجودی شخصی در نظر بگیرید.",
+   "visaNoteEn": "Tuition, a free dormitory and university-paid visa and residence registration are strong financial evidence for an Uzbek student visa, but meals and daily costs are not guaranteed; allow a living budget and personal funds.",
+   "warning": "افغانستان در صفحه رسمی نام برده شده است، اما مثال حمایت کامل دکتورا است و رشته و زبان آموزش لیسانس و ماستری نام برده نشده است؛ پیش از پرداخت هر فیس، شامل بودن سطح و رشته شما را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is named on the official page, but the full-support example is doctoral students and bachelor's and master's programmes and language of instruction are not named; before paying any fee, confirm your level and programme are included with the university in writing.",
+   "afghanStatus": "explicit",
+   "url": "https://tsuull.uz/uz/content/support-students-low-and-lower-middle-income-countries",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [
+     "UZ"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "humanities",
+     "education",
+     "general"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T10:36:00+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
