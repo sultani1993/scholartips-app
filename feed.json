@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T17:37:46+00:00",
+ "updatedAt": "2026-12-26T17:59:20+00:00",
  "items": [
   {
    "featured": false,
@@ -19985,16 +19985,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.32",
- "appVersionCode": 122,
+ "appLatestVersion": "10.33",
+ "appVersionCode": 123,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection.",
+ "appReleaseNotes": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "ضبط پادکست اصلاح شد: دکمه کاهش و افزایش متن، ضبط بومی با موج صدا و خطای واضح، و انتخاب فایل صوتی.",
-  "en": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection."
+  "fa": "دکمه‌های حذف ضبط و ضبط دوباره در پادکست اصلاح شدند؛ با تأیید، ضبط قبلی کامل پاک و ضبط تازه شروع می‌شود.",
+  "en": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -20061,8 +20061,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "ضبط پادکست اصلاح شد: دکمه کاهش و افزایش متن، ضبط بومی با موج صدا و خطای واضح، و انتخاب فایل صوتی.",
- "appReleaseNotesEn": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection.",
+ "appReleaseNotesFa": "دکمه‌های حذف ضبط و ضبط دوباره در پادکست اصلاح شدند؛ با تأیید، ضبط قبلی کامل پاک و ضبط تازه شروع می‌شود.",
+ "appReleaseNotesEn": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -20720,8 +20720,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "ضبط پادکست اصلاح شد: دکمه کاهش و افزایش متن، ضبط بومی با موج صدا و خطای واضح، و انتخاب فایل صوتی.",
- "appUpdateNotesEn": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection.",
+ "appUpdateNotesFa": "دکمه‌های حذف ضبط و ضبط دوباره در پادکست اصلاح شدند؛ با تأیید، ضبط قبلی کامل پاک و ضبط تازه شروع می‌شود.",
+ "appUpdateNotesEn": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
