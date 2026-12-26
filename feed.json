@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T14:53:18+00:00",
+ "updatedAt": "2026-12-26T15:15:54+00:00",
  "items": [
   {
    "featured": false,
@@ -19105,16 +19105,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.28",
- "appVersionCode": 118,
+ "appLatestVersion": "10.29",
+ "appVersionCode": 119,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Apparent reversion to older versions fixed; Admin entry in More is now clear.",
+ "appReleaseNotes": "Secure separate admin accounts: each admin signs in with their own email and password.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "مشکل برگشت ظاهری به نسخه‌های قبلی اصلاح شد و بخش مدیریت در «بیشتر» واضح‌تر شد.",
-  "en": "Apparent reversion to older versions fixed; Admin entry in More is now clear."
+  "fa": "حساب‌های جداگانه و امن مدیریت اضافه شد: هر مدیر با ایمیل و رمز خودش وارد می‌شود.",
+  "en": "Secure separate admin accounts: each admin signs in with their own email and password."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -19181,8 +19181,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "مشکل برگشت ظاهری به نسخه‌های قبلی اصلاح شد و بخش مدیریت در «بیشتر» واضح‌تر شد.",
- "appReleaseNotesEn": "Apparent reversion to older versions fixed; Admin entry in More is now clear.",
+ "appReleaseNotesFa": "حساب‌های جداگانه و امن مدیریت اضافه شد: هر مدیر با ایمیل و رمز خودش وارد می‌شود.",
+ "appReleaseNotesEn": "Secure separate admin accounts: each admin signs in with their own email and password.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -19840,8 +19840,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "مشکل برگشت ظاهری به نسخه‌های قبلی اصلاح شد و بخش مدیریت در «بیشتر» واضح‌تر شد.",
- "appUpdateNotesEn": "Apparent reversion to older versions fixed; Admin entry in More is now clear.",
+ "appUpdateNotesFa": "حساب‌های جداگانه و امن مدیریت اضافه شد: هر مدیر با ایمیل و رمز خودش وارد می‌شود.",
+ "appUpdateNotesEn": "Secure separate admin accounts: each admin signs in with their own email and password.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
