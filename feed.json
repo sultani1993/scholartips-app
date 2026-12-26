@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T18:47:33+00:00",
+ "updatedAt": "2026-12-26T23:41:05+00:00",
  "items": [
   {
    "featured": false,
@@ -557,7 +557,7 @@
    "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
    "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
    "afghanStatus": "not_named",
-   "url": "https://oia.korea.ac.kr/oia/under/Scholarships.do",
+   "url": "https://oia.korea.ac.kr/oia2026/KU-Scholarships.do",
    "eligibility": {
     "citizenships": "check",
     "verifiedCitizenships": [],
@@ -12700,7 +12700,7 @@
    "source": "curated",
    "status": "open",
    "stipendText": "معافیت فیس ۲۰٪ تا ۱۰۰٪ بر اساس وضعیت مالی خانواده",
-   "summary": "",
+   "summary": "معافیت فیس ۲۰٪ تا ۱۰۰٪ بر اساس وضعیت مالی خانواده",
    "university": "Bocconi University",
    "url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding",
    "visaNote": "",
@@ -12711,7 +12711,7 @@
    "fieldsEn": null,
    "stipendTextEn": "Tuition waiver of 20% to 100% based on the family's financial situation",
    "deadlineTextEn": "Winter-round admission deadline: 26 January 2027; funding form 15 March to 5 April 2027 after enrolment",
-   "summaryEn": null,
+   "summaryEn": "Tuition waiver of 20% to 100% based on the family's financial situation",
    "conditionsEn": null,
    "visaNoteEn": null,
    "warningEn": "You must first enrol and pay the first instalment (3,540 euros); then the funding form opens.",
@@ -17316,65 +17316,6 @@
     "funding": "full"
    },
    "addedAt": "2026-12-23T00:13:39+00:00"
-  },
-  {
-   "featured": false,
-   "source": "curated",
-   "lastVerified": "2026-12-23",
-   "id": 188,
-   "slug": "cmu-presidential-master-scholarship",
-   "nameFa": "بورسیه کامل ریاست دانشگاه چیانگ‌مای ماستری - تایلند",
-   "nameEn": "Chiang Mai University Presidential Scholarship for Master's Students",
-   "countryFa": "تایلند",
-   "countryEn": "Thailand",
-   "region": "آسیا",
-   "regionEn": "Asia",
-   "university": "دانشگاه چیانگ‌مای",
-   "universityEn": "Chiang Mai University",
-   "degree": "master",
-   "fields": "ماستری‌های منظم تیزیس‌محور دانشگاه چیانگ‌مای",
-   "fieldsEn": "Regular thesis-based master's programmes at Chiang Mai University",
-   "fundingLevel": "full",
-   "covers": [
-    "tuition",
-    "stipend",
-    "insurance",
-    "travel"
-   ],
-   "stipendText": "فیس کامل، ۱۲٬۰۰۰ بات در ماه برای زندگی، بیمه تا ۳٬۰۰۰ بات در سال، کتاب ۶٬۰۰۰ بات در سال، اسکان یک‌باره ۶٬۰۰۰ بات و بازپرداخت سفر رفت و برگشت هر کدام تا ۱۵٬۰۰۰ بات؛ ارقام از اعلام رسمی ۲۰۲۵ است",
-   "stipendTextEn": "Full tuition, THB 12,000 per month for living costs, insurance up to THB 3,000 per year, books THB 6,000 per year, a one-time THB 6,000 settlement allowance and inbound and outbound travel reimbursement up to THB 15,000 each; figures are from the official 2025 announcement",
-   "status": "next",
-   "deadline": null,
-   "deadlineConfirmed": false,
-   "deadlineText": "بورسیه سالانه است، اما مهلت دوره بعدی باید در صفحه رسمی دانشگاه تایید شود؛ تاریخ اعلامیه ۲۰۲۵ مهلت فعلی نیست",
-   "deadlineTextEn": "The scholarship is annual, but the next-cycle deadline must be confirmed on the official university page; the 2025 announcement date is not current",
-   "summary": "بورسیه کامل دانشگاه چیانگ‌مای برای دانشجویان ممتاز تایلندی و بین‌المللی ماستری تیزیس‌محور، با نامزدی از سوی بخش برنامه.",
-   "summaryEn": "A full Chiang Mai University scholarship for outstanding Thai and international thesis-based master's students, with nomination by the programme division.",
-   "conditions": "دانشجوی تازه ماستری منظم تیزیس‌محور باشید؛ معدل لیسانس دست‌کم ۳٫۲۵ از ۴٫۰۰، انگلیسی IELTS 6.0 یا TOEFL iBT 79 در دو سال اخیر، استاد راهنما و نامزدی بخش برنامه لازم است. درخواست مستقیم به بورسیه نیست؛ بخش برنامه اسناد را می‌فرستد. در ماستری نشر مقاله بین‌المللی از تیزیس شرط فراغت بورسیه است.",
-   "conditionsEn": "Be a new student in a regular thesis-based master's; a bachelor's GPA of at least 3.25/4.00, English IELTS 6.0 or TOEFL iBT 79 within the last two years, a thesis advisor and nomination by the programme division are required. There is no direct scholarship application; the division submits the documents. International publication from the thesis is a scholarship graduation condition in the master's.",
-   "visaNote": "فیس کامل و ۱۲٬۰۰۰ بات ماهانه با بیمه و کمک سفر اثبات مالی ویزای تایلند را آسان می‌کند؛ کمک زندگی فقط هنگام اقامت در تایلند پرداخت می‌شود و موجودی احتیاطی برای ورود نخست لازم است.",
-   "visaNoteEn": "Full tuition and THB 12,000 per month with insurance and travel support make Thai visa proof of funds easier; the living allowance is paid only while residing in Thailand and precautionary funds are needed for first entry.",
-   "warning": "افغانستان صریحاً نام برده نشده و دانشجویان بین‌المللی گفته شده است؛ ارقام و مهلت از اعلام رسمی ۲۰۲۵ است و دور تازه باید دوباره تایید شود. این بورسیه با بورسیه دیگر هم‌زمان جمع نمی‌شود مگر با تایید دانشگاه.",
-   "warningEn": "Afghanistan is not explicitly named and the announcement refers to international students; figures and timing are from the official 2025 announcement and the new round must be reconfirmed. This scholarship cannot be combined with another at the same time unless the university approves.",
-   "afghanStatus": "general",
-   "url": "https://www.nurse.cmu.ac.th/web/en/Detail.aspx?id=4148",
-   "eligibility": {
-    "citizenships": "all",
-    "verifiedCitizenships": [],
-    "excludedCitizenships": [],
-    "residence": "any",
-    "levels": [
-     "master"
-    ],
-    "fieldTags": [
-     "general",
-     "science",
-     "engineering",
-     "health"
-    ],
-    "funding": "full"
-   },
-   "addedAt": "2026-12-23T00:13:38+00:00"
   },
   {
    "featured": false,
