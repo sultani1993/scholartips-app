@@ -780,27 +780,43 @@ function acceptPage() {
 <label>\u0646\u0627\u0645 \u0634\u0645\u0627<br><input id="name" autocomplete="name" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
 <label>\u0631\u0645\u0632 \u062A\u0627\u0632\u0647<br><input id="pw" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
 <label>\u062A\u06A9\u0631\u0627\u0631 \u0631\u0645\u0632<br><input id="pw2" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
-<button id="go" style="width:100%;background:#075f98;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;font-size:16px">\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0648 \u0648\u0631\u0648\u062F</button>
-<p id="msg" style="line-height:1.9"></p></div>
+<button id="go" type="button" style="width:100%;background:#075f98;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;font-size:16px">\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0648 \u0648\u0631\u0648\u062F</button>
+<p id="msg" role="status" aria-live="polite" style="line-height:1.9;font-weight:700"></p></div>
 <script>
-var token=(location.pathname.match(//admin/accept/([a-f0-9]{64})/i)||location.hash.match(/token=([a-f0-9]{64})/i)||[])[1]||'';
+var pathToken=location.pathname.split('/').filter(Boolean).pop()||'';
+var hashToken=(location.hash.match(/token=([a-f0-9]{64})/i)||[])[1]||'';
+var token=/^[a-f0-9]{64}$/i.test(pathToken)?pathToken:hashToken;
 history.replaceState(null,'','/admin/accept');
-document.getElementById('go').onclick=async function(){
- var msg=document.getElementById('msg'),pw=document.getElementById('pw').value;
- if(!token){msg.textContent='\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A.';return;}
- if(pw!==document.getElementById('pw2').value){msg.textContent='\u062F\u0648 \u0631\u0645\u0632 \u06CC\u06A9\u0633\u0627\u0646 \u0646\u06CC\u0633\u062A\u0646\u062F.';return;}
- msg.textContent='\u062F\u0631 \u062D\u0627\u0644 \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628\u2026';
+var go=document.getElementById('go'),msg=document.getElementById('msg');
+function show(text,ok){msg.textContent=text;msg.style.color=ok?'#08783e':'#b42318';}
+if(!token)show('\u062E\u0637\u0627: \u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A. \u0644\u0637\u0641\u0627\u064B \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.');
+async function submit(){
+ var pw=document.getElementById('pw').value,pw2=document.getElementById('pw2').value;
+ if(!token){show('\u062E\u0637\u0627: \u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A. \u0644\u0637\u0641\u0627\u064B \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.');return;}
+ if(pw.length<12){show('\u062E\u0637\u0627: \u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u062D\u062F\u0627\u0642\u0644 \u06F1\u06F2 \u062D\u0631\u0641 \u0628\u0627\u0634\u062F.');return;}
+ if(!/[a-zA-Z]/.test(pw)||!/[0-9]/.test(pw)){show('\u062E\u0637\u0627: \u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u0647\u0645 \u062D\u0631\u0641 \u0648 \u0647\u0645 \u0639\u062F\u062F \u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F.');return;}
+ if(pw!==pw2){show('\u062E\u0637\u0627: \u062F\u0648 \u0631\u0645\u0632 \u06CC\u06A9\u0633\u0627\u0646 \u0646\u06CC\u0633\u062A\u0646\u062F.');return;}
+ go.disabled=true;go.textContent='\u062F\u0631 \u062D\u0627\u0644 \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628\u2026';show('\u062F\u0631 \u062D\u0627\u0644 \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628\u2026',true);
  try{
   var r=await fetch('/admin/accept',{method:'POST',headers:{'content-type':'application/json'},
    body:JSON.stringify({token:token,password:pw,name:document.getElementById('name').value})});
-  var j=await r.json();
-  msg.textContent=j.ok?'\u2705 \u062D\u0633\u0627\u0628 \u0634\u0645\u0627 \u0633\u0627\u062E\u062A\u0647 \u0634\u062F. \u062D\u0627\u0644\u0627 \u062F\u0631 \u0627\u067E ScholarTips \u0627\u0632 \u0628\u062E\u0634 \xAB\u0628\u06CC\u0634\u062A\u0631 \u2190 \u0645\u062F\u06CC\u0631\u06CC\u062A\xBB \u0628\u0627 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u0647\u0645\u06CC\u0646 \u0631\u0645\u0632 \u0648\u0627\u0631\u062F \u0634\u0648\u06CC\u062F.'
-    :('\u062E\u0637\u0627: '+(j.error==='password_too_short'?'\u0631\u0645\u0632 \u062D\u062F\u0627\u0642\u0644 \u06F1\u06F2 \u062D\u0631\u0641 \u0628\u0627\u0634\u062F.':
+  var text=await r.text(),j={};try{j=JSON.parse(text);}catch(e){}
+  if(r.ok&&j.ok){
+   go.textContent='\u062D\u0633\u0627\u0628 \u0633\u0627\u062E\u062A\u0647 \u0634\u062F \u2705';
+   show('\u2705 \u062D\u0633\u0627\u0628 \u0634\u0645\u0627 \u0633\u0627\u062E\u062A\u0647 \u0634\u062F. \u062D\u0627\u0644\u0627 \u062F\u0631 \u0627\u067E ScholarTips \u0627\u0632 \u0628\u062E\u0634 \xAB\u0628\u06CC\u0634\u062A\u0631 \u2190 \u0645\u062F\u06CC\u0631\u06CC\u062A\xBB \u0628\u0627 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u0647\u0645\u06CC\u0646 \u0631\u0645\u0632 \u0648\u0627\u0631\u062F \u0634\u0648\u06CC\u062F.',true);
+   return;
+  }
+  show('\u062E\u0637\u0627: '+(j.error==='password_too_short'?'\u0631\u0645\u0632 \u062D\u062F\u0627\u0642\u0644 \u06F1\u06F2 \u062D\u0631\u0641 \u0628\u0627\u0634\u062F.':
+      j.error==='password_too_long'?'\u0631\u0645\u0632 \u0628\u06CC\u0634 \u0627\u0632 \u062D\u062F \u0637\u0648\u0644\u0627\u0646\u06CC \u0627\u0633\u062A.':
       j.error==='password_needs_letter_and_number'?'\u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u062D\u0631\u0641 \u0648 \u0639\u062F\u062F \u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F.':
-      '\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A.'));
- }catch(e){msg.textContent='\u062E\u0637\u0627\u06CC \u0634\u0628\u06A9\u0647\u061B \u062F\u0648\u0628\u0627\u0631\u0647 \u062A\u0644\u0627\u0634 \u06A9\u0646\u06CC\u062F.';}
-};
-<\/script></body></html>`;
+      j.error==='invalid_token'||j.error==='invalid_or_expired_token'?'\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A. \u0644\u0637\u0641\u0627\u064B \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.':
+      '\u062D\u0633\u0627\u0628 \u0633\u0627\u062E\u062A\u0647 \u0646\u0634\u062F. \u062F\u0648\u0628\u0627\u0631\u0647 \u062A\u0644\u0627\u0634 \u06A9\u0646\u06CC\u062F.'));
+ }catch(e){show('\u062E\u0637\u0627\u06CC \u0634\u0628\u06A9\u0647\u061B \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0631\u0627 \u0628\u0631\u0631\u0633\u06CC \u0648 \u062F\u0648\u0628\u0627\u0631\u0647 \u062A\u0644\u0627\u0634 \u06A9\u0646\u06CC\u062F.');}
+ go.disabled=false;go.textContent='\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0648 \u0648\u0631\u0648\u062F';
+}
+go.onclick=submit;
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!go.disabled)submit();});
+</script></body></html>`;
   return new Response(html, { headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store",
