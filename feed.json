@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T12:40:28+00:00",
+ "updatedAt": "2026-12-26T13:31:15+00:00",
  "items": [
   {
    "featured": false,
@@ -18494,16 +18494,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.23",
- "appVersionCode": 113,
+ "appLatestVersion": "10.24",
+ "appVersionCode": 114,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings.",
+ "appReleaseNotes": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "بررسی کامل اپ به‌عنوان کاربر؛ اصلاح برگشت و عنوان صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد انگلیسی، اشتراک روزانه، آپدیت امن‌تر و هشدارهای ویزا.",
-  "en": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings."
+  "fa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد؛ این پیام فقط یک بار پس از بازگشت از تنظیمات اجازه نصب و برای آپدیت در انتظار نشان داده می‌شود.",
+  "en": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -18531,16 +18531,16 @@
  },
  "announcements": [
   {
-   "id": "v1023-qa",
+   "id": "v1024-install-permission",
    "priority": 10,
    "startsAt": "2026-12-26",
    "endsAt": "2027-01-31",
-   "titleFa": "نسخه 10.23 آماده است",
-   "titleEn": "Version 10.23 is available",
-   "bodyFa": "بررسی کامل اپ انجام شد؛ برگشت صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد و اشتراک روزانه اصلاح شدند.",
-   "bodyEn": "Full app QA completed; back navigation, Ausbildung saves, notifications, documents and daily subscription were fixed.",
-   "ctaFa": "دانلود نسخه 10.23",
-   "ctaEn": "Download version 10.23",
+   "titleFa": "نسخه 10.24 آماده است",
+   "titleEn": "Version 10.24 is available",
+   "bodyFa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد.",
+   "bodyEn": "The repeated install-permission message on app open was fixed.",
+   "ctaFa": "دانلود نسخه 10.24",
+   "ctaEn": "Download version 10.24",
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   },
   {
@@ -18570,8 +18570,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "بررسی کامل اپ به‌عنوان کاربر؛ اصلاح برگشت و عنوان صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد انگلیسی، اشتراک روزانه، آپدیت امن‌تر و هشدارهای ویزا.",
- "appReleaseNotesEn": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings.",
+ "appReleaseNotesFa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد؛ این پیام فقط یک بار پس از بازگشت از تنظیمات اجازه نصب و برای آپدیت در انتظار نشان داده می‌شود.",
+ "appReleaseNotesEn": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -19229,6 +19229,6 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "بررسی کامل اپ به‌عنوان کاربر؛ اصلاح برگشت و عنوان صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد انگلیسی، اشتراک روزانه، آپدیت امن‌تر و هشدارهای ویزا.",
- "appUpdateNotesEn": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings."
+ "appUpdateNotesFa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد؛ این پیام فقط یک بار پس از بازگشت از تنظیمات اجازه نصب و برای آپدیت در انتظار نشان داده می‌شود.",
+ "appUpdateNotesEn": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update."
 }
