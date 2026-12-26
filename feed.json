@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T13:39:28+00:00",
+ "updatedAt": "2026-12-26T13:55:55+00:00",
  "items": [
   {
    "featured": false,
@@ -18802,16 +18802,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.24",
- "appVersionCode": 114,
+ "appLatestVersion": "10.25",
+ "appVersionCode": 115,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update.",
+ "appReleaseNotes": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد؛ این پیام فقط یک بار پس از بازگشت از تنظیمات اجازه نصب و برای آپدیت در انتظار نشان داده می‌شود.",
-  "en": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update."
+  "fa": "بخش پادکست ScholarTips اضافه شد؛ قسمت آزمایشی با متن کامل آماده است و صدای فارسی پس از انتخاب روش تولید، بدون آپدیت اپ اضافه می‌شود.",
+  "en": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -18839,16 +18839,16 @@
  },
  "announcements": [
   {
-   "id": "v1024-install-permission",
+   "id": "v1025-podcast",
    "priority": 10,
    "startsAt": "2026-12-26",
-   "endsAt": "2027-01-31",
-   "titleFa": "نسخه 10.24 آماده است",
-   "titleEn": "Version 10.24 is available",
-   "bodyFa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد.",
-   "bodyEn": "The repeated install-permission message on app open was fixed.",
-   "ctaFa": "دانلود نسخه 10.24",
-   "ctaEn": "Download version 10.24",
+   "endsAt": "2027-02-28",
+   "titleFa": "بخش تازه: پادکست ScholarTips 🎙️",
+   "titleEn": "New: ScholarTips Podcast 🎙️",
+   "bodyFa": "قسمت آزمایشی «چطور بورسیه مناسب خود را پیدا کنیم؟» با متن کامل در خانه و بیشتر آماده است؛ صدای فارسی پس از انتخاب روش تولید اضافه می‌شود.",
+   "bodyEn": "The pilot episode “How to Find the Right Scholarship for You” is ready with a full transcript in Home and More; Persian audio will follow once its production route is chosen.",
+   "ctaFa": "دیدن پادکست",
+   "ctaEn": "Open podcast",
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   },
   {
@@ -18878,8 +18878,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد؛ این پیام فقط یک بار پس از بازگشت از تنظیمات اجازه نصب و برای آپدیت در انتظار نشان داده می‌شود.",
- "appReleaseNotesEn": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update.",
+ "appReleaseNotesFa": "بخش پادکست ScholarTips اضافه شد؛ قسمت آزمایشی با متن کامل آماده است و صدای فارسی پس از انتخاب روش تولید، بدون آپدیت اپ اضافه می‌شود.",
+ "appReleaseNotesEn": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -19537,6 +19537,56 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "پیام تکراری اجازه نصب هنگام بازکردن اپ اصلاح شد؛ این پیام فقط یک بار پس از بازگشت از تنظیمات اجازه نصب و برای آپدیت در انتظار نشان داده می‌شود.",
- "appUpdateNotesEn": "Fixed the repeated install-permission message on app open; it now appears only once after returning from install-permission settings for a pending update."
+ "appUpdateNotesFa": "بخش پادکست ScholarTips اضافه شد؛ قسمت آزمایشی با متن کامل آماده است و صدای فارسی پس از انتخاب روش تولید، بدون آپدیت اپ اضافه می‌شود.",
+ "appUpdateNotesEn": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen.",
+ "podcastItems": [
+  {
+   "slug": "how-to-find-the-right-scholarship-for-you",
+   "titleFa": "چطور بورسیه مناسب خود را پیدا کنیم؟",
+   "titleEn": "How to Find the Right Scholarship for You",
+   "descriptionFa": "در این قسمت آزمایشی پادکست اسکالر‌تیپس، یک روش ساده و عملی برای پیدا کردن بورسیه مناسب یاد می گیرید: شناخت پروفایل خود، بررسی دقیق شرایط، پوشش مالی و راه ویزا، مدیریت مهلت، آماده کردن اسناد و پرهیز از اشتباه های رایج.\n\nیادداشت های قسمت:\n- بورسیه مشهور همیشه بهترین انتخاب نیست؛ بورسیه مناسب باید با شرایط شما برابر باشد.\n- پیش از پرداخت هر فیس، واجد شرایط بودن شهروندان افغانستان را از منبع رسمی بررسی کنید.\n- پوشش مالی را کامل بسنجید: فیس، هزینه زندگی، مسکن، بیمه، سفر و اثبات توان مالی برای ویزا.\n- برای هر فرصت، از تاریخ مهلت به عقب برنامه بسازید و اسناد اصلی را منظم نگه دارید.\n- اقدام امروز: پروفایل خود را در اپلیکیشن کامل کنید و سه فرصت مناسب را ذخیره کنید.\n\nمتن قسمت آماده است؛ صدای فارسی هنوز منتشر نشده و روش تولید آن باید انتخاب شود.",
+   "descriptionEn": "In this pilot episode of the ScholarTips podcast, you will learn a simple, practical method for finding the right scholarship: understanding your own profile, checking eligibility carefully, assessing funding and the visa route, managing deadlines, preparing documents, and avoiding common mistakes.\n\nShow notes:\n- A famous scholarship is not always the best choice; the right scholarship must match your situation.\n- Before paying any fee, confirm from an official source that citizens of Afghanistan are eligible.\n- Assess the full funding package: tuition, living costs, housing, insurance, travel, and proof of funds for the visa.\n- Plan backwards from each deadline and keep your core documents organised.\n- Today's action: complete your profile in the app and save three suitable opportunities.\n\nThe transcript is ready; Persian audio is not published yet and its production route still needs to be chosen.",
+   "categoryFa": "راهنمای بورسیه",
+   "categoryEn": "Scholarship guidance",
+   "transcriptFa": "سلام و وقت شما بخیر. به پادکست اسکالر‌تیپس خوش آمدید. من همراه شما هستم تا در چند دقیقه، راه پیدا کردن بورسیه مناسب را ساده و روشن بررسی کنیم. پیش از شروع، یک نکته مهم را بگویم: صدای این قسمت با کمک هوش مصنوعی تولید شده است و صدای یک گوینده انسانی نیست. متن قسمت را تیم اسکالر‌تیپس آماده کرده است تا معلومات دقیق، کاربردی و قابل اعتماد به شما برسد. اگر تازه جستجو را شروع کرده اید، این قسمت برای شما است. اگر مدتی است دنبال بورسیه می گردید و هنوز نتیجه نگرفته اید، باز هم با ما بمانید، چون شاید فقط روش جستجو نیاز به تغییر داشته باشد.\n\nبسیاری از دانشجویان اول می پرسند: بهترین بورسیه کدام است؟ اما پرسش درست این است: کدام بورسیه برای من مناسب است؟ بورسیه مشهور همیشه بهترین انتخاب نیست. شاید رشته شما را پوشش ندهد، شاید فقط برای مقطع خاص باشد، یا شاید هزینه زندگی را پرداخت نکند. از طرف دیگر، یک بورسیه کمتر شناخته شده در یک دانشگاه یا بنیاد کوچک می تواند دقیق با شرایط شما برابر باشد. پس هدف ما پیدا کردن نام بزرگ نیست. هدف ما پیدا کردن فرصت واقعی است؛ فرصتی که شرایطش را دارید، هزینه هایش روشن است و برای ویزا و زندگی دانشجویی راه عملی دارد.\n\nگام اول این است که خود را خوب بشناسید و معلومات خود را روی کاغذ یا در پروفایل اپلیکیشن بنویسید. مقطع مورد نظر شما چیست: لیسانس، ماستری یا یک دوره آموزشی کاری؟ رشته اصلی و رشته دوم شما کدام است؟ نمره های شما چطور است و مدرک زبان دارید یا هنوز در حال آمادگی هستید؟ تجربه کاری، کار داوطلبانه، پروژه، مقاله یا مهارت خاص دارید؟ در کدام کشورها حاضر هستید زندگی کنید و زبان کشور مقصد را می توانید یاد بگیرید؟ بودجه شما برای فیس، ترجمه اسناد، امتحان زبان و سفر چقدر است؟ وقتی پاسخ این پرسش ها روشن باشد، جستجو از حالت حدس و گمان بیرون می شود و به یک برنامه تبدیل می گردد.\n\nگام دوم، خواندن دقیق شرایط هر بورسیه است. فقط عنوان و مبلغ را نبینید. بررسی کنید که شهروندان افغانستان می توانند درخواست بدهند یا نه. اگر نام افغانستان روشن نوشته نشده است، پیش از پرداخت هر فیس، از مرجع رسمی به صورت کتبی بپرسید. شرایط اقامت فعلی، سن، سال فراغت، نمره، مدرک زبان و رشته های قابل قبول را یکی یکی با پروفایل خود مقایسه کنید. بعضی فرصت ها برای کسانی است که در کشور خاص زندگی می کنند و بعضی دیگر فقط برای دانشجویان داخل همان دانشگاه است. اگر یک شرط اصلی را ندارید، وقت خود را روی آن فرصت نگذارید. رد کردن سریع یک گزینه نامناسب، شکست نیست؛ بخشی از جستجوی هوشمندانه است.\n\nگام سوم، پوشش مالی و راه ویزا است. بورسیه کامل فقط به معنای پرداخت فیس دانشگاه نیست. بپرسید هزینه زندگی، مسکن، بیمه صحی، کتاب، رفت و آمد و تکت سفر هم پرداخت می شود یا نه. مبلغ ماهانه چقدر است و در شهر مقصد برای زندگی ساده کافی است یا نه؟ پرداخت پول پیش از رسیدن شما شروع می شود یا بعد از ثبت نام؟ مهم تر از همه، آیا سند بورسیه برای اثبات توان مالی در درخواست ویزا کافی است یا هنوز به پول در حساب بانکی نیاز دارید؟ بعضی بورسیه ها فیس را کم می کنند، اما هزینه زندگی را به دوش دانشجو می گذارند. چنین فرصتی شاید خوب باشد، اما باید از اول با چشم باز انتخاب شود.\n\nگام چهارم، مدیریت مهلت است. برای هر فرصت مناسب، تاریخ پایان درخواست را در تقویم خود بنویسید و از همان تاریخ به عقب برنامه بسازید. چه زمانی باید مدرک زبان آماده باشد؟ ترجمه اسناد چند روز می گیرد؟ توصیه نامه را از کدام استاد می خواهید و او چقدر وقت نیاز دارد؟ انگیزه نامه را نباید در شب آخر نوشت، چون متن خوب به فکر، ویرایش و بازخوانی نیاز دارد. برای خود مهلت داخلی تعیین کنید؛ مثلا سه روز پیش از مهلت رسمی، درخواست شما باید تقریبا آماده باشد. این چند روز اضافه، شما را از مشکل انترنت، نقص سند و خطای فرم نجات می دهد.\n\nگام پنجم، آماده کردن اسناد اصلی است. پاسپورت معتبر، شهادتنامه، ترانسکریپت نمره ها، مدرک زبان، سی وی، انگیزه نامه و توصیه نامه را در یک پوشه منظم نگه دارید. نام فایل ها را روشن بنویسید و نسخه اسکن شده با کیفیت خوب داشته باشید. اگر ترجمه رسمی لازم است، از مترجم معتبر استفاده کنید و نام، تاریخ تولد و شماره اسناد را در همه ترجمه ها یکسان نگه دارید. در سی وی، فقط معلومات واقعی بنویسید و تجربه ها را کوتاه و روشن بیان کنید. در انگیزه نامه، داستان خود را به رشته و هدف آینده وصل کنید. متن آماده و کاپی شده از دیگران، صدای شما را از بین می برد و معمولا نتیجه خوب نمی دهد.\n\nدر این راه، چند اشتباه رایج را جدی بگیرید. نخست، به هر پیام و لینک در شبکه های اجتماعی اعتماد نکنید؛ منبع اصلی باید وبسایت رسمی دانشگاه، دولت یا نهاد برگزارکننده باشد. دوم، برای بورسیه ای که شرایطش روشن نیست، فیس پرداخت نکنید. سوم، فقط روی یک فرصت حساب نکنید؛ یک فهرست کوتاه از چند گزینه مناسب بسازید و برای هر کدام اولویت تعیین کنید. چهارم، درخواست را بدون بازخوانی نفرستید. یک اشتباه کوچک در ایمیل، نام رشته یا تاریخ می تواند مشکل بزرگ بسازد. پنجم، خود را با دیگران مقایسه نکنید. مسیر هر دانشجو فرق دارد و یک رد شدن، پایان راه نیست؛ معلومات تازه ای برای درخواست بعدی است.\n\nدر اپلیکیشن اسکالر‌تیپس، این روش را عملی کنید. اول پروفایل خود را کامل بسازید تا فرصت های نزدیک به مقطع، رشته و کشور مورد نظر شما بهتر دیده شود. بعد در بخش بورسیه ها از فلترها استفاده کنید و هر فرصت را با سه پرسش بررسی کنید: آیا واجد شرایط هستم؟ پوشش مالی چقدر است؟ مهلت و راه ویزا روشن است؟ فرصت های مناسب را ذخیره کنید و برای مهلت ها یادآوری بگذارید. اگر مسیر کاری و آموزش حرفه ای در آلمان برای شما مناسب است، بخش آوسبیلدونگ را هم ببینید؛ اما شرایط زبان و قرارداد آموزشی را دقیق بخوانید. برای ساختن سی وی منظم، از بخش اسناد و سازنده سی وی در اپلیکیشن کمک بگیرید و معلومات واقعی خود را وارد کنید.\n\nبرای شروع، یک برنامه هفت روزه ساده داشته باشید. روز اول پروفایل خود را کامل کنید. روز دوم و سوم، فرصت ها را جستجو و فهرست کوتاه بسازید. روز چهارم، شرایط و پوشش مالی هر گزینه را بررسی کنید و گزینه های نامناسب را حذف کنید. روز پنجم، اسناد موجود و اسناد ناقص را مشخص کنید. روز ششم، طرح اول انگیزه نامه را بنویسید. روز هفتم، از یک استاد یا دوست قابل اعتماد بخواهید متن و اسناد شما را بازخوانی کند. این برنامه کوچک، کار بزرگ را به قدم های قابل انجام تبدیل می کند. لازم نیست همه چیز در یک روز کامل شود؛ مهم این است که هر روز یک قدم واقعی بردارید.\n\nدر پایان، یک نکته را به یاد داشته باشید: بورسیه مناسب، ترکیبی از شرایط شما، پوشش مالی، مهلت قابل مدیریت و راه روشن ویزا است. اگر این چهار بخش با هم برابر شود، شانس شما بسیار بهتر می شود. امروز فقط یک کار انجام دهید: پروفایل خود را کامل کنید و سه فرصت مناسب را ذخیره کنید. بعد برای هر فرصت، یک خط بنویسید که چرا برای شما مناسب است. همین کار ساده، آغاز یک جستجوی جدی است. از همراهی شما سپاسگزاریم. در قسمت بعدی، درباره نوشتن انگیزه نامه قوی صحبت می کنیم. تا آن زمان، با امید و برنامه پیش بروید.",
+   "transcriptEn": "Hello, and welcome to the ScholarTips podcast. I am here with you for the next few minutes to walk through a simple, clear way to find the right scholarship. Before we begin, one important note: the voice in this episode is generated with the help of artificial intelligence; it is not the voice of a human presenter. The ScholarTips team prepared the script so that the information reaching you is accurate, practical, and trustworthy. If you have only just started searching, this episode is for you. If you have been looking for a scholarship for a while and have not had a result yet, stay with us as well, because perhaps only your search method needs to change.\n\nMany students first ask: which scholarship is the best? But the right question is: which scholarship is right for me? A famous scholarship is not always the best choice. It may not cover your field, it may be only for one specific level of study, or it may not pay living costs. On the other hand, a lesser-known scholarship from a university or a small foundation may match your situation exactly. So our goal is not to find a big name. Our goal is to find a real opportunity: one whose conditions you meet, whose funding is clear, and which offers a practical route for the visa and for student life.\n\nThe first step is to know yourself well and write your information down on paper or in your app profile. Which level are you aiming for: a bachelor's degree, a master's degree, or a vocational training programme? What is your main field, and what is your second choice? How are your grades, and do you already have a language certificate or are you still preparing? Do you have work experience, volunteering, a project, a publication, or a special skill? In which countries are you willing to live, and can you learn the language of the destination country? What is your budget for fees, document translation, language tests, and travel? When the answers to these questions are clear, your search stops being guesswork and becomes a plan.\n\nThe second step is to read the conditions of every scholarship carefully. Do not look only at the title and the amount. Check whether citizens of Afghanistan can apply. If Afghanistan is not clearly named, ask the official body in writing before paying any fee. Compare the conditions on current residence, age, graduation year, grades, language certificate, and eligible fields with your profile, one by one. Some opportunities are for people living in a particular country, and others are only for students already inside that university. If you do not meet one of the main conditions, do not spend your time on that opportunity. Quickly ruling out an unsuitable option is not failure; it is part of a smart search.\n\nThe third step is the funding package and the visa route. A full scholarship does not only mean paying university tuition. Ask whether living costs, housing, health insurance, books, local transport, and travel tickets are also covered. How much is the monthly amount, and is it enough for a simple life in the destination city? Does the money start before you arrive, or only after enrolment? Most importantly, is the scholarship letter enough as proof of funds for the visa application, or do you still need money in a bank account? Some scholarships reduce tuition but leave living costs to the student. Such an opportunity may still be good, but it should be chosen with open eyes from the start.\n\nThe fourth step is managing deadlines. For every suitable opportunity, write the application deadline in your calendar and plan backwards from that date. When must your language certificate be ready? How many days will document translation take? Which teacher will you ask for a recommendation letter, and how much time will they need? A motivation letter should not be written on the final night, because a good text needs thought, editing, and review. Set an internal deadline for yourself; for example, three days before the official deadline, your application should be almost ready. Those extra days protect you from internet problems, missing documents, and form errors.\n\nThe fifth step is preparing your core documents. Keep a valid passport, diploma, grade transcript, language certificate, CV, motivation letter, and recommendation letters in one organised folder. Name the files clearly and keep good-quality scans. If official translation is required, use a recognised translator and keep your name, date of birth, and document numbers identical in every translation. In your CV, write only true information and describe your experience briefly and clearly. In your motivation letter, connect your own story to your field and your future goal. A ready-made text copied from others removes your own voice and usually does not produce a good result.\n\nAlong the way, take a few common mistakes seriously. First, do not trust every message and link on social media; the main source should be the official website of the university, the government, or the organising body. Second, do not pay a fee for a scholarship whose conditions are unclear. Third, do not rely on only one opportunity; build a short list of several suitable options and set a priority for each. Fourth, do not submit an application without reviewing it. One small mistake in an email address, a field name, or a date can create a big problem. Fifth, do not compare yourself with others. Every student's path is different, and one rejection is not the end of the road; it is new information for the next application.\n\nPut this method into practice in the ScholarTips app. First, complete your profile so that opportunities close to your level, field, and preferred country are easier to see. Then use the filters in the scholarships section and test every opportunity with three questions: Am I eligible? How much funding is provided? Are the deadline and visa route clear? Save the suitable opportunities and set reminders for their deadlines. If a work-based vocational path in Germany suits you, look at the Ausbildung section as well, but read the language requirements and the training contract carefully. To build a tidy CV, use the documents section and the CV builder in the app, and enter only your real information.\n\nTo begin, follow a simple seven-day plan. On day one, complete your profile. On days two and three, search for opportunities and build a short list. On day four, check the conditions and funding of each option and remove the unsuitable ones. On day five, identify which documents you have and which are missing. On day six, write the first draft of your motivation letter. On day seven, ask a teacher or a trusted friend to review your text and documents. This small plan turns a big task into manageable steps. Everything does not need to be perfect in one day; what matters is taking one real step every day.\n\nTo close, remember one point: the right scholarship is a combination of your situation, the funding package, a manageable deadline, and a clear visa route. When these four parts line up, your chances become much better. Today, do just one thing: complete your profile and save three suitable opportunities. Then, for each opportunity, write one line explaining why it is right for you. That simple action is the start of a serious search. Thank you for listening. In the next episode, we will talk about writing a strong motivation letter. Until then, move forward with hope and with a plan.",
+   "voiceLabelFa": "صدای برنامه‌ریزی‌شده: تولیدشده با هوش مصنوعی؛ هنوز منتشر نشده است",
+   "voiceLabelEn": "Planned voice: AI-generated; not published yet",
+   "relatedLinks": [
+    {
+     "titleFa": "جستجوی بورسیه‌ها",
+     "titleEn": "Find scholarships",
+     "view": "scholarships"
+    },
+    {
+     "titleFa": "تکمیل پروفایل و اسناد",
+     "titleEn": "Complete profile and documents",
+     "view": "docs"
+    },
+    {
+     "titleFa": "آوسبیلدونگ آلمان",
+     "titleEn": "Ausbildung in Germany",
+     "view": "ausbildung"
+    },
+    {
+     "titleFa": "سازنده CV",
+     "titleEn": "CV builder",
+     "view": "docs"
+    },
+    {
+     "titleFa": "وبسایت ScholarTips",
+     "titleEn": "ScholarTips website",
+     "url": "https://scholartips.eu/"
+    }
+   ],
+   "id": "podcast-pilot-find-right-scholarship",
+   "publishedAt": "2026-12-26T14:00:00+00:00",
+   "addedAt": "2026-12-26T14:00:00+00:00",
+   "durationSec": 0,
+   "audioUrl": "",
+   "coverUrl": "",
+   "audioStatusFa": "متن قسمت آزمایشی آماده است، اما صدای فارسی هنوز منتشر نشده است. ابزار تولید پادکست فعلی فارسی را پشتیبانی نمی‌کند؛ صدا پس از انتخاب روش فارسی یا ضبط گوینده، از راه فید به همین قسمت اضافه می‌شود و به آپدیت اپ نیاز ندارد.",
+   "audioStatusEn": "The pilot transcript is ready, but Persian audio is not published yet. The current podcast generator does not support Persian; audio will be added to this episode through the feed once a Persian voice route or human recording is chosen, with no app update needed."
+  }
+ ]
 }
