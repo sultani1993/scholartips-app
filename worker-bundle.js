@@ -563,9 +563,18 @@ async function makeLink(env, { email, role, kind, createdBy, ttlMs }) {
     createdBy || null,
     nowIso()
   ).run();
-  return `${base(env)}/admin/accept/${token}`;
+  return { token, link: `${base(env)}/admin/accept/${token}` };
 }
-async function mailLink(env, to, link, kind) {
+function extractInviteToken(value) {
+  let v = String(value || "");
+  try {
+    v = decodeURIComponent(v);
+  } catch (e) {
+  }
+  const m = v.match(/[a-f0-9]{64}/i);
+  return m ? m[0].toLowerCase() : "";
+}
+async function mailLink(env, to, { link, token }, kind) {
   const fa = {
     bootstrap: ["\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0645\u0627\u0644\u06A9 ScholarTips", "\u0628\u0631\u0627\u06CC \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0645\u0627\u0644\u06A9 \u0648 \u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u062E\u0648\u062F\u062A\u0627\u0646 \u0631\u0648\u06CC \u0644\u06CC\u0646\u06A9 \u0632\u06CC\u0631 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u06F4\u06F8 \u0633\u0627\u0639\u062A \u0627\u0639\u062A\u0628\u0627\u0631 \u062F\u0627\u0631\u062F \u0648 \u0641\u0642\u0637 \u06CC\u06A9 \u0628\u0627\u0631 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F. \u0627\u06AF\u0631 \u0634\u0645\u0627 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."],
     invite: ["\u062F\u0639\u0648\u062A \u0628\u0647 \u0645\u062F\u06CC\u0631\u06CC\u062A ScholarTips", "\u0634\u0645\u0627 \u0628\u0647 \u0628\u062E\u0634 \u0645\u062F\u06CC\u0631\u06CC\u062A ScholarTips \u062F\u0639\u0648\u062A \u0634\u062F\u0647\u200C\u0627\u06CC\u062F. \u0628\u0631\u0627\u06CC \u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u062D\u0633\u0627\u0628 \u062E\u0648\u062F\u062A\u0627\u0646 \u0631\u0648\u06CC \u0644\u06CC\u0646\u06A9 \u0632\u06CC\u0631 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u06F4\u06F8 \u0633\u0627\u0639\u062A \u0627\u0639\u062A\u0628\u0627\u0631 \u062F\u0627\u0631\u062F \u0648 \u0641\u0642\u0637 \u06CC\u06A9 \u0628\u0627\u0631 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F."],
@@ -580,9 +589,12 @@ ${fa[1]}
 
 ${link}
 
+\u0627\u06AF\u0631 \u0644\u06CC\u0646\u06A9 \u0628\u0627\u0632 \u0646\u0634\u062F \u06CC\u0627 \u062E\u0637\u0627\u06CC \u0646\u0627\u0645\u0639\u062A\u0628\u0631 \u062F\u0627\u062F\u060C \u0627\u06CC\u0646 \u06A9\u062F \u06CC\u06A9\u200C\u0628\u0627\u0631\u0645\u0635\u0631\u0641 \u0631\u0627 \u062F\u0631 \u0635\u0641\u062D\u0647 \u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u0648\u0627\u0631\u062F \u06A9\u0646\u06CC\u062F:
+${token}
+
 \u0628\u0627 \u0627\u062D\u062A\u0631\u0627\u0645\u060C
 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
-    html: `<!doctype html><html lang="fa" dir="rtl"><body dir="rtl" style="direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;color:#163b4e"><h2>${fa[0]}</h2><p style="line-height:1.9">${fa[1]}</p><p><a href="${link}" style="display:inline-block;background:#075f98;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700">\u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632</a></p><p style="font-size:13px;color:#6b7f8a">ScholarTips \xB7 scholartips.eu</p></body></html>`
+    html: `<!doctype html><html lang="fa" dir="rtl"><body dir="rtl" style="direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;color:#163b4e"><h2>${fa[0]}</h2><p style="line-height:1.9">${fa[1]}</p><p><a href="${link}" style="display:inline-block;background:#075f98;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700">\u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632</a></p><p style="line-height:1.9">\u0627\u06AF\u0631 \u0644\u06CC\u0646\u06A9 \u0628\u0627\u0632 \u0646\u0634\u062F \u06CC\u0627 \u062E\u0637\u0627\u06CC \u0646\u0627\u0645\u0639\u062A\u0628\u0631 \u062F\u0627\u062F\u060C \u0627\u06CC\u0646 \u06A9\u062F \u06CC\u06A9\u200C\u0628\u0627\u0631\u0645\u0635\u0631\u0641 \u0631\u0627 \u062F\u0631 \u0635\u0641\u062D\u0647 \u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u0648\u0627\u0631\u062F \u06A9\u0646\u06CC\u062F:</p><p dir="ltr" style="direction:ltr;text-align:left;font-family:monospace;font-size:13px;word-break:break-all;background:#f4f8f9;border:1px solid #dfe6e6;border-radius:10px;padding:10px">${token}</p><p style="font-size:13px;color:#6b7f8a">ScholarTips \xB7 scholartips.eu</p></body></html>`
   });
 }
 var bodyJson = async (req) => {
@@ -595,28 +607,47 @@ var bodyJson = async (req) => {
 async function handleAdmin(req, env, url) {
   await ensureAuthTables(env);
   const path = url.pathname, method = req.method;
-  if ((path === "/admin/accept" || /^\/admin\/accept\/[a-f0-9]{64}$/i.test(path)) && method === "GET") return acceptPage();
+  if ((path === "/admin/accept" || path.startsWith("/admin/accept/")) && method === "GET") return acceptPage();
   if (path === "/admin/bootstrap/request" && method === "POST") {
     const { results } = await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_users").all();
     if (results[0].n > 0) return json2({ ok: false, error: "bootstrap_closed" }, 403);
     const r = await rateHit(env, "bootstrap:" + ipOf(req), 3, 36e5);
     if (r.limited) return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
     const email = ownerEmail(env);
-    await env.DB.prepare("UPDATE admin_invites SET used_at=? WHERE email=? AND kind='bootstrap' AND used_at IS NULL").bind(nowIso(), email).run();
-    const link = await makeLink(env, { email, role: "owner", kind: "bootstrap", ttlMs: INVITE_MS });
-    const mail = await mailLink(env, email, link, "bootstrap");
+    const made = await makeLink(env, { email, role: "owner", kind: "bootstrap", ttlMs: INVITE_MS });
+    const mail = await mailLink(env, email, made, "bootstrap");
     await audit(env, req, { email, action: "bootstrap_link_sent", detail: mail.ok ? "sent" : "mail_failed" });
     return json2({ ok: true, sent: !!mail.ok, hint: "setup link emailed to the owner address" });
   }
+  if (path === "/admin/accept/check" && method === "POST") {
+    const r = await rateHit(env, "accept-check:" + ipOf(req), 60, 36e5);
+    if (r.limited) return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
+    const b = await bodyJson(req);
+    const token = extractInviteToken(b.token);
+    if (!token) return json2({ ok: false, error: "invalid_token" }, 400);
+    const invite = await env.DB.prepare("SELECT * FROM admin_invites WHERE token_hash=?").bind(await sha256Hex(token)).first();
+    const reason = !invite ? "not_found" : invite.used_at ? "used" : invite.expires_at < nowIso() ? "expired" : "";
+    if (reason) {
+      await audit(env, req, { email: invite?.email || null, action: "invite_check_failed", detail: reason });
+      return json2({ ok: false, error: "invalid_or_expired_token", reason }, 400);
+    }
+    return json2({ ok: true, kind: invite.kind, role: invite.role, expiresAt: invite.expires_at });
+  }
   if (path === "/admin/accept" && method === "POST") {
     const b = await bodyJson(req);
-    const token = String(b.token || "");
-    if (!/^[a-f0-9]{64}$/i.test(token)) return json2({ ok: false, error: "invalid_token" }, 400);
+    const token = extractInviteToken(b.token);
+    if (!token) {
+      await audit(env, req, { action: "invite_accept_failed", detail: "malformed" });
+      return json2({ ok: false, error: "invalid_token" }, 400);
+    }
     const pwProblem = passwordProblem(b.password);
     if (pwProblem) return json2({ ok: false, error: pwProblem }, 400);
-    const invite = await env.DB.prepare("SELECT * FROM admin_invites WHERE token_hash=?").bind(await sha256Hex(token.toLowerCase())).first();
-    if (!invite || invite.used_at || invite.expires_at < nowIso())
-      return json2({ ok: false, error: "invalid_or_expired_token" }, 400);
+    const invite = await env.DB.prepare("SELECT * FROM admin_invites WHERE token_hash=?").bind(await sha256Hex(token)).first();
+    if (!invite || invite.used_at || invite.expires_at < nowIso()) {
+      const reason = !invite ? "not_found" : invite.used_at ? "used" : "expired";
+      await audit(env, req, { email: invite?.email || null, action: "invite_accept_failed", detail: reason });
+      return json2({ ok: false, error: "invalid_or_expired_token", reason }, 400);
+    }
     const claim = await env.DB.prepare(
       "UPDATE admin_invites SET used_at=? WHERE token_hash=? AND used_at IS NULL"
     ).bind(nowIso(), invite.token_hash).run();
@@ -679,8 +710,8 @@ async function handleAdmin(req, env, url) {
     if (!r.limited && validEmail(email)) {
       const user2 = await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(email).first();
       if (user2 && user2.status === "active") {
-        const link = await makeLink(env, { email, role: user2.role, kind: "reset", ttlMs: RESET_MS });
-        await mailLink(env, email, link, "reset");
+        const made = await makeLink(env, { email, role: user2.role, kind: "reset", ttlMs: RESET_MS });
+        await mailLink(env, email, made, "reset");
         await audit(env, req, { user: user2, action: "password_reset_link_sent" });
       }
     }
@@ -725,10 +756,10 @@ async function handleAdmin(req, env, url) {
     if (!validEmail(email)) return json2({ ok: false, error: "invalid_email" }, 400);
     const existing = await env.DB.prepare("SELECT id FROM admin_users WHERE email=?").bind(email).first();
     if (existing) return json2({ ok: false, error: "already_admin" }, 409);
-    const link = await makeLink(env, { email, role, kind: "invite", createdBy: user.id, ttlMs: INVITE_MS });
-    const mail = await mailLink(env, email, link, "invite");
+    const made = await makeLink(env, { email, role, kind: "invite", createdBy: user.id, ttlMs: INVITE_MS });
+    const mail = await mailLink(env, email, made, "invite");
     await audit(env, req, { user, action: "invite_sent", detail: `${email} role=${role} mail=${mail.ok ? "sent" : "failed"}` });
-    return json2({ ok: true, email, role, emailSent: !!mail.ok, inviteLink: link, expiresInHours: 48 });
+    return json2({ ok: true, email, role, emailSent: !!mail.ok, inviteLink: made.link, expiresInHours: 48 });
   }
   const userAction = /^\/admin\/users\/([a-zA-Z0-9-]+)\/(disable|enable|role|revoke-sessions)$/.exec(path);
   if (userAction && method === "POST") {
@@ -780,28 +811,51 @@ function acceptPage() {
 <label>\u0646\u0627\u0645 \u0634\u0645\u0627<br><input id="name" autocomplete="name" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
 <label>\u0631\u0645\u0632 \u062A\u0627\u0632\u0647<br><input id="pw" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
 <label>\u062A\u06A9\u0631\u0627\u0631 \u0631\u0645\u0632<br><input id="pw2" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
+<label>\u06A9\u062F \u06CC\u06A9\u200C\u0628\u0627\u0631\u0645\u0635\u0631\u0641 (\u0627\u06AF\u0631 \u0644\u06CC\u0646\u06A9 \u062E\u0637\u0627 \u062F\u0627\u062F\u060C \u06A9\u062F \u062F\u0627\u062E\u0644 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0627\u06CC\u0646\u062C\u0627 \u0628\u0686\u0633\u0628\u0627\u0646\u06CC\u062F)<br><input id="code" dir="ltr" autocomplete="one-time-code" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px;font-family:monospace;font-size:13px"></label>
 <button id="go" type="button" style="width:100%;background:#075f98;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;font-size:16px">\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0648 \u0648\u0631\u0648\u062F</button>
 <p id="msg" role="status" aria-live="polite" style="line-height:1.9;font-weight:700"></p></div>
 <script>
-var pathToken=location.pathname.split('/').filter(Boolean).pop()||'';
-var hashToken=(location.hash.match(/token=([a-f0-9]{64})/i)||[])[1]||'';
-var token=/^[a-f0-9]{64}$/i.test(pathToken)?pathToken:hashToken;
+function extractToken(v){try{v=decodeURIComponent(String(v||''));}catch(e){v=String(v||'');}
+ var m=v.match(/[a-f0-9]{64}/i);return m?m[0].toLowerCase():'';}
+var token=extractToken(location.href);
+try{
+ if(token)sessionStorage.setItem('st_admin_invite_token',token);
+ else token=extractToken(sessionStorage.getItem('st_admin_invite_token')||'');
+}catch(e){}
 history.replaceState(null,'','/admin/accept');
-var go=document.getElementById('go'),msg=document.getElementById('msg');
+var go=document.getElementById('go'),msg=document.getElementById('msg'),code=document.getElementById('code');
+code.value=token;
 function show(text,ok){msg.textContent=text;msg.style.color=ok?'#08783e':'#b42318';}
-if(!token)show('\u062E\u0637\u0627: \u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A. \u0644\u0637\u0641\u0627\u064B \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.');
+function currentToken(){return extractToken(code.value)||token;}
+async function checkToken(){
+ var t=currentToken();
+ if(!t){show('\u062E\u0637\u0627: \u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A. \u06A9\u062F \u06CC\u06A9\u200C\u0628\u0627\u0631\u0645\u0635\u0631\u0641 \u062F\u0627\u062E\u0644 \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u062F\u0631 \u062E\u0627\u0646\u0647 \u0628\u0627\u0644\u0627 \u0628\u0686\u0633\u0628\u0627\u0646\u06CC\u062F.');return false;}
+ try{
+  var r=await fetch('/admin/accept/check',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({token:t})});
+  var j={};try{j=await r.json();}catch(e){}
+  if(r.ok&&j.ok){token=t;try{sessionStorage.setItem('st_admin_invite_token',t);}catch(e){}
+   show('\u2705 \u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0627\u0633\u062A. \u0631\u0645\u0632 \u062E\u0648\u062F\u062A\u0627\u0646 \u0631\u0627 \u062A\u0639\u06CC\u06CC\u0646 \u06A9\u0646\u06CC\u062F.',true);return true;}
+  show('\u062E\u0637\u0627: \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9/\u06A9\u062F \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u06A9\u062F \u062F\u0627\u062E\u0644 \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0686\u0633\u0628\u0627\u0646\u06CC\u062F \u06CC\u0627 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u0632\u0647 \u0628\u062E\u0648\u0627\u0647\u06CC\u062F.');
+  return false;
+ }catch(e){show('\u062E\u0637\u0627\u06CC \u0634\u0628\u06A9\u0647 \u0647\u0646\u06AF\u0627\u0645 \u0628\u0631\u0631\u0633\u06CC \u0644\u06CC\u0646\u06A9\u061B \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0631\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F.');return false;}
+}
+code.addEventListener('change',checkToken);
+checkToken();
 async function submit(){
  var pw=document.getElementById('pw').value,pw2=document.getElementById('pw2').value;
- if(!token){show('\u062E\u0637\u0627: \u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A. \u0644\u0637\u0641\u0627\u064B \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.');return;}
+ var t=currentToken();
+ if(!t){show('\u062E\u0637\u0627: \u06A9\u062F \u06CC\u06A9\u200C\u0628\u0627\u0631\u0645\u0635\u0631\u0641 \u062F\u0627\u062E\u0644 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u062F\u0631 \u062E\u0627\u0646\u0647 \u06A9\u062F \u0628\u0686\u0633\u0628\u0627\u0646\u06CC\u062F.');return;}
  if(pw.length<12){show('\u062E\u0637\u0627: \u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u062D\u062F\u0627\u0642\u0644 \u06F1\u06F2 \u062D\u0631\u0641 \u0628\u0627\u0634\u062F.');return;}
  if(!/[a-zA-Z]/.test(pw)||!/[0-9]/.test(pw)){show('\u062E\u0637\u0627: \u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u0647\u0645 \u062D\u0631\u0641 \u0648 \u0647\u0645 \u0639\u062F\u062F \u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F.');return;}
  if(pw!==pw2){show('\u062E\u0637\u0627: \u062F\u0648 \u0631\u0645\u0632 \u06CC\u06A9\u0633\u0627\u0646 \u0646\u06CC\u0633\u062A\u0646\u062F.');return;}
  go.disabled=true;go.textContent='\u062F\u0631 \u062D\u0627\u0644 \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628\u2026';show('\u062F\u0631 \u062D\u0627\u0644 \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628\u2026',true);
  try{
   var r=await fetch('/admin/accept',{method:'POST',headers:{'content-type':'application/json'},
-   body:JSON.stringify({token:token,password:pw,name:document.getElementById('name').value})});
+   body:JSON.stringify({token:t,password:pw,name:document.getElementById('name').value})});
   var text=await r.text(),j={};try{j=JSON.parse(text);}catch(e){}
   if(r.ok&&j.ok){
+   try{sessionStorage.removeItem('st_admin_invite_token');}catch(e){}
    go.textContent='\u062D\u0633\u0627\u0628 \u0633\u0627\u062E\u062A\u0647 \u0634\u062F \u2705';
    show('\u2705 \u062D\u0633\u0627\u0628 \u0634\u0645\u0627 \u0633\u0627\u062E\u062A\u0647 \u0634\u062F. \u062D\u0627\u0644\u0627 \u062F\u0631 \u0627\u067E ScholarTips \u0627\u0632 \u0628\u062E\u0634 \xAB\u0628\u06CC\u0634\u062A\u0631 \u2190 \u0645\u062F\u06CC\u0631\u06CC\u062A\xBB \u0628\u0627 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u0647\u0645\u06CC\u0646 \u0631\u0645\u0632 \u0648\u0627\u0631\u062F \u0634\u0648\u06CC\u062F.',true);
    return;
@@ -809,7 +863,7 @@ async function submit(){
   show('\u062E\u0637\u0627: '+(j.error==='password_too_short'?'\u0631\u0645\u0632 \u062D\u062F\u0627\u0642\u0644 \u06F1\u06F2 \u062D\u0631\u0641 \u0628\u0627\u0634\u062F.':
       j.error==='password_too_long'?'\u0631\u0645\u0632 \u0628\u06CC\u0634 \u0627\u0632 \u062D\u062F \u0637\u0648\u0644\u0627\u0646\u06CC \u0627\u0633\u062A.':
       j.error==='password_needs_letter_and_number'?'\u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u062D\u0631\u0641 \u0648 \u0639\u062F\u062F \u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F.':
-      j.error==='invalid_token'||j.error==='invalid_or_expired_token'?'\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A. \u0644\u0637\u0641\u0627\u064B \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.':
+      j.error==='invalid_token'||j.error==='invalid_or_expired_token'?'\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9/\u06A9\u062F \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u06A9\u062F \u062F\u0627\u062E\u0644 \u062C\u062F\u06CC\u062F\u062A\u0631\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0628\u0686\u0633\u0628\u0627\u0646\u06CC\u062F.':
       '\u062D\u0633\u0627\u0628 \u0633\u0627\u062E\u062A\u0647 \u0646\u0634\u062F. \u062F\u0648\u0628\u0627\u0631\u0647 \u062A\u0644\u0627\u0634 \u06A9\u0646\u06CC\u062F.'));
  }catch(e){show('\u062E\u0637\u0627\u06CC \u0634\u0628\u06A9\u0647\u061B \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0631\u0627 \u0628\u0631\u0631\u0633\u06CC \u0648 \u062F\u0648\u0628\u0627\u0631\u0647 \u062A\u0644\u0627\u0634 \u06A9\u0646\u06CC\u062F.');}
  go.disabled=false;go.textContent='\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0648 \u0648\u0631\u0648\u062F';
