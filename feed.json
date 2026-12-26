@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T14:38:54+00:00",
+ "updatedAt": "2026-12-26T14:53:18+00:00",
  "items": [
   {
    "featured": false,
@@ -19105,16 +19105,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.27",
- "appVersionCode": 117,
+ "appLatestVersion": "10.28",
+ "appVersionCode": 118,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload.",
+ "appReleaseNotes": "Apparent reversion to older versions fixed; Admin entry in More is now clear.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "پادکست پیشرفته‌تر شد: فصل‌ها، متن همگام، صف پخش، تایمر خواب، نشان و یادداشت، اشتراک‌گذاری لحظه، ضبط و آپلود فایل صدا برای مدیریت.",
-  "en": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload."
+  "fa": "مشکل برگشت ظاهری به نسخه‌های قبلی اصلاح شد و بخش مدیریت در «بیشتر» واضح‌تر شد.",
+  "en": "Apparent reversion to older versions fixed; Admin entry in More is now clear."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -19181,8 +19181,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "پادکست پیشرفته‌تر شد: فصل‌ها، متن همگام، صف پخش، تایمر خواب، نشان و یادداشت، اشتراک‌گذاری لحظه، ضبط و آپلود فایل صدا برای مدیریت.",
- "appReleaseNotesEn": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload.",
+ "appReleaseNotesFa": "مشکل برگشت ظاهری به نسخه‌های قبلی اصلاح شد و بخش مدیریت در «بیشتر» واضح‌تر شد.",
+ "appReleaseNotesEn": "Apparent reversion to older versions fixed; Admin entry in More is now clear.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -19840,8 +19840,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "پادکست پیشرفته‌تر شد: فصل‌ها، متن همگام، صف پخش، تایمر خواب، نشان و یادداشت، اشتراک‌گذاری لحظه، ضبط و آپلود فایل صدا برای مدیریت.",
- "appUpdateNotesEn": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload.",
+ "appUpdateNotesFa": "مشکل برگشت ظاهری به نسخه‌های قبلی اصلاح شد و بخش مدیریت در «بیشتر» واضح‌تر شد.",
+ "appUpdateNotesEn": "Apparent reversion to older versions fixed; Admin entry in More is now clear.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
