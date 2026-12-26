@@ -1,6 +1,291 @@
 {
- "updatedAt": "2026-12-26T17:59:20+00:00",
+ "updatedAt": "2026-12-26T18:47:33+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 336,
+   "slug": "vcuarts-qatar-undergraduate-merit-scholarship-bachelor-qatar",
+   "nameFa": "بورسیه شایستگی لیسانس VCUarts قطر - قطر",
+   "nameEn": "VCUarts Qatar Undergraduate Merit Scholarship (Bachelor's), Qatar",
+   "countryFa": "قطر",
+   "countryEn": "Qatar",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه ویرجینیا کامنولث در قطر (VCUarts Qatar)",
+   "universityEn": "Virginia Commonwealth University School of the Arts in Qatar (VCUarts Qatar)",
+   "degree": "bachelor",
+   "fields": "لیسانس BA و BFA در همه برنامه های هنر و دیزاین برای محصلان تازه وارد سال اول",
+   "fieldsEn": "Bachelor's BA and BFA programmes in art and design for incoming first-year students",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "تا ۴۰٬۰۰۰ دالر امریکایی در سال، نخست برای فیس تحصیل تا ۳۷٬۶۴۲ دالر در سال و باقی مانده در صورت تصویب برای خوابگاه بنیاد قطر (۲٬۷۷۴ تا ۷٬۶۰۴ دالر در سال)؛ تا چهار سال قابل تمدید و حداکثر پنج بورسیه در سال",
+   "stipendTextEn": "Up to USD 40,000 per year, applied first to tuition (up to USD 37,642 per year) with any remainder, if approved, towards Qatar Foundation student housing (USD 2,774 to 7,604 per year); renewable for up to four years, up to five awards per year",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست پذیرش از ۱۵ سپتمبر باز و تا ۱۵ جنوری بسته می شود؛ سال در صفحه رسمی چاپ نشده و دور کنونی ۱۵ جنوری ۲۰۲۷ فهمیده می شود، اما پیش از درخواست تایید کنید. درخواست جداگانه بورسیه نیست و همه متقاضیان خودکار بررسی می شوند؛ نامه های بورسیه از اپریل فرستاده می شود",
+   "deadlineTextEn": "Applications open on 15 September and close on 15 January; the year is not printed on the official page and the current cycle is understood to close on 15 January 2027, but confirm before applying. There is no separate scholarship application and all applicants are considered automatically; award letters are sent from April",
+   "summary": "بورسیه شایستگی برای محصلان تازه وارد لیسانس هنر و دیزاین، عمدتا برای جذب بین المللی؛ ارزیابی جامع بر اساس دستاورد تحصیلی و خلاقیت.",
+   "summaryEn": "A merit scholarship for incoming art and design bachelor's students, primarily to support international recruitment; holistic review of academic achievement and creative excellence.",
+   "conditions": "GPA حداقل ۳٫۳۰ از ۴، آیلتس حداقل ۷ یا دولینگو ۱۳۰ تا ۱۳۵ یا تافل معادل آن، و مقاله برای BA یا نمونه کار برای BFA؛ فقط محصلان تازه وارد واجد شرایط اند. برای تمدید GPA تجمعی حداقل ۳٫۰۰، وضعیت خوب تحصیلی و ماندن در رشته اصلی لازم است و به ادامه فاند بنیاد قطر وابسته است.",
+   "conditionsEn": "A GPA of at least 3.30 out of 4.0, IELTS 7.0 or above or Duolingo 130-135 or an equivalent TOEFL score, and an essay for BA or a portfolio for BFA applicants; only incoming students are eligible. Renewal requires a cumulative GPA of at least 3.00, good standing and staying in the original major, subject to continued Qatar Foundation funding.",
+   "visaNote": "فیس و در صورت تصویب بخشی از خوابگاه پرداخت می شود، اما خوراک، سفر، بیمه و هر کمبود خوابگاه بالاتر از سقف ۴۰٬۰۰۰ دالر با محصل است؛ برای اقامت و ویزای قطر هنوز بودجه زندگی جداگانه لازم می شود.",
+   "visaNoteEn": "Tuition and, if approved, part of housing are covered, but food, travel, insurance and any housing shortfall above the USD 40,000 cap are the student's; separate living funds are still needed for Qatar residence and visa proof.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://qatar.vcu.edu/admissions/undergraduate-merit-scholarship/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "arts-media",
+     "design"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T18:47:33+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 337,
+   "slug": "uib-global-youth-scholarship-bachelor-master-indonesia",
+   "nameFa": "بورسیه جوانان جهانی دانشگاه بین المللی باتام لیسانس و ماستری - اندونیزیا",
+   "nameEn": "Universitas Internasional Batam Global Youth Scholarship (Bachelor's and Master's), Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بین المللی باتام",
+   "universityEn": "Universitas Internasional Batam (UIB)",
+   "degree": "both",
+   "fields": "لیسانس و ماستری تمام وقت برای محصلان بین المللی در برنامه های دانشگاه",
+   "fieldsEn": "Full-time bachelor's and master's programmes for international students",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "فیس تحصیل برای ۷ سمستر لیسانس یا ۳ سمستر ماستری، یک سال فیس کورس زبان اندونیزیایی BIPA و خوابگاه؛ مبلغ پولی نشر نشده و سمستر آخر معمول لیسانس و ماستری شامل نیست. تکت، ویزا، بیمه، هزینه زندگی و دفاع پایان نامه شامل نیست",
+   "stipendTextEn": "Tuition for 7 semesters of a bachelor's or 3 semesters of a master's, one year of BIPA Indonesian-language tuition and dormitory; no monetary amount is published and the usual final semester is not included. Flights, visa, insurance, living costs and thesis defence are excluded",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت ثابت در صفحه رسمی نشر نشده است؛ دور کنونی و تاریخ شروع را پیش از فرستادن اسناد از دفتر بین المللی دانشگاه تایید کنید",
+   "deadlineTextEn": "No fixed deadline is published on the official page; confirm the current intake and start date with the university international office before sending documents",
+   "summary": "بورسیه دانشگاه باتام برای محصلان بین المللی تمام وقت لیسانس و ماستری؛ اسناد به دفتر بین المللی فرستاده می شود.",
+   "summaryEn": "A Universitas Internasional Batam scholarship for full-time international bachelor's and master's students; documents are submitted to the international office.",
+   "conditions": "ترجیحا فارغ تازه مکتب برای لیسانس یا فارغ دانشگاه برای ماستری باشید، به انگلیسی و اندونیزیایی ارتباط برقرار کنید، گواهی صحی داشته باشید و پاسپورت تان هنگام رسیدن حداقل ۱۸ ماه اعتبار داشته باشد؛ ترانسکرپت، CV و انگیزه نامه لازم است.",
+   "conditionsEn": "Preferably be a fresh high-school graduate for a bachelor's or a university graduate for a master's, communicate in English and Indonesian, hold a medical certificate and a passport valid for at least 18 months on arrival; transcript, CV and motivation letter are required.",
+   "visaNote": "فیس و خوابگاه کمک می کند، اما هزینه زندگی، ویزا، بیمه و تکت با محصل است و برای ویزای محصل اندونیزیا موجودی و بودجه شخصی جداگانه لازم می شود؛ مبلغ آن در صفحه بورسیه نشر نشده است.",
+   "visaNoteEn": "Tuition and dormitory help, but living costs, visa, insurance and flights are the student's and separate personal funds are needed for the Indonesian student visa; the amount is not published on the scholarship page.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.uib.ac.id/en/global-youth-scholarship/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "business",
+     "computer",
+     "engineering"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T18:47:32+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 338,
+   "slug": "undiknas-full-degree-scholarship-bachelor-indonesia",
+   "nameFa": "بورسیه دوره کامل دانشگاه اوندکناس لیسانس - اندونیزیا",
+   "nameEn": "Undiknas University Full-Degree Scholarship (Bachelor's), Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه اوندکناس، بالی",
+   "universityEn": "Undiknas University, Bali",
+   "degree": "bachelor",
+   "fields": "لیسانس بین المللی مدیریت تجارت بین المللی یا حسابداری و مالی بین المللی، سه و نیم تا چهار سال",
+   "fieldsEn": "International bachelor's in International Business Management or International Accounting and Finance, 3.5 to 4 years",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "فقط معافیت فیس تحصیل برای محصلان خارجی لیسانس؛ با وجود نام دوره کامل در صفحه، کمک هزینه زندگی، خوابگاه، ویزا، بیمه و تکت نشر نشده و شامل دانسته نمی شود",
+   "stipendTextEn": "Tuition waiver only for foreign bachelor's students; despite the full-degree name on the page, no living allowance, housing, visa, insurance or flights are published and none should be assumed included",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت ثابت در صفحه رسمی نشر نشده است؛ دور بعدی و تاریخ شروع را پیش از درخواست از دفتر بین المللی دانشگاه تایید کنید",
+   "deadlineTextEn": "No fixed deadline is published on the official page; confirm the next intake and start date with the university international office before applying",
+   "summary": "بورسیه فیس تحصیل دانشگاه اوندکناس فقط برای محصلان خارجی دو برنامه لیسانس بین المللی مدیریت و حسابداری.",
+   "summaryEn": "An Undiknas tuition scholarship for foreign students in its two international bachelor's programmes in management and accounting.",
+   "conditions": "فارغ مکتب، سن حداکثر ۴۰ سال، صحت جسمی و روانی، آزمون زبان انگلیسی مانند تافل یا آیلتس یا دولینگو و نمره قبولی آزمون کتبی و مصاحبه لازم است؛ حداقل نمره زبان در صفحه نشر نشده است.",
+   "conditionsEn": "A high-school diploma, age no more than 40, physical and mental health, an English test such as TOEFL, IELTS or Duolingo and passing written test and interview scores are required; no minimum language score is published on the page.",
+   "visaNote": "فقط فیس تحصیل معاف می شود؛ هزینه زندگی، خوابگاه، ویزا و تکت با محصل است و برای ویزا موجودی بانکی جداگانه لازم می شود.",
+   "visaNoteEn": "Only tuition is waived; living, accommodation, visa and flight costs are the student's and a separate bank balance is needed for the visa.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://io.undiknas.ac.id/full-degree-scholarship-program/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "business"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-26T18:47:31+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 339,
+   "slug": "gem-erasmus-mundus-geoinformation-master-netherlands",
+   "nameFa": "بورسیه اراسموس موندوس GEM ماستری معلومات جغرافیایی و مشاهده زمین - هالند",
+   "nameEn": "GEM Erasmus Mundus Joint Master in Geo-information Science and Earth Observation, Netherlands",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه توونته با دانشگاه لوند سویدن، لوون بلجیم و تارتو استونیا",
+   "universityEn": "University of Twente with Lund University, UCLouvain and the University of Tartu",
+   "degree": "master",
+   "fields": "ماستری دوساله علوم معلومات جغرافیایی و مشاهده زمین برای مدل سازی و مدیریت محیط زیست، در چهار مسیر تخصصی",
+   "fieldsEn": "Two-year master's in geo-information science and earth observation for environmental modelling and management, in four specialisation tracks",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "حدود ۱۷ تا ۱۸ بورسیه اراسموس موندوس برای دوره ۲۰۲۷ تا ۲۰۲۹: معافیت کامل فیس، بیمه محصل و کمک هزینه ۱٬۴۰۰ یورو در ماه تا ۲۴ ماه برای خوابگاه، زندگی، سفر و ویزا؛ هزینه زندگی حدود ۱٬۲۵۰ یورو در ماه برآورد شده است",
+   "stipendTextEn": "About 17 to 18 Erasmus Mundus scholarships for the 2027-2029 intake: full tuition waiver, student insurance and EUR 1,400 per month for up to 24 months towards accommodation, living, travel and visa costs; living costs are estimated at about EUR 1,250 per month",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست اکنون باز است و تا ۱۵ جنوری ۲۰۲۷ ساعت ۲۳:۵۹ به وقت اروپای مرکزی بسته می شود؛ فیس درخواست نیست و درخواست کامل خودکار برای بورسیه بررسی می شود. نتیجه ۳۱ مارچ ۲۰۲۷ اعلام می شود",
+   "deadlineTextEn": "Applications are open now and close on 15 January 2027 at 23:59 CET; there is no application fee and complete applications are automatically considered for a scholarship. Results are announced on 31 March 2027",
+   "summary": "برنامه مشترک اراسموس موندوس معلومات جغرافیایی؛ فقط یک مسیر انتخاب می شود و بورسیه به بالاترین رتبه ها پس از مصاحبه ثبت شده داده می شود.",
+   "summaryEn": "An Erasmus Mundus joint master in geo-information; applicants choose one track only and scholarships go to the highest-ranked candidates after a recorded interview.",
+   "conditions": "لیسانس با درجه اول یا درجه دوم بالا یا معادل آن و آزمون معتبر زبان انگلیسی پیش از مهلت لازم است؛ اسناد نهایی تاییدشده تا ۳۱ جولای ۲۰۲۷ سپرده شود. فقط دعوت شدگان مصاحبه که آن را تکمیل کنند برای بورسیه واجد شرایط می مانند و دو دوره تحصیل باید بیرون از کشور اقامت هنگام ثبت نام باشد.",
+   "conditionsEn": "A First Class or Second Class Upper Division bachelor's or equivalent and a valid English test completed before the deadline are required; final certified documents are due by 31 July 2027. Only invited candidates who complete the interview remain scholarship-eligible and two study periods must be outside the country of residence at enrolment.",
+   "visaNote": "فیس و بیمه مستقیم پرداخت می شود و کمک ماهانه برای زندگی، سفر و ویزا است؛ نامه بورسیه باید برای اثبات تمکن مالی ویزای کشور میزبان اول کافی باشد، اما قواعد همان کشور را بررسی کنید.",
+   "visaNoteEn": "Tuition and insurance are paid directly and the monthly allowance covers living, travel and visa costs; the scholarship letter should serve as visa proof of funds for the first host country, subject to that country's rules.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.gem-msc.eu/apply-to-gem/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "agriculture-environment",
+     "computer"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T18:47:30+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 340,
+   "slug": "grenfin-erasmus-mundus-energy-finance-master-italy",
+   "nameFa": "بورسیه اراسموس موندوس GrEnFIn ماستری بازار انرژی و مالی - ایتالیا",
+   "nameEn": "GrEnFIn Erasmus Mundus Joint Master in Greening Energy Market and Finance, Italy",
+   "countryFa": "ایتالیا",
+   "countryEn": "Italy",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه بولونیا با دانشگاه لودویگ ماکسیمیلیان مونیخ آلمان و دانشگاه پاریس دافین فرانسه",
+   "universityEn": "University of Bologna with LMU Munich, Germany, and Universite Paris Dauphine-PSL, France",
+   "degree": "master",
+   "fields": "ماستری دوساله بازار انرژی سبز و مالی، در مسیرهای تکنالوژی تجدیدپذیر، مالی محیط زیستی و اقلیم و تجارت، با تحصیل در ایتالیا، آلمان و فرانسه",
+   "fieldsEn": "Two-year master's in greening energy market and finance, in Renewable Technologies, Environmental Finance and Climate and Business tracks, studying in Italy, Germany and France",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "بورسیه اراسموس موندوس فیس تحصیل را می پردازد و کمک هزینه ۱٬۴۰۰ یورو در ماه به بالاترین رتبه ها می دهد؛ ۵۱ جای برای سال ۲۰۲۷-۲۸ است و حداکثر ۱۰ درصد بورسیه ها به یک ملیت داده می شود",
+   "stipendTextEn": "Erasmus Mundus scholarships cover tuition fees and pay EUR 1,400 per month to the top-ranked candidates; there are 51 places for 2027-28 and no more than 10 percent of scholarships go to one nationality",
+   "status": "open",
+   "deadline": "2027-01-07",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست دوره ۲۰۲۷-۲۸ اکنون باز است و تا ۷ جنوری ۲۰۲۷ ساعت ۱۱:۰۰ به وقت اروپای مرکزی بسته می شود؛ نتیجه در پایان فبروری ۲۰۲۷ و شروع برنامه ۶ سپتمبر ۲۰۲۷ است",
+   "deadlineTextEn": "Applications for the 2027-28 intake are open now and close on 7 January 2027 at 11:00 CET; results come in late February 2027 and the programme starts on 6 September 2027",
+   "summary": "برنامه مشترک اراسموس موندوس برای متخصصان انرژی پایدار؛ متقاضیان کشورهای اتحادیه اروپا و کشورهای سوم وابسته و غیروابسته به برنامه می توانند درخواست دهند.",
+   "summaryEn": "An Erasmus Mundus joint master for sustainable energy experts; candidates from EU, associated third countries and non-associated third countries may apply.",
+   "conditions": "لیسانس سه ساله در ریاضی، فزیک، اقتصاد، علوم احصاییه، تکنالوژی معلوماتی یا انجنیری و انگلیسی حداقل سطح B2 با سند شناخته شده لازم است؛ فارغان نزدیک به ختم می توانند درخواست دهند اگر سند را تا ۲۳ جولای ۲۰۲۷ بگیرند. گیرندگان قبلی بورسیه اراسموس موندوس واجد شرایط نیستند.",
+   "conditionsEn": "A three-year bachelor's in mathematics, physics, economics, statistical sciences, information technology or engineering and English at least at CEFR B2 with a recognised certificate are required; graduating students may apply if the degree is obtained by 23 July 2027. Previous Erasmus Mundus scholarship holders are not eligible.",
+   "visaNote": "فیس پرداخت می شود و کمک ماهانه برای زندگی و جابه جایی است؛ نامه بورسیه باید برای اثبات تمکن مالی ویزا کافی باشد، اما برای هر کشور مسیر تحصیل ویزا یا اجازه اقامت جداگانه لازم است.",
+   "visaNoteEn": "Tuition is covered and the monthly allowance supports living and mobility; the scholarship letter should serve as visa proof of funds, but a visa or residence permit is needed for each mobility country.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://greening-energy-market-finance-emjm.eu/application",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "business",
+     "science",
+     "engineering",
+     "agriculture-environment"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T18:47:29+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
