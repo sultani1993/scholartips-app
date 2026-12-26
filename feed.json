@@ -1,6 +1,314 @@
 {
- "updatedAt": "2026-12-26T13:31:15+00:00",
+ "updatedAt": "2026-12-26T13:39:28+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 311,
+   "slug": "ipb-university-rector-scholarship-indonesia",
+   "nameFa": "بورسیه رئیس دانشگاه IPB لیسانس و ماستری - اندونزیا",
+   "nameEn": "IPB University Rector Scholarship (Bachelor's and Master's), Indonesia",
+   "countryFa": "اندونزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه IPB بوگور",
+   "universityEn": "IPB University (Bogor Agricultural University)",
+   "degree": "both",
+   "fields": "برنامه‌های لیسانس و ماستری دانشگاه IPB در زراعت، علوم طبیعی، انجنیری، کمپیوتر، اقتصاد و مدیریت و رشته‌های مرتبط؛ این مدخل فقط لیسانس و ماستری را پوشش می‌دهد",
+   "fieldsEn": "Bachelor's and master's programmes at IPB University in agriculture, natural sciences, engineering, computing, economics and management and related fields; this entry covers bachelor's and master's only",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance",
+    "travel"
+   ],
+   "stipendText": "دو دسته رقابتی: دسته کامل معافیت ۱۰۰ فیصد فیس تحصیل و فیس‌های دانشگاه (تا ۲٬۰۰۰ دالر امریکایی در سال)، کمک ماهانه زندگی، اقامت در محوطه دانشگاه، بیمه صحی اندونزیا و تکت رفت‌وبرگشت بین‌المللی؛ دسته جزئی فقط معافیت فیس تا ۲٬۰۰۰ دالر در سال است و کمک زندگی ندارد",
+   "stipendTextEn": "Two competitive tiers: the full tier waives 100 percent of tuition and university fees (up to USD 2,000 per year) and adds a monthly living allowance, campus accommodation, Indonesian health insurance and round-trip international airfare; the partial tier is a tuition waiver only, up to USD 2,000 per year, with no living allowance",
+   "status": "soon",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دور سالانه معمولا پذیرش فبروری تا جون و درخواست بورسیه ۱ اپریل تا ۳۰ جون است و نتیجه حدود ۱ جولای اعلام می‌شود؛ تاریخ‌های دور ۲۰۲۷ هنوز در صفحه رسمی تایید نشده است، پس آن را انتظار بدانید نه قطعی",
+   "deadlineTextEn": "The annual round usually runs admission from February to June with scholarship applications from 1 April to 30 June and results around 1 July; the 2027 dates are not yet confirmed on the official page, so treat them as expected, not certain",
+   "summary": "بورسیه کامل رقابتی لیسانس و ماستری اندونزیا با فیس، کمک زندگی، اقامت، بیمه و تکت؛ دسته جزئی فقط فیس است.",
+   "summaryEn": "Competitive full bachelor's and master's scholarship in Indonesia with fees, living allowance, accommodation, insurance and airfare; the partial tier is tuition only.",
+   "conditions": "اول باید نامه پذیرش رسمی IPB را بگیرید، بعد برای بورسیه درخواست دهید؛ دیپلوم و ترانسکرپت لازم است. زبان برنامه و نمره دقیق زبان را از شرایط رسمی همان برنامه بگیرید، چون برخی برنامه‌ها اندونزیایی و برخی انگلیسی‌اند. سقف ۲٬۰۰۰ دالر در سال ممکن است فیس بعضی برنامه‌ها را کامل نپوشاند؛ مبلغ دقیق برنامه خود را پیش از قبول روشن کنید.",
+   "conditionsEn": "You must first obtain an official IPB Letter of Acceptance, then apply for the scholarship; diploma and transcripts are required. Take the programme language and exact language score from the official conditions for that programme, as some programmes are in Indonesian and some in English. The USD 2,000 per year cap may not cover the full tuition of some programmes; clarify the exact amount for your programme before accepting.",
+   "visaNote": "دسته کامل با کمک زندگی، اقامت و بیمه در نامه بورسیه سند قوی برای ویزای دانشجویی اندونزیا است؛ دسته جزئی فقط فیس است و برای اثبات مالی ویزا موجودی بانکی لازم می‌شود. هزینه‌های آغازین و فیس‌های بیرون از سقف را در نظر بگیرید.",
+   "visaNoteEn": "The full tier, with living allowance, accommodation and insurance stated in the scholarship letter, is strong evidence for an Indonesian student visa; the partial tier is tuition only and a bank balance will be needed for visa proof of funds. Allow for initial costs and any fees above the cap.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://global.ipb.ac.id/scholarship/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "computer",
+     "business",
+     "health"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T13:39:28+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 312,
+   "slug": "koc-university-turkiye-scholarships-joint",
+   "nameFa": "بورسیه مشترک دانشگاه کوچ و بورسیه ترکیه لیسانس و ماستری - ترکیه",
+   "nameEn": "Koc University Joint Türkiye Scholarships (Bachelor's and Thesis Master's), Türkiye",
+   "countryFa": "ترکیه",
+   "countryEn": "Türkiye",
+   "region": "خاورمیانه",
+   "regionEn": "Middle East",
+   "university": "دانشگاه کوچ",
+   "universityEn": "Koc University",
+   "degree": "both",
+   "fields": "۵ جای لیسانس در همه برنامه‌ها به جز طب، حقوق و نرسنگ و ۱۰ جای ماستری با تیزس به جز روان‌شناسی کلینیکی، ماستری حقوق و ماستری بدون تیزس؛ این مدخل از بورسیه عمومی ترکیه جدا است و فقط جای‌های مشترک کوچ را پوشش می‌دهد",
+   "fieldsEn": "5 undergraduate places in all programmes except Medicine, Law and Nursing, and 10 thesis master's places excluding Clinical Psychology, LL.M and non-thesis master's; this entry is distinct from the general Türkiye Scholarships and covers only the joint Koc places",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "travel"
+   ],
+   "stipendText": "معافیت ۱۰۰ فیصد فیس تحصیل، اقامت خوابگاه و کمک ماهانه مطابق حمایت بورسیه ترکیه، تکت سفر، فیس کورس زبان ترکی، حمایت ویزا و فعالیت‌های ادغام؛ مبلغ دقیق کمک ماهانه در صفحه کوچ گفته نشده است",
+   "stipendTextEn": "100 percent tuition waiver, dormitory accommodation and a monthly stipend in line with Türkiye Scholarships support, flights, Turkish language course tuition, visa support and integration activities; the exact monthly stipend amount is not stated on the Koc page",
+   "status": "soon",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست بورسیه ترکیه هر سال تا مهلت فبروری است و نتیجه معمولا آگست تا اوایل سپتمبر اعلام می‌شود؛ تاریخ دقیق دور بعدی را از صفحه رسمی بورسیه ترکیه بگیرید. متقاضی لیسانس باید برنامه واجد شرایط کوچ را انتخاب اول بگذارد و جدا در پورتال کوچ هم درخواست دهد؛ ماستری فقط ورود خزان است",
+   "deadlineTextEn": "The Türkiye Scholarships application closes each year at the February deadline and results are usually announced in August to early September; take the exact next-round dates from the official Türkiye Scholarships page. Undergraduate applicants must put an eligible Koc programme as first preference and also apply separately through the Koc portal; master's entry is fall intake only",
+   "summary": "جای‌های مشترک کوچ با فیس کامل، خوابگاه، کمک ماهانه و تکت برای لیسانس و ماستری با تیزس.",
+   "summaryEn": "Joint Koc places with full tuition, dormitory, monthly stipend and flights for bachelor's and thesis master's study.",
+   "conditions": "صفحه رسمی کوچ می‌گوید برنامه از محصلان همه کشورها حمایت می‌کند. لیسانس: SAT معتبر و TOEFL بالاتر از حد کالج مربوط در درخواست جدا کوچ لازم است. ماستری با تیزس: GRE و TOEFL و درخواست تحصیلات تکمیلی کوچ تا مهلت برنامه لازم است. شرایط سن، نمره و کشور بورسیه ترکیه دور جاری را پیش از هر پرداخت بررسی کنید.",
+   "conditionsEn": "The official Koc page states the programme supports students from all countries. Bachelor's: a valid SAT and TOEFL above the relevant college minimum are required in the separate Koc application. Thesis master's: GRE and TOEFL and a Koc graduate application by the programme deadline are required. Check the current Türkiye Scholarships country, age and grade rules before any payment.",
+   "visaNote": "فیس کامل با خوابگاه، کمک ماهانه و تکت در نامه بورسیه سند قوی برای ویزای دانشجویی ترکیه است؛ مبلغ دقیق کمک و جدول پرداخت را در نامه رسمی روشن کنید و برای هزینه‌های آغازین موجودی بانکی در نظر بگیرید.",
+   "visaNoteEn": "Full tuition with dormitory, monthly stipend and flights stated in the scholarship letter is strong evidence for a Turkish student visa; clarify the exact stipend amount and payment schedule in the official letter and allow a bank balance for initial costs.",
+   "warning": "صفحه رسمی کوچ حمایت از محصلان همه کشورها را می‌گوید، اما فقط ۵ جای لیسانس و ۱۰ جای ماستری است و انتخاب اول بودن کوچ شرط است؛ پیش از پرداخت فیس درخواست کوچ، واجد شرایط بودن در دور جاری بورسیه ترکیه را کتبی تایید کنید.",
+   "warningEn": "The official Koc page states support for students from all countries, but there are only 5 bachelor's and 10 master's places and Koc must be the first preference; before paying any Koc application fee, confirm eligibility in the current Türkiye Scholarships round in writing.",
+   "afghanStatus": "general",
+   "url": "https://international.ku.edu.tr/scholarships/turkish-scholarships-program-at-koc-university/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "TR"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "computer",
+     "business",
+     "science",
+     "humanities"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T13:39:27+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 313,
+   "slug": "zamorano-university-financial-aid-scholarships-honduras",
+   "nameFa": "کمک مالی و بورسیه کامل و جزئی دانشگاه زامورانو لیسانس - هندوراس",
+   "nameEn": "Zamorano University Financial Aid and Full and Partial Scholarships (Bachelor's), Honduras",
+   "countryFa": "هندوراس",
+   "countryEn": "Honduras",
+   "region": "امریکای لاتین",
+   "regionEn": "Latin America",
+   "university": "دانشگاه زامورانو",
+   "universityEn": "Zamorano University",
+   "degree": "bachelor",
+   "fields": "چهار برنامه انجنیری لیسانس: علوم زراعتی، علوم غذا و زراعت‌صنعتی، محیط و توسعه، و مدیریت تجارت زراعتی",
+   "fieldsEn": "Four undergraduate engineering programmes: agricultural science, food science and agroindustry, environment and development, and agribusiness management",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "دانشگاه بورسیه کامل و جزئی و گزینه‌های تمویل دیگر را با دولت‌ها، سکتور خصوصی و سازمان‌های همکاری بین‌المللی مدیریت می‌کند؛ هزینه سالانه ۲۰۲۷ مبلغ ۲۴٬۱۰۰ دالر امریکایی گفته شده است و بورسیه کامل می‌تواند کل هزینه سال را بپوشاند، اما منابع محدود است و بورسیه جزئی نیز داده می‌شود. اجزای دقیق بورسیه کامل را کتبی تایید کنید",
+   "stipendTextEn": "The university manages full and partial scholarships and other financing options with governments, the private sector and international cooperation organisations; the 2027 annual cost is stated as USD 24,100 and a full scholarship can cover the whole annual cost, but funds are limited and partial scholarships are also awarded. Confirm the exact components of a full award in writing",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "اول نامه پذیرش زامورانو لازم است، بعد درخواست کمک مالی؛ مهلت کمک برای ورود جنوری ۲۰۲۷ در ۳۰ آگست ۲۰۲۶ بود و مهلت دور بعدی برای ورود جنوری ۲۰۲۸ هنوز رسمی اعلام نشده است، پس تاریخ اواخر آگست ۲۰۲۷ فقط انتظار است",
+   "deadlineTextEn": "A Zamorano acceptance letter is required first, then the financial aid application; the aid deadline for January 2027 entry was 30 August 2026 and the next deadline for January 2028 entry is not yet officially announced, so a late August 2027 date is only expected",
+   "summary": "بورسیه رقابتی لیسانس زراعت و غذا در هندوراس با امکان پوشش کامل هزینه سالانه ۲۴٬۱۰۰ دالر.",
+   "summaryEn": "Competitive bachelor's scholarship in agriculture and food in Honduras with possible full coverage of the USD 24,100 annual cost.",
+   "conditions": "شاخص پذیرش دست‌کم ۸۰ فیصد لازم است که از اوسط مکتب، امتحان ورودی و مصاحبه ساخته می‌شود؛ سابقه انضباطی تاییدشده مکتب و اثبات نیاز مالی لازم است. زبان تدریس و پذیرش سند صنف دوازدهم افغانستان را پیش از درخواست روشن کنید. بسیاری از منابع تمویل نام‌دار برای کشورهای امریکای لاتین است، پس باز بودن بورسیه کامل برای افغان‌ها را کتبی بپرسید.",
+   "conditionsEn": "An admission index of at least 80 percent is required, built from school average, entrance exam and interview; a school-certified discipline record and proof of financial need are required. Clarify the language of instruction and acceptance of an Afghan grade 12 certificate before applying. Many named funding sources are for Latin American countries, so ask in writing whether a full scholarship is open to Afghans.",
+   "visaNote": "اگر بورسیه کامل کل هزینه سال را در نامه رسمی بپوشاند، سند قوی برای ویزای دانشجویی هندوراس است؛ بورسیه جزئی جای اثبات مالی را نمی‌گیرد و موجودی بانکی بزرگ لازم می‌شود. سفر و هزینه‌های آغازین را جدا در نظر بگیرید.",
+   "visaNoteEn": "If a full scholarship covers the whole annual cost in the official letter, it is strong evidence for a Honduran student visa; a partial scholarship does not replace proof of funds and a large bank balance will be needed. Allow separately for travel and initial costs.",
+   "warning": "افغانستان نام برده نشده است و منابع محدود و بخشی از آن کشورمحور است؛ پیش از پرداخت فیس پذیرش، امتحان یا سفر، امکان بورسیه کامل برای متقاضی افغان، اجزای پوشش و زبان تدریس را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not named and funds are limited, with some sources country-specific; before paying admission, exam or travel costs, confirm in writing that an Afghan applicant can be considered for a full scholarship, what it covers, and the language of instruction.",
+   "afghanStatus": "not_named",
+   "url": "https://zamorano.edu/en/asistencia-financiera/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "HN"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "business"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T13:39:26+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 314,
+   "slug": "universiti-malaya-financial-aid-gras-master-malaysia",
+   "nameFa": "کمک مالی GRAS دانشگاه مالایا ماستری پژوهشی - مالیزیا",
+   "nameEn": "Universiti Malaya Financial Aid-GRAS (Research Master's), Malaysia",
+   "countryFa": "مالیزیا",
+   "countryEn": "Malaysia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه مالایا",
+   "universityEn": "Universiti Malaya",
+   "degree": "master",
+   "fields": "ماستری پژوهشی در رشته‌های دارای استاد راهنما و پروژه پژوهشی؛ این کمک دستیاری پژوهشی است، نه بورسیه ورود تضمینی، و این مدخل فقط ماستری پژوهشی را پوشش می‌دهد",
+   "fieldsEn": "Master's by research in fields with an available supervisor and research project; this is research assistantship aid, not a guaranteed entrance scholarship, and this entry covers research master's only",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "کمک هزینه زندگی و معافیت تا ۱۰۰ فیصد فیس‌های انتخاب‌شده برای دستیاران پژوهشی تحصیلات تکمیلی؛ مبلغ کمک ماهانه در صفحه رسمی گفته نشده است و معافیت فیس ممکن است پس از پرداخت برگردانده شود",
+   "stipendTextEn": "A living allowance and a fee waiver of up to 100 percent for selected fees for Graduate Research Assistants; the monthly allowance amount is not stated on the official page and the fee waiver may be refunded after payment",
+   "status": "open",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست هر سمستر، سمستر اول و دوم، باز می‌شود؛ اول پذیرش و ثبت فعال در ماستری پژوهشی و موافقت استاد راهنما لازم است، پس مهلت دقیق هر سمستر را از دانشگاه بگیرید",
+   "deadlineTextEn": "Applications open every semester, Semester I and II; admission and active registration in a research master's and supervisor agreement come first, so take the exact deadline for each semester from the university",
+   "summary": "کمک دستیاری پژوهشی مالیزیا با کمک زندگی و معافیت تا ۱۰۰ فیصد فیس‌های انتخاب‌شده برای ماستری پژوهشی.",
+   "summaryEn": "Research assistantship aid in Malaysia with a living allowance and up to 100 percent waiver of selected fees for a research master's.",
+   "conditions": "صفحه رسمی می‌گوید دانشگاه مالایا به محصلان ماستری و دکترا بورسیه نمی‌دهد، اما به دستیاران پژوهشی کمک مالی GRAS می‌دهد؛ نامزدهای داخلی و بین‌المللی ثبت‌شده فعال می‌توانند درخواست دهند و باید با استاد راهنمای مربوط تماس بگیرند و شرایط او را برآورده کنند. GRAS با بورسیه یا قرض دیگر یکجا نمی‌شود. پروپوزل پژوهشی و نمره انگلیسی برنامه را از شرایط رسمی بگیرید.",
+   "conditionsEn": "The official page states Universiti Malaya does not offer scholarships to master's and doctoral students as such, but provides Financial Aid-GRAS to Graduate Research Assistants; registered active local and international candidates may apply and must contact the relevant supervisor and meet their requirements. GRAS cannot be combined with another scholarship or loan. Take the research proposal and English requirements from the official programme conditions.",
+   "visaNote": "چون پذیرش و ثبت پیش از GRAS است و معافیت ممکن است برگردانده شود، برای فیس آغازین، پاس دانشجویی EMGS، بیمه و هزینه زندگی پیش از شروع کمک موجودی بانکی لازم است؛ نامه GRAS به تنهایی جای اثبات مالی آغازین ویزا را نمی‌گیرد.",
+   "visaNoteEn": "Because admission and registration come before GRAS and the waiver may be refunded after payment, a bank balance is needed for initial tuition, the EMGS student pass, insurance and living costs before the aid starts; a GRAS letter alone does not replace initial visa proof of funds.",
+   "warning": "افغانستان نام برده نشده است، اما نامزدهای بین‌المللی صریح شامل‌اند؛ پیش از پرداخت هر فیس، موجود بودن استاد و پروژه، مبلغ کمک زندگی و فیس‌های شامل معافیت را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not named, but international candidates are explicitly included; before paying any fee, confirm supervisor and project availability, the living allowance amount and which fees the waiver covers, in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://aasd.um.edu.my/faq-financial-aid",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "MY"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "engineering",
+     "computer",
+     "health",
+     "business",
+     "humanities"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T13:39:25+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 315,
+   "slug": "catholic-university-erbil-scholarships-bachelor-iraq",
+   "nameFa": "بورسیه‌های دانشگاه کاتولیک اربیل لیسانس - عراق",
+   "nameEn": "Catholic University in Erbil Scholarships (Bachelor's), Iraq",
+   "countryFa": "عراق",
+   "countryEn": "Iraq",
+   "region": "خاورمیانه",
+   "regionEn": "Middle East",
+   "university": "دانشگاه کاتولیک اربیل",
+   "universityEn": "Catholic University in Erbil (CUE)",
+   "degree": "bachelor",
+   "fields": "برنامه‌های لیسانس انگلیسی‌زبان دانشگاه برای محصلان با پیشینه آسیب‌پذیر؛ رشته دقیق به فراخوان تمویل‌کننده بستگی دارد",
+   "fieldsEn": "English-taught undergraduate programmes at the university for students from vulnerable backgrounds; the exact fields depend on the donor call",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "حمایت عمدتا فیس تحصیل است، کامل یا جزئی بر اساس برنامه تمویل‌کننده؛ ترانسپورت، اقامت و کتاب پوشش داده نمی‌شود مگر فراخوان صریح بگوید. برای سال ۲۰۲۶-۲۰۲۷ هنوز فراخوان تاییدشده باز نیست",
+   "stipendTextEn": "Support is mainly tuition, full or partial depending on the donor programme; transport, housing and books are not covered unless a call states otherwise. No confirmed call is yet open for 2026-2027",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "صفحه رسمی می‌گوید برای سال تحصیلی ۲۰۲۶-۲۰۲۷ فراخوان تاییدشده باز وجود ندارد؛ اسناد ابتدایی را می‌توان فرستاد تا در فایل بماند و اگر فرصت تمویل‌شده تایید شود دفتر بورسیه تماس بگیرد. فرستادن اسناد به معنای موجود بودن بورسیه یا تضمین انتخاب نیست",
+   "deadlineTextEn": "The official page states there are no confirmed open scholarship calls for AY 2026-2027; preliminary documents may be submitted to be kept on file and the Scholarship Office may contact candidates if a funded opportunity is confirmed. Submitting documents does not mean a scholarship is available or guarantee selection",
+   "summary": "بورسیه فیس لیسانس عراق برای پیشینه آسیب‌پذیر؛ فراخوان تاییدشده هنوز باز نیست و اسناد ابتدایی پذیرفته می‌شود.",
+   "summaryEn": "Tuition scholarship for bachelor's study in Iraq for vulnerable backgrounds; no confirmed call is open yet and preliminary documents are accepted.",
+   "conditions": "برنامه‌ها بر اساس چرخه تمویل و جای خالی باز و بسته می‌شود و برآورده کردن شرایط تضمین انتخاب نیست. ترانسکرپت خارجی و شرایط دقیق هر تمویل‌کننده در فراخوان همان دور گفته می‌شود. آموزش انگلیسی است؛ نمره دقیق زبان را از شرایط پذیرش بگیرید.",
+   "conditionsEn": "Programmes open and close based on funding cycles and available slots, and meeting the requirements does not guarantee selection. Foreign transcripts and the exact criteria of each donor are stated in that round's call. Teaching is in English; take the exact language score from the admission conditions.",
+   "visaNote": "بورسیه فقط فیس است و اقامت، غذا و ترانسپورت را نمی‌پوشاند، پس برای ویزای دانشجویی عراق و هزینه زندگی موجودی بانکی لازم است؛ نامه بورسیه آینده را پیش از هر پرداخت کتبی بگیرید.",
+   "visaNoteEn": "The scholarship is tuition only and does not cover housing, food or transport, so a bank balance is needed for an Iraqi student visa and living costs; obtain any future scholarship letter in writing before any payment.",
+   "warning": "افغانستان نام برده نشده است و فراخوان تاییدشده باز نیست؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها، رشته‌ها و درصد پوشش فیس را کتبی از دفتر بورسیه تایید کنید.",
+   "warningEn": "Afghanistan is not named and no confirmed call is open; before paying any fee, confirm Afghan eligibility, eligible fields and the tuition coverage percentage with the Scholarship Office in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://cue.edu.krd/scholarships/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "IQ"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "humanities",
+     "business",
+     "computer",
+     "science"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-26T13:39:24+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
