@@ -608,11 +608,47 @@ async function handleAdmin(req, env, url) {
   await ensureAuthTables(env);
   const path = url.pathname, method = req.method;
   if ((path === "/admin/accept" || path.startsWith("/admin/accept/")) && method === "GET") return acceptPage();
+  if (path === "/admin/operator/status" && method === "GET") {
+    const attempts = await rateHit(env, "operator-status:" + ipOf(req), 20, 36e5);
+    if (attempts.limited) return json2({ ok: false, error: "rate_limited", retryAfterSec: attempts.retryAfterSec }, 429);
+    const supplied = /^Bearer\s+(.+)$/.exec(req.headers.get("authorization") || "")?.[1] || "";
+    if (!env.OWNER_BOOTSTRAP_SECRET || !timingSafeEqual(supplied, env.OWNER_BOOTSTRAP_SECRET)) {
+      await audit(env, req, { action: "operator_status_denied" });
+      return json2({ ok: false, error: "operator_disabled" }, 403);
+    }
+    const users = (await env.DB.prepare(
+      "SELECT email,name,role,status,created_at,last_login_at,failed_count,locked_until FROM admin_users ORDER BY created_at"
+    ).all()).results;
+    const invites = (await env.DB.prepare(
+      "SELECT kind,email,role,created_at,expires_at,used_at,created_by FROM admin_invites ORDER BY created_at DESC LIMIT 30"
+    ).all()).results;
+    const auditRows = (await env.DB.prepare(
+      "SELECT ts,email,action,detail FROM admin_audit ORDER BY id DESC LIMIT 100"
+    ).all()).results;
+    await audit(env, req, { action: "operator_status_viewed" });
+    return json2({ ok: true, users, invites, audit: auditRows });
+  }
   if (path === "/admin/bootstrap/request" && method === "POST") {
+    const attempts = await rateHit(env, "bootstrap-attempt:" + ipOf(req), 10, 36e5);
+    if (attempts.limited) {
+      await audit(env, req, { action: "bootstrap_request_rate_limited" });
+      return json2({ ok: false, error: "rate_limited", retryAfterSec: attempts.retryAfterSec }, 429);
+    }
+    const supplied = /^Bearer\s+(.+)$/.exec(req.headers.get("authorization") || "")?.[1] || "";
+    if (!env.OWNER_BOOTSTRAP_SECRET || !timingSafeEqual(supplied, env.OWNER_BOOTSTRAP_SECRET)) {
+      await audit(env, req, { action: "bootstrap_request_denied" });
+      return json2({ ok: false, error: "bootstrap_disabled" }, 403);
+    }
     const { results } = await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_users").all();
-    if (results[0].n > 0) return json2({ ok: false, error: "bootstrap_closed" }, 403);
+    if (results[0].n > 0) {
+      await audit(env, req, { action: "bootstrap_request_closed" });
+      return json2({ ok: false, error: "bootstrap_closed" }, 403);
+    }
     const r = await rateHit(env, "bootstrap:" + ipOf(req), 3, 36e5);
-    if (r.limited) return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
+    if (r.limited) {
+      await audit(env, req, { action: "bootstrap_request_rate_limited" });
+      return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
+    }
     const email = ownerEmail(env);
     const made = await makeLink(env, { email, role: "owner", kind: "bootstrap", ttlMs: INVITE_MS });
     const mail = await mailLink(env, email, made, "bootstrap");
@@ -706,16 +742,13 @@ async function handleAdmin(req, env, url) {
   if (path === "/admin/forgot" && method === "POST") {
     const b = await bodyJson(req);
     const email = normEmail(b.email);
-    const r = await rateHit(env, "forgot:" + ipOf(req) + ":" + email, 3, 36e5);
-    if (!r.limited && validEmail(email)) {
-      const user2 = await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(email).first();
-      if (user2 && user2.status === "active") {
-        const made = await makeLink(env, { email, role: user2.role, kind: "reset", ttlMs: RESET_MS });
-        await mailLink(env, email, made, "reset");
-        await audit(env, req, { user: user2, action: "password_reset_link_sent" });
-      }
-    }
-    return json2({ ok: true, hint: "if the account exists, a reset link was emailed" });
+    const r = await rateHit(env, "forgot-disabled:" + ipOf(req), 10, 36e5);
+    await audit(env, req, {
+      email: validEmail(email) ? email : null,
+      action: r.limited ? "password_reset_public_rate_limited" : "password_reset_public_denied"
+    });
+    if (r.limited) return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
+    return json2({ ok: false, error: "password_reset_via_owner" }, 403);
   }
   const user = await sessionUser(req, env);
   if (path === "/admin/me" && method === "GET")
@@ -750,12 +783,27 @@ async function handleAdmin(req, env, url) {
   }
   if (path === "/admin/invites" && method === "POST") {
     if (!can(user, "admins:manage")) return json2({ ok: false, error: "forbidden" }, 403);
+    const inviteRate = await rateHit(env, "admin-mail:" + user.id + ":" + ipOf(req), 10, 36e5);
+    if (inviteRate.limited) {
+      await audit(env, req, { user, action: "admin_mail_rate_limited" });
+      return json2({ ok: false, error: "rate_limited", retryAfterSec: inviteRate.retryAfterSec }, 429);
+    }
     const b = await bodyJson(req);
     const email = normEmail(b.email);
     const role = ROLES.includes(b.role) ? b.role : "editor";
     if (!validEmail(email)) return json2({ ok: false, error: "invalid_email" }, 400);
-    const existing = await env.DB.prepare("SELECT id FROM admin_users WHERE email=?").bind(email).first();
-    if (existing) return json2({ ok: false, error: "already_admin" }, 409);
+    const existing = await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(email).first();
+    if (existing) {
+      if (existing.status !== "active") return json2({ ok: false, error: "admin_disabled" }, 409);
+      const made2 = await makeLink(env, { email, role: existing.role, kind: "reset", createdBy: user.id, ttlMs: RESET_MS });
+      const mail2 = await mailLink(env, email, made2, "reset");
+      await audit(env, req, {
+        user,
+        action: "password_reset_link_sent_by_owner",
+        detail: `${email} mail=${mail2.ok ? "sent" : "failed"}`
+      });
+      return json2({ ok: true, email, role: existing.role, reset: true, emailSent: !!mail2.ok, expiresInHours: 1 });
+    }
     const made = await makeLink(env, { email, role, kind: "invite", createdBy: user.id, ttlMs: INVITE_MS });
     const mail = await mailLink(env, email, made, "invite");
     await audit(env, req, { user, action: "invite_sent", detail: `${email} role=${role} mail=${mail.ok ? "sent" : "failed"}` });
