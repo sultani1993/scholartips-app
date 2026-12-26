@@ -1,6 +1,309 @@
 {
- "updatedAt": "2026-12-26T14:10:23+00:00",
+ "updatedAt": "2026-12-26T14:38:54+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 316,
+   "slug": "kasetsart-eeba-scholarship-foreign-students-bachelor-thailand",
+   "nameFa": "بورسیه EEBA دانشگاه کاستسارت برای محصلان خارجی لیسانس - تایلند",
+   "nameEn": "Kasetsart University EEBA Scholarship for Foreign Students (Bachelor's), Thailand",
+   "countryFa": "تایلند",
+   "countryEn": "Thailand",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه کاستسارت",
+   "universityEn": "Kasetsart University",
+   "degree": "bachelor",
+   "fields": "لیسانس اقتصاد کارآفرینی (برنامه بین المللی EEBA) با گرایش های تجارت زراعتی و غذا، لوژستیک، گردشگری و مهمانداری، و مالیه برای کارآفرینان",
+   "fieldsEn": "Bachelor's in Entrepreneurial Economics (EEBA International Program) with majors in agricultural business and food, logistics, tourism and hospitality, and finance for entrepreneurs",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "travel"
+   ],
+   "stipendText": "معافیت کامل فیس تحصیل حداکثر ۸ سمستر (۴ سال)، کمک هزینه شخصی ۵٬۰۰۰ بات تایلند در ماه، تکت رفت و برگشت اقتصادی (سقف ۳۰٬۰۰۰ بات برای هر پرواز از آسیا) و بازپرداخت فیس ویزا تا ۲٬۰۰۰ بات؛ اقامت، بیمه صحی و کتاب شامل نیست و فیس درخواست ۳۰۰ بات با متقاضی است. تا ۵ بورسیه در سال",
+   "stipendTextEn": "Full tuition waiver for up to 8 semesters (4 years), personal expenses of THB 5,000 per month, round-trip economy airfare (capped at THB 30,000 per flight from Asia) and visa-fee reimbursement up to THB 2,000; housing, health insurance and books are not covered and the THB 300 application fee is payable by the applicant. Up to 5 scholarships per year",
+   "status": "open",
+   "deadline": "2027-01-31",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست آنلاین اکنون باز است و تا ۳۱ جنوری ۲۰۲۷ ادامه دارد؛ صفحه رسمی بعضی تاریخ های قدیمی انتخاب و مصاحبه را نشان می دهد، پس تاریخ های انتخاب دور جاری را از دفتر EEBA تایید کنید",
+   "deadlineTextEn": "Online application is open now until 31 January 2027; the official page still shows some old selection and interview dates, so confirm the current round's selection dates with the EEBA office",
+   "summary": "بورسیه لیسانس اقتصاد در تایلند با فیس کامل، کمک ماهانه ۵٬۰۰۰ بات، تکت و بازپرداخت فیس ویزا؛ تا ۵ جای در سال.",
+   "summaryEn": "Bachelor's economics scholarship in Thailand with full tuition, THB 5,000 monthly allowance, airfare and visa-fee reimbursement; up to 5 places per year.",
+   "conditions": "برای محصلان خارجی و بین المللی است؛ صنف دوازدهم تمام شده یا در حال تحصیل و شرایط پذیرش دانشگاه و دانشکده لازم است. برنامه به انگلیسی تدریس می شود و نمره دقیق زبان در صفحه بورسیه گفته نشده است؛ از شرایط پذیرش بین المللی بگیرید. برای نگه داشتن بورسیه اوسط هر سمستر دست کم ۲٫۷۰ و کمک در فعالیت های برنامه لازم است.",
+   "conditionsEn": "For foreign and international students; completed or currently enrolled in grade 12 and meeting university and faculty admission requirements. The programme is taught in English and no exact language score is stated on the scholarship page; take it from the international admission requirements. Keeping the scholarship requires a GPA of at least 2.70 each semester and assisting in programme activities.",
+   "visaNote": "معافیت فیس با تکت و کمک ماهانه کمک می کند، اما ۵٬۰۰۰ بات در ماه برای هزینه زندگی بانکوک کم است و اقامت و بیمه شامل نیست؛ برای ویزای دانشجویی تایلند موجودی بانکی اضافی خانواده یا شخصی لازم می شود و کمک ماهانه به تنهایی کافی نیست.",
+   "visaNoteEn": "The tuition waiver with airfare and monthly allowance helps, but THB 5,000 per month is low for Bangkok living costs and housing and insurance are not covered; additional personal or family bank funds will be needed for the Thai student visa and the allowance alone is not sufficient.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://eeba.eco.ku.ac.th/news/eeba-scholarship-for-foreign-students-2022/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "TH"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "business"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T14:38:54+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 317,
+   "slug": "lpu-rise-special-scholarship-bachelor-master-india",
+   "nameFa": "بورسیه ویژه RISE دانشگاه LPU لیسانس و ماستری - هند",
+   "nameEn": "LPU RISE Special Scholarship (Bachelor's and Master's), India",
+   "countryFa": "هند",
+   "countryEn": "India",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه لاولی پروفشنال (LPU)",
+   "universityEn": "Lovely Professional University (LPU)",
+   "degree": "both",
+   "fields": "برنامه های لیسانس و ماستری LPU، به جز برنامه های مشترک با نهاد دیگر، کارمحور و برنامه هایی که دانشگاه مستثنا کند؛ این مسیر باریک فقط برای نمره های بسیار بلند SAT، GRE یا GMAT یا پذیرش تاییدشده در نهادهای نخبه است",
+   "fieldsEn": "Bachelor's and master's programmes at LPU, except tie-up, work-integrated and other programmes the university excludes; this narrow route is only for very high SAT, GRE or GMAT scores or confirmed admission to elite institutions",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "دسته A++: معافیت ۱۰۰ فیصد فیس برنامه و فیس امتحان و ۱۰۰ فیصد فیس اقامت اتاق چهارنفره بدون ایرکندیشن یا فیس ترانسپورت؛ دسته A+: معافیت ۱۰۰ فیصد فیس برنامه و امتحان بدون اقامت. غذا و کمک نقدی زندگی شامل نیست. حد بین المللی: SAT ۱۴۰۰+ یا GMAT ۶۵۰+ یا GRE ۳۲۰+ برای A++ و SAT ۱۳۰۰ تا ۱۳۹۹ یا GMAT ۶۲۶ تا ۶۴۹ یا GRE ۳۱۱ تا ۳۱۹ برای A+",
+   "stipendTextEn": "A++ tier: 100 percent programme fee and examination fee waiver plus 100 percent residential fee for a four-seater non-AC room or transportation fee; A+ tier: 100 percent programme and examination fee waiver without housing. Food and cash living allowance are not included. International thresholds: SAT 1400+ or GMAT 650+ or GRE 320+ for A++, and SAT 1300-1399 or GMAT 626-649 or GRE 311-319 for A+",
+   "status": "open",
+   "deadline": "2027-04-30",
+   "deadlineConfirmed": false,
+   "deadlineText": "برای دسته پذیرش ۲۰۲۷ باز است و درخواست RISE هنگام پذیرش یا پس از آن تا آخرین تاریخ پذیرش داده می شود؛ صفحه افغانستان LPU آخرین تاریخ درخواست پذیرش با بورسیه بین المللی را ۳۰ اپریل ۲۰۲۷ می گوید، اما این تاریخ جداگانه برای RISE تایید نشده است",
+   "deadlineTextEn": "Open for the 2027 admission batch, with RISE applications at admission or afterwards until the last admission date; LPU's Afghanistan page gives 30 April 2027 as the last date to apply for admission with an international scholarship, but that date is not separately confirmed for RISE",
+   "summary": "بورسیه فیس کامل هند فقط برای نمره بسیار بلند SAT، GRE یا GMAT؛ دسته بلندتر اقامت یا ترانسپورت را هم می پوشاند.",
+   "summaryEn": "Full-tuition scholarship in India only for very high SAT, GRE or GMAT scores; the higher tier also covers housing or transport.",
+   "conditions": "صفحه رسمی می گوید مزایای نمره SAT، GRE و GMAT به محصلان بین المللی داده می شود و LPU صفحه پذیرش ویژه افغانستان دارد. بورسیه عمومی بین المللی LPU فقط تا ۶۰ فیصد است، پس متقاضی عادی افغان ۱۰۰ فیصد نمی گیرد. برای نگه داشتن بورسیه اوسط سالانه دست کم ۸٫۰ لازم است و ناکامی درجه بورسیه را پایین می آورد. آموزش انگلیسی است و شرایط زبان بین المللی LPU را برآورده کنید.",
+   "conditionsEn": "The official page states SAT, GRE and GMAT score benefits are extended to international students and LPU has a dedicated Afghanistan admissions page. LPU's general international scholarship is only up to 60 percent, so an ordinary Afghan applicant does not receive 100 percent. Keeping the award requires a CGPA of at least 8.0 every year, and failure downgrades the scholarship bracket. Teaching is in English and LPU's international English requirements must be met.",
+   "visaNote": "دسته A++ فیس و اقامت پایه را می پوشاند اما غذا و کمک نقدی ندارد؛ برای ویزای دانشجویی هند و هزینه غذا، بیمه، سفر و شخصی موجودی بانکی لازم است. ویزا باید به نام LPU صادر شود.",
+   "visaNoteEn": "The A++ tier covers tuition and basic housing but provides no food or cash allowance; a bank balance is needed for the Indian student visa and food, insurance, travel and personal costs. The visa must be endorsed to LPU.",
+   "warning": "افغانستان در صفحه RISE نام برده نشده است، هرچند مسیر بین المللی و صفحه افغانستان LPU صریح است؛ پیش از پرداخت هر فیس، نمره آزمون و دسته دقیق بورسیه را کتبی تایید کنید و بورسیه عمومی ۴۰ تا ۶۰ فیصد را با RISE اشتباه نگیرید.",
+   "warningEn": "Afghanistan is not named on the RISE page, although the international route and LPU's Afghanistan page are explicit; before paying any fee, confirm your test score tier in writing and do not confuse the general 40 to 60 percent scholarship with RISE.",
+   "afghanStatus": "not_named",
+   "url": "https://www.lpu.in/scholarship/special-scholarship-for-lpu-rise.php",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "IN"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "computer",
+     "business",
+     "science",
+     "health",
+     "humanities"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T14:38:53+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 318,
+   "slug": "sydney-international-undergraduate-academic-excellence-bachelor-australia",
+   "nameFa": "بورسیه برتری علمی لیسانس بین المللی سیدنی - استرالیا",
+   "nameEn": "Sydney International Undergraduate Academic Excellence Scholarship (Bachelor's), Australia",
+   "countryFa": "استرالیا",
+   "countryEn": "Australia",
+   "region": "اقیانوسیه",
+   "regionEn": "Oceania",
+   "university": "دانشگاه سیدنی",
+   "universityEn": "University of Sydney",
+   "degree": "bachelor",
+   "fields": "یک دوره لیسانس تمام وقت تا حداکثر ۴ سال، شامل افتخاری جاسازی شده؛ دوره های ترکیبی با بخش تحصیلات تکمیلی، دو درجه مشترک با Sciences Po و درجه های شامل Bachelor of Advanced Studies واجد شرایط نیست",
+   "fieldsEn": "A single full-time undergraduate coursework degree up to 4 years, including embedded honours; combined degrees with a postgraduate component, the Sciences Po dual degrees and degrees including the Bachelor of Advanced Studies are not eligible",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "معافیت ۱۰۰ فیصد فیس تحصیل و فیس خدمات و امکانات محصل برای مدت رسمی دوره تا حداکثر ۴ سال؛ بیمه صحی خارج از کشور، هزینه زندگی، اقامت، کتاب و پرواز شامل نیست و مبلغ دیگری پرداخت نمی شود",
+   "stipendTextEn": "100 percent tuition fees and the Student Services Amenities Fee for the published full-time duration of the degree up to 4 years; overseas health cover, living costs, accommodation, textbooks and flights are not covered and no other amount is payable",
+   "status": "open",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "بورسیه هر سال در سمستر اول و دوم داده می شود؛ صفحه رسمی تاریخ بسته شدن دقیق دور جاری را نمی گوید، پس پیش از درخواست پذیرش، دور سمستر ورود و آخرین تاریخ فرم آنلاین بورسیه را از دانشگاه تایید کنید",
+   "deadlineTextEn": "The scholarship is awarded annually in semesters one and two; the official page does not state the exact closing date of the current round, so before applying for admission confirm the intake semester round and the online scholarship form deadline with the university",
+   "summary": "بورسیه فیس کامل لیسانس استرالیا برای محصلان بین المللی با نمره های برتر؛ هزینه زندگی شامل نیست.",
+   "summaryEn": "Full-tuition bachelor's scholarship in Australia for international students with top marks; living costs are not covered.",
+   "conditions": "برای محصلان بین المللی استرالیا است؛ شهروندان و مقیمان دایمی استرالیا واجد شرایط نیست. مکتب تمام شده یا برنامه بنیادی شناخته شده لازم است، تحصیل قبلی دانشگاهی نباید باشد و دوره دوم در سیدنی واجد شرایط نیست. انتخاب بر اساس شایستگی علمی، فرم آنلاین، تنوع ملیت و تنوع رشته است و دانشگاه از بازارهای اولویت دار متنوع می گوید. برای ادامه، اوسط سمستر دست کم ۶۵ لازم است. نمره دقیق انگلیسی دوره را از شرایط رسمی همان دوره بگیرید.",
+   "conditionsEn": "For international students in Australia; Australian citizens and permanent residents are not eligible. Completed secondary school or a recognised foundation programme is required, with no previous tertiary study, and a second degree at Sydney is not eligible. Selection is on academic merit, the online form, diversity of nationality and diversity of degree, and the university speaks of diverse priority markets. Continuation requires a semester average mark of at least 65. Take the exact English score from the official conditions for your course.",
+   "visaNote": "فقط فیس پوشانده می شود و هزینه زندگی سیدنی، بیمه صحی و اقامت بسیار بلند است؛ برای ویزای دانشجویی استرالیا اثبات مالی بزرگ برای زندگی، بیمه و سفر لازم است و نامه بورسیه جای آن را نمی گیرد.",
+   "visaNoteEn": "Only tuition is covered and Sydney living costs, health cover and accommodation are very high; large proof of funds for living costs, insurance and travel is needed for an Australian student visa and the scholarship letter does not replace it.",
+   "warning": "افغانستان نام برده نشده است و دانشگاه از بازارهای اولویت دار می گوید؛ پیش از پرداخت فیس پذیرش، شامل بودن افغانستان در بازارهای اولویت دار و دور سمستر ورود را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not named and the university speaks of priority markets; before paying any admission fee, confirm in writing that Afghanistan is within the priority markets and which intake round applies.",
+   "afghanStatus": "not_named",
+   "url": "https://www.sydney.edu.au/scholarships/e/sydney-international-undergraduate-academic-excellence-scholarship.html",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "AU"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "computer",
+     "business",
+     "science",
+     "health",
+     "humanities"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-26T14:38:52+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 319,
+   "slug": "cmu-presidential-scholarship-master-thailand",
+   "nameFa": "بورسیه ریاست دانشگاه چیانگ مای ماستری - تایلند",
+   "nameEn": "Chiang Mai University Presidential Scholarship (Master's), Thailand",
+   "countryFa": "تایلند",
+   "countryEn": "Thailand",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه چیانگ مای",
+   "universityEn": "Chiang Mai University (CMU)",
+   "degree": "master",
+   "fields": "برنامه های ماستری منظم با تیزس در دانشکده های دانشگاه چیانگ مای، تمام وقت؛ این مدخل فقط ماستری را پوشش می دهد",
+   "fieldsEn": "Regular thesis-based master's programmes across Chiang Mai University faculties, full-time; this entry covers master's only",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance",
+    "travel"
+   ],
+   "stipendText": "در فراخوان رسمی سال تحصیلی ۲۰۲۵: فیس تحصیل کامل به نرخ واقعی برنامه تا حداکثر ۲ سال ماستری، کمک زندگی ۱۲٬۰۰۰ بات در ماه شامل غذا، اقامت و ترانسپورت محلی، بیمه تا ۳٬۰۰۰ بات در سال، کتاب ۶٬۰۰۰ بات در سال، کمک یکباره اسکان ۶٬۰۰۰ بات و بازپرداخت پرواز ورودی و خروجی هر یک تا ۱۵٬۰۰۰ بات؛ مبلغ دور جاری را تایید کنید. حدود ۲۰۰ بورسیه تحصیلات تکمیلی در سال اعلام می شود",
+   "stipendTextEn": "In the official Academic Year 2025 announcement: full tuition at the actual programme rate for up to 2 years of master's study, living allowance of THB 12,000 per month including food, accommodation and local transport, insurance up to THB 3,000 per year, books THB 6,000 per year, one-time settlement THB 6,000 and inbound and outbound airfare reimbursement up to THB 15,000 each; confirm current-cycle amounts. About 200 full graduate scholarships per year are announced",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "هر سال تکرار می شود و نامزدی در دو دور سمستر اول و دوم است؛ فراخوان و تاریخ دقیق دور بعدی در صفحه رسمی هنوز اعلام نشده است، پس آن را دور بعدی در سال آینده بدانید نه باز قطعی. اول پذیرش، استاد راهنمای تیزس تاییدشده و نامزدی بخش برنامه در همان سمستر پذیرش لازم است و درخواست مستقیم فردی بورسیه وجود ندارد",
+   "deadlineTextEn": "It recurs annually with nomination rounds for Semester 1 and Semester 2; the next round's announcement and exact dates are not yet published on the official page, so treat it as the next cycle within the coming year, not certainly open. Admission, a confirmed thesis advisor and nomination by the programme division in the same semester as admission come first, and there is no direct individual scholarship application",
+   "summary": "بورسیه کامل ماستری با تیزس در تایلند با فیس، کمک ماهانه ۱۲٬۰۰۰ بات، بیمه و پرواز؛ نامزدی برنامه لازم است.",
+   "summaryEn": "Full thesis master's scholarship in Thailand with tuition, THB 12,000 monthly allowance, insurance and airfare; programme nomination is required.",
+   "conditions": "برای محصلان تایلندی و بین المللی است. اوسط لیسانس دست کم ۳٫۲۵ از ۴٫۰۰ و انگلیسی دو سال اخیر IELTS دست کم ۶٫۰ یا TOEFL iBT ۷۹ یا CMU-TEGS ۷۰ لازم است. استاد راهنما باید سابقه نشر بین المللی فعال داشته باشد و گیرنده ماستری باید بر اساس پلان ۱ تا ۲ مقاله از تیزس در مجله بین المللی نشر کند.",
+   "conditionsEn": "For Thai and international students. A bachelor's GPA of at least 3.25 out of 4.00 and English within the last two years of IELTS at least 6.0 or TOEFL iBT 79 or CMU-TEGS 70 are required. The thesis advisor must have an active international publication record and master's recipients must publish 1 to 2 thesis-derived papers in international journals, depending on the plan.",
+   "visaNote": "فیس کامل با کمک ماهانه شامل اقامت و غذا، بیمه و پرواز سند قوی برای ویزای دانشجویی تایلند است، اما سفارت ممکن است موجودی بانکی شخصی هم بخواهد؛ کافی بودن آن را تضمین ندانید و برای هزینه آغازین پول در نظر بگیرید.",
+   "visaNoteEn": "Full tuition with a monthly allowance including accommodation and food, insurance and airfare is strong evidence for a Thai student visa, but the embassy may still request personal bank evidence; do not treat sufficiency as guaranteed and allow funds for initial costs.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.nurse.cmu.ac.th/web/en/Detail.aspx?id=4148",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "TH"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "engineering",
+     "computer",
+     "health",
+     "business",
+     "humanities"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T14:38:51+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 320,
+   "slug": "its-postgraduate-scholarship-master-indonesia",
+   "nameFa": "بورسیه تحصیلات تکمیلی ITS ماستری - اندونزیا",
+   "nameEn": "ITS Postgraduate Scholarship (Master's), Indonesia",
+   "countryFa": "اندونزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "انستیتوت تکنالوژی سپولوه نوپمبر (ITS)",
+   "universityEn": "Institut Teknologi Sepuluh Nopember (ITS)",
+   "degree": "master",
+   "fields": "برنامه های ماستری فزیک، کیمیا، بیولوژی، ریاضی، آمار، انفورماتیک، انجنیری برق، سیستم های معلوماتی، انجنیری ساختمانی، معماری، انجنیری محیط، جیوماتیک، انجنیری بحری و کشتی، انجنیری فزیک، انجنیری میکانیک، مواد، کیمیایی، صنعتی و مدیریت تکنالوژی؛ این مدخل فقط ماستری را پوشش می دهد",
+   "fieldsEn": "Master's programmes in physics, chemistry, biology, mathematics, statistics, informatics, electrical engineering, information systems, civil engineering, architecture, environmental engineering, geomatics, ocean and marine engineering, engineering physics, mechanical, materials, chemical and industrial engineering and technology management; this entry covers master's only",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "معافیت فیس تحصیل حداکثر ۲۴ ماه یا چهار سمستر ماستری؛ بورسیه جزئی نامیده می شود و کمک ماهانه زندگی، اقامت، سفر یا کمک خانواده در صفحه رسمی گفته نشده است",
+   "stipendTextEn": "Tuition waived for a maximum of 24 months or four semesters of the master's programme; it is expressly a partial scholarship and no monthly living allowance, housing, travel or family allowance is stated on the official page",
+   "status": "soon",
+   "deadline": "2027-04-15",
+   "deadlineConfirmed": false,
+   "deadlineText": "دورهای تکرارشونده: ثبت نام سمستر خزان تا ۱۵ اپریل و سمستر بهار تا ۱۵ اکتوبر؛ صفحه رسمی ماه و روز را بدون سال می دهد، پس ۱۵ اپریل ۲۰۲۷ دور بعدی مورد انتظار است و باز بودن آن را پیش از هر پرداخت تایید کنید",
+   "deadlineTextEn": "Recurring intakes: fall semester registration by 15 April and spring semester by 15 October; the official page gives month and day without a year, so 15 April 2027 is the expected next round and its opening should be confirmed before any payment",
+   "summary": "معافیت فیس ماستری اندونزیا برای اتباع خارجی در رشته های ساینس و انجنیری؛ کمک زندگی ندارد.",
+   "summaryEn": "Master's tuition waiver in Indonesia for foreign nationals in science and engineering fields; no living allowance.",
+   "conditions": "صفحه رسمی می گوید بورسیه جزئی برای اتباع خارجی ماستری و دکترا موجود است. سن حداکثر ۳۵، اوسط لیسانس دست کم ۳٫۲۵، TOEFL iBT ۸۰ یا IELTS ۶٫۰ یا TOEIC ۷۰۰ دو سال اخیر، توصیه علمی و پاسپورت لازم است؛ دارنده قبلی ماستری برای بورسیه ماستری واجد شرایط نیست. یک سال برنامه زبان اندونزیایی با چهار ماه آمادگی پیش از ماستری ۲۴ ماهه است.",
+   "conditionsEn": "The official page states the partial scholarship is available for foreign nationals pursuing master's or doctoral programmes. Maximum age 35, bachelor's GPA at least 3.25, TOEFL iBT 80 or IELTS 6.0 or TOEIC 700 within the previous two years, academic recommendation and passport are required; existing master's degree holders are not eligible for the master's scholarship. One year of Indonesian language programme merged with four months of preparation precedes the 24-month master's.",
+   "visaNote": "فقط فیس معاف است؛ اقامت، غذا، بیمه، سفر و امور مهاجرت با محصل است و برای ویزای دانشجویی و اقامت اندونزیا اثبات جداگانه هزینه زندگی و موجودی بانکی لازم می شود.",
+   "visaNoteEn": "Only tuition is waived; housing, food, insurance, travel and immigration costs are the student's own and separate living-funds evidence and a bank balance will be needed for the Indonesian student visa and residence process.",
+   "warning": "افغانستان نام برده نشده است، اما اتباع خارجی صریح واجد شرایط اند؛ صفحه رسمی قدیمی به نظر می رسد، پس پیش از پرداخت هر فیس باز بودن دور بعدی و رشته خود را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not named, but foreign nationals are explicitly eligible; the official page appears old, so before paying any fee confirm in writing that the next intake is open for your field.",
+   "afghanStatus": "not_named",
+   "url": "https://www.its.ac.id/international/experiencing-its/prospective-student/scholarship/postgraduate-scholarship/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "computer",
+     "business"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-26T14:38:50+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
