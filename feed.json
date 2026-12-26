@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T13:55:55+00:00",
+ "updatedAt": "2026-12-26T14:10:23+00:00",
  "items": [
   {
    "featured": false,
@@ -18802,16 +18802,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.25",
- "appVersionCode": 115,
+ "appLatestVersion": "10.27",
+ "appVersionCode": 117,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen.",
+ "appReleaseNotes": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "بخش پادکست ScholarTips اضافه شد؛ قسمت آزمایشی با متن کامل آماده است و صدای فارسی پس از انتخاب روش تولید، بدون آپدیت اپ اضافه می‌شود.",
-  "en": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen."
+  "fa": "پادکست پیشرفته‌تر شد: فصل‌ها، متن همگام، صف پخش، تایمر خواب، نشان و یادداشت، اشتراک‌گذاری لحظه، ضبط و آپلود فایل صدا برای مدیریت.",
+  "en": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -18878,8 +18878,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "بخش پادکست ScholarTips اضافه شد؛ قسمت آزمایشی با متن کامل آماده است و صدای فارسی پس از انتخاب روش تولید، بدون آپدیت اپ اضافه می‌شود.",
- "appReleaseNotesEn": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen.",
+ "appReleaseNotesFa": "پادکست پیشرفته‌تر شد: فصل‌ها، متن همگام، صف پخش، تایمر خواب، نشان و یادداشت، اشتراک‌گذاری لحظه، ضبط و آپلود فایل صدا برای مدیریت.",
+ "appReleaseNotesEn": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -19537,8 +19537,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "بخش پادکست ScholarTips اضافه شد؛ قسمت آزمایشی با متن کامل آماده است و صدای فارسی پس از انتخاب روش تولید، بدون آپدیت اپ اضافه می‌شود.",
- "appUpdateNotesEn": "ScholarTips Podcast added; the pilot episode transcript is ready and Persian audio will be added without an app update once its production route is chosen.",
+ "appUpdateNotesFa": "پادکست پیشرفته‌تر شد: فصل‌ها، متن همگام، صف پخش، تایمر خواب، نشان و یادداشت، اشتراک‌گذاری لحظه، ضبط و آپلود فایل صدا برای مدیریت.",
+ "appUpdateNotesEn": "Podcast upgraded: chapters, synced transcript, queue, sleep timer, bookmarks and notes, share moment, admin recording and audio upload.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
@@ -19586,7 +19586,39 @@
    "audioUrl": "",
    "coverUrl": "",
    "audioStatusFa": "متن قسمت آزمایشی آماده است، اما صدای فارسی هنوز منتشر نشده است. ابزار تولید پادکست فعلی فارسی را پشتیبانی نمی‌کند؛ صدا پس از انتخاب روش فارسی یا ضبط گوینده، از راه فید به همین قسمت اضافه می‌شود و به آپدیت اپ نیاز ندارد.",
-   "audioStatusEn": "The pilot transcript is ready, but Persian audio is not published yet. The current podcast generator does not support Persian; audio will be added to this episode through the feed once a Persian voice route or human recording is chosen, with no app update needed."
+   "audioStatusEn": "The pilot transcript is ready, but Persian audio is not published yet. The current podcast generator does not support Persian; audio will be added to this episode through the feed once a Persian voice route or human recording is chosen, with no app update needed.",
+   "chapters": [
+    {
+     "frac": 0,
+     "titleFa": "آغاز و روش کلی",
+     "titleEn": "Intro and the method"
+    },
+    {
+     "frac": 0.18,
+     "titleFa": "شناخت پروفایل خود",
+     "titleEn": "Know your profile"
+    },
+    {
+     "frac": 0.38,
+     "titleFa": "بررسی شرایط و واجد شرایط بودن",
+     "titleEn": "Check eligibility"
+    },
+    {
+     "frac": 0.58,
+     "titleFa": "پوشش مالی و راه ویزا",
+     "titleEn": "Funding and visa route"
+    },
+    {
+     "frac": 0.78,
+     "titleFa": "مهلت و آماده کردن اسناد",
+     "titleEn": "Deadlines and documents"
+    },
+    {
+     "frac": 0.92,
+     "titleFa": "اقدام امروز و پایان",
+     "titleEn": "Today action and closing"
+    }
+   ]
   }
  ]
 }
