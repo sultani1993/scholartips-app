@@ -68,11 +68,19 @@ function buildDigest(items, prefs, { now = /* @__PURE__ */ new Date(), sentSlugs
   const profile = prefs.profile;
   let rows = items.filter((it) => it.status !== "closed" && it.url && !sentSlugs.has(it.slug)).map((it) => ({ item: it, ...scoreItem(it, profile, now) })).filter((r) => r.eligibility !== "ineligible");
   const days = prefs.frequency === "monthly" ? 31 : prefs.frequency === "weekly" ? 7 : 2;
-  rows = rows.filter((r) => {
+  const inWindow = (r, maxDays) => {
     const a = new Date(r.item.addedAt || r.item.lastVerified || "");
-    return !isNaN(a) && now - a >= 0 && now - a <= days * 864e5;
-  });
-  if (prefs.onlySuitable) rows = rows.filter((r) => r.score >= 55 && (!profile.level || itemLevels(r.item).includes(profile.level)));
+    const age = now - a;
+    return !isNaN(a) && age >= -864e5 && age <= maxDays * 864e5;
+  };
+  let fresh = rows.filter((r) => inWindow(r, days));
+  if (prefs.onlySuitable) fresh = fresh.filter((r) => r.score >= 55 && (!profile.level || itemLevels(r.item).includes(profile.level)));
+  if (!fresh.length) {
+    const wide = prefs.frequency === "monthly" ? 45 : prefs.frequency === "weekly" ? 21 : 14;
+    fresh = rows.filter((r) => inWindow(r, wide));
+    if (prefs.onlySuitable) fresh = fresh.filter((r) => r.score >= 55 && (!profile.level || itemLevels(r.item).includes(profile.level)));
+  }
+  rows = fresh;
   rows.sort((a, b) => b.isNew - a.isNew || b.score - a.score || String(a.item.deadline || "9999").localeCompare(String(b.item.deadline || "9999")));
   return rows.slice(0, limit);
 }
@@ -161,6 +169,16 @@ async function sendBrevoEmail(env, { to, subject, text, html }, fetchFn = fetch)
   } catch (e) {
     return { ok: false, detail: String(e).slice(0, 300) };
   }
+}
+async function sendWithRetry(fn, attempts = 2) {
+  let last = { ok: false, detail: "not_attempted" };
+  for (let i = 0; i < attempts; i++) {
+    last = await fn();
+    if (last.ok || last.skipped) return last;
+    const transient = !last.status || last.status === 408 || last.status === 429 || last.status >= 500;
+    if (!transient) break;
+  }
+  return last;
 }
 var b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var b64urlStr = (s) => b64url(new TextEncoder().encode(s));
@@ -257,6 +275,21 @@ async function handleSubscribe(req, env, deps = {}) {
   if (!validEmail(email)) return json({ ok: false, error: "invalid_email" }, 400);
   if (body.consent !== true) return json({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
   const prefs = cleanPrefs(body.prefs || {});
+  const existing = await env.DB.prepare("SELECT * FROM subscribers WHERE email=?").bind(email).first();
+  if (existing && existing.status === "confirmed" && body.manageToken) {
+    const mh = await sha256Hex(String(body.manageToken));
+    if (mh === existing.manage_token_hash) {
+      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso(), existing.id).run();
+      return json({
+        ok: true,
+        status: "confirmed",
+        alreadyConfirmed: true,
+        emailSent: false,
+        manageToken: String(body.manageToken),
+        consentVersion: CONSENT_VERSION
+      });
+    }
+  }
   const confirmToken = newToken(), manageToken = newToken();
   const id = crypto.randomUUID(), t = nowIso();
   const expires = new Date(Date.now() + 48 * 36e5).toISOString();
@@ -282,7 +315,7 @@ async function handleSubscribe(req, env, deps = {}) {
   const en = prefs.lang === "en";
   const freqFa = { daily: "\u0647\u0631 \u0631\u0648\u0632", weekly: "\u0647\u0631 \u0647\u0641\u062A\u0647", monthly: "\u0647\u0631 \u0645\u0627\u0647" }[prefs.frequency] || "\u0647\u0631 \u0631\u0648\u0632";
   const freqEn = { daily: "every day", weekly: "every week", monthly: "every month" }[prefs.frequency] || "every day";
-  const mail = await sendEmail(env, {
+  const mail = await sendWithRetry(() => sendEmail(env, {
     to: email,
     subject: en ? "Welcome to ScholarTips \u2014 please confirm your subscription" : "\u0628\u0647 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u2014 \u0627\u0634\u062A\u0631\u0627\u06A9\u200C\u062A\u0627\u0646 \u0631\u0627 \u062A\u0627\u06CC\u06CC\u062F \u06A9\u0646\u06CC\u062F",
     text: en ? `Hello dear friend,
@@ -311,7 +344,7 @@ ${confirmUrl}
 \u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C
 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
     html: `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8"></head><body dir="${en ? "ltr" : "rtl"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${en ? "ltr" : "rtl"}" lang="${en ? "en" : "fa"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};unicode-bidi:embed;max-width:600px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div style="text-align:${en ? "left" : "right"};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};color:#10364c">${en ? "Welcome, dear friend" : "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F\u060C \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632"}</h2><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? `You asked to receive suitable scholarship opportunities <b>${freqEn}</b>, chosen for your profile. Please confirm your subscription with the button below.` : `\u0634\u0645\u0627 \u062E\u0648\u0627\u0633\u062A\u0647\u200C\u0627\u06CC\u062F \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0648\u0631\u0633\u06CC\u0647 \u0631\u0627 <b>${freqFa}</b> \u0648 \u0628\u0631 \u0627\u0633\u0627\u0633 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644\u200C\u062A\u0627\u0646 \u062F\u0631\u06CC\u0627\u0641\u062A \u06A9\u0646\u06CC\u062F. \u0644\u0637\u0641\u0627 \u0628\u0627 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0627\u0634\u062A\u0631\u0627\u06A9\u200C\u062A\u0627\u0646 \u0631\u0627 \u062A\u0627\u06CC\u06CC\u062F \u06A9\u0646\u06CC\u062F.`}</p><p style="text-align:center;margin:24px 0"><a href="${confirmUrl}" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "Confirm my subscription" : "\u062A\u0627\u06CC\u06CC\u062F \u0627\u0634\u062A\u0631\u0627\u06A9 \u0645\u0646"}</a></p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "After confirmation, we will send you up to 5 suitable opportunities with match percentage, deadline and official link. If nothing suitable is found, we will not disturb you." : "\u0628\u0639\u062F \u0627\u0632 \u062A\u0627\u06CC\u06CC\u062F\u060C \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F5 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0627 \u062F\u0631\u0635\u062F \u062A\u0646\u0627\u0633\u0628\u060C \u0645\u0647\u0644\u062A \u0648 \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u0645. \u0627\u06AF\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u0648\u062F\u060C \u0645\u0632\u0627\u062D\u0645\u200C\u062A\u0627\u0646 \u0646\u0645\u06CC\u200C\u0634\u0648\u06CC\u0645."}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "With warm wishes,<br><b>ScholarTips</b>" : "\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>"}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-size:13px;color:#6b7f8a">${en ? "If you did not request this, ignore this email." : "\u0627\u06AF\u0631 \u0634\u0645\u0627 \u0627\u06CC\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0631\u0627 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."} \xB7 scholartips.eu</p></div></body></html>`
-  });
+  }));
   return json({
     ok: true,
     status: "pending_confirmation",
@@ -326,9 +359,11 @@ async function handleConfirm(url, env) {
   const h = await sha256Hex(token);
   const row = await env.DB.prepare("SELECT * FROM subscribers WHERE confirm_token_hash=?").bind(h).first();
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
+  if (row && row.status === "confirmed")
+    return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! Your subscription is already active and suitable opportunities will be sent according to your settings.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A \u0648 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
   if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso())
     return lang === "en" ? page("This link is not valid", "This confirmation link has expired or was already used. Please subscribe again from the app.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u06CC\u06CC\u062F \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u0627\u0632 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0634\u062A\u0631\u0627\u06A9 \u0628\u062F\u0647\u06CC\u062F.", "fa");
-  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,confirm_token_hash=NULL,updated_at=? WHERE id=?").bind(nowIso(), nowIso(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,updated_at=? WHERE id=?").bind(nowIso(), nowIso(), row.id).run();
   return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! From now on, suitable opportunities for your profile will be sent according to your settings. You can unsubscribe in every email and in the app.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handleUnsubscribe(req, url, env) {
@@ -349,7 +384,22 @@ async function handleUnsubscribe(req, url, env) {
 async function handlePreferences(req, url, env) {
   const row = await byManageToken(env, url.searchParams.get("token") || "");
   if (!row) return json({ ok: false, error: "not_found" }, 404);
-  if (req.method === "GET") return json({ ok: true, status: row.status, prefs: JSON.parse(row.prefs_json) });
+  if (req.method === "GET") {
+    const { results: tokens } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
+    const { results: logs } = await env.DB.prepare("SELECT day,channel,ok,detail,created_at FROM sent_log WHERE subscriber_id=? ORDER BY id DESC LIMIT 6").bind(row.id).all();
+    return json({
+      ok: true,
+      status: row.status,
+      email: row.email,
+      prefs: JSON.parse(row.prefs_json),
+      lastSentDay: row.last_sent_day || null,
+      pushRegistered: tokens.length > 0,
+      pushDevices: tokens.length,
+      recentSends: logs,
+      serverTime: nowIso(),
+      cronMinute: 7
+    });
+  }
   let body;
   try {
     body = await req.json();
@@ -382,7 +432,13 @@ async function runDaily(env, deps = {}) {
   const feed = await (await fetchFn(feedUrl)).json();
   const items = feed.items || [];
   const { results: subscribers } = await env.DB.prepare("SELECT * FROM subscribers WHERE status='confirmed'").all();
-  let sent = 0, skipped = 0, failed = 0;
+  let sent = 0, skipped = 0, failed = 0, retried = 0, noSuitable = 0;
+  const logSend = async (row, day, channel, slugs, r) => env.DB.prepare(
+    `INSERT INTO sent_log (subscriber_id,day,channel,slugs_json,ok,detail,created_at)
+     VALUES (?,?,?,?,?,?,?)
+     ON CONFLICT(subscriber_id,day,channel) DO UPDATE SET
+       slugs_json=excluded.slugs_json,ok=excluded.ok,detail=excluded.detail,created_at=excluded.created_at`
+  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso()).run();
   for (const row of subscribers) {
     const prefs = cleanPrefs(JSON.parse(row.prefs_json));
     const day = isDue(prefs, now, row.last_sent_day);
@@ -390,41 +446,71 @@ async function runDaily(env, deps = {}) {
       skipped++;
       continue;
     }
-    const { results: log } = await env.DB.prepare("SELECT slugs_json FROM sent_log WHERE subscriber_id=?").bind(row.id).all();
-    const sentSlugs = new Set(log.flatMap((l) => JSON.parse(l.slugs_json)));
-    const rows = buildDigest(items, prefs, { now, sentSlugs });
-    if (!rows.length) {
+    const { results: log } = await env.DB.prepare(
+      "SELECT day,channel,slugs_json,ok FROM sent_log WHERE subscriber_id=?"
+    ).bind(row.id).all();
+    const todayLog = log.filter((l) => l.day === day);
+    const doneToday = new Set(todayLog.filter((l) => l.ok).map((l) => l.channel));
+    const wanted = ["email", "push"].filter((c) => prefs.channel === "both" || prefs.channel === c);
+    const pending = wanted.filter((c) => !doneToday.has(c));
+    if (!pending.length) {
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso(), row.id).run();
       skipped++;
       continue;
     }
-    const unsubscribeToken = newToken();
+    if (todayLog.length) retried++;
+    const sentSlugs = new Set(log.filter((l) => l.ok).flatMap((l) => JSON.parse(l.slugs_json)));
+    let rows = buildDigest(items, prefs, { now, sentSlugs });
+    const failedToday = todayLog.find((l) => !l.ok && pending.includes(l.channel));
+    if (failedToday) {
+      const bySlug = new Map(items.map((it) => [it.slug, it]));
+      const retryRows = JSON.parse(failedToday.slugs_json).map((slug) => bySlug.get(slug)).filter(Boolean).map((item) => ({ item, ...scoreItem(item, prefs.profile, now) }));
+      if (retryRows.length) rows = retryRows;
+    }
+    if (!rows.length) {
+      skipped++;
+      noSuitable++;
+      continue;
+    }
+    const unsubscribeToken = await sha256Hex("unsubscribe:" + row.manage_token_hash);
     await env.DB.prepare("UPDATE subscribers SET unsubscribe_token_hash=? WHERE id=?").bind(await sha256Hex(unsubscribeToken), row.id).run();
     const content = digestContent(rows, prefs, { unsubscribeUrl: `${base(env)}/unsubscribe?token=${unsubscribeToken}&lang=${prefs.lang}`, date: now });
     const slugs = rows.map((r) => r.item.slug);
-    let anyOk = false;
-    if (prefs.channel === "email" || prefs.channel === "both") {
-      const r = await sendEmail(env, { to: row.email, subject: content.subject, text: content.text, html: content.html });
-      await env.DB.prepare("INSERT OR IGNORE INTO sent_log (subscriber_id,day,channel,slugs_json,ok,detail,created_at) VALUES (?,?,?,?,?,?,?)").bind(row.id, day, "email", JSON.stringify(slugs), r.ok ? 1 : 0, r.detail || "", nowIso()).run();
-      anyOk = anyOk || r.ok;
+    const results = {};
+    if (pending.includes("email")) {
+      const r = await sendWithRetry(() => sendEmail(env, { to: row.email, subject: content.subject, text: content.text, html: content.html }));
+      results.email = r;
+      await logSend(row, day, "email", slugs, r);
       if (!r.ok && !r.skipped) failed++;
     }
-    if (prefs.channel === "push" || prefs.channel === "both") {
+    if (pending.includes("push")) {
       const { results: tokens } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
-      let pushOk = false, detail = tokens.length ? "" : "no_device_token";
+      let pushOk = false, detail = tokens.length ? "" : "no_device_token", status = null;
       for (const t of tokens) {
-        const r = await sendPush(env, { deviceToken: t.device_token, title: content.pushTitle, body: content.pushBody, data: { day } });
-        pushOk = pushOk || r.ok;
-        detail = r.detail || detail;
+        const r2 = await sendWithRetry(() => sendPush(env, {
+          deviceToken: t.device_token,
+          title: content.pushTitle,
+          body: content.pushBody,
+          data: { day, slug: rows[0]?.item?.slug || "", open: "notifications" }
+        }));
+        pushOk = pushOk || r2.ok;
+        detail = r2.detail || detail;
+        status = r2.status || status;
+        if (!r2.ok && /UNREGISTERED|not-registered|invalid.*token|404/i.test(String(r2.detail || "") + " " + String(r2.status || "")))
+          await env.DB.prepare("DELETE FROM push_tokens WHERE device_token=?").bind(t.device_token).run();
       }
-      await env.DB.prepare("INSERT OR IGNORE INTO sent_log (subscriber_id,day,channel,slugs_json,ok,detail,created_at) VALUES (?,?,?,?,?,?,?)").bind(row.id, day, "push", JSON.stringify(slugs), pushOk ? 1 : 0, detail, nowIso()).run();
-      anyOk = anyOk || pushOk;
+      const r = { ok: pushOk, detail, status };
+      results.push = r;
+      await logSend(row, day, "push", slugs, r);
+      if (!r.ok) failed++;
     }
-    if (anyOk) {
+    const allDone = wanted.every((c) => doneToday.has(c) || results[c]?.ok);
+    if (allDone) {
       sent++;
       await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso(), row.id).run();
     }
   }
-  return { ok: true, subscribers: subscribers.length, sent, skipped, failed };
+  return { ok: true, subscribers: subscribers.length, sent, skipped, failed, retried, noSuitable };
 }
 var worker_default = {
   async fetch(req, env) {
