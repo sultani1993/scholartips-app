@@ -1,6 +1,302 @@
 {
- "updatedAt": "2026-12-26T15:15:54+00:00",
+ "updatedAt": "2026-12-26T15:40:20+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 321,
+   "slug": "groundwatch-erasmus-mundus-groundwater-master-netherlands",
+   "nameFa": "بورسیه اراسموس موندوس Groundwatch ماستری آب های زیرزمینی و تغییر جهانی - هالند",
+   "nameEn": "Groundwatch Erasmus Mundus Joint Master, MSc Groundwater and Global Change, Netherlands",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "انستیتوت IHE Delft و شرکای کنسرسیوم",
+   "universityEn": "IHE Delft Institute for Water Education and consortium partners",
+   "degree": "master",
+   "fields": "ماستری دوساله آب های زیرزمینی و تغییر جهانی: تاثیرات تغییر اقلیم و سازگاری، با تحرک میان موسسات شریک در اروپا",
+   "fieldsEn": "Two-year master's in groundwater and global change: climate-change impacts and adaptation, with mobility among European partner institutions",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "travel",
+    "insurance"
+   ],
+   "stipendText": "هزینه اشتراک به طور کامل پرداخت می شود (فیس تحصیل، کتابخانه و لابراتوار، بیمه کامل و هزینه های اجباری) و کمک هزینه ۱٬۴۰۰ یورو در ماه برای مصارف زندگی، سفر و استقرار در تمام دو سال؛ حدود ۱۵ بورسیه در سال",
+   "stipendTextEn": "Participation costs covered in full (tuition, library and laboratory, full insurance and mandatory costs) plus EUR 1,400 per month for subsistence, travel and installation for the full two years; about 15 scholarships per year",
+   "status": "open",
+   "deadline": "2027-01-03",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست اکنون باز است؛ مهلت متقاضیان کشورهای شریک (شامل افغانستان) ۳ جنوری ۲۰۲۷ ساعت ۲۳:۵۹ به وقت هالند است و نتیجه در اپریل ۲۰۲۷ اعلان می شود",
+   "deadlineTextEn": "Applications are open now; the deadline for partner-country applicants (including Afghanistan) is 3 January 2027 at 23:59 Dutch time, with outcomes in April 2027",
+   "summary": "برنامه مشترک اراسموس موندوس برای ماستری آب های زیرزمینی با هماهنگی IHE Delft؛ صفحه رسمی کشورهای برنامه را نام می برد و می گوید کشورهای شریک همه کشورهای دیگر اند، پس افغانستان شامل است.",
+   "summaryEn": "An Erasmus Mundus joint master's in groundwater coordinated by IHE Delft; the official page names the programme countries and states partner countries are all other countries, so Afghanistan is included.",
+   "conditions": "لیسانس مرتبط لازم است؛ کسانی که قبلا بورسیه اراسموس موندوس گرفته اند واجد شرایط نیستند. برنامه به زبان انگلیسی است و مهارت کافی انگلیسی لازم است؛ نمره دقیق در صفحه پذیرش بررسی شود.",
+   "conditionsEn": "A relevant bachelor's degree is required; previous Erasmus Mundus scholarship holders are ineligible. The programme is taught in English and adequate English is required; check the exact score on the admission pages.",
+   "visaNote": "فیس تحصیل پرداخت می شود و کمک هزینه ماهانه برای زندگی، سفر و استقرار است؛ نامه بورسیه باید برای اثبات تمکن مالی ویزا کافی باشد و موجودی جداگانه برای فیس لازم نیست.",
+   "visaNoteEn": "Tuition is paid and the monthly allowance covers subsistence, travel and installation; the award letter should serve as visa proof of funds, with no separate tuition balance needed.",
+   "warning": "افغانستان در گروه کشورهای شریک شامل است، چون صفحه رسمی می گوید کشورهای شریک همه کشورهای دیگر اند؛ با این حال پیش از هر پرداخت، شرایط رشته و زبان را در صفحه رسمی بررسی کنید.",
+   "warningEn": "Afghanistan is included in the partner-country group because the official page states partner countries are all other countries; still check programme and language conditions on the official page before any payment.",
+   "afghanStatus": "explicit",
+   "url": "https://www.groundwatermaster.eu/scholarships",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "agriculture-environment"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T15:40:20+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 322,
+   "slug": "eesic-erasmus-mundus-environmental-sustainability-master-italy",
+   "nameFa": "بورسیه اراسموس موندوس EESIC ماستری انجنیری پایداری محیط زیست - ایتالیا",
+   "nameEn": "EESIC Erasmus Mundus Joint Master, Engineering for Environmental Sustainability and International Cooperation, Italy",
+   "countryFa": "ایتالیا",
+   "countryEn": "Italy",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه ترنتو و شرکای لیسبون و والنسیا",
+   "universityEn": "University of Trento with partners in Lisbon and Valencia",
+   "degree": "master",
+   "fields": "ماستری دوساله انجنیری مدنی و محیط زیست برای پایداری و همکاری بین المللی، در ایتالیا، پرتگال و اسپانیا",
+   "fieldsEn": "Two-year master's in civil and environmental engineering for sustainability and international cooperation, in Italy, Portugal and Spain",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "کمک هزینه ۱٬۴۰۰ یورو در ماه حداکثر ۲۴ ماه، بدون فیس تحصیل و هزینه اجباری اشتراک، همراه بیمه صحی و حادثه؛ تا ۱۹ بورسیه اراسموس موندوس و تا ۱۵ تخفیف ۷۵ درصدی فیس برای رتبه های بعدی",
+   "stipendTextEn": "EUR 1,400 per month for up to 24 months with no tuition or mandatory participation costs, plus health and accident insurance; up to 19 Erasmus Mundus scholarships and up to 15 fee reductions of 75 percent for next-ranked applicants",
+   "status": "open",
+   "deadline": "2027-01-18",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست اکنون باز است و تا ۱۸ جنوری ۲۰۲۷ ساعت ۲۳:۵۹ به وقت اروپای مرکزی ادامه دارد؛ سفارش نامه ها تا ۲۰ جنوری ۲۰۲۷",
+   "deadlineTextEn": "Applications are open now until 18 January 2027 at 23:59 CET; referee submissions by 20 January 2027",
+   "summary": "برنامه مشترک اراسموس موندوس با هماهنگی دانشگاه ترنتو برای بهترین محصلان از سراسر جهان؛ بعضی بورسیه ها ممکن است برای مناطق هدف از جمله آسیا و آسیای مرکزی نگه داشته شوند.",
+   "summaryEn": "An Erasmus Mundus joint master coordinated by the University of Trento for the most deserving students from all over the world; some scholarships may be reserved for targeted regions including Asia and Central Asia.",
+   "conditions": "لیسانس انجنیری مدنی یا محیط زیست یا رشته نزدیک با حداقل ۱۸۰ کریدت اروپایی؛ محصلان سال آخر اگر سند را تا ۳۰ جون ۲۰۲۷ تمام کنند می توانند درخواست دهند. انگلیسی حداقل سطح B2 لازم است.",
+   "conditionsEn": "A bachelor's in civil or environmental engineering or a closely related field with at least 180 ECTS; final-year students may apply if the degree is completed by 30 June 2027 for non-EU applicants. English at B2 minimum is required.",
+   "visaNote": "کمک هزینه ماهانه برای سفر، ویزا، استقرار و زندگی در نظر گرفته شده و فیس تحصیل معاف است؛ نامه بورسیه باید اثبات تمکن مالی ویزا را تامین کند.",
+   "visaNoteEn": "The monthly allowance is intended to cover travel, visa, installation and subsistence and tuition is waived; the award letter should satisfy visa proof of funds.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://eesic.eu/admission",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "science",
+     "agriculture-environment"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T15:40:19+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 323,
+   "slug": "ump-rector-scholarship-bachelor-master-indonesia",
+   "nameFa": "بورسیه رئیس دانشگاه محمدیه پوروروکرتو لیسانس و ماستری - اندونیزیا",
+   "nameEn": "Rector Scholarship, Universitas Muhammadiyah Purwokerto (Bachelor's and Master's), Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه محمدیه پوروروکرتو",
+   "universityEn": "Universitas Muhammadiyah Purwokerto",
+   "degree": "both",
+   "fields": "برنامه های انگلیسی: لیسانس ادبیات انگلیسی، آموزش زبان انگلیسی، مدیریت و محاسبه؛ ماستری مدیریت و آموزش زبان انگلیسی؛ برنامه های دیگر با تماس با دفتر بین المللی",
+   "fieldsEn": "English-taught programmes: bachelor's in English Literature, English Language Education, Management and Accounting; master's in Management and English Language Education; other programmes via the International Affairs Office",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "سطح کامل: فیس تحصیل رایگان (۸ سمستر لیسانس و ۴ سمستر ماستری)، کمک هزینه ماهانه ۱٫۵ میلیون روپیه اندونیزیا برای لیسانس و ۲ میلیون برای ماستری، کمک کتاب، کمک تحقیق ۵ میلیون روپیه، بیمه صحی کلینیک دانشگاه، کورس پنج ماهه زبان اندونیزیایی و خوابگاه رایگان فقط ۱۰ ماه؛ سطح جزئی فقط فیس، بیمه، کورس زبان و خوابگاه دارد و کمک ماهانه ندارد",
+   "stipendTextEn": "Fully funded tier: free tuition (8 semesters bachelor's, 4 master's), monthly stipend of IDR 1.5 million for bachelor's and IDR 2 million for master's, book allowance, IDR 5 million research allowance, university-clinic health insurance, five-month Indonesian course and free dormitory for 10 months only; the partial tier covers tuition, insurance, language course and dormitory with no monthly stipend",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "صفحه رسمی هنوز تاریخ های دور گذشته را نشان می دهد؛ دور قبلی مهلت ۳۱ جنوری داشت، پس دور بعدی حدود جنوری ۲۰۲۷ انتظار می رود اما تایید نشده است و باید از دفتر بین المللی دانشگاه پرسیده شود",
+   "deadlineTextEn": "The official page still shows previous-cycle dates; the last cycle had a 31 January deadline, so the next cycle is expected around January 2027 but is unconfirmed and must be checked with the university's International Affairs Office",
+   "summary": "بورسیه شایستگی برای شهروندان غیر اندونیزیایی با صلاحیت بالا در لیسانس و ماستری، با سطح کامل و جزئی.",
+   "summaryEn": "A merit scholarship for highly qualified non-Indonesian citizens in bachelor's and master's programmes, with fully funded and partial tiers.",
+   "conditions": "سن حداکثر ۲۵ سال برای لیسانس و ۳۵ سال برای ماستری؛ سند زبان انگلیسی، پاسپورت با حداقل ۲۴ ماه اعتبار و سفارش نامه از سفارت اندونیزیا لازم است؛ برای رشته های غیر انگلیسی سند زبان اندونیزیایی اجباری است.",
+   "conditionsEn": "Age at most 25 for bachelor's and 35 for master's; English proficiency certificate, passport valid at least 24 months and a recommendation letter from the nearest Indonesian Embassy are required; an Indonesian certificate is mandatory for non-English-taught departments.",
+   "visaNote": "مبلغ اثبات تمکن مالی در صفحه رسمی گفته نشده است؛ کمک هزینه متواضع است و خوابگاه فقط ۱۰ ماه است، پس برای ویزا و اجازه اقامت هنوز انتظار نشان دادن هزینه زندگی را داشته باشید.",
+   "visaNoteEn": "No bank-statement figure is stated on the official page; the stipend is modest and the dormitory lasts only 10 months, so expect to still show living funds for the visa and stay permit.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://international.ump.ac.id/rector-scholarship/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "business",
+     "humanities",
+     "education"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T15:40:18+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 324,
+   "slug": "ulab-named-scholarships-bachelor-bangladesh",
+   "nameFa": "بورسیه های نام دار و شایستگی پذیرش دانشگاه لیبرال آرتس لیسانس - بنگلادیش",
+   "nameEn": "ULAB Named Scholarships and Admission Merit Scholarship (Bachelor's), Bangladesh",
+   "countryFa": "بنگلادیش",
+   "countryEn": "Bangladesh",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه لیبرال آرتس بنگلادیش",
+   "universityEn": "University of Liberal Arts Bangladesh (ULAB)",
+   "degree": "bachelor",
+   "fields": "لیسانس اداره تجارت، علوم کمپیوتر، انجنیری برق و الکترونیک، مطالعات رسانه و ژورنالیزم، انگلیسی و علوم انسانی، روابط بین المللی و علوم محیط زیست و پایداری",
+   "fieldsEn": "Bachelor's in Business Administration, Computer Science and Engineering, Electrical and Electronic Engineering, Media Studies and Journalism, English and Humanities, International Relations, and Environmental Science and Sustainability",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "پنج بورسیه نام دار با معافیت کامل فیس تحصیل همراه کمک هزینه در هر سمستر تا فراغت (مبلغ کمک هزینه در صفحه اصلی نشر نشده است)؛ همچنین معافیت کامل فیس برای فهرست افتخار رئیس و معاون و سیاست شایستگی پذیرش با معافیت ۱۰۰ درصدی فیس برای نتایج برتر",
+   "stipendTextEn": "Five named scholarships with full tuition-fee exemption inclusive of a stipend in every semester up to graduation (the stipend amount is not published on the main page); plus full tuition exemption on the Vice-Chancellor's and Dean's Honor Lists and an admission merit policy with 100 percent tuition for top results",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دانشگاه سه سمستر در سال دارد و بورسیه ها تکرار می شوند؛ مهلت دقیق بین المللی دور بعدی نشر نشده است، پس برای ورود بعدی با دفتر امور بین المللی تماس بگیرید",
+   "deadlineTextEn": "The university has three terms a year and the scholarships recur; the exact international deadline for the next intake is not published, so contact the International Affairs Office for the next entry",
+   "summary": "سیاست بین المللی دانشگاه می گوید فرصت برابر بدون توجه به ملیت است، محصلان بین المللی همان فیس محلی را می پردازند و می توانند از همه بورسیه های محصلان محلی استفاده کنند.",
+   "summaryEn": "The university's international policy states equal opportunity regardless of nationality, international students pay the same tuition as local students, and they are eligible for all scholarship opportunities available to local students.",
+   "conditions": "برنامه ها به زبان انگلیسی اند؛ اگر زبان قبلی آموزش انگلیسی نبوده، آیلتس ۵٫۵ یا معادل آن لازم است. بورسیه های نام دار کم و رقابتی اند.",
+   "conditionsEn": "Programmes are English-medium; IELTS 5.5 or equivalent is required if prior medium of instruction was not English. The named awards are few and competitive.",
+   "visaNote": "نخست نامه پذیرش گرفته می شود و بعد برای ویزای محصل در نزدیک ترین سفارت بنگلادیش درخواست می شود؛ چون مبلغ کمک هزینه نشر نشده، ادعا نکنید که اثبات تمکن مالی ویزا را تامین می کند.",
+   "visaNoteEn": "An offer letter comes first, then the student visa at the nearest Bangladesh Embassy; because the stipend amount is unpublished, do not assume it covers visa proof of funds.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://admissions.ulab.edu.bd/scholarships-aid",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "business",
+     "computer",
+     "engineering",
+     "humanities",
+     "law-social",
+     "science"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T15:40:17+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 325,
+   "slug": "uin-sunan-gunung-djati-international-admission-bachelor-indonesia",
+   "nameFa": "بورسیه پذیرش بین المللی دانشگاه اسلامی دولتی سونان گونونگ جاتی لیسانس - اندونیزیا",
+   "nameEn": "International Admission Scholarship, UIN Sunan Gunung Djati Bandung (Bachelor's), Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه اسلامی دولتی سونان گونونگ جاتی باندونگ",
+   "universityEn": "UIN Sunan Gunung Djati Bandung",
+   "degree": "bachelor",
+   "fields": "لیسانس برای محصلان خارجی؛ رشته ها در صفحه رسمی فهرست نشده اند و باید از دانشگاه پرسیده شوند",
+   "fieldsEn": "Bachelor's for foreign students; fields are not listed on the official page and must be confirmed with the university",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "stipendText": "ثبت نام رایگان، آموزش زبان اندونیزیایی، فیس تحصیل، فیس امتحان و خوابگاه؛ کمک هزینه ماهانه زندگی در صفحه رسمی گفته نشده است",
+   "stipendTextEn": "Free enrolment, Bahasa Indonesia training, tuition fee, examination fee and dormitory; no monthly living stipend is stated on the official page",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "ثبت نام دور گذشته از مارچ تا جون بود؛ دور بعدی حدود مارچ تا جون ۲۰۲۷ انتظار می رود اما تایید نشده است",
+   "deadlineTextEn": "The previous registration ran from March to June; the next cycle is expected around March to June 2027 but is unconfirmed",
+   "summary": "پذیرش بین المللی ویژه محصلان خارجی با بورسیه برای متقاضیان واجد شرایط که فیس و خوابگاه را می پوشاند.",
+   "summaryEn": "International admission specifically for foreign students, with a scholarship for eligible applicants covering fees and dormitory.",
+   "conditions": "سند مکتب، سفارش نامه از نماینده گی اندونیزیا در کشور متقاضی یا از مکتب، سند مهارت انگلیسی یا عربی و سند صحی لازم است.",
+   "conditionsEn": "Senior-high certificate, a recommendation letter from Indonesian representatives in the applicant's country or from the applicant's school, an English or Arabic competence certificate and a health certificate are required.",
+   "visaNote": "اثبات تمکن مالی در صفحه رسمی گفته نشده است؛ چون کمک ماهانه نیست، هزینه خوراک و زندگی شخصی با محصل است و برای ویزا ممکن است موجودی لازم باشد.",
+   "visaNoteEn": "Visa proof of funds is not stated on the official page; with no monthly stipend, food and personal living costs are the student's and a bank balance may be needed for the visa.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://pmb.uinsgd.ac.id/foreign-applicants/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "humanities",
+     "education",
+     "law-social"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T15:40:16+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
