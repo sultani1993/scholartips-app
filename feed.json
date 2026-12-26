@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T16:42:17+00:00",
+ "updatedAt": "2026-12-26T17:04:46+00:00",
  "items": [
   {
    "featured": false,
@@ -19693,16 +19693,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.31",
- "appVersionCode": 121,
+ "appLatestVersion": "10.32",
+ "appVersionCode": 122,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation.",
+ "appReleaseNotes": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "گزینه ارسال ایمیل مدیریت برای کاربران عادی غیرفعال شد؛ حساب مدیریت فقط با دعوت مالک ساخته می‌شود.",
-  "en": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation."
+  "fa": "ضبط پادکست اصلاح شد: دکمه کاهش و افزایش متن، ضبط بومی با موج صدا و خطای واضح، و انتخاب فایل صوتی.",
+  "en": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -19769,8 +19769,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "گزینه ارسال ایمیل مدیریت برای کاربران عادی غیرفعال شد؛ حساب مدیریت فقط با دعوت مالک ساخته می‌شود.",
- "appReleaseNotesEn": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation.",
+ "appReleaseNotesFa": "ضبط پادکست اصلاح شد: دکمه کاهش و افزایش متن، ضبط بومی با موج صدا و خطای واضح، و انتخاب فایل صوتی.",
+ "appReleaseNotesEn": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -20428,8 +20428,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "گزینه ارسال ایمیل مدیریت برای کاربران عادی غیرفعال شد؛ حساب مدیریت فقط با دعوت مالک ساخته می‌شود.",
- "appUpdateNotesEn": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation.",
+ "appUpdateNotesFa": "ضبط پادکست اصلاح شد: دکمه کاهش و افزایش متن، ضبط بومی با موج صدا و خطای واضح، و انتخاب فایل صوتی.",
+ "appUpdateNotesEn": "Podcast recorder fixed: text size controls, native recording with waveform and clear errors, and audio file selection.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
