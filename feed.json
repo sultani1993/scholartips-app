@@ -1,6 +1,307 @@
 {
- "updatedAt": "2026-12-26T10:36:30+00:00",
+ "updatedAt": "2026-12-26T10:52:30+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 296,
+   "slug": "wut-scholarship-non-eu-bachelor-master-romania",
+   "nameFa": "بورسیه WUT دانشگاه غرب تیمیشوارا لیسانس و ماستری - رومانیا",
+   "nameEn": "WUT Scholarship for Non-EU Students (Bachelor's and Master's), West University of Timișoara, Romania",
+   "countryFa": "رومانیا",
+   "countryEn": "Romania",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه غرب تیمیشوارا",
+   "universityEn": "West University of Timișoara",
+   "degree": "both",
+   "fields": "برنامه‌های لیسانس و ماستری دانشکده‌های دانشگاه، از جمله برنامه‌های به زبان خارجی و سال آمادگی زبان رومانیایی؛ رشته دقیق باید در پلتفرم پذیرش غیر اتحادیه اروپا برای متقاضی غیر اروپایی باز باشد",
+   "fieldsEn": "Bachelor's and master's programmes across the university faculties, including foreign-language programmes and the Romanian preparatory year; the exact programme must be open to non-EU applicants in the admission platform",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "معافیت فیس تحصیل و یا خوابگاه رایگان و یا کمک ماهانه ۶۵ یورو؛ صفحه رسمی ترکیب دقیق را برای هر برنده تضمین نمی‌کند، پس بسته دقیق باید در نامه پذیرش یا بورسیه کتبی روشن شود",
+   "stipendTextEn": "Tuition waiver and/or free dormitory accommodation and/or a monthly grant of EUR 65; the official page does not guarantee the exact combination for every holder, so the exact package must be stated in the acceptance or award letter",
+   "status": "open",
+   "deadline": "2027-07-26",
+   "deadlineConfirmed": false,
+   "deadlineText": "تقویم رسمی بالای صفحه ثبت‌نام بورسیه WUT را از ۲۱ دسمبر ۲۰۲۶ تا ۲۶ جولای ۲۰۲۷ می‌گوید، اما بخش پایین همان صفحه هنوز تاریخ‌های دوره گذشته را نشان می‌دهد؛ مهلت را در پلتفرم پذیرش تایید کنید و زود درخواست دهید",
+   "deadlineTextEn": "The official calendar at the top of the page gives WUT Scholarship registration from 21 December 2026 to 26 July 2027, but a lower section of the same page still shows the previous cycle dates; confirm the deadline in the admission platform and apply early",
+   "summary": "بورسیه باز تیمیشوارا برای شهروندان خارج از اتحادیه اروپا در لیسانس و ماستری.",
+   "summaryEn": "Open Timișoara scholarship for citizens from outside the European Union at bachelor's and master's level.",
+   "conditions": "شهروند کشور سوم خارج از اتحادیه اروپا با دستاورد اکادمیک برجسته و نمره پذیرش دست‌کم 8.00 از 10 باشید. نامه انگیزه، CV و توصیه‌نامه لازم است. برنامه به زبان خارجی سند زبان یا آزمون زبان دانشگاه می‌خواهد و برنامه رومانیایی سال آمادگی یا سند رومانیایی. فیس درخواست ۱۰۰ یورو در راهنما آمده است و معافیت آن قطعی نیست.",
+   "conditionsEn": "Be a citizen of an EU third country with outstanding academic achievement and a minimum admission grade of 8.00 out of 10. A motivation letter, CV and recommendation letter are required. Foreign-language programmes need a language certificate or the university language test, and Romanian-taught programmes the preparatory year or a Romanian certificate. The guide lists a EUR 100 application fee and exemption from it is not certain.",
+   "visaNote": "پس از نامه پذیرش وزارت، ویزای درازمدت تحصیلی رومانیا لازم است. بورسیه دانشگاهی و کمک ۶۵ یورو به تنهایی معمولا اثبات مالی ویزا را کامل نمی‌کند؛ موجودی بانکی جداگانه در نظر بگیرید. اسناد کشورهای خارج از کنوانسیون لاهه به قانونی‌سازی نیاز دارد.",
+   "visaNoteEn": "After the Ministry Letter of Acceptance, a Romanian long-stay study visa is required. A university scholarship and a EUR 65 grant alone will usually not satisfy visa proof of funds; allow a separate bank balance. Documents from non-Hague countries need superlegalisation.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://ri.uvt.ro/en/foreign-students-eu-third-countries/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "humanities",
+     "business"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T10:52:04+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 297,
+   "slug": "academic-city-presidential-scholarship-bachelor-ghana",
+   "nameFa": "بورسیه ریاست دانشگاه آکادمیک سیتی لیسانس - غنا",
+   "nameEn": "Presidential Scholarship (Bachelor's), Academic City University, Ghana",
+   "countryFa": "غنا",
+   "countryEn": "Ghana",
+   "region": "افریقا",
+   "regionEn": "Africa",
+   "university": "دانشگاه آکادمیک سیتی، اکرا",
+   "universityEn": "Academic City University, Accra",
+   "degree": "bachelor",
+   "fields": "برنامه‌های چهار ساله لیسانس در انجنیری، تکنالوژی معلوماتی، مدیریت تجارت و هنرهای ارتباطات",
+   "fieldsEn": "Four-year bachelor's programmes in Engineering, Information Technology, Business Administration and Communication Arts",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "travel"
+   ],
+   "stipendText": "بسته ۴۰٬۰۰۰ دالری برای چهار سال: فیس تحصیل، مسکن، خوراک، لپ‌تاپ، کمک ماهانه و ترانسپورت. پوشش ویزا، اجازه اقامت و تکت بین‌المللی در صفحه رسمی گفته نشده است",
+   "stipendTextEn": "A USD 40,000 package over four years covering tuition, housing, meals, a laptop, a monthly stipend and transportation. Visa, residence-permit and international airfare coverage are not stated on the official pages",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "بورسیه هر سال داده می‌شود اما مهلت جداگانه بورسیه نشر نشده است؛ برای پذیرش درخواست دهید و بررسی بورسیه ریاست را از دفتر پذیرش کتبی بخواهید",
+   "deadlineTextEn": "The scholarship is awarded annually but no separate scholarship deadline is published; apply for admission and ask the Admissions Office in writing for Presidential Scholarship consideration",
+   "summary": "بورسیه کامل چهار ساله لیسانس در اکرا با فیس، مسکن، خوراک و کمک ماهانه.",
+   "summaryEn": "Complete four-year bachelor's scholarship in Accra with tuition, housing, meals and a monthly stipend.",
+   "conditions": "دستاورد اکادمیک استثنایی، رهبری و ظرفیت کارآفرینی یا اثر اجتماعی لازم است؛ آستانه ثابت نمره یا IELTS نشر نشده است. دانشگاه می‌گوید غنایی‌ها و غیر غنایی‌ها در گذشته برنده شده‌اند، اما برندگان تازه بیشتر غنایی‌اند. سند مکتب خارجی برای معادل‌سازی به نهاد مربوط غنا فرستاده می‌شود و آموزش به انگلیسی است.",
+   "conditionsEn": "Exceptional academic achievement, leadership and entrepreneurial or social-impact potential are required; no fixed grade or IELTS threshold is published. The university says Ghanaians and non-Ghanaians have benefited in the past, but recent recipients are mostly Ghanaian. Foreign school qualifications are referred for equivalence in Ghana and study is in English.",
+   "visaNote": "افغان‌ها برای غنا ویزا نیاز دارند. مسکن، خوراک و کمک ماهانه در نامه رسمی بورسیه به اثبات حمایت کمک می‌کند، اما نامه قابل قبول برای اداره مهاجرت غنا و هزینه ویزا و اقامت را پیشاپیش کتبی روشن کنید.",
+   "visaNoteEn": "Afghans require a visa for Ghana. Housing, meals and a monthly stipend in the official award letter should help proof of support, but clarify in writing beforehand which letter Ghana Immigration accepts and who pays visa and residence costs.",
+   "warning": "افغانستان صریح نام برده نشده است و برندگان تازه بیشتر غنایی‌اند؛ پیش از پرداخت هر فیس، کتبی تایید کنید که متقاضی افغان برای این بورسیه بررسی می‌شود.",
+   "warningEn": "Afghanistan is not explicitly named and recent recipients are mostly Ghanaian; before paying any fee, confirm in writing that an Afghan applicant can be considered for this scholarship.",
+   "afghanStatus": "not_named",
+   "url": "https://acity.edu.gh/fees-scholarships/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "GH"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "engineering",
+     "computer-ai",
+     "business",
+     "arts-media"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T10:52:03+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 298,
+   "slug": "monash-malaysia-graduate-research-excellence-master",
+   "nameFa": "بورسیه تعالی پژوهش تحصیلات تکمیلی موناش مالیزیا ماستری پژوهشی - مالیزیا",
+   "nameEn": "Graduate Research Excellence Scholarship (Master by Research), Monash University Malaysia",
+   "countryFa": "مالیزیا",
+   "countryEn": "Malaysia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه موناش مالیزیا",
+   "universityEn": "Monash University Malaysia",
+   "degree": "master",
+   "fields": "ماستری پژوهشی در مکاتب دانشگاه موناش مالیزیا، وابسته به استاد راهنما و پروژه پژوهش",
+   "fieldsEn": "Master by research across Monash University Malaysia schools, dependent on supervisor and research project",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "معافیت فیس تحصیل و کمک هزینه زندگی؛ صفحه رسمی می‌گوید برای ۲۰۲۷ هشتاد بورسیه موجود است، اما مبلغ کمک ماهانه ماستری را نشر نکرده است و باید در نامه پیشنهاد روشن شود",
+   "stipendTextEn": "Tuition fee waiver and stipend; the official page states eighty scholarships are available in 2027, but it does not publish the master's monthly stipend amount, which must be stated in the offer letter",
+   "status": "soon",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "برای ۲۰۲۷ اعلام شده است اما تاریخ بستن در صفحه رسمی نیست؛ پذیرش و ابراز علاقه پژوهشی را زود آغاز کنید، چون دورها مکتب‌محور است",
+   "deadlineTextEn": "Announced for 2027 with no closing date on the official page; start admission and the research expression of interest early, as rounds are school-based",
+   "summary": "بورسیه ماستری پژوهشی مالیزیا با معافیت فیس و کمک زندگی برای ۲۰۲۷.",
+   "summaryEn": "Research master's scholarship in Malaysia with tuition waiver and stipend for 2027.",
+   "conditions": "دانشجوی تازه پژوهش تحصیلات تکمیلی باشید و برای رقابت‌پذیری معادل افتخار درجه اول، سابقه اکادمیک قوی و تجربه یا خروجی پژوهش داشته باشید. انگلیسی معمول موناش IELTS 6.5 بدون نمره کمتر از 6.0 یا معادل آن است.",
+   "conditionsEn": "Be a new graduate research student and, to be competitive, hold first-class honours or equivalent with a strong academic record and research experience or output. Monash graduate English is typically IELTS 6.5 with no band below 6.0 or equivalent.",
+   "visaNote": "نامه معافیت فیس و کمک زندگی سند قوی برای اجازه دانشجویی EMGS است، اما اگر مبلغ کمک کمتر از هزینه زندگی مورد انتظار باشد صورت حساب بانکی هم ممکن است خواسته شود؛ مبلغ را اول تایید کنید.",
+   "visaNoteEn": "A tuition-waiver and stipend letter is strong evidence for the EMGS student pass, but if the stipend is below expected living costs a bank statement may still be requested; confirm the amount first.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.monash.edu.my/student-services/financial-assistance/postgraduate-scholarships-bursaries-and-fee-waivers/merit-scholarships",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "MY"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "science",
+     "engineering",
+     "business"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T10:52:02+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 299,
+   "slug": "iium-undergraduate-ummatic-scholarship-bachelor-malaysia",
+   "nameFa": "بورسیه امتی لیسانس دانشگاه بین‌المللی اسلامی مالیزیا - مالیزیا",
+   "nameEn": "IIUM Undergraduate Ummatic Scholarship (Bachelor's), International Islamic University Malaysia",
+   "countryFa": "مالیزیا",
+   "countryEn": "Malaysia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بین‌المللی اسلامی مالیزیا (IIUM)",
+   "universityEn": "International Islamic University Malaysia (IIUM)",
+   "degree": "bachelor",
+   "fields": "برنامه‌های تمام‌وقت لیسانس در سطح دانشکده؛ برنامه‌های پیش‌سمستر، پل و برنامه‌های اجرایی یا بحرانی تعیین‌شده از سوی دانشگاه شامل نیست",
+   "fieldsEn": "Full-time bachelor's programmes at Kulliyyah level; pre-sessional, bridging and university-determined executive or critical programmes are excluded",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "فیس تحصیل، فیس‌های مربوط، فیس خوابگاه، کمک ماهانه RM400، کمک کتاب RM250 در هر سمستر و بیمه یک‌باره RM400. این بورسیه فقط از سال دوم داده می‌شود و سال اول را پوشش نمی‌دهد",
+   "stipendTextEn": "Tuition fee, related fees, hostel fee, a monthly allowance of RM400, a book allowance of RM250 per semester and one-off insurance of RM400. This scholarship is only from the second year and does not cover the first year",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "معمولا در آغاز هر سمستر عادی باز می‌شود؛ برای سمستر بعدی آماده شوید و تاریخ دقیق را از بخش مالی دانشگاه بگیرید",
+   "deadlineTextEn": "Normally opens at the beginning of every regular semester; prepare for the next semester and get the exact dates from the university Finance Division",
+   "summary": "بورسیه کامل لیسانس IIUM از سال دوم با فیس، خوابگاه و کمک ماهانه.",
+   "summaryEn": "Complete IIUM bachelor's scholarship from the second year with tuition, hostel and monthly allowance.",
+   "conditions": "فقط دانشجوی تمام‌وقت لیسانس سال دوم و بالاتر، نیازمند و برجسته اکادمیک، بدون بورسیه دیگر و با CGPA دست‌کم 3.60 در حداقل ۱۵ واحد باشید؛ آستانه 3.00 فقط برای کشورهای اقلیت مسلمان گفته شده است و افغان‌ها نباید روی آن حساب کنند. سال اول باید خودتان تامین شود.",
+   "conditionsEn": "Be a full-time bachelor's student in the second year or above, needy and academically outstanding, with no other scholarship and a CGPA of at least 3.60 over at least fifteen credit hours; the 3.00 threshold is stated only for Muslim-minority countries and Afghans should not rely on it. The first year must be self-funded.",
+   "visaNote": "این بورسیه اثبات مالی سال اول و ورود به مالیزیا را حل نمی‌کند؛ پس از برنده شدن، نامه خوابگاه و کمک ماهانه برای تمدید اجازه دانشجویی کمک می‌کند.",
+   "visaNoteEn": "This scholarship does not solve first-year proof of funds or entry to Malaysia; after an award, the hostel and monthly-allowance letter helps student-pass renewal.",
+   "warning": "افغانستان صریح نام برده نشده است و بورسیه برای متقاضی تازه نیست؛ پیش از پرداخت هر فیس، شامل بودن دانشجوی بین‌المللی افغان و هزینه سال اول را کتبی روشن کنید.",
+   "warningEn": "Afghanistan is not explicitly named and the scholarship is not for new applicants; before paying any fee, clarify in writing that an Afghan international student is included and what the first year will cost.",
+   "afghanStatus": "not_named",
+   "url": "https://division.iium.edu.my/finance/financial-assistance/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "MY"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "humanities",
+     "law-social",
+     "business"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T10:52:01+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 300,
+   "slug": "university-of-tehran-international-scholarship-bachelor-master-iran",
+   "nameFa": "بورسیه دانشجویان بین‌المللی دانشگاه تهران لیسانس و ماستری - ایران",
+   "nameEn": "UT Scholarships for International Students (Bachelor's and Master's), University of Tehran, Iran",
+   "countryFa": "ایران",
+   "countryEn": "Iran",
+   "region": "خاورمیانه",
+   "regionEn": "Middle East",
+   "university": "دانشگاه تهران",
+   "universityEn": "University of Tehran",
+   "degree": "both",
+   "fields": "برنامه‌های لیسانس و ماستری دانشگاه؛ فهرست رشته‌ها در صفحه بورسیه نام برده نشده است و آستانه نمره برای انجنیری، علوم پایه، هنرهای زیبا و زراعت جدا از رشته‌های دیگر گفته شده است",
+   "fieldsEn": "Bachelor's and master's programmes at the university; fields are not enumerated on the scholarship page, and grade thresholds are given separately for Engineering, Basic Sciences, Fine Arts and Agriculture versus other fields",
+   "fundingLevel": "partial",
+   "covers": [
+    "housing",
+    "insurance",
+    "stipend"
+   ],
+   "stipendText": "ممکن است یک یا چند مورد را پوشش دهد: فیس ثبت‌نام دوره فارسی، فیس ثبت‌نام دانشگاه، خوابگاه، بیمه برنده و خانواده نزدیک و در موارد خاص کمک ماهانه. صفحه رسمی معافیت صریح فیس تحصیل را نمی‌گوید، پس آن را بورسیه کامل ندانید",
+   "stipendTextEn": "May cover one or several of: Persian-course registration fees, university registration fees, dormitory access, insurance for the recipient and immediate family, and a monthly stipend in special cases. The official page does not explicitly state a tuition-fee waiver, so do not treat it as a complete scholarship",
+   "status": "next",
+   "deadline": "2027-06-05",
+   "deadlineConfirmed": false,
+   "deadlineText": "هر سال درخواست کامل برای سمستر خزان تا ۵ جون و برای سمستر زمستان تا ۵ اکتوبر گرفته می‌شود؛ تاریخ بعدی مورد استفاده ۵ جون ۲۰۲۷ مورد انتظار است و شمار و مبلغ هر سال اعلام می‌شود",
+   "deadlineTextEn": "Each year a completed application is due by 5 June for the Fall semester and 5 October for the Winter semester; the next usable date, 5 June 2027, is expected, and numbers and amounts are announced annually",
+   "summary": "حمایت سالانه دانشگاه تهران برای لیسانس و ماستری بین‌المللی، با اولویت کشورهای مسلمان و همسایه.",
+   "summaryEn": "Annual University of Tehran support for international bachelor's and master's students, with priority for Muslim and neighbouring countries.",
+   "conditions": "سن لیسانس کمتر از ۲۴ و ماستری کمتر از ۲۸ سال و نمره درجه قبلی دست‌کم 80 یا B+ لازم است. اولویت با متقاضیان کشورهای مسلمان و همسایه، مهارت فارسی یا انگلیسی و سند معتبر GRE یا GMAT یا TOEFL یا IELTS است. بورسیه پس از دوره فارسی داده می‌شود و اگر از منبع دیگر در ایران بورسیه دارید واجد شرایط نیستید.",
+   "conditionsEn": "Bachelor's applicants must be under twenty-four and master's applicants under twenty-eight, with a previous-degree grade of at least 80 or B+. Priority goes to applicants from Muslim and neighbouring countries, Persian or English proficiency, and a valid GRE, GMAT, TOEFL or IELTS certificate. The scholarship is granted only after Persian courses, and holders of another scholarship in Iran are not eligible.",
+   "visaNote": "خوابگاه، بیمه و کمک احتمالی به ویزا کمک می‌کند، اما چون معافیت فیس تحصیل صریح نیست، بودجه فیس و زندگی و موجودی بانکی را جدا در نظر بگیرید و پوشش دقیق را پیش از پرداخت کتبی بگیرید.",
+   "visaNoteEn": "Dormitory, insurance and a possible stipend help with the visa, but because a tuition waiver is not explicit, allow separately for tuition and living costs and a bank balance, and get the exact coverage in writing before paying.",
+   "warning": "افغانستان صریح نام برده نشده است، هرچند اولویت کشورهای مسلمان و همسایه گفته شده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و شامل بودن فیس تحصیل را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named, although priority for Muslim and neighbouring countries is stated; before paying any fee, confirm Afghan eligibility and whether tuition fees are included in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://admissions.ut.ac.ir/en/page/7397",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "IR"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "engineering",
+     "science",
+     "agriculture-environment"
+    ],
+    "funding": "partial"
+   },
+   "addedAt": "2026-12-26T10:52:00+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
