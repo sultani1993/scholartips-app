@@ -403,7 +403,7 @@ var can = (user, perm) => !!user && user.status === "active" && (PERMISSIONS[use
 var SESSION_MS = 12 * 36e5;
 var INVITE_MS = 48 * 36e5;
 var RESET_MS = 36e5;
-var PBKDF2_ITER = 21e4;
+var PBKDF2_ITER = 1e5;
 var json2 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: {
   "content-type": "application/json",
   "access-control-allow-origin": "*",
@@ -471,7 +471,7 @@ async function verifyPassword(password, stored) {
   try {
     const [algo, iter, salt, hash] = String(stored || "").split("$");
     if (algo !== "pbkdf2") return false;
-    const calc = await pbkdf2(password, fromB64u(salt), Math.min(6e5, Math.max(1e4, +iter || 0)));
+    const calc = await pbkdf2(password, fromB64u(salt), Math.min(1e5, Math.max(1e4, +iter || 0)));
     return timingSafeEqual(b64u(calc), hash);
   } catch (e) {
     return false;
@@ -670,6 +670,11 @@ async function handleAdmin(req, env, url) {
     return json2({ ok: true, kind: invite.kind, role: invite.role, expiresAt: invite.expires_at });
   }
   if (path === "/admin/accept" && method === "POST") {
+    const acceptRate = await rateHit(env, "accept:" + ipOf(req), 20, 36e5);
+    if (acceptRate.limited) {
+      await audit(env, req, { action: "invite_accept_rate_limited" });
+      return json2({ ok: false, error: "rate_limited", retryAfterSec: acceptRate.retryAfterSec }, 429);
+    }
     const b = await bodyJson(req);
     const token = extractInviteToken(b.token);
     if (!token) {
@@ -684,29 +689,44 @@ async function handleAdmin(req, env, url) {
       await audit(env, req, { email: invite?.email || null, action: "invite_accept_failed", detail: reason });
       return json2({ ok: false, error: "invalid_or_expired_token", reason }, 400);
     }
+    let hash;
+    try {
+      hash = await hashPassword(String(b.password));
+    } catch (e) {
+      await audit(env, req, { email: invite.email, action: "invite_accept_error", detail: "hash:" + (e?.name || "error") });
+      return json2({ ok: false, error: "server_error" }, 500);
+    }
     const claim = await env.DB.prepare(
       "UPDATE admin_invites SET used_at=? WHERE token_hash=? AND used_at IS NULL"
     ).bind(nowIso(), invite.token_hash).run();
     if (!claim.meta?.changes) return json2({ ok: false, error: "invalid_or_expired_token" }, 400);
-    const hash = await hashPassword(String(b.password)), t = nowIso();
-    let user2 = await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(invite.email).first();
-    if (user2) {
-      await env.DB.prepare("UPDATE admin_users SET password_hash=?,status=?,updated_at=?,failed_count=0,locked_until=NULL WHERE id=?").bind(hash, "active", t, user2.id).run();
-      user2 = { ...user2, password_hash: hash, status: "active" };
-      await revokeSessions(env, user2.id);
-    } else {
-      user2 = {
-        id: crypto.randomUUID(),
-        email: invite.email,
-        name: String(b.name || "").trim().slice(0, 80),
-        role: ROLES.includes(invite.role) ? invite.role : "editor",
-        password_hash: hash,
-        status: "active",
-        created_at: t,
-        last_login_at: null
-      };
-      await env.DB.prepare(`INSERT INTO admin_users
-        (id,email,name,role,password_hash,status,created_at,updated_at) VALUES (?,?,?,?,?,'active',?,?)`).bind(user2.id, user2.email, user2.name, user2.role, hash, t, t).run();
+    const t = nowIso();
+    let user2;
+    try {
+      user2 = await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(invite.email).first();
+      if (user2) {
+        await env.DB.prepare("UPDATE admin_users SET password_hash=?,status=?,updated_at=?,failed_count=0,locked_until=NULL WHERE id=?").bind(hash, "active", t, user2.id).run();
+        user2 = { ...user2, password_hash: hash, status: "active" };
+        await revokeSessions(env, user2.id);
+      } else {
+        user2 = {
+          id: crypto.randomUUID(),
+          email: invite.email,
+          name: String(b.name || "").trim().slice(0, 80),
+          role: ROLES.includes(invite.role) ? invite.role : "editor",
+          password_hash: hash,
+          status: "active",
+          created_at: t,
+          last_login_at: null
+        };
+        await env.DB.prepare(`INSERT INTO admin_users
+          (id,email,name,role,password_hash,status,created_at,updated_at) VALUES (?,?,?,?,?,'active',?,?)`).bind(user2.id, user2.email, user2.name, user2.role, hash, t, t).run();
+      }
+    } catch (e) {
+      await env.DB.prepare("UPDATE admin_invites SET used_at=NULL WHERE token_hash=?").bind(invite.token_hash).run().catch(() => {
+      });
+      await audit(env, req, { email: invite.email, action: "invite_accept_error", detail: "db:" + (e?.name || "error") });
+      return json2({ ok: false, error: "server_error" }, 500);
     }
     await audit(env, req, { user: user2, action: invite.kind === "reset" ? "password_reset" : "account_activated", detail: invite.kind });
     const session = await createSession(env, req, user2);
@@ -723,7 +743,7 @@ async function handleAdmin(req, env, url) {
     }
     const user2 = validEmail(email) ? await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(email).first() : null;
     const locked = user2?.locked_until && user2.locked_until > nowIso();
-    const okPw = await verifyPassword(password, user2?.password_hash || "pbkdf2$210000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    const okPw = await verifyPassword(password, user2?.password_hash || "pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
     if (!user2 || user2.status !== "active" || locked || !okPw) {
       if (user2 && user2.status === "active" && !locked) {
         const fails = (user2.failed_count || 0) + 1;
