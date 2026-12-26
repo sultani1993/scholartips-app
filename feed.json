@@ -1,6 +1,305 @@
 {
- "updatedAt": "2026-12-26T12:13:45+00:00",
+ "updatedAt": "2026-12-26T12:40:28+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 306,
+   "slug": "esade-mres-management-talent-scholarship-master-spain",
+   "nameFa": "بورسیه استعداد MRes علوم مدیریت Esade ماستری پژوهشی - اسپانیا",
+   "nameEn": "Esade Talent Scholarship, MRes in Management Sciences (Master's), Spain",
+   "countryFa": "اسپانیا",
+   "countryEn": "Spain",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "مکتب تجارت Esade",
+   "universityEn": "Esade Business School",
+   "degree": "master",
+   "fields": "ماستری پژوهشی دوساله علوم مدیریت با گرایش‌های استراتژی و کارآفرینی، نوآوری اجتماعی و پایداری، بازاریابی و تصمیم‌گیری داده‌محور، رهبری و رفتار سازمانی، مدیریت زنجیره تامین و عملیات، نوآوری و مدیریت دانش، اقتصاد، حسابداری و مالی، و ژئوپولیتیک و مدیریت عمومی؛ راه ورود به دکترا است اما این مدخل فقط مقطع ماستری را پوشش می‌دهد",
+   "fieldsEn": "Two-year Master of Research in Management Sciences with specialisations in Strategy and Entrepreneurship, Social Innovation and Sustainability, Marketing and Data Driven Decisions, Leadership and Organizational Behavior, Supply Chain and Operations Management, Innovation and Knowledge Management, Economics, Accounting and Finance, and Geopolitics and Public Management; it is a route into the PhD, but this entry covers the master's stage only",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "۱۲ بورسیه: معافیت ۱۰۰ فیصد فیس تحصیل و کمک زندگی ۱۷٬۴۰۶ یورو در سال در دو سال MRes؛ ادامه در مرحله دکترا جداگانه و وابسته به پیشرفت پژوهشی است",
+   "stipendTextEn": "12 scholarships: 100 percent tuition waiver and a living stipend of EUR 17,406 per year during the two-year MRes; continuation into the PhD stage is separate and depends on research progress",
+   "status": "open",
+   "deadline": "2027-01-22",
+   "deadlineConfirmed": false,
+   "deadlineText": "فراخوان ورود سپتمبر ۲۰۲۷ مهلت درخواست ۲۲ جنوری ۲۰۲۷ را اعلام کرده است؛ تاریخ و اسناد لازم را در پورتال رسمی درخواست Esade تایید کنید، چون صفحه برنامه تاریخ را نشان نمی‌دهد",
+   "deadlineTextEn": "The September 2027 intake call states an application deadline of 22 January 2027; confirm the date and required documents in Esade's official application portal, as the programme page does not show the date",
+   "summary": "ماستری پژوهشی اسپانیا با فیس کامل و ۱۷٬۴۰۶ یورو کمک زندگی سالانه، ۱۲ بورسیه.",
+   "summaryEn": "Research master's in Spain with full tuition and EUR 17,406 a year living stipend, 12 scholarships.",
+   "conditions": "علاقه و آمادگی پژوهشی در مدیریت یا رشته‌های مرتبط مانند اقتصاد، انجنیری و روان‌شناسی، سابقه اکادمیک قوی و پیشنهاد پژوهشی لازم است. برنامه تمام‌وقت و انگلیسی است؛ نمره دقیق انگلیسی و آزمون‌های لازم را از شرایط رسمی همان دور بگیرید. فقط ۱۲ محصل و ۱۲ بورسیه برای ورود سپتمبر ۲۰۲۷ گفته شده است.",
+   "conditionsEn": "Research interest and preparation in management or a related field such as economics, engineering or psychology, a strong academic record and a research proposal are required. The programme is full-time and in English; take the exact English score and any test requirements from the official conditions for that round. Only 12 students and 12 scholarships are stated for September 2027 entry.",
+   "visaNote": "کمک ۱۷٬۴۰۶ یورو در سال با معافیت کامل فیس، در نامه بورسیه سند قوی برای اثبات مالی ویزای دانشجویی اسپانیا است؛ جدول پرداخت و پذیرش آن در قونسلگری را پیش از درخواست ویزا روشن کنید و برای هزینه‌های آغازین موجودی بانکی در نظر بگیرید.",
+   "visaNoteEn": "A stipend of EUR 17,406 a year with a full tuition waiver, stated in the scholarship letter, is strong evidence for Spanish student visa proof of funds; clarify the payment schedule and consulate acceptance before applying for the visa and allow a bank balance for initial costs.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.esade.edu/research-programmes/en/programmes/mres-in-management-sciences",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ES"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "business",
+     "law-social"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T12:40:28+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 307,
+   "slug": "diu-talent-hunt-scholarship-bachelor-bangladesh",
+   "nameFa": "بورسیه شکار استعداد دانشگاه بین‌المللی دفودیل لیسانس - بنگله‌دیش",
+   "nameEn": "Talent Hunt Scholarship (Bachelor's), Daffodil International University, Bangladesh",
+   "countryFa": "بنگله‌دیش",
+   "countryEn": "Bangladesh",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بین‌المللی دفودیل",
+   "universityEn": "Daffodil International University (DIU)",
+   "degree": "bachelor",
+   "fields": "همه برنامه‌های لیسانس دانشگاه؛ انتخاب از راه رقابت باز میان متقاضیان است",
+   "fieldsEn": "Any undergraduate programme at the university; selection is by open competition among applicants",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing"
+   ],
+   "stipendText": "معافیت ۱۰۰ فیصد فیس تحصیل و کمک ماهانه برای اقامت و غذا در سه دسته: ۵٬۰۰۰، ۳٬۰۰۰ یا ۲٬۰۰۰ تاکا در ماه؛ معافیت فقط فیس تحصیل است و فیس پذیرش، سمستر، کتابخانه و لابراتوار را پوشش نمی‌دهد",
+   "stipendTextEn": "100 percent tuition fee waiver plus a monthly boarding and lodging stipend in three categories: Tk 5,000, Tk 3,000 or Tk 2,000 per month; the waiver covers tuition only, not admission, semester, library or laboratory fees",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دانشگاه می‌گوید اعلان بورسیه سالانه یک بار در روزنامه‌ها و وب‌سایت نشر می‌شود؛ مهلت دور بعدی در صفحه رسمی نشر نشده است و باید از دفتر پذیرش بین‌المللی پرسیده شود",
+   "deadlineTextEn": "The university states the scholarship is advertised once a year in national dailies and on its website; the next round deadline is not published on the official page and must be asked from the international admission office",
+   "summary": "بورسیه لیسانس بنگله‌دیش با فیس کامل و کمک ماهانه اقامت، باز برای محصلان بین‌المللی تازه‌پذیرفته‌شده.",
+   "summaryEn": "Bachelor's scholarship in Bangladesh with full tuition and a monthly boarding stipend, open to newly admitted international students.",
+   "conditions": "صفحه رسمی صریح می‌گوید محصلان بین‌المللی تازه‌پذیرفته‌شده می‌توانند در رقابت شرکت کنند؛ محصلان انتقالی واجد شرایط نیستند. برای نگه داشتن معافیت دست‌کم ۱۲ کریدت در سمستر و نمره 3.00 در انگلیسی ۱ و ۲ لازم است. سند مهارت انگلیسی یا کورس انگلیسی دانشگاه لازم است.",
+   "conditionsEn": "The official page explicitly states newly admitted international students are eligible to participate in the competition; credit-transfer students are not eligible. To retain the waiver at least 12 credits per semester and a grade of 3.00 in English I and II are required. An English proficiency certificate or the university English course is required.",
+   "visaNote": "کمک ماهانه کوچک است و جای اثبات مالی ویزا را نمی‌گیرد؛ دانشگاه از محصلان بین‌المللی سند توانایی بانکی می‌خواهد، پس موجودی بانکی برای فیس‌های دیگر و هزینه زندگی لازم است.",
+   "visaNoteEn": "The monthly stipend is small and does not replace visa proof of funds; the university requires a bank solvency certificate from international students, so a bank balance for other fees and living costs is still needed.",
+   "warning": "افغانستان صریح نام برده نشده است، اما صفحه رسمی محصلان بین‌المللی تازه‌پذیرفته‌شده را صریح واجد شرایط می‌داند؛ پیش از پرداخت هر فیس، دسته کمک و شرایط افغان‌ها را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named, but the official page explicitly makes newly admitted international students eligible; before paying any fee, confirm the stipend category and conditions for Afghans in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://financialaid.daffodilvarsity.edu.bd/?app=home",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "BD"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "computer",
+     "engineering",
+     "business",
+     "humanities",
+     "health"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T12:40:27+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 308,
+   "slug": "jetbrains-neapolis-csai-scholarship-bachelor-cyprus",
+   "nameFa": "بورسیه بنیاد JetBrains علوم کمپیوتر و هوش مصنوعی لیسانس - قبرس",
+   "nameEn": "JetBrains Foundation Scholarship, BSc Computer Science and Artificial Intelligence (Bachelor's), Neapolis University Pafos, Cyprus",
+   "countryFa": "قبرس",
+   "countryEn": "Cyprus",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه نیاپولیس پافوس",
+   "universityEn": "Neapolis University Pafos",
+   "degree": "bachelor",
+   "fields": "فقط لیسانس چهارساله علوم کمپیوتر و هوش مصنوعی؛ تا ۶۰ جای تحصیل و تا ۴۰ بورسیه در دور ۲۰۲۶ گفته شده بود",
+   "fieldsEn": "Only the four-year BSc in Computer Science and Artificial Intelligence; up to 60 places and up to 40 scholarships were stated for the 2026 round",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "housing",
+    "stipend",
+    "insurance",
+    "travel"
+   ],
+   "stipendText": "فیس تحصیل، اتاق، بیمه صحی، فیس ویزا در صورت کاربرد و حدود ۳۰۰ یورو در ماه پول خرج زندگی؛ فیس خودپرداخت برنامه ۶٬۰۰۰ یورو در سال است",
+   "stipendTextEn": "Tuition fees, room, medical insurance, visa fee if applicable and about EUR 300 per month spending money; self-paying tuition for the programme is EUR 6,000 per year",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دور ورود ۲۰۲۶ بسته شده است (مهلت‌ها ۲۸ اپریل و ۹ جون ۲۰۲۶ بود)؛ برنامه چند سال پیاپی اجرا شده و دور بعدی انتظار می‌رود در ۲۰۲۷ اعلام شود، اما هنوز رسمی اعلام نشده است",
+   "deadlineTextEn": "The 2026 intake is closed (deadlines were 28 April and 9 June 2026); the programme has run in successive years and the next round is expected to be announced for 2027, but it is not yet officially announced",
+   "summary": "بورسیه کامل لیسانس کمپیوتر و هوش مصنوعی در قبرس با خوابگاه و ۳۰۰ یورو ماهانه.",
+   "summaryEn": "Full bachelor's scholarship in computer science and AI in Cyprus with accommodation and EUR 300 a month.",
+   "conditions": "آزمون ورودی و مصاحبه دارد و ریاضی و برنامه‌نویسی قوی لازم است. برنامه انگلیسی است؛ شرایط دقیق زبان و اسناد دور بعدی را هنگام اعلام رسمی بگیرید.",
+   "conditionsEn": "There is an entrance test and interview, and strong mathematics and programming are needed. The programme is in English; take the exact language and document requirements from the next official announcement.",
+   "visaNote": "فیس، اتاق، بیمه و کمک ماهانه در نامه بورسیه اثبات مالی قوی برای اجازه ورود دانشجویی قبرس است؛ اسناد تصدیق‌شده، سند پولیس و معاینه صحی هنوز لازم است و موجودی آغازین را در نظر بگیرید.",
+   "visaNoteEn": "Tuition, room, insurance and a monthly stipend stated in the scholarship letter are strong financial evidence for a Cyprus student entry permit; certified documents, police and medical certificates are still required and an initial balance should be allowed for.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://lp.jetbrains.com/academy/csai-program/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "CY"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "computer"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T12:40:26+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 309,
+   "slug": "saf-madanjeet-singh-development-studies-bachelor-nepal",
+   "nameFa": "بورسیه مدانجیت سینگ مطالعات توسعه لیسانس - نیپال",
+   "nameEn": "Madanjeet Singh Group Scholarship, Bachelor in Development Studies and Regional Cooperation, Nepal",
+   "countryFa": "نیپال",
+   "countryEn": "Nepal",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "کالج ملی، دانشگاه کاتماندو",
+   "universityEn": "National College, Kathmandu University",
+   "degree": "bachelor",
+   "fields": "لیسانس چهارساله مطالعات توسعه و همکاری منطقه‌ای، با موضوع‌های توسعه، اقتصاد، حکومت‌داری خوب، مدیریت محیط و منابع و همکاری منطقه‌ای در آسیای جنوبی",
+   "fieldsEn": "Four-year Bachelor in Development Studies and Regional Cooperation, covering development, economics, good governance, environment and resource management and regional cooperation in South Asia",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "housing",
+    "stipend",
+    "travel"
+   ],
+   "stipendText": "دست‌کم هشت بورسیه کامل: فیس تحصیل، سفر هوایی، اقامت و غذا؛ یک محصل از هر یک از هشت کشور سارک",
+   "stipendTextEn": "At least eight fully paid scholarships: tuition fees, airfare, accommodation and food; one student from each of the eight SAARC countries",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "صفحه رسمی می‌گوید کورس هر سال ۱۸ آگست آغاز می‌شود و نام و ترانسکرپت محصل انتخاب‌شده باید تا ۱ آگست از راه بخش SAF کشورش فرستاده شود؛ فراخوان و مهلت دقیق دور بعدی را از بخش SAF افغانستان تایید کنید",
+   "deadlineTextEn": "The official page states the course begins on 18 August every year and the selected scholar's name and transcripts must be sent through their country's SAF chapter by 1 August; confirm the next call and exact deadline with the SAF Afghanistan chapter",
+   "summary": "بورسیه کامل لیسانس در نیپال با فیس، سفر، اقامت و غذا؛ افغانستان صریح نام برده شده است.",
+   "summaryEn": "Fully paid bachelor's scholarship in Nepal with tuition, travel, accommodation and food; Afghanistan is explicitly named.",
+   "conditions": "یک محصل از هر کشور سارک، از جمله افغانستان، انتخاب می‌شود و انتخاب از راه بخش SAF هر کشور انجام می‌شود، نه درخواست مستقیم تنها. دست‌کم ۴۵ فیصد نمره مجموعی در صنف دوازدهم یا معادل آن لازم است. برابری جنسیتی در انتخاب گفته شده است.",
+   "conditionsEn": "One student from each SAARC country, including Afghanistan, is selected, and selection is forwarded by the SAF chapter in each country rather than by direct application alone. A minimum of 45 percent aggregate in grade 12 or equivalent is required. Gender equality in selection is stated.",
+   "visaNote": "سفر، اقامت، غذا و فیس در نامه بورسیه اثبات مالی قوی برای ویزای دانشجویی نیپال است؛ نیاز موجودی بانکی و اسناد ویزا را پیش از سفر از کالج و بخش SAF تایید کنید.",
+   "visaNoteEn": "Travel, accommodation, food and fees stated in the scholarship letter are strong financial evidence for a Nepal student visa; confirm any bank balance and visa document requirements with the college and SAF chapter before travel.",
+   "warning": "افغانستان صریح در فهرست هشت کشور سارک نام برده شده است؛ چون فقط یک جای برای افغانستان است و انتخاب از راه بخش SAF انجام می‌شود، پیش از هر پرداخت مسیر نامزدی و دور بعدی را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is explicitly named among the eight SAARC countries; because there is only one place for Afghanistan and selection runs through the SAF chapter, confirm the nomination route and next round in writing before any payment.",
+   "afghanStatus": "explicit",
+   "url": "https://www.southasiafoundation.org/Nepal-UMCDSRC.htm",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [
+     "NP"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "law-social",
+     "humanities"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T12:40:25+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 310,
+   "slug": "ozyegin-thesis-master-scholarship-turkiye",
+   "nameFa": "بورسیه ماستری با تیزس انجنیری و علوم دانشگاه اوزیگین - ترکیه",
+   "nameEn": "Thesis Master's Scholarship Package, Graduate School of Engineering and Science, Ozyegin University, Türkiye",
+   "countryFa": "ترکیه",
+   "countryEn": "Türkiye",
+   "region": "خاورمیانه",
+   "regionEn": "Middle East",
+   "university": "دانشگاه اوزیگین",
+   "universityEn": "Ozyegin University (OzU)",
+   "degree": "master",
+   "fields": "برنامه‌های ماستری تمام‌وقت با تیزس در مکتب تحصیلات تکمیلی انجنیری و علوم، به جز انجنیری مالی؛ معماری شامل است اما کمک آن ۹ ماه در سال است",
+   "fieldsEn": "Full-time thesis master's programmes in the Graduate School of Engineering and Science, except Financial Engineering; Architecture is included but its stipend runs for 9 months a year",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "insurance"
+   ],
+   "stipendText": "در سال ۲۰۲۶-۲۰۲۷: معافیت ۱۰۰ فیصد فیس و کمک ماهانه ۴۵٬۰۰۰، ۳۶٬۰۰۰ یا ۲۷٬۰۰۰ لیره ترکیه بر اساس دسته، اتاق خوابگاه رایگان در صورت موجود بودن یا ۱۲٬۰۰۰ لیره کمک ترانسپورت، بیمه صحی خصوصی، کمپیوتر و حمایت کنفرانس دست‌کم یک بار؛ صفحه رسمی می‌گوید این بسته معمولا به پذیرفته‌شدگان داده می‌شود و برای همه تضمین نیست",
+   "stipendTextEn": "In 2026-2027: 100 percent tuition waiver and a monthly stipend of 45,000, 36,000 or 27,000 Turkish lira by tier, a free dormitory room subject to availability or a 12,000 lira transportation subsidy, private health insurance, a computer and conference support at least once; the official page says this package is usually offered to admitted students and is not guaranteed to everyone",
+   "status": "soon",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "بسته‌های سال ۲۰۲۶-۲۰۲۷ از ۱ سپتمبر ۲۰۲۶ نشر شده است؛ مهلت درخواست تحصیلات تکمیلی در صفحه بورسیه گفته نشده است و باید از پورتال رسمی درخواست گرفته شود",
+   "deadlineTextEn": "The 2026-2027 packages effective from 1 September 2026 are published; the graduate application deadline is not stated on the scholarship page and must be taken from the official application portal",
+   "summary": "ماستری پژوهشی ترکیه با فیس کامل، کمک ماهانه و خوابگاه یا کمک ترانسپورت.",
+   "summaryEn": "Thesis master's in Türkiye with full tuition, a monthly stipend and dormitory or transport support.",
+   "conditions": "پذیرش تمام‌وقت در ماستری با تیزس لازم است و دسته کمک بر اساس ارزیابی دانشگاه تعیین می‌شود. برنامه‌ها انگلیسی گفته شده‌اند؛ نمره دقیق انگلیسی و اسناد را از شرایط رسمی درخواست بگیرید. دسته و مبلغ دقیق باید در نامه پذیرش نوشته شود.",
+   "conditionsEn": "Full-time admission to a thesis master's programme is required and the stipend tier is set by university assessment. Programmes are stated to be in English; take the exact English score and documents from the official application conditions. The exact tier and amount must be stated in the admission letter.",
+   "visaNote": "معافیت کامل فیس با کمک ماهانه و خوابگاه در نامه پذیرش سند قوی برای ویزای دانشجویی ترکیه است؛ اگر خوابگاه موجود نباشد یا دسته پایین‌تر داده شود، برای هزینه زندگی موجودی بانکی در نظر بگیرید.",
+   "visaNoteEn": "A full tuition waiver with a monthly stipend and dormitory stated in the admission letter is strong evidence for a Turkish student visa; if no dormitory room is available or a lower tier is awarded, allow a bank balance for living costs.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان‌ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.ozyegin.edu.tr/en/graduate-school-engineering-and-science/scholarship-opportunities",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "TR"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "science",
+     "computer"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-26T12:40:24+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
