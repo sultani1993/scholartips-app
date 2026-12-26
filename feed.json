@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T16:35:02+00:00",
+ "updatedAt": "2026-12-26T16:42:17+00:00",
  "items": [
   {
    "featured": false,
@@ -19693,16 +19693,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.30",
- "appVersionCode": 120,
+ "appLatestVersion": "10.31",
+ "appVersionCode": 121,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Admin opening no longer jumps the page, and the owner setup link was fixed.",
+ "appReleaseNotes": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "بازشدن مدیریت دیگر صفحه را جابه‌جا نمی‌کند و لینک ساخت حساب مالک اصلاح شد.",
-  "en": "Admin opening no longer jumps the page, and the owner setup link was fixed."
+  "fa": "گزینه ارسال ایمیل مدیریت برای کاربران عادی غیرفعال شد؛ حساب مدیریت فقط با دعوت مالک ساخته می‌شود.",
+  "en": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -19769,8 +19769,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "بازشدن مدیریت دیگر صفحه را جابه‌جا نمی‌کند و لینک ساخت حساب مالک اصلاح شد.",
- "appReleaseNotesEn": "Admin opening no longer jumps the page, and the owner setup link was fixed.",
+ "appReleaseNotesFa": "گزینه ارسال ایمیل مدیریت برای کاربران عادی غیرفعال شد؛ حساب مدیریت فقط با دعوت مالک ساخته می‌شود.",
+ "appReleaseNotesEn": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -20428,8 +20428,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "بازشدن مدیریت دیگر صفحه را جابه‌جا نمی‌کند و لینک ساخت حساب مالک اصلاح شد.",
- "appUpdateNotesEn": "Admin opening no longer jumps the page, and the owner setup link was fixed.",
+ "appUpdateNotesFa": "گزینه ارسال ایمیل مدیریت برای کاربران عادی غیرفعال شد؛ حساب مدیریت فقط با دعوت مالک ساخته می‌شود.",
+ "appUpdateNotesEn": "Admin email options are disabled for ordinary users; admin accounts are created only by owner invitation.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
