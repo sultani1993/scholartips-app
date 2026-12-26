@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T11:42:30+00:00",
+ "updatedAt": "2026-12-26T12:13:45+00:00",
  "items": [
   {
    "featured": false,
@@ -2905,7 +2905,7 @@
    "slug": "mmu-achievers-research-master-malaysia",
    "nameFa": "بورسیه پژوهشی دستاورد دانشگاه چندرسانه‌ای (MMU) - مالزیا",
    "nameEn": "MMU Achievers Research Scholarship, Multimedia University, Malaysia",
-   "countryFa": "مالزیا",
+   "countryFa": "مالیزیا",
    "countryEn": "Malaysia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -5413,7 +5413,7 @@
    "visaNote": "بورسیه هزینه ویزا را می‌پردازد، اما صدور ویزای دانشجویی بریتانیا برای شهروندان افغان از خارج بریتانیا با محدودیت جدی روبه‌رو است؛ پیش از پرداخت هر هزینه آن را بررسی کنید.",
    "visaNoteEn": "The award pays the visa fee, but UK student visas for Afghan citizens applying from outside the UK face serious restrictions; check before paying any cost.",
    "warning": "افغانستان در صفحه رسمی بررسی‌شده به‌صراحت نام برده نشده است؛ صفحه کشور خود را در سایت چیونینگ بررسی کنید.",
-   "warningEn": "Afghanistan was not explicitly named on the official page checked; check your country page on the Chevening site.",
+   "warningEn": "Afghanistan was not explicitly named on the official page checked; check your country page on the Chevening site. Visa warning: UK student visas for Afghan citizens applying from outside the UK are currently refused; confirm the visa route in writing before paying any fee or deposit.",
    "afghanStatus": "not_named",
    "url": "https://www.chevening.org/scholarships/who-can-apply/",
    "lastVerified": "2026-12-22",
@@ -5434,7 +5434,8 @@
     ],
     "funding": "full"
    },
-   "addedAt": "2026-12-22T00:16:40+00:00"
+   "addedAt": "2026-12-22T00:16:40+00:00",
+   "warningFa": " هشدار ویزا: ویزای دانشجویی بریتانیا برای شهروندان افغانستان که از بیرون بریتانیا درخواست می‌دهند فعلاً رد می‌شود؛ پیش از پرداخت هر فیس یا سپرده، مسیر ویزا را کتبی تایید کنید."
   },
   {
    "slug": "daad-epos",
@@ -5472,7 +5473,7 @@
    "warning": "فقط کورس‌های فهرست رسمی EPOS واجد شرایط‌اند و مهلت‌ها متفاوت‌اند.",
    "warningEn": "Only courses on the official EPOS list are eligible and deadlines vary.",
    "afghanStatus": "not_named",
-   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?origin=110&status=3&subjectGrps=&daad=&q=&page=1&detail=50076777#prozess",
    "lastVerified": "2026-12-22",
    "featured": true,
    "source": "global-seed",
@@ -5482,8 +5483,7 @@
     "excludedCitizenships": [],
     "residence": "check",
     "levels": [
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
@@ -5540,8 +5540,7 @@
     "residence": "home",
     "levels": [
      "bachelor",
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
@@ -5599,8 +5598,7 @@
     "residence": "any",
     "levels": [
      "bachelor",
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
@@ -5656,8 +5654,7 @@
     ],
     "residence": "any",
     "levels": [
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "engineering",
@@ -5671,100 +5668,6 @@
     "funding": "partial"
    },
    "addedAt": "2026-12-22T00:16:34+00:00"
-  },
-  {
-   "slug": "swedish-institute-global-professionals",
-   "nameFa": "بورسیه انستیتوت سویدن برای متخصصان جهانی",
-   "nameEn": "Swedish Institute Scholarship for Global Professionals",
-   "countryFa": "سویدن",
-   "countryEn": "Sweden",
-   "region": "اروپا",
-   "regionEn": "Europe",
-   "university": "دانشگاه‌های سویدن",
-   "universityEn": "Swedish universities",
-   "degree": "master",
-   "fields": "حکمرانی، صحت عامه، کارآفرینی و نوآوری، و STEM",
-   "fieldsEn": "Governance, public health, entrepreneurship and innovation, and STEM",
-   "fundingLevel": "full",
-   "covers": [
-    "tuition",
-    "stipend",
-    "travel"
-   ],
-   "stipendText": "ماهانه ۱۲٬۰۰۰ کرون سویدن و کمک‌هزینه سفر ۱۵٬۰۰۰ کرون",
-   "stipendTextEn": "SEK 12,000/month and a SEK 15,000 travel grant",
-   "status": "open",
-   "deadline": "2027-02-24",
-   "deadlineConfirmed": true,
-   "deadlineText": "درخواست دانشگاه تا ۱۵ جنوری ۲۰۲۷ و درخواست بورسیه ۸ تا ۲۴ فبروری ۲۰۲۷",
-   "deadlineTextEn": "University application by 15 January 2027 and scholarship application 8-24 February 2027",
-   "summary": "بورسیه کامل انستیتوت سویدن برای ماستری یک یا دوساله متخصصان با تجربه کاری و رهبری از ۳۴ کشور واجد شرایط.",
-   "summaryEn": "Fully funded Swedish Institute scholarship for one- or two-year master's study for professionals with work and leadership experience from 34 eligible countries.",
-   "conditions": "شهروند یکی از ۳۴ کشور فهرست‌شده، تجربه کاری (برای بیشتر کشورها دست‌کم ۳٬۰۰۰ ساعت) و پذیرش در برنامه ماستری واجد شرایط لازم است.",
-   "conditionsEn": "Citizen of one of the 34 listed countries, work experience (at least 3,000 hours for most countries) and admission to an eligible master's programme.",
-   "visaNote": "نامه بورسیه برای اجازه اقامت دانشجویی سویدن اثبات تمکن مالی است؛ بیمه شامل نیست.",
-   "visaNoteEn": "The scholarship letter serves as proof of funds for the Swedish student residence permit; insurance is not included.",
-   "warning": "افغانستان در فهرست ۳۴ کشور دوره ۲۰۲۷/۲۸ نیست.",
-   "warningEn": "Afghanistan is not among the 34 eligible countries for 2027/28.",
-   "afghanStatus": "not_named",
-   "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-   "lastVerified": "2026-12-22",
-   "featured": false,
-   "source": "global-seed",
-   "eligibility": {
-    "citizenships": [
-     "AM",
-     "AZ",
-     "BD",
-     "BY",
-     "BO",
-     "BR",
-     "CO",
-     "EC",
-     "EG",
-     "ET",
-     "GE",
-     "GT",
-     "ID",
-     "IQ",
-     "JO",
-     "KE",
-     "LR",
-     "MY",
-     "MX",
-     "MD",
-     "MA",
-     "NG",
-     "PE",
-     "PH",
-     "RW",
-     "SN",
-     "ZA",
-     "TZ",
-     "TH",
-     "UG",
-     "UA",
-     "UZ",
-     "VN",
-     "ZM"
-    ],
-    "verifiedCitizenships": [],
-    "excludedCitizenships": [],
-    "residence": "any",
-    "levels": [
-     "master"
-    ],
-    "fieldTags": [
-     "business-economics",
-     "medicine-health",
-     "law-social",
-     "engineering",
-     "computer-ai",
-     "science"
-    ],
-    "funding": "full"
-   },
-   "addedAt": "2026-12-22T00:16:33+00:00"
   },
   {
    "slug": "nl-scholarship",
@@ -5865,7 +5768,6 @@
     "excludedCitizenships": [],
     "residence": "home",
     "levels": [
-     "bachelor",
      "master"
     ],
     "fieldTags": [
@@ -5909,7 +5811,7 @@
    "visaNote": "هزینه ویزا و بیمه صحی بریتانیا پرداخت می‌شود، اما محدودیت ویزای دانشجویی برای شهروندان افغان از خارج بریتانیا را بررسی کنید.",
    "visaNoteEn": "Visa and UK health-surcharge costs are paid, but check the student-visa restrictions for Afghan citizens applying from outside the UK.",
    "warning": "رقابت بسیار شدید است و فیس درخواست دانشگاه پرداخت نمی‌شود.",
-   "warningEn": "Competition is extremely strong and the university application fee is not covered.",
+   "warningEn": "Competition is extremely strong and the university application fee is not covered. Visa warning: UK student visas for Afghan citizens applying from outside the UK are currently refused; confirm the visa route in writing before paying any fee or deposit.",
    "afghanStatus": "general",
    "url": "https://www.gatescambridge.org/programme/the-scholarship/",
    "lastVerified": "2026-12-22",
@@ -5923,15 +5825,15 @@
     ],
     "residence": "any",
     "levels": [
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
     ],
     "funding": "full"
    },
-   "addedAt": "2026-12-22T00:16:30+00:00"
+   "addedAt": "2026-12-22T00:16:30+00:00",
+   "warningFa": " هشدار ویزا: ویزای دانشجویی بریتانیا برای شهروندان افغانستان که از بیرون بریتانیا درخواست می‌دهند فعلاً رد می‌شود؛ پیش از پرداخت هر فیس یا سپرده، مسیر ویزا را کتبی تایید کنید."
   },
   {
    "slug": "aga-khan-isp",
@@ -5995,8 +5897,7 @@
     "excludedCitizenships": [],
     "residence": "check",
     "levels": [
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
@@ -6106,7 +6007,6 @@
     "excludedCitizenships": [],
     "residence": "check",
     "levels": [
-     "bachelor",
      "master"
     ],
     "fieldTags": [
@@ -6163,8 +6063,7 @@
     ],
     "residence": "check",
     "levels": [
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
@@ -6217,8 +6116,7 @@
     "excludedCitizenships": [],
     "residence": "check",
     "levels": [
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
@@ -6274,8 +6172,7 @@
     "excludedCitizenships": [],
     "residence": "any",
     "levels": [
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "engineering",
@@ -6390,8 +6287,7 @@
     "residence": "home",
     "levels": [
      "bachelor",
-     "master",
-     "phd"
+     "master"
     ],
     "fieldTags": [
      "general"
@@ -6964,7 +6860,7 @@
    "visaNote": "بسته کامل برای ویزا قوی است؛ نامه رسمی بورسیه را نگه دارید.",
    "warning": "افغانستان در فعالیت‌های آموزشی TDV آمده، اما شرایط نهایی فراخوان را بررسی کنید.",
    "conditionsEn": "It is only for the field of theology; check the final conditions of the call when it opens.",
-   "countryEn": "Turkey",
+   "countryEn": "Türkiye",
    "deadlineTextEn": "Based on the previous cycle, around January to February 2027; the exact date has not yet been confirmed",
    "fieldsEn": "Theology only",
    "regionEn": "Middle East",
@@ -11343,7 +11239,7 @@
    "url": "https://turkiyeburslari.gov.tr/news/turkiye-scholarships-2026-applications-121",
    "visaNote": "",
    "warning": null,
-   "countryEn": "Turkey",
+   "countryEn": "Türkiye",
    "regionEn": "Asia",
    "universityEn": null,
    "fieldsEn": null,
@@ -13349,7 +13245,7 @@
    "slug": "constructor-university-academic-achievement-bachelor",
    "nameFa": "بورسیه دستاورد علمی دانشگاه کانستراکتر - جرمنی",
    "nameEn": "Constructor University Academic Achievement Scholarship (Bachelor)",
-   "countryFa": "جرمنی",
+   "countryFa": "آلمان",
    "countryEn": "Germany",
    "region": "اروپا",
    "regionEn": "Europe",
@@ -15055,7 +14951,6 @@
     "excludedCitizenships": [],
     "residence": "check",
     "levels": [
-     "bachelor",
      "master"
     ],
     "fieldTags": [
@@ -16653,7 +16548,7 @@
    "slug": "inceif-presidents-malaysia",
    "nameFa": "بورسیه رئیس دانشگاه INCEIF - مالزی",
    "nameEn": "INCEIF President’s Scholarship",
-   "countryFa": "مالزی",
+   "countryFa": "مالیزیا",
    "countryEn": "Malaysia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -16707,7 +16602,7 @@
    "slug": "taylors-graduate-research-malaysia",
    "nameFa": "بورسیه پژوهشی ماستری Taylor’s - مالزی",
    "nameEn": "Taylor’s Graduate Research Scholarship",
-   "countryFa": "مالزی",
+   "countryFa": "مالیزیا",
    "countryEn": "Malaysia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -16760,7 +16655,7 @@
    "slug": "mtcp-malaysia",
    "nameFa": "بورسیه دولتی MTCP - مالزی",
    "nameEn": "MTCP Scholarship",
-   "countryFa": "مالزی",
+   "countryFa": "مالیزیا",
    "countryEn": "Malaysia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -16818,7 +16713,7 @@
    "slug": "unej-chrm2-indonesia",
    "nameFa": "بورسیه حقوق بشر UNEJ - اندونزی",
    "nameEn": "UNEJ CHRM2 Scholarship",
-   "countryFa": "اندونزی",
+   "countryFa": "اندونیزیا",
    "countryEn": "Indonesia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -16873,7 +16768,7 @@
    "slug": "unpad-global-indonesia",
    "nameFa": "بورسیه جهانی UNPAD - اندونزی",
    "nameEn": "UNPAD Global Scholarship",
-   "countryFa": "اندونزی",
+   "countryFa": "اندونیزیا",
    "countryEn": "Indonesia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -16930,7 +16825,7 @@
    "slug": "uns-scholarship-indonesia",
    "nameFa": "بورسیه UNS - اندونزی",
    "nameEn": "UNS Scholarship",
-   "countryFa": "اندونزی",
+   "countryFa": "اندونیزیا",
    "countryEn": "Indonesia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -16987,7 +16882,7 @@
    "slug": "uny-diss-indonesia",
    "nameFa": "بورسیه UNY-DISS - اندونزی",
    "nameEn": "UNY-DISS Scholarship",
-   "countryFa": "اندونزی",
+   "countryFa": "اندونیزیا",
    "countryEn": "Indonesia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -17041,7 +16936,7 @@
    "slug": "ums-ips-indonesia",
    "nameFa": "بورسیه اولویت بین‌المللی UMS - اندونزی",
    "nameEn": "UMS International Priority Scholarship",
-   "countryFa": "اندونزی",
+   "countryFa": "اندونیزیا",
    "countryEn": "Indonesia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -17098,7 +16993,7 @@
    "slug": "airlangga-ads-indonesia",
    "nameFa": "بورسیه توسعه ایرلانگا - اندونزی",
    "nameEn": "Airlangga Development Scholarship",
-   "countryFa": "اندونزی",
+   "countryFa": "اندونیزیا",
    "countryEn": "Indonesia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -17154,7 +17049,7 @@
    "slug": "ugm-deie-indonesia",
    "nameFa": "بورسیه DEIE دانشگاه گاجاه مادا - اندونزی",
    "nameEn": "UGM DEIE Scholarship",
-   "countryFa": "اندونزی",
+   "countryFa": "اندونیزیا",
    "countryEn": "Indonesia",
    "region": "آسیا",
    "regionEn": "Asia",
@@ -17687,44 +17582,6 @@
    "locationFa": "آنلاین"
   },
   {
-   "description": "سمینار ویژه دانشجویان دختر افغان که دنبال بورسیه‌اند: انتخاب فرصت مناسب، ساخت CV و انگیزه‌نامه، و برنامه عملی درخواست. تاریخ و لینک ثبت‌نام به‌زودی در همین بخش اعلان می‌شود.",
-   "endsAt": null,
-   "host": "اسکالر‌تیپس",
-   "id": 2,
-   "joinUrl": "",
-   "kind": "seminar",
-   "location": "آنلاین",
-   "slug": "seminar-az-roya-ta-bursiya",
-   "startsAt": null,
-   "timezone": "Europe/Prague",
-   "titleEn": "From Dream to Scholarship Seminar",
-   "titleFa": "سمینار «از رؤیا تا بورسیه»",
-   "descriptionEn": "Special seminar for Afghan female students seeking scholarships: choosing a suitable opportunity, building a CV and motivation letter, and a practical application plan. The date and registration link will be announced soon in this section.",
-   "hostEn": "ScholarTips",
-   "locationEn": "Online",
-   "hostFa": "اسکالر‌تیپس",
-   "locationFa": "آنلاین"
-  },
-  {
-   "description": "جلسه‌های منظم آماده‌سازی بورسیه معمولاً ساعت ۱۷:۰۰ به وقت اروپای مرکزی برگزار می‌شود. تاریخ دقیق هر جلسه و لینک ورود در کمیونیتی اسکالر‌تیپس و همین بخش اعلان می‌شود.",
-   "endsAt": null,
-   "host": "اسکالر‌تیپس",
-   "id": 3,
-   "joinUrl": "",
-   "kind": "live",
-   "location": "آنلاین",
-   "slug": "scholartips-weekly-sessions",
-   "startsAt": null,
-   "timezone": "Europe/Prague",
-   "titleEn": "ScholarTips Weekly Sessions",
-   "titleFa": "جلسه‌های هفتگی اسکالر‌تیپس",
-   "descriptionEn": "Regular scholarship preparation sessions are usually held at 17:00 Central European Time. The exact date of each session and the joining link will be announced in the ScholarTips community and in this section.",
-   "hostEn": "ScholarTips",
-   "locationEn": "Online",
-   "hostFa": "اسکالر‌تیپس",
-   "locationFa": "آنلاین"
-  },
-  {
    "slug": "groundwatch-erasmus-mundus-scholarship-deadline-partner-coun",
    "titleFa": "مهلت بورسیه اراسموس موندوس Groundwatch",
    "titleEn": "Groundwatch Erasmus Mundus scholarship deadline (partner countries)",
@@ -17868,6 +17725,34 @@
    "statusFa": "انتظار می‌رود/تأییدنشده — در سایت رسمی بررسی کنید"
   },
   {
+   "slug": "ediss-erasmus-mundus-scholarship-deadline-2027",
+   "titleFa": "مهلت بورسیه اراسموس موندوس EDISS",
+   "titleEn": "EDISS Erasmus Mundus scholarship application deadline (2027 intake)",
+   "host": "EDISS consortium",
+   "hostEn": "EDISS consortium",
+   "hostFa": "کنسرسیوم EDISS",
+   "startsAt": "2027-01-12T15:00:00",
+   "endsAt": "2027-01-12T15:00:00",
+   "timezone": "Europe/Helsinki",
+   "location": "Online application via Studyinfo.fi",
+   "locationEn": "Online application via Studyinfo.fi",
+   "locationFa": "درخواست آنلاین از راه Studyinfo.fi",
+   "mode": "deadline",
+   "kind": "deadline",
+   "joinUrl": "https://www.master-ediss.eu/application-process/",
+   "registrationUrl": "https://www.master-ediss.eu/application-process/",
+   "sourceUrl": "https://www.master-ediss.eu/application-process/",
+   "audience": "Master's applicants in data science and engineering",
+   "audienceEn": "Master's applicants in data science and engineering",
+   "audienceFa": "متقاضیان ماستری علم داده و انجنیری",
+   "afghanEligibility": "Erasmus Mundus scholarships are open to applicants worldwide; Afghan nationality is not named explicitly on the programme page checked.",
+   "afghanEligibilityEn": "Erasmus Mundus scholarships are open to applicants worldwide; Afghan nationality is not named explicitly on the programme page checked.",
+   "afghanEligibilityFa": "بورسیه‌های اراسموس موندوس برای متقاضیان سراسر جهان باز است؛ ملیت افغان در صفحه برنامه صریحاً نام برده نشده است.",
+   "status": "confirmed",
+   "description": "مهلت درخواست بورسیه اراسموس موندوس و EDISS برای ورودی ۲۰۲۷ تا ۲۰۲۹؛ ساعت ۱۵:۰۰ به وقت هلسینکی. ضمایم درخواست ثبت‌شده تا ۱۹ جنوری ۲۰۲۷ به‌روز شده می‌تواند.",
+   "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
+  },
+  {
    "slug": "kaist-international-undergraduate-regular-admission-deadline",
    "titleFa": "مهلت درخواست لیسانس بین‌المللی KAIST",
    "titleEn": "KAIST international undergraduate Regular admission deadline (Fall 2027)",
@@ -17953,6 +17838,34 @@
    "statusFa": "تأییدشده"
   },
   {
+   "slug": "hzdr-summer-student-2027-deadline",
+   "titleFa": "مهلت برنامه تابستانی پژوهشی HZDR آلمان",
+   "titleEn": "HZDR Summer Student Program 2027 — application deadline",
+   "host": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR)",
+   "hostEn": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR)",
+   "hostFa": "مرکز پژوهشی HZDR درسدن",
+   "startsAt": "2027-01-24T22:00:00",
+   "endsAt": "2027-01-24T22:00:00",
+   "timezone": "Europe/Berlin",
+   "location": "Dresden, Germany (online application)",
+   "locationEn": "Dresden, Germany (online application)",
+   "locationFa": "درسدن، آلمان (درخواست آنلاین)",
+   "mode": "deadline",
+   "kind": "deadline",
+   "joinUrl": "https://www.hzdr.de/db/Cms?pOid=36868&pNid=2914",
+   "registrationUrl": "https://www.hzdr.de/db/Cms?pOid=36868&pNid=2914",
+   "sourceUrl": "https://www.hzdr.de/db/Cms?pOid=36868&pNid=2914",
+   "audience": "Senior bachelor and master students in natural sciences, life sciences, medicine, engineering and computing",
+   "audienceEn": "Senior bachelor and master students in natural sciences, life sciences, medicine, engineering and computing",
+   "audienceFa": "دانشجویان سال‌های آخر لیسانس و ماستری علوم طبیعی، طب، انجنیری و کمپیوتر",
+   "afghanEligibility": "Open to students from around the world; no nationality restriction stated on the official page. Paid placement with guesthouse accommodation and travel contribution; check visa route early.",
+   "afghanEligibilityEn": "Open to students from around the world; no nationality restriction stated on the official page. Paid placement with guesthouse accommodation and travel contribution; check visa route early.",
+   "afghanEligibilityFa": "برای دانشجویان سراسر جهان باز است و در صفحه رسمی محدودیت ملیت ذکر نشده است. اقامت و کمک سفر دارد؛ مسیر ویزا را زود بررسی کنید.",
+   "status": "confirmed",
+   "description": "برنامه پژوهشی هشت‌هفته‌ای تابستان ۲۰۲۷ در درسدن با معاش، اقامت مهمان‌خانه و کمک هزینه سفر. توصیه‌نامه استاد باید پیش از مهلت برسد.",
+   "descriptionEn": "Eight-week summer 2027 research placement in Dresden with salary, guesthouse accommodation and travel contribution. The professor recommendation must arrive before the deadline."
+  },
+  {
    "slug": "epog-jm-erasmus-mundus-application-deadline",
    "titleFa": "مهلت درخواست اراسموس موندوس EPOG-JM",
    "titleEn": "EPOG-JM Erasmus Mundus application deadline",
@@ -18007,6 +17920,34 @@
    "locationFa": "Online via Zoom (English)",
    "audienceFa": "دانشجویان آینده تحصیلات تکمیلی (برنامه‌های ماستری، پذیرش و بورسیه‌ها)",
    "afghanEligibilityFa": "برای دانشجویان آینده در سراسر جهان باز است؛ افغانستان صریحاً نام برده نشده است"
+  },
+  {
+   "slug": "desy-summer-student-2027-deadline",
+   "titleFa": "مهلت برنامه تابستانی پژوهشی DESY آلمان",
+   "titleEn": "DESY Summer Student Programme 2027 — application deadline",
+   "host": "DESY",
+   "hostEn": "DESY",
+   "hostFa": "مرکز پژوهشی DESY",
+   "startsAt": "2027-01-31",
+   "endsAt": "2027-01-31",
+   "timezone": "Europe/Berlin",
+   "location": "Hamburg or Zeuthen, Germany (online application)",
+   "locationEn": "Hamburg or Zeuthen, Germany (online application)",
+   "locationFa": "هامبورگ یا زویتن، آلمان (درخواست آنلاین)",
+   "mode": "deadline",
+   "kind": "deadline",
+   "joinUrl": "https://summerstudents.desy.de/",
+   "registrationUrl": "https://summerstudents.desy.de/",
+   "sourceUrl": "https://summerstudents.desy.de/",
+   "audience": "Undergraduate students in physics, scientific computing and engineering",
+   "audienceEn": "Undergraduate students in physics, scientific computing and engineering",
+   "audienceFa": "دانشجویان لیسانس فیزیک، کمپیوتر علمی و انجنیری",
+   "afghanEligibility": "International programme; no nationality restriction stated. Free hostel accommodation, 28.50 euros per day and at least partial travel reimbursement; check visa route early.",
+   "afghanEligibilityEn": "International programme; no nationality restriction stated. Free hostel accommodation, 28.50 euros per day and at least partial travel reimbursement; check visa route early.",
+   "afghanEligibilityFa": "برنامه بین‌المللی است و محدودیت ملیت ذکر نشده است. اقامت رایگان، روزانه ۲۸٫۵۰ یورو و بازپرداخت بخشی از سفر دارد؛ مسیر ویزا را زود بررسی کنید.",
+   "status": "confirmed",
+   "description": "دوره پژوهشی ۷٫۵ هفته‌ای تابستان ۲۰۲۷ در هامبورگ یا زویتن با اقامت رایگان و معاش روزانه. توصیه‌نامه تا ۱۶ فبروری ۲۰۲۷ فرستاده می‌شود.",
+   "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
   },
   {
    "slug": "osce-academy-ma-programmes-application-deadline",
@@ -18121,6 +18062,44 @@
    "afghanEligibilityFa": "برای دانشجویان بین‌المللی باز است؛ افغانستان صریحاً نام برده نشده و در صفحه استثنایی ذکر نشده است. پیشنهاد پذیرش تا ۲۶ فبروری ۲۰۲۷ لازم است"
   },
   {
+   "slug": "slovakia-nsp-deadline-2027-04-30",
+   "titleFa": "مهلت برنامه ملی بورسیه اسلواکیا NSP",
+   "titleEn": "Slovakia National Scholarship Programme (NSP) deadline",
+   "date": "2027-04-30",
+   "time": "16:00",
+   "placeFa": "آنلاین — scholarships.sk",
+   "placeEn": "Online — scholarships.sk",
+   "organizerFa": "SAIA",
+   "organizerEn": "SAIA",
+   "type": "deadline",
+   "descFa": "مهلت اقامت تحصیلی و پژوهشی NSP برای سال تحصیلی آینده؛ شهروندان افغانستان نیز می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی.",
+   "descEn": "NSP study/research stay deadline for the next academic year; Afghan citizens may apply with a Slovak host acceptance.",
+   "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)",
+   "startsAt": "2027-04-30T16:00:00",
+   "endsAt": null,
+   "kind": "deadline",
+   "description": "مهلت اقامت تحصیلی و پژوهشی NSP برای سال تحصیلی آینده؛ شهروندان افغانستان نیز می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی.",
+   "descriptionEn": "NSP study/research stay deadline for the next academic year; Afghan citizens may apply with a Slovak host acceptance.",
+   "host": "SAIA",
+   "hostEn": "SAIA",
+   "hostFa": "SAIA",
+   "location": "آنلاین — scholarships.sk",
+   "locationEn": "Online — scholarships.sk",
+   "locationFa": "آنلاین — scholarships.sk",
+   "joinUrl": "",
+   "registrationUrl": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)",
+   "sourceUrl": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)",
+   "timezone": "Europe/Bratislava",
+   "mode": "online",
+   "audience": "دانشجویان و پژوهشگران ماستری و دکترا با میزبان اسلواکیایی",
+   "audienceFa": "دانشجویان و پژوهشگران ماستری و دکترا با میزبان اسلواکیایی",
+   "audienceEn": "Master's and doctoral students/researchers with a Slovak host",
+   "afghanEligibility": "شهروندان افغانستان می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی",
+   "afghanEligibilityFa": "شهروندان افغانستان می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی",
+   "afghanEligibilityEn": "Afghan citizens may apply with a Slovak host acceptance",
+   "status": "confirmed"
+  },
+  {
    "slug": "auc-graduate-fellowship-cycle-2-deadline-fall-2027",
    "titleFa": "مهلت فلوشیپ ماستری AUC — دور دوم",
    "titleEn": "AUC graduate fellowship Cycle 2 deadline (Fall 2027)",
@@ -18178,138 +18157,54 @@
    "afghanEligibilityFa": "بله — صریحاً برای شهروندان افغان مقیم افغانستان، هند، ایران، قزاقستان، قرغیزستان، پاکستان، تاجیکستان، ترکیه یا ازبکستان؛ باید از دانشگاه فرانسه پذیرش داشته باشند و مقیم فرانسه نباشند. ماهانه ۹۰۰ یورو لیسانس/ماستری، معافیت فیس دانشگاه دولتی، تکت و بیمه"
   },
   {
-   "slug": "hzdr-summer-student-2027-deadline",
-   "titleFa": "مهلت برنامه تابستانی پژوهشی HZDR آلمان",
-   "titleEn": "HZDR Summer Student Program 2027 — application deadline",
-   "host": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR)",
-   "hostEn": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR)",
-   "hostFa": "مرکز پژوهشی HZDR درسدن",
-   "startsAt": "2027-01-24T22:00:00",
-   "endsAt": "2027-01-24T22:00:00",
-   "timezone": "Europe/Berlin",
-   "location": "Dresden, Germany (online application)",
-   "locationEn": "Dresden, Germany (online application)",
-   "locationFa": "درسدن، آلمان (درخواست آنلاین)",
-   "mode": "deadline",
-   "kind": "deadline",
-   "joinUrl": "https://www.hzdr.de/db/Cms?pOid=36868&pNid=2914",
-   "registrationUrl": "https://www.hzdr.de/db/Cms?pOid=36868&pNid=2914",
-   "sourceUrl": "https://www.hzdr.de/db/Cms?pOid=36868&pNid=2914",
-   "audience": "Senior bachelor and master students in natural sciences, life sciences, medicine, engineering and computing",
-   "audienceEn": "Senior bachelor and master students in natural sciences, life sciences, medicine, engineering and computing",
-   "audienceFa": "دانشجویان سال‌های آخر لیسانس و ماستری علوم طبیعی، طب، انجنیری و کمپیوتر",
-   "afghanEligibility": "Open to students from around the world; no nationality restriction stated on the official page. Paid placement with guesthouse accommodation and travel contribution; check visa route early.",
-   "afghanEligibilityEn": "Open to students from around the world; no nationality restriction stated on the official page. Paid placement with guesthouse accommodation and travel contribution; check visa route early.",
-   "afghanEligibilityFa": "برای دانشجویان سراسر جهان باز است و در صفحه رسمی محدودیت ملیت ذکر نشده است. اقامت و کمک سفر دارد؛ مسیر ویزا را زود بررسی کنید.",
-   "status": "confirmed",
-   "description": "برنامه پژوهشی هشت‌هفته‌ای تابستان ۲۰۲۷ در درسدن با معاش، اقامت مهمان‌خانه و کمک هزینه سفر. توصیه‌نامه استاد باید پیش از مهلت برسد.",
-   "descriptionEn": "Eight-week summer 2027 research placement in Dresden with salary, guesthouse accommodation and travel contribution. The professor recommendation must arrive before the deadline."
-  },
-  {
-   "slug": "desy-summer-student-2027-deadline",
-   "titleFa": "مهلت برنامه تابستانی پژوهشی DESY آلمان",
-   "titleEn": "DESY Summer Student Programme 2027 — application deadline",
-   "host": "DESY",
-   "hostEn": "DESY",
-   "hostFa": "مرکز پژوهشی DESY",
-   "startsAt": "2027-01-31",
-   "endsAt": "2027-01-31",
-   "timezone": "Europe/Berlin",
-   "location": "Hamburg or Zeuthen, Germany (online application)",
-   "locationEn": "Hamburg or Zeuthen, Germany (online application)",
-   "locationFa": "هامبورگ یا زویتن، آلمان (درخواست آنلاین)",
-   "mode": "deadline",
-   "kind": "deadline",
-   "joinUrl": "https://summerstudents.desy.de/",
-   "registrationUrl": "https://summerstudents.desy.de/",
-   "sourceUrl": "https://summerstudents.desy.de/",
-   "audience": "Undergraduate students in physics, scientific computing and engineering",
-   "audienceEn": "Undergraduate students in physics, scientific computing and engineering",
-   "audienceFa": "دانشجویان لیسانس فیزیک، کمپیوتر علمی و انجنیری",
-   "afghanEligibility": "International programme; no nationality restriction stated. Free hostel accommodation, 28.50 euros per day and at least partial travel reimbursement; check visa route early.",
-   "afghanEligibilityEn": "International programme; no nationality restriction stated. Free hostel accommodation, 28.50 euros per day and at least partial travel reimbursement; check visa route early.",
-   "afghanEligibilityFa": "برنامه بین‌المللی است و محدودیت ملیت ذکر نشده است. اقامت رایگان، روزانه ۲۸٫۵۰ یورو و بازپرداخت بخشی از سفر دارد؛ مسیر ویزا را زود بررسی کنید.",
-   "status": "confirmed",
-   "description": "دوره پژوهشی ۷٫۵ هفته‌ای تابستان ۲۰۲۷ در هامبورگ یا زویتن با اقامت رایگان و معاش روزانه. توصیه‌نامه تا ۱۶ فبروری ۲۰۲۷ فرستاده می‌شود.",
-   "descriptionEn": "7.5-week summer 2027 research placement in Hamburg or Zeuthen with free accommodation and a daily salary. The reference letter is due by 16 February 2027."
-  },
-  {
-   "slug": "ediss-erasmus-mundus-scholarship-deadline-2027",
-   "titleFa": "مهلت بورسیه اراسموس موندوس EDISS",
-   "titleEn": "EDISS Erasmus Mundus scholarship application deadline (2027 intake)",
-   "host": "EDISS consortium",
-   "hostEn": "EDISS consortium",
-   "hostFa": "کنسرسیوم EDISS",
-   "startsAt": "2027-01-12T15:00:00",
-   "endsAt": "2027-01-12T15:00:00",
-   "timezone": "Europe/Helsinki",
-   "location": "Online application via Studyinfo.fi",
-   "locationEn": "Online application via Studyinfo.fi",
-   "locationFa": "درخواست آنلاین از راه Studyinfo.fi",
-   "mode": "deadline",
-   "kind": "deadline",
-   "joinUrl": "https://www.master-ediss.eu/application-process/",
-   "registrationUrl": "https://www.master-ediss.eu/application-process/",
-   "sourceUrl": "https://www.master-ediss.eu/application-process/",
-   "audience": "Master's applicants in data science and engineering",
-   "audienceEn": "Master's applicants in data science and engineering",
-   "audienceFa": "متقاضیان ماستری علم داده و انجنیری",
-   "afghanEligibility": "Erasmus Mundus scholarships are open to applicants worldwide; Afghan nationality is not named explicitly on the programme page checked.",
-   "afghanEligibilityEn": "Erasmus Mundus scholarships are open to applicants worldwide; Afghan nationality is not named explicitly on the programme page checked.",
-   "afghanEligibilityFa": "بورسیه‌های اراسموس موندوس برای متقاضیان سراسر جهان باز است؛ ملیت افغان در صفحه برنامه صریحاً نام برده نشده است.",
-   "status": "confirmed",
-   "description": "مهلت درخواست بورسیه اراسموس موندوس و EDISS برای ورودی ۲۰۲۷ تا ۲۰۲۹؛ ساعت ۱۵:۰۰ به وقت هلسینکی. ضمایم درخواست ثبت‌شده تا ۱۹ جنوری ۲۰۲۷ به‌روز شده می‌تواند.",
-   "descriptionEn": "Erasmus Mundus and EDISS scholarship application deadline for the 2027-29 intake, at 15:00 Helsinki time. Enclosures in a submitted application can be updated until 19 January 2027."
-  },
-  {
-   "slug": "slovakia-nsp-deadline-2027-04-30",
-   "titleFa": "مهلت برنامه ملی بورسیه اسلواکیا NSP",
-   "titleEn": "Slovakia National Scholarship Programme (NSP) deadline",
-   "date": "2027-04-30",
-   "time": "16:00",
-   "placeFa": "آنلاین — scholarships.sk",
-   "placeEn": "Online — scholarships.sk",
-   "organizerFa": "SAIA",
-   "organizerEn": "SAIA",
-   "type": "deadline",
-   "descFa": "مهلت اقامت تحصیلی و پژوهشی NSP برای سال تحصیلی آینده؛ شهروندان افغانستان نیز می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی.",
-   "descEn": "NSP study/research stay deadline for the next academic year; Afghan citizens may apply with a Slovak host acceptance.",
-   "url": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)",
-   "startsAt": "2027-04-30T16:00:00",
+   "description": "سمینار ویژه دانشجویان دختر افغان که دنبال بورسیه‌اند: انتخاب فرصت مناسب، ساخت CV و انگیزه‌نامه، و برنامه عملی درخواست. تاریخ و لینک ثبت‌نام به‌زودی در همین بخش اعلان می‌شود.",
    "endsAt": null,
-   "kind": "deadline",
-   "description": "مهلت اقامت تحصیلی و پژوهشی NSP برای سال تحصیلی آینده؛ شهروندان افغانستان نیز می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی.",
-   "descriptionEn": "NSP study/research stay deadline for the next academic year; Afghan citizens may apply with a Slovak host acceptance.",
-   "host": "SAIA",
-   "hostEn": "SAIA",
-   "hostFa": "SAIA",
-   "location": "آنلاین — scholarships.sk",
-   "locationEn": "Online — scholarships.sk",
-   "locationFa": "آنلاین — scholarships.sk",
+   "host": "اسکالر‌تیپس",
+   "id": 2,
    "joinUrl": "",
-   "registrationUrl": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)",
-   "sourceUrl": "https://www.studyinslovakia.saia.sk/en/main/scholarships/scholarships-for-master-study/master-study-stay-(short-term-mobility)",
-   "timezone": "Europe/Bratislava",
-   "mode": "online",
-   "audience": "دانشجویان و پژوهشگران ماستری و دکترا با میزبان اسلواکیایی",
-   "audienceFa": "دانشجویان و پژوهشگران ماستری و دکترا با میزبان اسلواکیایی",
-   "audienceEn": "Master's and doctoral students/researchers with a Slovak host",
-   "afghanEligibility": "شهروندان افغانستان می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی",
-   "afghanEligibilityFa": "شهروندان افغانستان می‌توانند درخواست دهند، به شرط پذیرش میزبان اسلواکیایی",
-   "afghanEligibilityEn": "Afghan citizens may apply with a Slovak host acceptance",
-   "status": "confirmed"
+   "kind": "seminar",
+   "location": "آنلاین",
+   "slug": "seminar-az-roya-ta-bursiya",
+   "startsAt": null,
+   "timezone": "Europe/Prague",
+   "titleEn": "From Dream to Scholarship Seminar",
+   "titleFa": "سمینار «از رؤیا تا بورسیه»",
+   "descriptionEn": "Special seminar for Afghan female students seeking scholarships: choosing a suitable opportunity, building a CV and motivation letter, and a practical application plan. The date and registration link will be announced soon in this section.",
+   "hostEn": "ScholarTips",
+   "locationEn": "Online",
+   "hostFa": "اسکالر‌تیپس",
+   "locationFa": "آنلاین"
+  },
+  {
+   "description": "جلسه‌های منظم آماده‌سازی بورسیه معمولاً ساعت ۱۷:۰۰ به وقت اروپای مرکزی برگزار می‌شود. تاریخ دقیق هر جلسه و لینک ورود در کمیونیتی اسکالر‌تیپس و همین بخش اعلان می‌شود.",
+   "endsAt": null,
+   "host": "اسکالر‌تیپس",
+   "id": 3,
+   "joinUrl": "",
+   "kind": "live",
+   "location": "آنلاین",
+   "slug": "scholartips-weekly-sessions",
+   "startsAt": null,
+   "timezone": "Europe/Prague",
+   "titleEn": "ScholarTips Weekly Sessions",
+   "titleFa": "جلسه‌های هفتگی اسکالر‌تیپس",
+   "descriptionEn": "Regular scholarship preparation sessions are usually held at 17:00 Central European Time. The exact date of each session and the joining link will be announced in the ScholarTips community and in this section.",
+   "hostEn": "ScholarTips",
+   "locationEn": "Online",
+   "hostFa": "اسکالر‌تیپس",
+   "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.22",
- "appVersionCode": 112,
+ "appLatestVersion": "10.23",
+ "appVersionCode": 113,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Ausbildung back navigation fixed: one step back to the Ausbildung list, keeping filters and scroll position.",
+ "appReleaseNotes": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "اعلان‌ها و اشتراک روزانه مطمئن‌تر شد: وضعیت واقعی اشتراک، تلاش دوباره ارسال ناموفق و اعلان تازه.",
-  "en": "More reliable announcements and daily subscription: real subscription status, retry of failed sends, and fresh announcements."
+  "fa": "بررسی کامل اپ به‌عنوان کاربر؛ اصلاح برگشت و عنوان صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد انگلیسی، اشتراک روزانه، آپدیت امن‌تر و هشدارهای ویزا.",
+  "en": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -18337,47 +18232,47 @@
  },
  "announcements": [
   {
+   "id": "v1023-qa",
+   "priority": 10,
+   "startsAt": "2026-12-26",
+   "endsAt": "2027-01-31",
+   "titleFa": "نسخه 10.23 آماده است",
+   "titleEn": "Version 10.23 is available",
+   "bodyFa": "بررسی کامل اپ انجام شد؛ برگشت صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد و اشتراک روزانه اصلاح شدند.",
+   "bodyEn": "Full app QA completed; back navigation, Ausbildung saves, notifications, documents and daily subscription were fixed.",
+   "ctaFa": "دانلود نسخه 10.23",
+   "ctaEn": "Download version 10.23",
+   "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
+  },
+  {
    "id": "ausbildung-launch",
    "priority": 5,
+   "startsAt": "2026-12-26",
+   "endsAt": "2027-02-28",
    "titleFa": "بخش تازه: آوسبیلدونگ آلمان 🇩🇪",
    "titleEn": "New: German Ausbildung 🇩🇪",
    "bodyFa": "فرصت‌های آموزش حرفه‌ای با معاش در آلمان، با سطح زبان و راهنمای ویزا — هر روز فرصت تازه.",
    "bodyEn": "Paid vocational training openings in Germany, with language levels and a visa guide — new openings daily.",
-   "ctaFa": "دانلود نسخه اصلاح‌شده 10.21",
-   "ctaEn": "Download corrected version 10.21",
-   "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
-   "startsAt": "2026-12-26",
-   "endsAt": "2027-02-28"
-  },
-  {
-   "id": "v1019-reliability",
-   "startsAt": "2026-12-26",
-   "endsAt": "2027-01-31",
-   "priority": 10,
-   "titleFa": "نسخه 10.19 آماده است",
-   "titleEn": "Version 10.19 is available",
-   "bodyFa": "اعلان‌ها و اشتراک روزانه مطمئن‌تر شد. وضعیت واقعی اشتراک را در بیشتر ← اشتراک روزانه ببینید.",
-   "bodyEn": "Announcements and the daily subscription are more reliable. See your real subscription status in More → Daily subscription.",
-   "ctaFa": "دانلود نسخه 10.19",
-   "ctaEn": "Download version 10.19",
+   "ctaFa": "دیدن آوسبیلدونگ",
+   "ctaEn": "View Ausbildung",
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   },
   {
    "id": "daily-fresh",
+   "priority": 5,
    "startsAt": "2026-12-26",
    "endsAt": "2027-01-31",
-   "priority": 5,
    "titleFa": "بورسیه‌های تازه، هر ساعت",
    "titleEn": "Fresh scholarships, every hour",
    "bodyFa": "بورسیه‌های تاییدشده تازه را در بخش جدیدترین‌ها ببینید.",
    "bodyEn": "See freshly verified scholarships in the Latest section.",
    "ctaFa": "دیدن بورسیه‌ها",
    "ctaEn": "View scholarships",
-   "url": ""
+   "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "برگشت از جزئیات آوسبیلدونگ اصلاح شد: یک گام به فهرست آوسبیلدونگ برمی‌گردید، با حفظ فیلتر و جای اسکرول.",
- "appReleaseNotesEn": "Ausbildung back navigation fixed: one step back to the Ausbildung list, keeping filters and scroll position.",
+ "appReleaseNotesFa": "بررسی کامل اپ به‌عنوان کاربر؛ اصلاح برگشت و عنوان صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد انگلیسی، اشتراک روزانه، آپدیت امن‌تر و هشدارهای ویزا.",
+ "appReleaseNotesEn": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -19034,5 +18929,7 @@
    "warningFa": "C1 و دیپلم شرط است؛ مسیر دشوارتر برای متقاضی بیرون آلمان.",
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
- ]
+ ],
+ "appUpdateNotesFa": "بررسی کامل اپ به‌عنوان کاربر؛ اصلاح برگشت و عنوان صفحه‌ها، ذخیره آوسبیلدونگ، اعلان‌ها، اسناد انگلیسی، اشتراک روزانه، آپدیت امن‌تر و هشدارهای ویزا.",
+ "appUpdateNotesEn": "Full user-style QA; fixed back navigation and page titles, Ausbildung saves, notifications, English documents, daily subscription, safer updates and visa warnings."
 }
