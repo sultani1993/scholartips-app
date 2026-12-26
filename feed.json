@@ -1,6 +1,298 @@
 {
- "updatedAt": "2026-12-26T16:00:15+00:00",
+ "updatedAt": "2026-12-26T16:35:02+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 326,
+   "slug": "euroculture-erasmus-mundus-master-netherlands",
+   "nameFa": "بورسیه اراسموس موندوس Euroculture ماستری جامعه و فرهنگ اروپا - هالند",
+   "nameEn": "Euroculture Erasmus Mundus Joint Master, European Society and Culture, Netherlands",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه خرونینگن و شرکای کنسرسیوم اروپا",
+   "universityEn": "University of Groningen and European consortium partners",
+   "degree": "master",
+   "fields": "ماستری دوساله میان رشته ای علوم انسانی و اجتماعی: روابط بین المللی، تاریخ، مطالعات فرهنگی، علوم سیاسی و رشته های نزدیک، با تحرک میان دانشگاه های شریک اروپا",
+   "fieldsEn": "Two-year interdisciplinary master's in humanities and social sciences: international relations, history, cultural studies, political science and related fields, with mobility among European partner universities",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "معافیت کامل فیس تحصیل و هزینه اشتراک، کمک هزینه ۱٬۴۰۰ یورو در ماه برای مصارف زندگی در تمام ۲۴ ماه (مجموع ۳۳٬۶۰۰ یورو) و بیمه صحی",
+   "stipendTextEn": "Full tuition and participation-cost waiver, EUR 1,400 per month for living expenses throughout the 24 months (EUR 33,600 in total) and health insurance",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست دوره ۲۰۲۷ تا ۲۰۲۹ اکنون باز است؛ برای بورسیه اراسموس موندوس درخواست کامل باید تا ۱۵ جنوری ۲۰۲۷ سپرده شود و سند تکمیل لیسانس نیز تا همان تاریخ لازم است",
+   "deadlineTextEn": "Applications for the 2027-2029 intake are open now; for an Erasmus Mundus scholarship the complete application, including proof of bachelor's completion, must be submitted by 15 January 2027",
+   "summary": "برنامه مشترک اراسموس موندوس برای ماستری مطالعات اروپا با هماهنگی دانشگاه خرونینگن و شرکا در چند کشور اروپا.",
+   "summaryEn": "An Erasmus Mundus joint master's in European studies coordinated by the University of Groningen with partners in several European countries.",
+   "conditions": "لیسانس مرتبط علوم انسانی یا اجتماعی معادل حداقل سه سال تحصیل دانشگاهی اروپایی لازم است؛ آیلتس آکادمیک ۶٫۵ بدون نمره کمتر از ۶٫۵ در هر بخش، یا معادل پذیرفته شده آن. اقتصاد، مدیریت، انجنیری و علوم دقیق به تنهایی معمولا مناسب نیستند.",
+   "conditionsEn": "A relevant humanities or social-sciences bachelor's equivalent to at least three years of European university study is required; IELTS Academic 6.5 with no section below 6.5, or an accepted equivalent. Economics, management, engineering and exact sciences alone are generally not suitable.",
+   "visaNote": "فیس تحصیل معاف است و کمک هزینه ماهانه برای زندگی است؛ نامه بورسیه باید برای اثبات تمکن مالی ویزا کافی باشد و موجودی جداگانه برای فیس لازم نیست.",
+   "visaNoteEn": "Tuition is waived and the monthly allowance covers living costs; the award letter should serve as visa proof of funds, with no separate tuition balance needed.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.euroculturemaster.eu/application-procedure",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "humanities",
+     "law-social"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T16:35:02+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 327,
+   "slug": "flood-risk-management-erasmus-mundus-master-netherlands",
+   "nameFa": "بورسیه اراسموس موندوس مدیریت خطر سیل ماستری آب و توسعه پایدار - هالند",
+   "nameEn": "Flood Risk Management Erasmus Mundus Joint Master, Netherlands",
+   "countryFa": "هالند",
+   "countryEn": "Netherlands",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "انستیتوت IHE Delft و شرکای درسدن، بارسلونا و لیوبلیانا",
+   "universityEn": "IHE Delft with partners in Dresden, Barcelona and Ljubljana",
+   "degree": "master",
+   "fields": "ماستری دوساله مدیریت خطر سیل: هایدرولوژی، مدل سازی سیل، انجنیری و برنامه ریزی، با تحصیل در آلمان، هالند، اسپانیا و اسلوونیا",
+   "fieldsEn": "Two-year master's in flood risk management: hydrology, flood modelling, engineering and planning, studying in Germany, the Netherlands, Spain and Slovenia",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "هزینه اشتراک به طور کامل پرداخت می شود (فیس تحصیل، کتابخانه و لابراتوار، بیمه کامل و هزینه های اجباری) و کمک هزینه ۱٬۴۰۰ یورو در ماه برای زندگی، اقامت، سفر و استقرار حداکثر ۲۴ ماه؛ حدود ۱۴ بورسیه برای دوره ۲۰۲۷ تا ۲۰۲۹",
+   "stipendTextEn": "Participation costs covered in full (tuition, library and laboratory, full insurance and mandatory costs) plus EUR 1,400 per month for subsistence, accommodation, travel and installation for up to 24 months; about 14 scholarships for 2027-2029",
+   "status": "open",
+   "deadline": "2027-01-03",
+   "deadlineConfirmed": true,
+   "deadlineText": "درخواست اکنون باز است؛ مهلت متقاضیان کشورهای شریک (شامل افغانستان) ۳ جنوری ۲۰۲۷ ساعت ۲۳:۵۹ به وقت هالند است، نتیجه در آغاز اپریل ۲۰۲۷ اعلان می شود و نمره انگلیسی را می توان تا ۱ فبروری ۲۰۲۷ بارگذاری کرد",
+   "deadlineTextEn": "Applications are open now; the deadline for partner-country applicants (including Afghanistan) is 3 January 2027 at 23:59 Dutch time, outcomes come in early April 2027, and English results may be uploaded until 1 February 2027",
+   "summary": "برنامه مشترک اراسموس موندوس مدیریت خطر سیل با هماهنگی IHE Delft؛ صفحه رسمی کشورهای برنامه را نام می برد و می گوید کشورهای شریک همه کشورهای دیگر اند، پس افغانستان شامل است.",
+   "summaryEn": "An Erasmus Mundus joint master in flood risk management coordinated by IHE Delft; the official page names the programme countries and states partner countries are all other countries, so Afghanistan is included.",
+   "conditions": "لیسانس مرتبط با نمره کافی لازم است؛ کسانی که قبلا بورسیه اراسموس موندوس گرفته اند واجد شرایط نیستند. برنامه به زبان انگلیسی است و مهارت کافی انگلیسی لازم است.",
+   "conditionsEn": "A relevant bachelor's degree with a sufficient grade is required; previous Erasmus Mundus scholarship holders are ineligible. The programme is taught in English and adequate English is required.",
+   "visaNote": "فیس تحصیل پرداخت می شود و کمک هزینه ماهانه برای زندگی، اقامت و سفر است؛ نامه بورسیه باید برای اثبات تمکن مالی ویزا کافی باشد.",
+   "visaNoteEn": "Tuition is paid and the monthly allowance covers subsistence, accommodation and travel; the award letter should serve as visa proof of funds.",
+   "warning": "افغانستان در گروه کشورهای شریک شامل است، چون صفحه رسمی می گوید کشورهای شریک همه کشورهای دیگر اند؛ با این حال پیش از هر پرداخت، شرایط رشته و زبان را در صفحه رسمی بررسی کنید.",
+   "warningEn": "Afghanistan is included in the partner-country group because the official page states partner countries are all other countries; still check programme and language conditions on the official page before any payment.",
+   "afghanStatus": "explicit",
+   "url": "https://www.floodriskmaster.org/scholarships",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "engineering",
+     "science",
+     "agriculture-environment"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T16:35:01+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 328,
+   "slug": "ama-plus-karts-arts-bachelor-master-south-korea",
+   "nameFa": "بورسیه AMA+ دانشگاه ملی هنرهای کوریا لیسانس و ماستری هنر - کوریای جنوبی",
+   "nameEn": "AMA+ Scholarship, Korea National University of Arts (Bachelor's and Master's), South Korea",
+   "countryFa": "کوریای جنوبی",
+   "countryEn": "South Korea",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه ملی هنرهای کوریا",
+   "universityEn": "Korea National University of Arts (K-Arts)",
+   "degree": "both",
+   "fields": "لیسانس و ماستری هنر: موسیقی، درامه، رقص، فلم و تلویزیون و چندرسانه ای، هنرهای دیداری و هنرهای سنتی کوریایی؛ رشته های باز هر سال در رهنمود همان دوره اعلام می شود",
+   "fieldsEn": "Bachelor's and master's in the arts: music, drama, dance, film, television and multimedia, visual arts and Korean traditional arts; open majors are announced in each cycle's guideline",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "travel",
+    "insurance",
+    "housing"
+   ],
+   "stipendText": "فیس تحصیل کامل برای سمسترهای عادی، کمک هزینه ماهانه ۸۰۰٬۰۰۰ وون کوریایی، تکت هوایی رفت و برگشت اقتصادی برای ورود و فراغت، کورس فشرده شش ماهه زبان کوریایی، کمک استقرار ۲۰۰٬۰۰۰ وون، کمک پایان نامه تا ۱٬۰۰۰٬۰۰۰ وون، کمک مهارت زبان کوریایی ۱۰۰٬۰۰۰ وون در ماه برای یک سال و بیمه صحی ملی",
+   "stipendTextEn": "Full tuition for regular semesters, monthly allowance of KRW 800,000, economy airfare for entrance and graduation, six-month intensive Korean language training, KRW 200,000 settlement allowance, graduation thesis allowance up to KRW 1,000,000, Korean proficiency grant of KRW 100,000 per month for one year and national health insurance",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دور ورود ۲۰۲۷ بسته شده است؛ دور بعدی برای ورود ۲۰۲۸ انتظار می رود در فبروری ۲۰۲۷ اعلام شود و درخواست آنلاین حدود اوایل می ۲۰۲۷ برای مدت کوتاه باز شود، اما تاریخ ها هنوز تایید نشده اند",
+   "deadlineTextEn": "The 2027-entry cycle has closed; the next cycle for 2028 entry is expected to be announced in February 2027 with a short online application window around early May 2027, but dates are not yet confirmed",
+   "summary": "بورسیه کامل دولتی کوریا برای استعدادهای هنری کشورهای دریافت کننده کمک توسعه؛ افغانستان در فهرست کشورهای واجد شرایط OECD DAC شامل است و متقاضی و هر دو والد باید شهروند کشور واجد شرایط باشند.",
+   "summaryEn": "A fully funded Korean government scholarship for artistic talent from development-assistance recipient countries; Afghanistan is on the OECD DAC eligible list and the applicant and both parents must hold citizenship of an eligible country.",
+   "conditions": "برای لیسانس سند مکتب و برای ماستری سند لیسانس لازم است؛ نمونه کار هنری برای بیشتر رشته ها و سطح زبان کوریایی تعیین شده هر دپارتمنت (TOPIK یا معادل آن) لازم است.",
+   "conditionsEn": "A high-school diploma for bachelor's and a bachelor's degree for master's are required; an artistic portfolio for most majors and the department's required Korean proficiency level (TOPIK or equivalent) are required.",
+   "visaNote": "فیس، کمک ماهانه، تکت و بیمه پرداخت می شود؛ نامه بورسیه باید اثبات تمکن مالی ویزا را تامین کند، اما هزینه های شخصی اضافی با محصل است.",
+   "visaNoteEn": "Tuition, monthly allowance, airfare and insurance are covered; the award letter should satisfy visa proof of funds, with extra personal costs on the student.",
+   "warning": "افغانستان صریح در فهرست کشورهای واجد شرایط شامل است، اما شهروندی هر دو والد نیز باید از کشور واجد شرایط باشد؛ پیش از آماده سازی نمونه کار، رهنمود دور بعدی و رشته های باز را بررسی کنید.",
+   "warningEn": "Afghanistan is explicitly on the eligible-country list, but both parents must also hold eligible-country citizenship; check the next cycle guideline and open majors before preparing a portfolio.",
+   "afghanStatus": "explicit",
+   "url": "https://www.karts.ac.kr/en/karts/ama.do",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [
+     "AF"
+    ],
+    "excludedCitizenships": [],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "humanities"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-26T16:35:00+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 329,
+   "slug": "mahasarakham-msu-international-scholarship-bachelor-thailand",
+   "nameFa": "بورسیه بین المللی دانشگاه ماهاساراخام لیسانس - تایلند",
+   "nameEn": "Mahasarakham University Scholarships for International Students (Bachelor's), Thailand",
+   "countryFa": "تایلند",
+   "countryEn": "Thailand",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه ماهاساراخام",
+   "universityEn": "Mahasarakham University (MSU)",
+   "degree": "bachelor",
+   "fields": "لیسانس تمام وقت در برنامه های دانشگاه؛ پذیرش از دانشکده یا برنامه مربوط پیش از بورسیه لازم است",
+   "fieldsEn": "Full-time bachelor's programmes across the university; an acceptance offer from the relevant faculty or programme is required before the scholarship",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "۴۰ بورسیه در دور ۲۰۲۶: معافیت کامل فیس تحصیل یا معافیت ۵۰ درصدی فیس تحصیل؛ کمک هزینه زندگی، خوابگاه و بیمه در اعلامیه گفته نشده است",
+   "stipendTextEn": "40 scholarships in the 2026 cycle: full tuition-fee waiver or 50 percent tuition-fee waiver; no living allowance, accommodation or insurance is stated in the announcement",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "مهلت دور ۲۰۲۶ در ۱۰ اپریل ۲۰۲۶ بود؛ دور بعدی حدود اپریل ۲۰۲۷ انتظار می رود اما هنوز اعلام نشده است و باید از دفتر امور بین المللی دانشگاه پرسیده شود",
+   "deadlineTextEn": "The 2026 cycle deadline was 10 April 2026; the next cycle is expected around April 2027 but has not been announced and must be checked with the university's international office",
+   "summary": "بورسیه سالانه دانشگاه دولتی تایلند برای محصلان بین المللی برجسته لیسانس که شهروند تایلند نیستند.",
+   "summaryEn": "An annual Thai public-university scholarship for outstanding international bachelor's students who do not hold Thai nationality.",
+   "conditions": "شهروند تایلند نباشید، نامه پذیرش لیسانس تمام وقت داشته باشید، سند مکتب یا معادل آن و صحت خوب لازم است و نباید بورسیه کامل دیگری داشته باشید؛ زبان برنامه انتخابی را جداگانه بررسی کنید.",
+   "conditionsEn": "Non-Thai nationality, a full-time bachelor's acceptance offer, upper-secondary certificate or equivalent and good health are required, with no other full scholarship; check the chosen programme's language separately.",
+   "visaNote": "فقط فیس تحصیل معاف می شود و کمک زندگی نیست؛ برای ویزای محصل تایلند هنوز باید هزینه زندگی و موجودی بانکی را نشان دهید.",
+   "visaNoteEn": "Only tuition is waived with no living support; you must still show living funds and a bank balance for the Thai student visa.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://inter.msu.ac.th/mahasarakham-university-opens-applications-for-msu-scholarships-for-international-students-2026/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "TH"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "business",
+     "humanities",
+     "science"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-26T16:34:59+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-26",
+   "id": 330,
+   "slug": "inti-international-education-scholarship-bachelor-master-malaysia",
+   "nameFa": "بورسیه تحصیلات بین المللی INTI لیسانس و ماستری - مالیزیا",
+   "nameEn": "INTI International Education Scholarship (Bachelor's and Master's), Malaysia",
+   "countryFa": "مالیزیا",
+   "countryEn": "Malaysia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه بین المللی INTI",
+   "universityEn": "INTI International University and Colleges",
+   "degree": "both",
+   "fields": "همه برنامه های لیسانس و ماستری به جز برنامه های زبان انگلیسی فشرده و بهبود انگلیسی",
+   "fieldsEn": "All bachelor's and master's programmes except Intensive English and English Improvement programmes",
+   "fundingLevel": "partial",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "حداکثر ۴۵ درصد تخفیف فقط از فیس تحصیل سال اول، با تعداد محدود و به ترتیب درخواست؛ فیس سال های بعد، خوابگاه، بیمه و هزینه های ویزا و EMGS شامل نیست",
+   "stipendTextEn": "Up to 45 percent off first-year tuition fees only, limited in number and first-come, first-served; later years' tuition, accommodation, insurance and visa and EMGS fees are not included",
+   "status": "open",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "درخواست با پذیرش ورود بعدی باز است و مهلت ثابت نشر نشده است؛ فقط با آخرین نتایج رسمی سال جاری و پیش از شروع برنامه درخواست دهید، چون درخواست دیر پذیرفته نمی شود",
+   "deadlineTextEn": "Applications are open with admission for the next intake and no fixed deadline is published; apply with your latest current-year official results before the programme starts, as late applications are not entertained",
+   "summary": "بورسیه دانشگاه خصوصی مالیزیا برای همه محصلان بین المللی جدید؛ شهروندان مالیزیا واجد شرایط نیستند.",
+   "summaryEn": "A Malaysian private-university scholarship for all new international students; Malaysian citizens are not eligible.",
+   "conditions": "محصل بین المللی جدید تمام وقت باشید و آخرین نتایج رسمی سال جاری را ارائه کنید؛ برای نگه داشتن بورسیه باید همه مضمون ها را کامیاب شوید و فقط یک بورسیه INTI داشته باشید.",
+   "conditionsEn": "Be a new full-time international student presenting your latest current-year official results; pass all subjects to keep the award and hold only one INTI scholarship.",
+   "visaNote": "این بورسیه جزئی و فقط سال اول است و اثبات تمکن مالی ویزا را تامین نمی کند؛ فیس باقی مانده، هزینه زندگی و هزینه های EMGS و ویزا با محصل است.",
+   "visaNoteEn": "This partial first-year award does not satisfy visa proof of funds; remaining tuition, living costs and EMGS and visa fees are the student's responsibility.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://newinti.edu.my/international-students/international-scholarship/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "MY"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "business",
+     "computer",
+     "engineering"
+    ],
+    "funding": "partial"
+   },
+   "addedAt": "2026-12-26T16:34:58+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
