@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T15:40:20+00:00",
+ "updatedAt": "2026-12-26T16:00:15+00:00",
  "items": [
   {
    "featured": false,
@@ -19401,16 +19401,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.29",
- "appVersionCode": 119,
+ "appLatestVersion": "10.30",
+ "appVersionCode": 120,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Secure separate admin accounts: each admin signs in with their own email and password.",
+ "appReleaseNotes": "Admin opening no longer jumps the page, and the owner setup link was fixed.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "حساب‌های جداگانه و امن مدیریت اضافه شد: هر مدیر با ایمیل و رمز خودش وارد می‌شود.",
-  "en": "Secure separate admin accounts: each admin signs in with their own email and password."
+  "fa": "بازشدن مدیریت دیگر صفحه را جابه‌جا نمی‌کند و لینک ساخت حساب مالک اصلاح شد.",
+  "en": "Admin opening no longer jumps the page, and the owner setup link was fixed."
  },
  "dailyImage": {
   "date": "2026-12-26",
@@ -19477,8 +19477,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "حساب‌های جداگانه و امن مدیریت اضافه شد: هر مدیر با ایمیل و رمز خودش وارد می‌شود.",
- "appReleaseNotesEn": "Secure separate admin accounts: each admin signs in with their own email and password.",
+ "appReleaseNotesFa": "بازشدن مدیریت دیگر صفحه را جابه‌جا نمی‌کند و لینک ساخت حساب مالک اصلاح شد.",
+ "appReleaseNotesEn": "Admin opening no longer jumps the page, and the owner setup link was fixed.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -20136,8 +20136,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "حساب‌های جداگانه و امن مدیریت اضافه شد: هر مدیر با ایمیل و رمز خودش وارد می‌شود.",
- "appUpdateNotesEn": "Secure separate admin accounts: each admin signs in with their own email and password.",
+ "appUpdateNotesFa": "بازشدن مدیریت دیگر صفحه را جابه‌جا نمی‌کند و لینک ساخت حساب مالک اصلاح شد.",
+ "appUpdateNotesEn": "Admin opening no longer jumps the page, and the owner setup link was fixed.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",

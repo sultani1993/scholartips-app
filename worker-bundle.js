@@ -563,7 +563,7 @@ async function makeLink(env, { email, role, kind, createdBy, ttlMs }) {
     createdBy || null,
     nowIso()
   ).run();
-  return `${base(env)}/admin/accept#token=${token}`;
+  return `${base(env)}/admin/accept/${token}`;
 }
 async function mailLink(env, to, link, kind) {
   const fa = {
@@ -595,13 +595,14 @@ var bodyJson = async (req) => {
 async function handleAdmin(req, env, url) {
   await ensureAuthTables(env);
   const path = url.pathname, method = req.method;
-  if (path === "/admin/accept" && method === "GET") return acceptPage();
+  if ((path === "/admin/accept" || /^\/admin\/accept\/[a-f0-9]{64}$/i.test(path)) && method === "GET") return acceptPage();
   if (path === "/admin/bootstrap/request" && method === "POST") {
     const { results } = await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_users").all();
     if (results[0].n > 0) return json2({ ok: false, error: "bootstrap_closed" }, 403);
     const r = await rateHit(env, "bootstrap:" + ipOf(req), 3, 36e5);
     if (r.limited) return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
     const email = ownerEmail(env);
+    await env.DB.prepare("UPDATE admin_invites SET used_at=? WHERE email=? AND kind='bootstrap' AND used_at IS NULL").bind(nowIso(), email).run();
     const link = await makeLink(env, { email, role: "owner", kind: "bootstrap", ttlMs: INVITE_MS });
     const mail = await mailLink(env, email, link, "bootstrap");
     await audit(env, req, { email, action: "bootstrap_link_sent", detail: mail.ok ? "sent" : "mail_failed" });
@@ -782,8 +783,8 @@ function acceptPage() {
 <button id="go" style="width:100%;background:#075f98;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;font-size:16px">\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0648 \u0648\u0631\u0648\u062F</button>
 <p id="msg" style="line-height:1.9"></p></div>
 <script>
-var token=(location.hash.match(/token=([a-f0-9]{64})/i)||[])[1]||'';
-history.replaceState(null,'',location.pathname);
+var token=(location.pathname.match(//admin/accept/([a-f0-9]{64})/i)||location.hash.match(/token=([a-f0-9]{64})/i)||[])[1]||'';
+history.replaceState(null,'','/admin/accept');
 document.getElementById('go').onclick=async function(){
  var msg=document.getElementById('msg'),pw=document.getElementById('pw').value;
  if(!token){msg.textContent='\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A.';return;}
