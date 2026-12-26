@@ -293,8 +293,6 @@ async function gh(env, path, init = {}) {
   });
 }
 async function handlePodcastUpload(req, env) {
-  if (!env.ADMIN_TOKEN || !timingSafeEqual(req.headers.get("authorization") || "", `Bearer ${env.ADMIN_TOKEN}`))
-    return json({ ok: false, error: "unauthorized" }, 401);
   if (!env.GITHUB_TOKEN) return json({
     ok: false,
     error: "podcast_not_configured",
@@ -394,8 +392,425 @@ async function handlePodcastUpload(req, env) {
   return json({ ok: false, error: "github_feed_conflict", audioUrl }, 409);
 }
 
+// src/auth.js
+var ROLES = ["owner", "admin", "editor"];
+var PERMISSIONS = {
+  owner: ["podcast:upload", "admins:manage", "audit:view", "content:manage"],
+  admin: ["podcast:upload", "content:manage"],
+  editor: ["podcast:upload"]
+};
+var can = (user, perm) => !!user && user.status === "active" && (PERMISSIONS[user.role] || []).includes(perm);
+var SESSION_MS = 12 * 36e5;
+var INVITE_MS = 48 * 36e5;
+var RESET_MS = 36e5;
+var PBKDF2_ITER = 21e4;
+var json2 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: {
+  "content-type": "application/json",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer"
+} });
+var nowIso = () => (/* @__PURE__ */ new Date()).toISOString();
+var base = (env) => (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
+var ownerEmail = (env) => normEmail(env.OWNER_EMAIL || "alem.sultani786@gmail.com");
+var ipOf = (req) => req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+var tablesReady = false;
+async function ensureAuthTables(env) {
+  if (tablesReady && !env.__testDb) return;
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS admin_users(
+     id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,name TEXT NOT NULL DEFAULT '',
+     role TEXT NOT NULL DEFAULT 'editor',password_hash TEXT NOT NULL,
+     status TEXT NOT NULL DEFAULT 'active',failed_count INTEGER NOT NULL DEFAULT 0,
+     locked_until TEXT,last_login_at TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS admin_sessions(
+     token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL,created_at TEXT NOT NULL,
+     expires_at TEXT NOT NULL,last_seen_at TEXT NOT NULL,ip_hash TEXT,ua TEXT,revoked_at TEXT)`,
+    `CREATE TABLE IF NOT EXISTS admin_invites(
+     token_hash TEXT PRIMARY KEY,email TEXT NOT NULL,role TEXT NOT NULL,kind TEXT NOT NULL DEFAULT 'invite',
+     expires_at TEXT NOT NULL,used_at TEXT,created_by TEXT,created_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS admin_audit(
+     id INTEGER PRIMARY KEY AUTOINCREMENT,ts TEXT NOT NULL,user_id TEXT,email TEXT,
+     action TEXT NOT NULL,detail TEXT,ip_hash TEXT)`,
+    `CREATE TABLE IF NOT EXISTS admin_rate(
+     key TEXT PRIMARY KEY,count INTEGER NOT NULL DEFAULT 0,window_start TEXT NOT NULL)`,
+    `CREATE INDEX IF NOT EXISTS idx_admin_sessions_user ON admin_sessions(user_id)`,
+    `CREATE INDEX IF NOT EXISTS idx_admin_audit_ts ON admin_audit(ts)`
+  ];
+  for (const s of stmts) await env.DB.prepare(s).run();
+  tablesReady = true;
+}
+async function audit(env, req, { user = null, email = null, action, detail = "" }) {
+  try {
+    await env.DB.prepare("INSERT INTO admin_audit (ts,user_id,email,action,detail,ip_hash) VALUES (?,?,?,?,?,?)").bind(
+      nowIso(),
+      user?.id || null,
+      email || user?.email || null,
+      action,
+      String(detail).slice(0, 300),
+      req ? await sha256Hex(ipOf(req)) : null
+    ).run();
+  } catch (e) {
+  }
+}
+var b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+var fromB64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+async function pbkdf2(password, salt, iter) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, key, 256);
+  return new Uint8Array(bits);
+}
+async function hashPassword(password) {
+  const salt = new Uint8Array(16);
+  crypto.getRandomValues(salt);
+  const hash = await pbkdf2(password, salt, PBKDF2_ITER);
+  return `pbkdf2$${PBKDF2_ITER}$${b64u(salt)}$${b64u(hash)}`;
+}
+async function verifyPassword(password, stored) {
+  try {
+    const [algo, iter, salt, hash] = String(stored || "").split("$");
+    if (algo !== "pbkdf2") return false;
+    const calc = await pbkdf2(password, fromB64u(salt), Math.min(6e5, Math.max(1e4, +iter || 0)));
+    return timingSafeEqual(b64u(calc), hash);
+  } catch (e) {
+    return false;
+  }
+}
+function passwordProblem(pw) {
+  pw = String(pw || "");
+  if (pw.length < 12) return "password_too_short";
+  if (pw.length > 200) return "password_too_long";
+  if (!/[a-zA-Z]/.test(pw) || !/[0-9]/.test(pw)) return "password_needs_letter_and_number";
+  return null;
+}
+async function rateHit(env, key, limit, windowMs) {
+  const now = Date.now();
+  const row = await env.DB.prepare("SELECT * FROM admin_rate WHERE key=?").bind(key).first();
+  if (!row || now - Date.parse(row.window_start) > windowMs) {
+    await env.DB.prepare(`INSERT INTO admin_rate (key,count,window_start) VALUES (?,1,?)
+      ON CONFLICT(key) DO UPDATE SET count=1,window_start=excluded.window_start`).bind(key, new Date(now).toISOString()).run();
+    return { limited: false, count: 1 };
+  }
+  const count = row.count + 1;
+  await env.DB.prepare("UPDATE admin_rate SET count=? WHERE key=?").bind(count, key).run();
+  return { limited: count > limit, count, retryAfterSec: Math.ceil((windowMs - (now - Date.parse(row.window_start))) / 1e3) };
+}
+async function rateClear(env, key) {
+  await env.DB.prepare("DELETE FROM admin_rate WHERE key=?").bind(key).run();
+}
+var publicUser = (u) => u ? {
+  id: u.id,
+  email: u.email,
+  name: u.name,
+  role: u.role,
+  status: u.status,
+  permissions: PERMISSIONS[u.role] || [],
+  lastLoginAt: u.last_login_at || null,
+  createdAt: u.created_at
+} : null;
+async function createSession(env, req, user) {
+  const token = newToken(), t = nowIso();
+  await env.DB.prepare(`INSERT INTO admin_sessions
+    (token_hash,user_id,created_at,expires_at,last_seen_at,ip_hash,ua) VALUES (?,?,?,?,?,?,?)`).bind(
+    await sha256Hex(token),
+    user.id,
+    t,
+    new Date(Date.now() + SESSION_MS).toISOString(),
+    t,
+    await sha256Hex(ipOf(req)),
+    String(req.headers.get("user-agent") || "").slice(0, 160)
+  ).run();
+  return { token, expiresAt: new Date(Date.now() + SESSION_MS).toISOString() };
+}
+async function sessionUser(req, env) {
+  await ensureAuthTables(env);
+  const m = /^Bearer\s+([a-f0-9]{64})$/i.exec(req.headers.get("authorization") || "");
+  if (!m) return null;
+  const row = await env.DB.prepare(
+    `SELECT s.token_hash,s.expires_at,s.revoked_at,u.* FROM admin_sessions s
+     JOIN admin_users u ON u.id=s.user_id WHERE s.token_hash=?`
+  ).bind(await sha256Hex(m[1].toLowerCase())).first();
+  if (!row || row.revoked_at || row.expires_at < nowIso() || row.status !== "active") return null;
+  if (Date.now() - Date.parse(row.last_seen_at || row.created_at) > 6e4)
+    await env.DB.prepare("UPDATE admin_sessions SET last_seen_at=? WHERE token_hash=?").bind(nowIso(), row.token_hash).run().catch(() => {
+    });
+  return row;
+}
+async function requirePerm(req, env, perm) {
+  const user = await sessionUser(req, env);
+  if (!user) return { error: json2({ ok: false, error: "unauthorized" }, 401) };
+  if (!can(user, perm)) return { error: json2({ ok: false, error: "forbidden" }, 403) };
+  return { user };
+}
+async function revokeSessions(env, userId, exceptHash = null) {
+  if (exceptHash) await env.DB.prepare(
+    "UPDATE admin_sessions SET revoked_at=? WHERE user_id=? AND revoked_at IS NULL AND token_hash<>?"
+  ).bind(nowIso(), userId, exceptHash).run();
+  else await env.DB.prepare(
+    "UPDATE admin_sessions SET revoked_at=? WHERE user_id=? AND revoked_at IS NULL"
+  ).bind(nowIso(), userId).run();
+}
+async function makeLink(env, { email, role, kind, createdBy, ttlMs }) {
+  const token = newToken();
+  await env.DB.prepare(`INSERT INTO admin_invites
+    (token_hash,email,role,kind,expires_at,created_by,created_at) VALUES (?,?,?,?,?,?,?)`).bind(
+    await sha256Hex(token),
+    email,
+    role,
+    kind,
+    new Date(Date.now() + ttlMs).toISOString(),
+    createdBy || null,
+    nowIso()
+  ).run();
+  return `${base(env)}/admin/accept#token=${token}`;
+}
+async function mailLink(env, to, link, kind) {
+  const fa = {
+    bootstrap: ["\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0645\u0627\u0644\u06A9 ScholarTips", "\u0628\u0631\u0627\u06CC \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0645\u0627\u0644\u06A9 \u0648 \u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u062E\u0648\u062F\u062A\u0627\u0646 \u0631\u0648\u06CC \u0644\u06CC\u0646\u06A9 \u0632\u06CC\u0631 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u06F4\u06F8 \u0633\u0627\u0639\u062A \u0627\u0639\u062A\u0628\u0627\u0631 \u062F\u0627\u0631\u062F \u0648 \u0641\u0642\u0637 \u06CC\u06A9 \u0628\u0627\u0631 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F. \u0627\u06AF\u0631 \u0634\u0645\u0627 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."],
+    invite: ["\u062F\u0639\u0648\u062A \u0628\u0647 \u0645\u062F\u06CC\u0631\u06CC\u062A ScholarTips", "\u0634\u0645\u0627 \u0628\u0647 \u0628\u062E\u0634 \u0645\u062F\u06CC\u0631\u06CC\u062A ScholarTips \u062F\u0639\u0648\u062A \u0634\u062F\u0647\u200C\u0627\u06CC\u062F. \u0628\u0631\u0627\u06CC \u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u062D\u0633\u0627\u0628 \u062E\u0648\u062F\u062A\u0627\u0646 \u0631\u0648\u06CC \u0644\u06CC\u0646\u06A9 \u0632\u06CC\u0631 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u06F4\u06F8 \u0633\u0627\u0639\u062A \u0627\u0639\u062A\u0628\u0627\u0631 \u062F\u0627\u0631\u062F \u0648 \u0641\u0642\u0637 \u06CC\u06A9 \u0628\u0627\u0631 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F."],
+    reset: ["\u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0631\u0645\u0632 \u0645\u062F\u06CC\u0631\u06CC\u062A ScholarTips", "\u0628\u0631\u0627\u06CC \u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u062A\u0627\u0632\u0647 \u0631\u0648\u06CC \u0644\u06CC\u0646\u06A9 \u0632\u06CC\u0631 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u06CC\u06A9 \u0633\u0627\u0639\u062A \u0627\u0639\u062A\u0628\u0627\u0631 \u062F\u0627\u0631\u062F \u0648 \u0641\u0642\u0637 \u06CC\u06A9 \u0628\u0627\u0631 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F. \u0627\u06AF\u0631 \u0634\u0645\u0627 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."]
+  }[kind];
+  return sendBrevoEmail(env, {
+    to,
+    subject: fa[0],
+    text: `\u0633\u0644\u0627\u0645\u060C
+
+${fa[1]}
+
+${link}
+
+\u0628\u0627 \u0627\u062D\u062A\u0631\u0627\u0645\u060C
+\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
+    html: `<!doctype html><html lang="fa" dir="rtl"><body dir="rtl" style="direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;color:#163b4e"><h2>${fa[0]}</h2><p style="line-height:1.9">${fa[1]}</p><p><a href="${link}" style="display:inline-block;background:#075f98;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700">\u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632</a></p><p style="font-size:13px;color:#6b7f8a">ScholarTips \xB7 scholartips.eu</p></body></html>`
+  });
+}
+var bodyJson = async (req) => {
+  try {
+    return await req.json();
+  } catch (e) {
+    return {};
+  }
+};
+async function handleAdmin(req, env, url) {
+  await ensureAuthTables(env);
+  const path = url.pathname, method = req.method;
+  if (path === "/admin/accept" && method === "GET") return acceptPage();
+  if (path === "/admin/bootstrap/request" && method === "POST") {
+    const { results } = await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_users").all();
+    if (results[0].n > 0) return json2({ ok: false, error: "bootstrap_closed" }, 403);
+    const r = await rateHit(env, "bootstrap:" + ipOf(req), 3, 36e5);
+    if (r.limited) return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
+    const email = ownerEmail(env);
+    const link = await makeLink(env, { email, role: "owner", kind: "bootstrap", ttlMs: INVITE_MS });
+    const mail = await mailLink(env, email, link, "bootstrap");
+    await audit(env, req, { email, action: "bootstrap_link_sent", detail: mail.ok ? "sent" : "mail_failed" });
+    return json2({ ok: true, sent: !!mail.ok, hint: "setup link emailed to the owner address" });
+  }
+  if (path === "/admin/accept" && method === "POST") {
+    const b = await bodyJson(req);
+    const token = String(b.token || "");
+    if (!/^[a-f0-9]{64}$/i.test(token)) return json2({ ok: false, error: "invalid_token" }, 400);
+    const pwProblem = passwordProblem(b.password);
+    if (pwProblem) return json2({ ok: false, error: pwProblem }, 400);
+    const invite = await env.DB.prepare("SELECT * FROM admin_invites WHERE token_hash=?").bind(await sha256Hex(token.toLowerCase())).first();
+    if (!invite || invite.used_at || invite.expires_at < nowIso())
+      return json2({ ok: false, error: "invalid_or_expired_token" }, 400);
+    const claim = await env.DB.prepare(
+      "UPDATE admin_invites SET used_at=? WHERE token_hash=? AND used_at IS NULL"
+    ).bind(nowIso(), invite.token_hash).run();
+    if (!claim.meta?.changes) return json2({ ok: false, error: "invalid_or_expired_token" }, 400);
+    const hash = await hashPassword(String(b.password)), t = nowIso();
+    let user2 = await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(invite.email).first();
+    if (user2) {
+      await env.DB.prepare("UPDATE admin_users SET password_hash=?,status=?,updated_at=?,failed_count=0,locked_until=NULL WHERE id=?").bind(hash, "active", t, user2.id).run();
+      user2 = { ...user2, password_hash: hash, status: "active" };
+      await revokeSessions(env, user2.id);
+    } else {
+      user2 = {
+        id: crypto.randomUUID(),
+        email: invite.email,
+        name: String(b.name || "").trim().slice(0, 80),
+        role: ROLES.includes(invite.role) ? invite.role : "editor",
+        password_hash: hash,
+        status: "active",
+        created_at: t,
+        last_login_at: null
+      };
+      await env.DB.prepare(`INSERT INTO admin_users
+        (id,email,name,role,password_hash,status,created_at,updated_at) VALUES (?,?,?,?,?,'active',?,?)`).bind(user2.id, user2.email, user2.name, user2.role, hash, t, t).run();
+    }
+    await audit(env, req, { user: user2, action: invite.kind === "reset" ? "password_reset" : "account_activated", detail: invite.kind });
+    const session = await createSession(env, req, user2);
+    return json2({ ok: true, user: publicUser(user2), sessionToken: session.token, expiresAt: session.expiresAt });
+  }
+  if (path === "/admin/login" && method === "POST") {
+    const b = await bodyJson(req);
+    const email = normEmail(b.email), password = String(b.password || "");
+    const rateKey = "login:" + ipOf(req) + ":" + email;
+    const r = await rateHit(env, rateKey, 6, 15 * 6e4);
+    if (r.limited) {
+      await audit(env, req, { email, action: "login_rate_limited" });
+      return json2({ ok: false, error: "rate_limited", retryAfterSec: r.retryAfterSec }, 429);
+    }
+    const user2 = validEmail(email) ? await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(email).first() : null;
+    const locked = user2?.locked_until && user2.locked_until > nowIso();
+    const okPw = await verifyPassword(password, user2?.password_hash || "pbkdf2$210000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    if (!user2 || user2.status !== "active" || locked || !okPw) {
+      if (user2 && user2.status === "active" && !locked) {
+        const fails = (user2.failed_count || 0) + 1;
+        const lockMs = fails >= 5 ? Math.min(36e5, 6e4 * Math.pow(2, fails - 5)) : 0;
+        await env.DB.prepare("UPDATE admin_users SET failed_count=?,locked_until=?,updated_at=? WHERE id=?").bind(fails, lockMs ? new Date(Date.now() + lockMs).toISOString() : null, nowIso(), user2.id).run();
+      }
+      await audit(env, req, { email, action: "login_failed", detail: locked ? "locked" : "" });
+      return json2({ ok: false, error: "invalid_credentials" }, 401);
+    }
+    await rateClear(env, rateKey);
+    await env.DB.prepare("UPDATE admin_users SET failed_count=0,locked_until=NULL,last_login_at=?,updated_at=? WHERE id=?").bind(nowIso(), nowIso(), user2.id).run();
+    await audit(env, req, { user: user2, action: "login" });
+    const session = await createSession(env, req, user2);
+    return json2({ ok: true, user: publicUser(user2), sessionToken: session.token, expiresAt: session.expiresAt });
+  }
+  if (path === "/admin/forgot" && method === "POST") {
+    const b = await bodyJson(req);
+    const email = normEmail(b.email);
+    const r = await rateHit(env, "forgot:" + ipOf(req) + ":" + email, 3, 36e5);
+    if (!r.limited && validEmail(email)) {
+      const user2 = await env.DB.prepare("SELECT * FROM admin_users WHERE email=?").bind(email).first();
+      if (user2 && user2.status === "active") {
+        const link = await makeLink(env, { email, role: user2.role, kind: "reset", ttlMs: RESET_MS });
+        await mailLink(env, email, link, "reset");
+        await audit(env, req, { user: user2, action: "password_reset_link_sent" });
+      }
+    }
+    return json2({ ok: true, hint: "if the account exists, a reset link was emailed" });
+  }
+  const user = await sessionUser(req, env);
+  if (path === "/admin/me" && method === "GET")
+    return user ? json2({ ok: true, user: publicUser(user) }) : json2({ ok: false, error: "unauthorized" }, 401);
+  if (!user) return json2({ ok: false, error: "unauthorized" }, 401);
+  if (path === "/admin/logout" && method === "POST") {
+    await env.DB.prepare("UPDATE admin_sessions SET revoked_at=? WHERE token_hash=?").bind(nowIso(), user.token_hash).run();
+    await audit(env, req, { user, action: "logout" });
+    return json2({ ok: true });
+  }
+  if (path === "/admin/change-password" && method === "POST") {
+    const b = await bodyJson(req);
+    if (!await verifyPassword(String(b.currentPassword || ""), user.password_hash))
+      return json2({ ok: false, error: "invalid_credentials" }, 401);
+    const pwProblem = passwordProblem(b.newPassword);
+    if (pwProblem) return json2({ ok: false, error: pwProblem }, 400);
+    await env.DB.prepare("UPDATE admin_users SET password_hash=?,updated_at=? WHERE id=?").bind(await hashPassword(String(b.newPassword)), nowIso(), user.id).run();
+    await revokeSessions(env, user.id, user.token_hash);
+    await audit(env, req, { user, action: "password_changed" });
+    return json2({ ok: true });
+  }
+  if (path === "/admin/users" && method === "GET") {
+    if (!can(user, "admins:manage")) return json2({ ok: false, error: "forbidden" }, 403);
+    const { results } = await env.DB.prepare(
+      "SELECT id,email,name,role,status,last_login_at,created_at FROM admin_users ORDER BY created_at"
+    ).all();
+    const { results: pending } = await env.DB.prepare(
+      `SELECT email,role,kind,expires_at,created_at FROM admin_invites
+       WHERE used_at IS NULL AND expires_at>? ORDER BY created_at DESC`
+    ).bind(nowIso()).all();
+    return json2({ ok: true, users: results.map((u) => publicUser(u)), pendingInvites: pending });
+  }
+  if (path === "/admin/invites" && method === "POST") {
+    if (!can(user, "admins:manage")) return json2({ ok: false, error: "forbidden" }, 403);
+    const b = await bodyJson(req);
+    const email = normEmail(b.email);
+    const role = ROLES.includes(b.role) ? b.role : "editor";
+    if (!validEmail(email)) return json2({ ok: false, error: "invalid_email" }, 400);
+    const existing = await env.DB.prepare("SELECT id FROM admin_users WHERE email=?").bind(email).first();
+    if (existing) return json2({ ok: false, error: "already_admin" }, 409);
+    const link = await makeLink(env, { email, role, kind: "invite", createdBy: user.id, ttlMs: INVITE_MS });
+    const mail = await mailLink(env, email, link, "invite");
+    await audit(env, req, { user, action: "invite_sent", detail: `${email} role=${role} mail=${mail.ok ? "sent" : "failed"}` });
+    return json2({ ok: true, email, role, emailSent: !!mail.ok, inviteLink: link, expiresInHours: 48 });
+  }
+  const userAction = /^\/admin\/users\/([a-zA-Z0-9-]+)\/(disable|enable|role|revoke-sessions)$/.exec(path);
+  if (userAction && method === "POST") {
+    if (!can(user, "admins:manage")) return json2({ ok: false, error: "forbidden" }, 403);
+    const target = await env.DB.prepare("SELECT * FROM admin_users WHERE id=?").bind(userAction[1]).first();
+    if (!target) return json2({ ok: false, error: "not_found" }, 404);
+    const action = userAction[2];
+    if (target.id === user.id && (action === "disable" || action === "role"))
+      return json2({ ok: false, error: "cannot_modify_self" }, 400);
+    if (action === "disable" || action === "role" && target.role === "owner") {
+      const { results } = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM admin_users WHERE role='owner' AND status='active'"
+      ).all();
+      if (target.role === "owner" && results[0].n <= 1)
+        return json2({ ok: false, error: "last_owner" }, 400);
+    }
+    if (action === "disable") {
+      await env.DB.prepare("UPDATE admin_users SET status='disabled',updated_at=? WHERE id=?").bind(nowIso(), target.id).run();
+      await revokeSessions(env, target.id);
+    } else if (action === "enable") {
+      await env.DB.prepare("UPDATE admin_users SET status='active',failed_count=0,locked_until=NULL,updated_at=? WHERE id=?").bind(nowIso(), target.id).run();
+    } else if (action === "role") {
+      const b = await bodyJson(req);
+      if (!ROLES.includes(b.role)) return json2({ ok: false, error: "invalid_role" }, 400);
+      await env.DB.prepare("UPDATE admin_users SET role=?,updated_at=? WHERE id=?").bind(b.role, nowIso(), target.id).run();
+      await revokeSessions(env, target.id);
+    } else await revokeSessions(env, target.id);
+    await audit(env, req, { user, action: "admin_" + action, detail: target.email });
+    return json2({ ok: true });
+  }
+  if (path === "/admin/audit" && method === "GET") {
+    if (!can(user, "audit:view")) return json2({ ok: false, error: "forbidden" }, 403);
+    const { results } = await env.DB.prepare(
+      "SELECT ts,email,action,detail FROM admin_audit ORDER BY id DESC LIMIT 100"
+    ).all();
+    return json2({ ok: true, entries: results });
+  }
+  return json2({ ok: false, error: "not_found" }, 404);
+}
+function acceptPage() {
+  const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>ScholarTips Admin</title></head>
+<body dir="rtl" style="direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px">
+<div style="max-width:440px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26">
+<div style="font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0645\u062F\u06CC\u0631\u06CC\u062A</div>
+<h2 style="color:#10364c">\u062A\u0639\u06CC\u06CC\u0646 \u0631\u0645\u0632 \u062D\u0633\u0627\u0628 \u0645\u062F\u06CC\u0631\u06CC\u062A</h2>
+<p style="line-height:1.9">\u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u062D\u062F\u0627\u0642\u0644 \u06F1\u06F2 \u062D\u0631\u0641 \u0648 \u0634\u0627\u0645\u0644 \u062D\u0631\u0641 \u0648 \u0639\u062F\u062F \u0628\u0627\u0634\u062F. \u0627\u06CC\u0646 \u0631\u0645\u0632 \u0631\u0627 \u0641\u0642\u0637 \u062E\u0648\u062F\u062A\u0627\u0646 \u0645\u06CC\u200C\u062F\u0627\u0646\u06CC\u062F\u061B \u0647\u06CC\u0686\u200C\u06A9\u0633 \u0627\u0632 ScholarTips \u0622\u0646 \u0631\u0627 \u0627\u0632 \u0634\u0645\u0627 \u0646\u0645\u06CC\u200C\u067E\u0631\u0633\u062F.</p>
+<label>\u0646\u0627\u0645 \u0634\u0645\u0627<br><input id="name" autocomplete="name" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
+<label>\u0631\u0645\u0632 \u062A\u0627\u0632\u0647<br><input id="pw" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
+<label>\u062A\u06A9\u0631\u0627\u0631 \u0631\u0645\u0632<br><input id="pw2" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:12px;border:1px solid #c9d6dd;border-radius:12px;margin:6px 0 14px"></label>
+<button id="go" style="width:100%;background:#075f98;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;font-size:16px">\u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628 \u0648 \u0648\u0631\u0648\u062F</button>
+<p id="msg" style="line-height:1.9"></p></div>
+<script>
+var token=(location.hash.match(/token=([a-f0-9]{64})/i)||[])[1]||'';
+history.replaceState(null,'',location.pathname);
+document.getElementById('go').onclick=async function(){
+ var msg=document.getElementById('msg'),pw=document.getElementById('pw').value;
+ if(!token){msg.textContent='\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A.';return;}
+ if(pw!==document.getElementById('pw2').value){msg.textContent='\u062F\u0648 \u0631\u0645\u0632 \u06CC\u06A9\u0633\u0627\u0646 \u0646\u06CC\u0633\u062A\u0646\u062F.';return;}
+ msg.textContent='\u062F\u0631 \u062D\u0627\u0644 \u0633\u0627\u062E\u062A \u062D\u0633\u0627\u0628\u2026';
+ try{
+  var r=await fetch('/admin/accept',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({token:token,password:pw,name:document.getElementById('name').value})});
+  var j=await r.json();
+  msg.textContent=j.ok?'\u2705 \u062D\u0633\u0627\u0628 \u0634\u0645\u0627 \u0633\u0627\u062E\u062A\u0647 \u0634\u062F. \u062D\u0627\u0644\u0627 \u062F\u0631 \u0627\u067E ScholarTips \u0627\u0632 \u0628\u062E\u0634 \xAB\u0628\u06CC\u0634\u062A\u0631 \u2190 \u0645\u062F\u06CC\u0631\u06CC\u062A\xBB \u0628\u0627 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u0647\u0645\u06CC\u0646 \u0631\u0645\u0632 \u0648\u0627\u0631\u062F \u0634\u0648\u06CC\u062F.'
+    :('\u062E\u0637\u0627: '+(j.error==='password_too_short'?'\u0631\u0645\u0632 \u062D\u062F\u0627\u0642\u0644 \u06F1\u06F2 \u062D\u0631\u0641 \u0628\u0627\u0634\u062F.':
+      j.error==='password_needs_letter_and_number'?'\u0631\u0645\u0632 \u0628\u0627\u06CC\u062F \u062D\u0631\u0641 \u0648 \u0639\u062F\u062F \u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F.':
+      '\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u0627\u0633\u062A.'));
+ }catch(e){msg.textContent='\u062E\u0637\u0627\u06CC \u0634\u0628\u06A9\u0647\u061B \u062F\u0648\u0628\u0627\u0631\u0647 \u062A\u0644\u0627\u0634 \u06A9\u0646\u06CC\u062F.';}
+};
+<\/script></body></html>`;
+  return new Response(html, { headers: {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+    "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'"
+  } });
+}
+
 // src/worker.js
-var json2 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
+var json3 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 var page = (title, body, lang = "fa") => {
   const en = lang === "en", dir = en ? "ltr" : "rtl", align = en ? "left" : "right";
   return new Response(
@@ -411,8 +826,8 @@ var rowLang = (row) => {
     return "fa";
   }
 };
-var nowIso = () => (/* @__PURE__ */ new Date()).toISOString();
-var base = (env) => (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
+var nowIso2 = () => (/* @__PURE__ */ new Date()).toISOString();
+var base2 = (env) => (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
 async function byManageToken(env, token) {
   if (!token) return null;
   const h = await sha256Hex(token);
@@ -424,18 +839,18 @@ async function handleSubscribe(req, env, deps = {}) {
   try {
     body = await req.json();
   } catch (e) {
-    return json2({ ok: false, error: "bad_json" }, 400);
+    return json3({ ok: false, error: "bad_json" }, 400);
   }
   const email = normEmail(body.email);
-  if (!validEmail(email)) return json2({ ok: false, error: "invalid_email" }, 400);
-  if (body.consent !== true) return json2({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
+  if (!validEmail(email)) return json3({ ok: false, error: "invalid_email" }, 400);
+  if (body.consent !== true) return json3({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
   const prefs = cleanPrefs(body.prefs || {});
   const existing = await env.DB.prepare("SELECT * FROM subscribers WHERE email=?").bind(email).first();
   if (existing && existing.status === "confirmed" && body.manageToken) {
     const mh = await sha256Hex(String(body.manageToken));
     if (mh === existing.manage_token_hash) {
-      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso(), existing.id).run();
-      return json2({
+      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso2(), existing.id).run();
+      return json3({
         ok: true,
         status: "confirmed",
         alreadyConfirmed: true,
@@ -446,7 +861,7 @@ async function handleSubscribe(req, env, deps = {}) {
     }
   }
   const confirmToken = newToken(), manageToken = newToken();
-  const id = crypto.randomUUID(), t = nowIso();
+  const id = crypto.randomUUID(), t = nowIso2();
   const expires = new Date(Date.now() + 48 * 36e5).toISOString();
   await env.DB.prepare(`INSERT INTO subscribers
     (id,email,status,prefs_json,confirm_token_hash,confirm_expires_at,manage_token_hash,consent_version,consent_at,created_at,updated_at)
@@ -466,7 +881,7 @@ async function handleSubscribe(req, env, deps = {}) {
     t,
     t
   ).run();
-  const confirmUrl = `${base(env)}/confirm?token=${confirmToken}&lang=${prefs.lang}`;
+  const confirmUrl = `${base2(env)}/confirm?token=${confirmToken}&lang=${prefs.lang}`;
   const en = prefs.lang === "en";
   const freqFa = { daily: "\u0647\u0631 \u0631\u0648\u0632", weekly: "\u0647\u0631 \u0647\u0641\u062A\u0647", monthly: "\u0647\u0631 \u0645\u0627\u0647" }[prefs.frequency] || "\u0647\u0631 \u0631\u0648\u0632";
   const freqEn = { daily: "every day", weekly: "every week", monthly: "every month" }[prefs.frequency] || "every day";
@@ -500,7 +915,7 @@ ${confirmUrl}
 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
     html: `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8"></head><body dir="${en ? "ltr" : "rtl"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${en ? "ltr" : "rtl"}" lang="${en ? "en" : "fa"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};unicode-bidi:embed;max-width:600px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div style="text-align:${en ? "left" : "right"};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};color:#10364c">${en ? "Welcome, dear friend" : "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F\u060C \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632"}</h2><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? `You asked to receive suitable scholarship opportunities <b>${freqEn}</b>, chosen for your profile. Please confirm your subscription with the button below.` : `\u0634\u0645\u0627 \u062E\u0648\u0627\u0633\u062A\u0647\u200C\u0627\u06CC\u062F \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0648\u0631\u0633\u06CC\u0647 \u0631\u0627 <b>${freqFa}</b> \u0648 \u0628\u0631 \u0627\u0633\u0627\u0633 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644\u200C\u062A\u0627\u0646 \u062F\u0631\u06CC\u0627\u0641\u062A \u06A9\u0646\u06CC\u062F. \u0644\u0637\u0641\u0627 \u0628\u0627 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0627\u0634\u062A\u0631\u0627\u06A9\u200C\u062A\u0627\u0646 \u0631\u0627 \u062A\u0627\u06CC\u06CC\u062F \u06A9\u0646\u06CC\u062F.`}</p><p style="text-align:center;margin:24px 0"><a href="${confirmUrl}" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "Confirm my subscription" : "\u062A\u0627\u06CC\u06CC\u062F \u0627\u0634\u062A\u0631\u0627\u06A9 \u0645\u0646"}</a></p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "After confirmation, we will send you up to 5 suitable opportunities with match percentage, deadline and official link. If nothing suitable is found, we will not disturb you." : "\u0628\u0639\u062F \u0627\u0632 \u062A\u0627\u06CC\u06CC\u062F\u060C \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F5 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0627 \u062F\u0631\u0635\u062F \u062A\u0646\u0627\u0633\u0628\u060C \u0645\u0647\u0644\u062A \u0648 \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u0645. \u0627\u06AF\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u0648\u062F\u060C \u0645\u0632\u0627\u062D\u0645\u200C\u062A\u0627\u0646 \u0646\u0645\u06CC\u200C\u0634\u0648\u06CC\u0645."}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "With warm wishes,<br><b>ScholarTips</b>" : "\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>"}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-size:13px;color:#6b7f8a">${en ? "If you did not request this, ignore this email." : "\u0627\u06AF\u0631 \u0634\u0645\u0627 \u0627\u06CC\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0631\u0627 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."} \xB7 scholartips.eu</p></div></body></html>`
   }));
-  return json2({
+  return json3({
     ok: true,
     status: "pending_confirmation",
     emailSent: !!mail.ok,
@@ -516,9 +931,9 @@ async function handleConfirm(url, env) {
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
   if (row && row.status === "confirmed")
     return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! Your subscription is already active and suitable opportunities will be sent according to your settings.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A \u0648 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
-  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso())
+  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso2())
     return lang === "en" ? page("This link is not valid", "This confirmation link has expired or was already used. Please subscribe again from the app.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u06CC\u06CC\u062F \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u0627\u0632 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0634\u062A\u0631\u0627\u06A9 \u0628\u062F\u0647\u06CC\u062F.", "fa");
-  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,updated_at=? WHERE id=?").bind(nowIso(), nowIso(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,updated_at=? WHERE id=?").bind(nowIso2(), nowIso2(), row.id).run();
   return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! From now on, suitable opportunities for your profile will be sent according to your settings. You can unsubscribe in every email and in the app.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handleUnsubscribe(req, url, env) {
@@ -531,18 +946,18 @@ async function handleUnsubscribe(req, url, env) {
   }
   const row = await byManageToken(env, token);
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
-  if (!row) return req.method === "POST" ? json2({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
-  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso(), nowIso(), row.id).run();
+  if (!row) return req.method === "POST" ? json3({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
+  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso2(), nowIso2(), row.id).run();
   await env.DB.prepare("DELETE FROM push_tokens WHERE subscriber_id=?").bind(row.id).run();
-  return req.method === "POST" ? json2({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
+  return req.method === "POST" ? json3({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handlePreferences(req, url, env) {
   const row = await byManageToken(env, url.searchParams.get("token") || "");
-  if (!row) return json2({ ok: false, error: "not_found" }, 404);
+  if (!row) return json3({ ok: false, error: "not_found" }, 404);
   if (req.method === "GET") {
     const { results: tokens } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
     const { results: logs } = await env.DB.prepare("SELECT day,channel,ok,detail,created_at FROM sent_log WHERE subscriber_id=? ORDER BY id DESC LIMIT 6").bind(row.id).all();
-    return json2({
+    return json3({
       ok: true,
       status: row.status,
       email: row.email,
@@ -551,7 +966,7 @@ async function handlePreferences(req, url, env) {
       pushRegistered: tokens.length > 0,
       pushDevices: tokens.length,
       recentSends: logs,
-      serverTime: nowIso(),
+      serverTime: nowIso2(),
       cronMinute: 7
     });
   }
@@ -559,26 +974,26 @@ async function handlePreferences(req, url, env) {
   try {
     body = await req.json();
   } catch (e) {
-    return json2({ ok: false, error: "bad_json" }, 400);
+    return json3({ ok: false, error: "bad_json" }, 400);
   }
   const prefs = cleanPrefs(body.prefs || body);
-  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso(), row.id).run();
-  return json2({ ok: true, prefs });
+  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso2(), row.id).run();
+  return json3({ ok: true, prefs });
 }
 async function handlePushToken(req, env) {
   let body;
   try {
     body = await req.json();
   } catch (e) {
-    return json2({ ok: false, error: "bad_json" }, 400);
+    return json3({ ok: false, error: "bad_json" }, 400);
   }
   const row = await byManageToken(env, body.token || "");
-  if (!row) return json2({ ok: false, error: "not_found" }, 404);
+  if (!row) return json3({ ok: false, error: "not_found" }, 404);
   const deviceToken = String(body.deviceToken || "");
-  if (deviceToken.length < 20) return json2({ ok: false, error: "invalid_device_token" }, 400);
+  if (deviceToken.length < 20) return json3({ ok: false, error: "invalid_device_token" }, 400);
   await env.DB.prepare(`INSERT INTO push_tokens (device_token,subscriber_id,platform,created_at,updated_at)
-    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso(), nowIso()).run();
-  return json2({ ok: true });
+    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso2(), nowIso2()).run();
+  return json3({ ok: true });
 }
 async function runDaily(env, deps = {}) {
   const fetchFn = deps.fetchFn || fetch, sendEmail = deps.sendEmail || sendBrevoEmail, sendPush = deps.sendPush || sendFcmPush;
@@ -593,7 +1008,7 @@ async function runDaily(env, deps = {}) {
      VALUES (?,?,?,?,?,?,?)
      ON CONFLICT(subscriber_id,day,channel) DO UPDATE SET
        slugs_json=excluded.slugs_json,ok=excluded.ok,detail=excluded.detail,created_at=excluded.created_at`
-  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso()).run();
+  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso2()).run();
   for (const row of subscribers) {
     const prefs = cleanPrefs(JSON.parse(row.prefs_json));
     const day = isDue(prefs, now, row.last_sent_day);
@@ -609,7 +1024,7 @@ async function runDaily(env, deps = {}) {
     const wanted = ["email", "push"].filter((c) => prefs.channel === "both" || prefs.channel === c);
     const pending = wanted.filter((c) => !doneToday.has(c));
     if (!pending.length) {
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso(), row.id).run();
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso2(), row.id).run();
       skipped++;
       continue;
     }
@@ -629,7 +1044,7 @@ async function runDaily(env, deps = {}) {
     }
     const unsubscribeToken = await sha256Hex("unsubscribe:" + row.manage_token_hash);
     await env.DB.prepare("UPDATE subscribers SET unsubscribe_token_hash=? WHERE id=?").bind(await sha256Hex(unsubscribeToken), row.id).run();
-    const content = digestContent(rows, prefs, { unsubscribeUrl: `${base(env)}/unsubscribe?token=${unsubscribeToken}&lang=${prefs.lang}`, date: now });
+    const content = digestContent(rows, prefs, { unsubscribeUrl: `${base2(env)}/unsubscribe?token=${unsubscribeToken}&lang=${prefs.lang}`, date: now });
     const slugs = rows.map((r) => r.item.slug);
     const results = {};
     if (pending.includes("email")) {
@@ -662,7 +1077,7 @@ async function runDaily(env, deps = {}) {
     const allDone = wanted.every((c) => doneToday.has(c) || results[c]?.ok);
     if (allDone) {
       sent++;
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso(), row.id).run();
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso2(), row.id).run();
     }
   }
   return { ok: true, subscribers: subscribers.length, sent, skipped, failed, retried, noSuitable };
@@ -671,25 +1086,33 @@ var worker_default = {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type,authorization", "access-control-allow-methods": "GET,POST,OPTIONS" } });
-    if (url.pathname === "/health") return json2({
+    if (url.pathname === "/health") return json3({
       ok: true,
       service: "scholartips-subscription",
       emailConfigured: !!(env.BREVO_API_KEY && env.SENDER_EMAIL),
       pushConfigured: !!env.FCM_SERVICE_ACCOUNT_JSON,
-      podcastUploadConfigured: !!(env.ADMIN_TOKEN && env.GITHUB_TOKEN)
+      podcastUploadConfigured: !!env.GITHUB_TOKEN,
+      adminAccounts: true
     });
     if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env);
     if (url.pathname === "/confirm") return handleConfirm(url, env);
     if (url.pathname === "/unsubscribe") return handleUnsubscribe(req, url, env);
     if (url.pathname === "/preferences") return handlePreferences(req, url, env);
     if (url.pathname === "/push-token" && req.method === "POST") return handlePushToken(req, env);
-    if (url.pathname === "/podcast-upload" && req.method === "POST") return handlePodcastUpload(req, env);
+    if (url.pathname.startsWith("/admin/")) return handleAdmin(req, env, url);
+    if (url.pathname === "/podcast-upload" && req.method === "POST") {
+      const auth = await requirePerm(req, env, "podcast:upload");
+      if (auth.error) return auth.error;
+      const res = await handlePodcastUpload(req, env);
+      await audit(env, req, { user: auth.user, action: "podcast_upload", detail: "status=" + res.status });
+      return res;
+    }
     if (url.pathname === "/run-daily" && req.method === "POST") {
       if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`)
-        return json2({ ok: false, error: "unauthorized" }, 401);
-      return json2(await runDaily(env));
+        return json3({ ok: false, error: "unauthorized" }, 401);
+      return json3(await runDaily(env));
     }
-    return json2({ ok: false, error: "not_found" }, 404);
+    return json3({ ok: false, error: "not_found" }, 404);
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runDaily(env));
