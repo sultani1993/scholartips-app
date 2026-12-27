@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T12:35:52+00:00",
+ "updatedAt": "2026-12-27T12:38:04+00:00",
  "items": [
   {
    "featured": false,
@@ -21072,11 +21072,15 @@
   },
   "2026-12-27": {
    "fa": "بورسیه پاداش صبر و تلاش توست؛ امروز یک قدم بردار، حتی اگر کوچک باشد.",
-   "en": "A scholarship is the reward for your patience and effort; take one step today, even if it is small."
+   "en": "A scholarship is the reward for your patience and effort; take one step today, even if it is small.",
+   "nameFa": "دختران کاج",
+   "nameEn": "Kaaj Girls"
   },
   "2026-12-28": {
    "fa": "به یاد دختران کاج؛ هر صفحه‌ای که امروز می‌خوانیم، ادامه رؤیایی است که از آنان گرفتند.",
-   "en": "In memory of the girls of Kaaj: every page we read today continues the dream that was taken from them."
+   "en": "In memory of the girls of Kaaj: every page we read today continues the dream that was taken from them.",
+   "nameFa": "دختران کاج",
+   "nameEn": "Kaaj Girls"
   }
  },
  "announcements": [
