@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T01:01:00+00:00",
+ "updatedAt": "2026-12-27T01:25:00+00:00",
  "items": [
   {
    "featured": false,
@@ -20805,16 +20805,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.34",
- "appVersionCode": 124,
+ "appLatestVersion": "10.35",
+ "appVersionCode": 125,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders.",
+ "appReleaseNotes": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "هوشمندسازی اسکالرتیپس: پروفایل دقیق، درصد تناسب با دلیل و مانع، جستجوی معنایی فارسی و انگلیسی، برنامه شخصی درخواست، امتیاز اعتماد اطلاعات و یادآوری هوشمند.",
-  "en": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders."
+  "fa": "تحلیل هوشمند پس از معلومات بورسیه: تناسب فرصت با دانشجوی افغانستان و پروفایل شما، مانع‌ها و فاکتورهای افزایش شانس.",
+  "en": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance."
  },
  "dailyImage": {
   "date": "2026-12-27",
@@ -20881,8 +20881,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "هوشمندسازی اسکالرتیپس: پروفایل دقیق، درصد تناسب با دلیل و مانع، جستجوی معنایی فارسی و انگلیسی، برنامه شخصی درخواست، امتیاز اعتماد اطلاعات و یادآوری هوشمند.",
- "appReleaseNotesEn": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders.",
+ "appReleaseNotesFa": "تحلیل هوشمند پس از معلومات بورسیه: تناسب فرصت با دانشجوی افغانستان و پروفایل شما، مانع‌ها و فاکتورهای افزایش شانس.",
+ "appReleaseNotesEn": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -21540,8 +21540,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "هوشمندسازی اسکالرتیپس: پروفایل دقیق، درصد تناسب با دلیل و مانع، جستجوی معنایی فارسی و انگلیسی، برنامه شخصی درخواست، امتیاز اعتماد اطلاعات و یادآوری هوشمند.",
- "appUpdateNotesEn": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders.",
+ "appUpdateNotesFa": "تحلیل هوشمند پس از معلومات بورسیه: تناسب فرصت با دانشجوی افغانستان و پروفایل شما، مانع‌ها و فاکتورهای افزایش شانس.",
+ "appUpdateNotesEn": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
