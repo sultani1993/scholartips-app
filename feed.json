@@ -21047,13 +21047,13 @@
  "appLatestVersion": "10.39",
  "appVersionCode": 129,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
+ "appReleaseNotes": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
   "fa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
-  "en": "Country profiles simplified: the two-country comparison was removed; each full country profile remains."
+  "en": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app."
  },
  "dailyImage": {
   "date": "2026-12-27",
@@ -21121,7 +21121,7 @@
   }
  ],
  "appReleaseNotesFa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
- "appReleaseNotesEn": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
+ "appReleaseNotesEn": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app.",
  "ausbildungItems": [
   {
    "slug": "aus-mhb-zfa-brandenburg",
@@ -21915,7 +21915,7 @@
   }
  ],
  "appUpdateNotesFa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
- "appUpdateNotesEn": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
+ "appUpdateNotesEn": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
