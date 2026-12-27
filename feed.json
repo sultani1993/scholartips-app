@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T09:52:39+00:00",
+ "updatedAt": "2026-12-27T12:16:00+00:00",
  "items": [
   {
    "featured": false,
@@ -21044,8 +21044,8 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.38",
- "appVersionCode": 128,
+ "appLatestVersion": "10.39",
+ "appVersionCode": 129,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
  "appReleaseNotes": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
  "sellingEnabled": false,
