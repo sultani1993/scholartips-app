@@ -1,6 +1,307 @@
 {
- "updatedAt": "2026-12-26T23:55:26+00:00",
+ "updatedAt": "2026-12-27T00:41:41+00:00",
  "items": [
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-27",
+   "id": 346,
+   "slug": "vistula-university-merit-scholarship-bachelor-master-poland",
+   "nameFa": "بورسیه شایستگی دانشگاه ویستولا لیسانس و ماستری - پولند",
+   "nameEn": "Vistula University Merit Scholarship (Bachelor's and Master's), Poland",
+   "countryFa": "پولند",
+   "countryEn": "Poland",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه ویستولا، وارسا",
+   "universityEn": "Vistula University, Warsaw",
+   "degree": "both",
+   "fields": "لیسانس و ماستری انگلیسی در وارسا؛ فهرست دقیق رشته ها در صفحه بورسیه نیامده است",
+   "fieldsEn": "Bachelor's and master's programmes taught in English in Warsaw; the exact programme list is not enumerated on the scholarship page",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "سال اول سه سطح رقابتی دارد: معافیت ۱۰۰ درصد، ۵۰ درصد یا کمتر از ۵۰ درصد فیس تحصیل؛ فقط فیس است و مسکن و خوراک با محصل می باشد. تمدید سال های دوم تا چهارم با درخواست کتبی و معدل حداقل ۴٫۷۵ برای سطح ۱۰۰ درصد، ۴٫۵۰ برای ۵۰ درصد و ۴٫۳۰ برای سطح جزئی، همراه با اشتراک فعال در برنامه های راهنمایی و سفیر دانشگاه ممکن است. ترک فعالیت های اجباری یعنی پرداخت فیس کامل همان سال",
+   "stipendTextEn": "First-year competitive tiers of 100 percent, 50 percent or below 50 percent of tuition fees; tuition only, with accommodation and meals the student's responsibility. Renewal for years two to four is by written request with a GPA of at least 4.75 for the 100 percent tier, 4.50 for 50 percent and 4.30 for the partial tier, plus active Mentorship and Ambassador programme participation. Withdrawing from mandatory activities means full tuition is payable for that year",
+   "status": "open",
+   "deadline": "2027-01-15",
+   "deadlineConfirmed": false,
+   "deadlineText": "دور بهاری هر سال تا ۱۵ جنوری و دور خزانی تا ۱۵ آگست باز است؛ سال در صفحه رسمی چاپ نشده و ۱۵ جنوری ۲۰۲۷ از دوره سالانه گرفته شده، پس تاریخ را تاییدشده ندانید. درخواست کامل و فیس ثبت نام غیرقابل برگشت باید تا مهلت پرداخت شود",
+   "deadlineTextEn": "The spring round runs to 15 January and the fall round to 15 August each year; no year is printed on the official page and 15 January 2027 follows from the annual cycle, so do not treat the date as confirmed. The complete application and the non-refundable registration fee must be paid by the deadline",
+   "summary": "بورسیه شایستگی ویستولا برای شهروندان کشورهای غیر از پولند؛ افغان ها با همین عبارت شامل می شوند، هرچند افغانستان جداگانه نام برده نشده است.",
+   "summaryEn": "A Vistula merit scholarship for citizens of countries other than Poland; Afghans are included by that wording, although Afghanistan is not named separately.",
+   "conditions": "هر سه شرط لازم است: شهروند کشوری غیر از پولند، اوسط نمرات حداقل ۹۰ درصد (معادل ۳٫۷ از ۴ یا ۱۸ از ۲۰) و آیلتس حداقل ۷٫۰ یا معادل آن، همراه با دستاورد برجسته فوق برنامه. محصلان فعلی یا قبلی گروه ویستولا واجد شرایط نیستند؛ انتخاب رقابتی است و کمیته می تواند مصاحبه یا آزمون بگیرد.",
+   "conditionsEn": "All three are required: citizenship of a country other than Poland, an overall average of at least 90 percent (equivalent to 3.7 out of 4.0 or 18 out of 20) and IELTS at least 7.0 or equivalent, plus evidence of outstanding extracurricular achievement. Current or previous Vistula Group students are ineligible; selection is competitive and the committee may interview or examine candidates.",
+   "visaNote": "فقط فیس سال اول تضمین می شود؛ برای ویزای محصل پولند هزینه زندگی و سال های بعدی در صورت تمدید نشدن، موجودی بانکی جداگانه لازم می شود.",
+   "visaNoteEn": "Only first-year tuition is awarded; Polish student-visa living costs and later years if the award is not renewed need a separate bank balance.",
+   "warning": "افغانستان جداگانه نام برده نشده، اما شرط شهروند کشوری غیر از پولند است؛ پیش از پرداخت فیس ثبت نام غیرقابل برگشت، واجد شرایط بودن و سطح ممکن را کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not named separately, but eligibility is citizenship of a country other than Poland; before paying the non-refundable registration fee, confirm eligibility and the possible tier in writing.",
+   "afghanStatus": "general",
+   "url": "https://vistula.edu.pl/en/candidate/how-to-reduce-tuition-fees",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "PL"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "business",
+     "computer-ai",
+     "humanities"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-27T00:41:41+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-27",
+   "id": 347,
+   "slug": "eu-conexus-marine-biotechnology-erasmus-mundus-master-spain",
+   "nameFa": "بورسیه اراسموس موندوس EU-CONEXUS بیوتکنالوژی دریایی ماستری - اسپانیا",
+   "nameEn": "EU-CONEXUS Marine Biotechnology Erasmus Mundus Joint Master (Master's), Spain",
+   "countryFa": "اسپانیا",
+   "countryEn": "Spain",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه کاتولیک والنسیا با دانشگاه های فرانسه، یونان، لیتوانیا و کرواسی",
+   "universityEn": "Universidad Católica de Valencia, with universities in France, Greece, Lithuania and Croatia",
+   "degree": "master",
+   "fields": "ماستری دوساله بیوتکنالوژی دریایی و آبی با چهار مسیر: فرآورده های نوآورانه، زیست توده آبی، پالایشگاه زیستی دریایی و بیوتکنالوژی آبزی پروری؛ سمستر اول والنسیا و دوم لاروشل فرانسه",
+   "fieldsEn": "Two-year MSc in marine and blue biotechnology with four tracks: Innovative Bioproducts for Future, Blue Biomass, Marine Biorefinery and Aquaculture Biotechnology; semester one in Valencia and semester two in La Rochelle, France",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "insurance"
+   ],
+   "stipendText": "حدود ۱۷ تا ۲۰ بورسیه اراسموس موندوس برای ورودی ۲۰۲۷: معافیت کامل فیس تحصیل و ماهانه ۱٬۴۰۰ یورو برای تمام دوره (حدود ۲۳ ماه) برای هزینه اشتراک، سفر، ویزا و زندگی؛ مبلغ جداگانه مسکن یا بیمه برای گیرندگان بورسیه گفته نشده است. تا ۱۵ جای معافیت کامل فیس بدون کمک زندگی نیز در دور دوم وجود دارد",
+   "stipendTextEn": "About 17 to 20 Erasmus Mundus scholarships for the 2027 intake: full tuition exemption plus EUR 1,400 per month for the whole programme (about 23 months) toward participation, travel, visa and living costs; no separate housing or insurance amount is stated for scholarship holders. Up to 15 full tuition-waiver places without living support also exist in the second round",
+   "status": "open",
+   "deadline": "2027-01-31",
+   "deadlineConfirmed": true,
+   "deadlineText": "دور اول و بورسیه تا ۳۱ جنوری ۲۰۲۷ باز است و در سند رسمی بورسیه ۲۰۲۷ تایید شده؛ دور دوم فبروری تا اپریل ۲۰۲۷ فقط خودتمویل یا معافیت فیس است. شروع سپتمبر ۲۰۲۷ و برنامه برای ورودی های ۲۰۲۷ تا ۲۰۳۰ تکرار می شود",
+   "deadlineTextEn": "The first, scholarship round is open to 31 January 2027, confirmed in the official 2027 scholarship document; the second round from February to April 2027 is self-funded or waiver only. Start September 2027, with intakes recurring from 2027 to 2030",
+   "summary": "ماستری مشترک اراسموس موندوس برای فارغان همه کشورها؛ افغان ها در دسته کشورهای غیر وابسته به برنامه قرار می گیرند. اعتباربخشی برنامه در پورتال درخواست «در حال ارزیابی» نشان داده شده و باید در نظر گرفته شود.",
+   "summaryEn": "An Erasmus Mundus Joint Master open to degree holders from all countries; Afghans fall in the third countries not associated with the programme category. Programme accreditation is shown as under evaluation on the application portal and should be kept in mind.",
+   "conditions": "لیسانس حداقل ۱۸۰ کریدت با پایان نامه و پیشینه علوم زیستی مرتبط با بیوتکنالوژی (علوم طبیعی، انجنیری، زراعت، ماهیگیری یا دامپزشکی)؛ آیلتس ۶٫۵ با حداقل ۶٫۰ در هر مهارت یا تافل ۹۰، گواهی حداکثر دوساله، انگیزه نامه، سی وی و دو مرجع اکادمیک تازه. سند تحصیلی باید آپوستیل یا از سفارت اسپانیا قانونی شود. گیرندگان قبلی بورسیه اراسموس موندوس واجد شرایط نیستند و تحصیل در حداقل دو کشور کنسرسیوم غیر از کشور اقامت الزامی است.",
+   "conditionsEn": "A bachelor's of at least 180 ECTS including a thesis, with a biological-sciences background linked to biotechnology (natural sciences, engineering, agriculture, fisheries or veterinary fields); IELTS 6.5 with at least 6.0 in each skill or TOEFL 90, certificate at most two years old, motivation letter, CV and two recent academic references. The degree must be apostilled or legalised by a Spanish embassy. Previous Erasmus Mundus scholarship holders are ineligible and study in at least two consortium countries other than the country of residence is mandatory.",
+   "visaNote": "ماهانه ۱٬۴۰۰ یورو و معافیت کامل فیس با نامه رسمی بورسیه معمولا برای اثبات تمکن مالی ویزای محصل اسپانیا و اروپا کافی دانسته می شود و حساب مسدود جداگانه گفته نشده است؛ تصمیم نهایی با کنسولگری است و تضمین نیست.",
+   "visaNoteEn": "The EUR 1,400 monthly allowance and full tuition exemption with an official scholarship letter should normally satisfy Spanish and EU student-visa means requirements, and no separate blocked account is mentioned; the consulate decides and it is not a guarantee.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "general",
+   "url": "https://www.eu-conexus.eu/en/marine-biotechnology/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ES"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "agriculture-environment",
+     "engineering"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-27T00:41:40+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-27",
+   "id": 348,
+   "slug": "lcc-penner-scholarship-bachelor-lithuania",
+   "nameFa": "بورسیه پنر دانشگاه LCC لیسانس - لیتوانیا",
+   "nameEn": "Kenneth and Helen Penner Scholarship, LCC International University (Bachelor's), Lithuania",
+   "countryFa": "لیتوانیا",
+   "countryEn": "Lithuania",
+   "region": "اروپا",
+   "regionEn": "Europe",
+   "university": "دانشگاه بین المللی LCC",
+   "universityEn": "LCC International University",
+   "degree": "bachelor",
+   "fields": "لیسانس برای محصلان تازه وارد سال اول؛ محدودیت رشته در صفحه رسمی گفته نشده و فیس سالانه ۲۰۲۷/۲۸ مبلغ ۴٬۵۰۰ یورو است",
+   "fieldsEn": "Bachelor's programmes for incoming first-year students; no field restriction is stated on the official page and 2027/28 tuition is EUR 4,500 per year",
+   "fundingLevel": "tuition",
+   "covers": [
+    "tuition"
+   ],
+   "stipendText": "پوشش ۱۰۰ درصد فیس تحصیل برای چهار سال برای بهترین محصل تازه وارد (یک جای برتر)؛ معدل و رهبری هر سال بررسی می شود. فرصت کارآموزی ۱۰ ساعت در هفته در دفتر ریاست وجود دارد، اما پرداخت آن گفته نشده و کمک هزینه دانسته نشود. مسکن، خوراک، بیمه و سفر ندارد؛ خوابگاه از ۵۷۵ یورو در سمستر با محصل است",
+   "stipendTextEn": "100 percent tuition coverage for four years for the top incoming freshman student (a single top award); GPA and leadership are reviewed annually. A 10-hour-per-week internship opportunity in the President's Office exists, but pay is not stated and it must not be treated as a stipend. No housing, food, insurance or travel; residence halls from EUR 575 per semester are paid by the student",
+   "status": "open",
+   "deadline": "2027-03-15",
+   "deadlineConfirmed": true,
+   "deadlineText": "برای ۲۰۲۷/۲۸ باز است: مهلت زودهنگام پذیرش ۱۵ فبروری ۲۰۲۷ و مهلت عمومی برای متقاضیان نیازمند ویزا ۱۵ مارچ ۲۰۲۷؛ تاریخ جولای فقط برای کشورهای بدون ویزای شنگن است",
+   "deadlineTextEn": "Open for 2027/28: early admission deadline 15 February 2027 and general deadline 15 March 2027 for visa-required applicants; the July date is only for visa-free Schengen applicants",
+   "summary": "بورسیه پنر برای بهترین محصل تازه وارد LCC؛ جامعه بین المللی دانشگاه از بیش از ۵۰ ملیت است و تدریس انگلیسی می باشد.",
+   "summaryEn": "The Penner Scholarship for the top incoming LCC student; the university's international community spans more than 50 nationalities and teaching is in English.",
+   "conditions": "امتیاز پذیرش از نمرات سه سال آخر مکتب، انگلیسی و مصاحبه آنلاین ساخته می شود. آیلتس اکادمیک ۶٫۰ یا تافل اینترنتی ۶۱ یا معادل آن با گواهی حداکثر دوساله، دیپلوم مکتب و تایید صلاحیت سند غیر لیتوانیایی لازم است؛ حد سن گفته نشده است.",
+   "conditionsEn": "The admission score combines grades from the last three years of high school, English and an online interview. IELTS Academic 6.0 or TOEFL iBT 61 or an equivalent with a certificate at most two years old, a high-school diploma and qualification recognition for non-Lithuanian qualifications are required; no age limit is stated.",
+   "visaNote": "فقط فیس پرداخت می شود؛ برای ویزای محصل لیتوانیا هزینه زندگی و مسکن موجودی بانکی جداگانه لازم می شود.",
+   "visaNoteEn": "Tuition only is covered; Lithuanian student-visa living costs and housing need a separate bank balance.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.lcc.lt/tuition-and-fees",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "LT"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor"
+    ],
+    "fieldTags": [
+     "general",
+     "humanities",
+     "business",
+     "law-social"
+    ],
+    "funding": "tuition"
+   },
+   "addedAt": "2026-12-27T00:41:39+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-27",
+   "id": 349,
+   "slug": "satya-wacana-international-scholarship-bachelor-master-indonesia",
+   "nameFa": "بورسیه بین المللی ساتیا واکانا SWIS لیسانس و ماستری - اندونیزیا",
+   "nameEn": "Satya Wacana International Scholarship, SWIS (Bachelor's and Master's), Indonesia",
+   "countryFa": "اندونیزیا",
+   "countryEn": "Indonesia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه مسیحی ساتیا واکانا، سالاتیگا",
+   "universityEn": "Universitas Kristen Satya Wacana, Salatiga",
+   "degree": "both",
+   "fields": "لیسانس: تغذیه، سیستم های معلوماتی، تکنالوژی معلوماتی، ادبیات و آموزش انگلیسی، موسیقی، روابط بین الملل، نرسنگ، ارتباطات، مدیریت و حسابداری؛ ماستری: سیستم های معلوماتی، آموزش انگلیسی، مدیریت، حسابداری، مطالعات توسعه، علم داده، جامعه شناسی دین، روانشناسی، زراعت و زیست شناسی",
+   "fieldsEn": "Bachelor's: Nutrition, Information Systems, Information Technology, English Literature and Language Education, Music, International Relations, Nursing, Communication Science, Management and Accounting; master's: Information Systems, English Language Education, Management, Accounting, Development Studies, Data Science, Sociology of Religion, Psychology, Agriculture and Biology",
+   "fundingLevel": "full",
+   "covers": [
+    "tuition",
+    "stipend",
+    "housing",
+    "meals",
+    "insurance",
+    "travel",
+    "visa_fees"
+   ],
+   "stipendText": "بورسیه کامل رقابتی: فیس تحصیل چهار سال لیسانس یا دو سال ماستری، کمک ماهانه زندگی برای خوراک و مسکن (مبلغ نشر نشده)، فیس ویزا و اجازه اقامت، بیمه صحی و تکت رفت و برگشت اقتصادی؛ بعضی هزینه های اضافی برنامه مانند بازدید شرکت در کلاس بین المللی با محصل است",
+   "stipendTextEn": "A competitive full scholarship: tuition for four years of a bachelor's or two years of a master's, a monthly living allowance for meals and accommodation (amount not published), visa and stay-permit fees, health insurance and a round-trip economy flight; some programme extras such as International Class company visits are self-paid",
+   "status": "next",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "دور ۲۰۲۶ بسته شده و برنامه هر سال تکرار می شود (۲۰۲۴ پنج نفر، ۲۰۲۵ هجده نفر، ۲۰۲۶ بیست و سه نفر از ۱۳ کشور)؛ ثبت نام بعدی حدود جنوری تا فبروری ۲۰۲۷ انتظار می رود، اما تایید نشده است. در اسناد رسمی ۲۰۲۶ دو تاریخ متفاوت دیده می شود، پس تاریخ دور بعدی را از دانشگاه تایید کنید",
+   "deadlineTextEn": "The 2026 round is closed and the programme recurs yearly (5 recipients in 2024, 18 in 2025, 23 from 13 countries in 2026); next registration is expected around January to February 2027 but is unconfirmed. Official 2026 documents show two different windows, so confirm the next round dates with the university",
+   "summary": "بورسیه SWIS برای متقاضیان همه کشورها به جز اندونیزیا؛ افغانستان جداگانه نام برده نشده، اما عبارت رسما شامل همه کشورها است.",
+   "summaryEn": "The SWIS scholarship for applicants from all countries except Indonesia; Afghanistan is not named individually, but the wording is explicitly inclusive of all countries.",
+   "conditions": "انگلیسی تافل ۵۰۰ یا آیلتس ۵٫۵ یا دولینگو ۱۰۰؛ سند و ریزنمرات قانونی شده، گواهی صحی، توصیه نامه، سی وی و اهداف تحصیل لازم است و ماستری پروپوزل پژوهشی می خواهد. بعضی رشته های لیسانس توانایی اندونیزیایی یا نمونه کار و آزمون می خواهند؛ حداقل معدل یا حد سن پیدا نشد.",
+   "conditionsEn": "English TOEFL 500 or IELTS 5.5 or Duolingo 100; legalised diploma and transcript, a health certificate, recommendation letter, CV and study objectives are required, and master's applicants need a research proposal. Some bachelor's programmes require Indonesian proficiency or a portfolio and tests; no minimum GPA or age limit was found.",
+   "visaNote": "پوشش فیس، زندگی، ویزا، بیمه و تکت برای ویزا کمک بزرگی است، اما مبلغ کمک زندگی نشر نشده و در کتابچه رسمی اثبات موجودی ۲٬۰۰۰ دالر به عنوان سند اختیاری آمده است؛ برای احتیاط بودجه شخصی نگه دارید.",
+   "visaNoteEn": "Coverage of tuition, living, visa, insurance and flight strongly supports the visa, but the living amount is unpublished and the official booklet lists optional USD 2,000 bank-balance proof; keep precautionary personal funds.",
+   "warning": "افغانستان جداگانه نام برده نشده، اما شرط همه کشورها به جز اندونیزیا است؛ مبلغ کمک ماهانه و تاریخ دور بعدی را پیش از هر فیس کتبی تایید کنید.",
+   "warningEn": "Afghanistan is not named individually, but eligibility is all countries except Indonesia; confirm the monthly amount and next-round dates in writing before any fee.",
+   "afghanStatus": "general",
+   "url": "https://www.uksw.edu/uksw-perkuat-daya-saing-global-melalui-swis/",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "ID"
+    ],
+    "residence": "any",
+    "levels": [
+     "bachelor",
+     "master"
+    ],
+    "fieldTags": [
+     "general",
+     "computer-ai",
+     "business",
+     "health",
+     "education"
+    ],
+    "funding": "full"
+   },
+   "addedAt": "2026-12-27T00:41:38+00:00"
+  },
+  {
+   "featured": false,
+   "source": "curated",
+   "lastVerified": "2026-12-27",
+   "id": 350,
+   "slug": "swinburne-research-studentship-master-malaysia",
+   "nameFa": "بورسیه پژوهشی سوینبرن ساراواک ماستری - مالیزیا",
+   "nameEn": "Swinburne Research Studentship, Sarawak Campus (Master's), Malaysia",
+   "countryFa": "مالیزیا",
+   "countryEn": "Malaysia",
+   "region": "آسیا",
+   "regionEn": "Asia",
+   "university": "دانشگاه تکنالوژی سوینبرن، پردیس ساراواک، کوچینگ",
+   "universityEn": "Swinburne University of Technology Sarawak Campus, Kuching",
+   "degree": "master",
+   "fields": "ماستری پژوهشی تمام وقت در تجارت، انجنیری، علوم یا هنرها؛ همسویی با حوزه های کلیدی پژوهشی دانشگاه ارزیابی می شود",
+   "fieldsEn": "Full-time Master by Research in Business, Engineering, Science or Arts; alignment with the university's Key Research Areas is assessed",
+   "fundingLevel": "tuition_stipend",
+   "covers": [
+    "tuition",
+    "stipend"
+   ],
+   "stipendText": "معافیت کامل ۱۰۰ درصد فیس تحصیل و کمک ماهانه (مبلغ نشر نشده) برای ۱۸ ماه ماستری؛ گیرندگان باید ساعت های مشخص تدریس یا پژوهش در هفته انجام دهند و ادامه بورسیه به پیشرفت رضایت بخش وابسته است. جایزه فیس سوینبرن با معافیت ۳۰ تا ۱۰۰ درصد نیز در همان صفحه به عنوان مسیر جایگزین آمده است",
+   "stipendTextEn": "Full 100 percent tuition fee waiver plus a monthly stipend (amount not published) for 18 months of a master's; recipients must contribute a stipulated number of teaching or research contact hours per week and continuation requires satisfactory progress. A Swinburne Tuition Fee Award of 30 to 100 percent is also listed on the same page as a fallback",
+   "status": "open",
+   "deadline": null,
+   "deadlineConfirmed": false,
+   "deadlineText": "باز و بدون مهلت ثابت نشرشده است؛ همراه با پذیرش ماستری پژوهشی از راه مکتب پژوهش درخواست می شود، پس تاریخ دقیق را هنگام درخواست تایید کنید",
+   "deadlineTextEn": "Open and rolling with no fixed deadline published; apply with admission to a research degree through the School of Research, so confirm timing when applying",
+   "summary": "بورسیه پژوهشی رقابتی سوینبرن ساراواک برای ماستری پژوهشی؛ در صفحه رسمی محدودیت ملیت گفته نشده است.",
+   "summaryEn": "A competitive Swinburne Sarawak research studentship for a Master by Research; no nationality restriction is stated on the official page.",
+   "conditions": "لیسانس سه ساله با اوسط حداقل ۶۵ درصد در واحدهای سال آخر؛ آیلتس ۶٫۵ بدون نمره کمتر از ۶٫۰ در هر بخش یا تافل اینترنتی ۷۹ یا معادل آن. عملکرد اکادمیک، تجربه پژوهش یا کار، نشرها و همسویی حوزه پژوهش ارزیابی می شود؛ حد سن گفته نشده است.",
+   "conditionsEn": "A three-year bachelor's degree with at least a 65 percent average in final-year units; IELTS 6.5 with no band below 6.0 or TOEFL iBT 79 or an equivalent. Academic performance, research or work experience, publications and research-area alignment are assessed; no age limit is stated.",
+   "visaNote": "فیس کامل و کمک ماهانه کمک می کند، اما چون مبلغ کمک نشر نشده نمی توان گفت اثبات هزینه زندگی اجازه محصل مالیزیا را پوشش می دهد؛ موجودی بانکی اضافی انتظار داشته باشید.",
+   "visaNoteEn": "Full tuition plus a monthly stipend helps, but with the stipend amount unpublished it cannot be shown to cover Malaysian student-pass living-cost proof; expect to show additional bank funds.",
+   "warning": "افغانستان صریح نام برده نشده است؛ پیش از پرداخت هر فیس، واجد شرایط بودن افغان ها و رشته انتخابی را کتبی از دانشگاه تایید کنید.",
+   "warningEn": "Afghanistan is not explicitly named; before paying any fee, confirm Afghan eligibility and your chosen programme with the university in writing.",
+   "afghanStatus": "not_named",
+   "url": "https://www.swinburne.edu.my/research2/home/viewPage/9",
+   "eligibility": {
+    "citizenships": "check",
+    "verifiedCitizenships": [],
+    "excludedCitizenships": [
+     "MY"
+    ],
+    "residence": "any",
+    "levels": [
+     "master"
+    ],
+    "fieldTags": [
+     "science",
+     "engineering",
+     "business",
+     "humanities"
+    ],
+    "funding": "tuition_stipend"
+   },
+   "addedAt": "2026-12-27T00:41:37+00:00"
+  },
   {
    "featured": false,
    "source": "curated",
