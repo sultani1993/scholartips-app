@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T02:03:00+00:00",
+ "updatedAt": "2026-12-27T02:37:00+00:00",
  "items": [
   {
    "featured": false,
@@ -20805,16 +20805,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.36",
- "appVersionCode": 126,
+ "appLatestVersion": "10.37",
+ "appVersionCode": 127,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison.",
+ "appReleaseNotes": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "پروفایل تصمیم‌گیری کشورها: مسیر ویزای افغان‌ها، بورسیه‌های مرتبط و مهلت‌ها، هزینه و تمکن، زبان، دانشگاه، کار، اسناد، خطرها، تناسب پروفایل و مقایسه دو کشور.",
-  "en": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison."
+  "fa": "اصلاح نمایش پروفایل کشورها: دکمه‌های فرصت‌های مرتبط و لینک‌ها داخل کارت می‌پیچند و از صفحه بیرون نمی‌زنند.",
+  "en": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen."
  },
  "dailyImage": {
   "date": "2026-12-27",
@@ -20881,8 +20881,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "پروفایل تصمیم‌گیری کشورها: مسیر ویزای افغان‌ها، بورسیه‌های مرتبط و مهلت‌ها، هزینه و تمکن، زبان، دانشگاه، کار، اسناد، خطرها، تناسب پروفایل و مقایسه دو کشور.",
- "appReleaseNotesEn": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison.",
+ "appReleaseNotesFa": "اصلاح نمایش پروفایل کشورها: دکمه‌های فرصت‌های مرتبط و لینک‌ها داخل کارت می‌پیچند و از صفحه بیرون نمی‌زنند.",
+ "appReleaseNotesEn": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -21540,8 +21540,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "پروفایل تصمیم‌گیری کشورها: مسیر ویزای افغان‌ها، بورسیه‌های مرتبط و مهلت‌ها، هزینه و تمکن، زبان، دانشگاه، کار، اسناد، خطرها، تناسب پروفایل و مقایسه دو کشور.",
- "appUpdateNotesEn": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison.",
+ "appUpdateNotesFa": "اصلاح نمایش پروفایل کشورها: دکمه‌های فرصت‌های مرتبط و لینک‌ها داخل کارت می‌پیچند و از صفحه بیرون نمی‌زنند.",
+ "appUpdateNotesEn": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
