@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T01:25:00+00:00",
+ "updatedAt": "2026-12-27T02:03:00+00:00",
  "items": [
   {
    "featured": false,
@@ -20805,16 +20805,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.35",
- "appVersionCode": 125,
+ "appLatestVersion": "10.36",
+ "appVersionCode": 126,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance.",
+ "appReleaseNotes": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "تحلیل هوشمند پس از معلومات بورسیه: تناسب فرصت با دانشجوی افغانستان و پروفایل شما، مانع‌ها و فاکتورهای افزایش شانس.",
-  "en": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance."
+  "fa": "پروفایل تصمیم‌گیری کشورها: مسیر ویزای افغان‌ها، بورسیه‌های مرتبط و مهلت‌ها، هزینه و تمکن، زبان، دانشگاه، کار، اسناد، خطرها، تناسب پروفایل و مقایسه دو کشور.",
+  "en": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison."
  },
  "dailyImage": {
   "date": "2026-12-27",
@@ -20881,8 +20881,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "تحلیل هوشمند پس از معلومات بورسیه: تناسب فرصت با دانشجوی افغانستان و پروفایل شما، مانع‌ها و فاکتورهای افزایش شانس.",
- "appReleaseNotesEn": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance.",
+ "appReleaseNotesFa": "پروفایل تصمیم‌گیری کشورها: مسیر ویزای افغان‌ها، بورسیه‌های مرتبط و مهلت‌ها، هزینه و تمکن، زبان، دانشگاه، کار، اسناد، خطرها، تناسب پروفایل و مقایسه دو کشور.",
+ "appReleaseNotesEn": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -21540,8 +21540,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "تحلیل هوشمند پس از معلومات بورسیه: تناسب فرصت با دانشجوی افغانستان و پروفایل شما، مانع‌ها و فاکتورهای افزایش شانس.",
- "appUpdateNotesEn": "Smart analysis after scholarship information: Afghan-student and profile fit, blockers, and factors that can increase your chance.",
+ "appUpdateNotesFa": "پروفایل تصمیم‌گیری کشورها: مسیر ویزای افغان‌ها، بورسیه‌های مرتبط و مهلت‌ها، هزینه و تمکن، زبان، دانشگاه، کار، اسناد، خطرها، تناسب پروفایل و مقایسه دو کشور.",
+ "appUpdateNotesEn": "Country decision profiles: Afghan visa route, linked scholarships and deadlines, costs and funds, language, universities, work, documents, risks, profile fit and two-country comparison.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
