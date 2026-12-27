@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T12:38:04+00:00",
+ "updatedAt": "2026-12-27T12:42:00+00:00",
  "items": [
   {
    "featured": false,
@@ -21044,16 +21044,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.39",
- "appVersionCode": 129,
+ "appLatestVersion": "10.40",
+ "appVersionCode": 130,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app.",
+ "appReleaseNotes": "Daily name and image corrected in memory of the Kaaj girls.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
-  "en": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app."
+  "fa": "نام و عکس روزانه به یاد دختران کاج اصلاح شد.",
+  "en": "Daily name and image corrected in memory of the Kaaj girls."
  },
  "dailyImage": {
   "date": "2026-12-27",
@@ -21124,8 +21124,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
- "appReleaseNotesEn": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app.",
+ "appReleaseNotesFa": "نام و عکس روزانه به یاد دختران کاج اصلاح شد.",
+ "appReleaseNotesEn": "Daily name and image corrected in memory of the Kaaj girls.",
  "ausbildungItems": [
   {
    "slug": "aus-bo-shk-dreieich",
@@ -22053,8 +22053,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
- "appUpdateNotesEn": "Fixed daily subscription unsubscribe and email opportunities now open directly in the app.",
+ "appUpdateNotesFa": "نام و عکس روزانه به یاد دختران کاج اصلاح شد.",
+ "appUpdateNotesEn": "Daily name and image corrected in memory of the Kaaj girls.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
