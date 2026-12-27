@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:26:00+00:00",
+  "updatedAt": "2026-12-27T15:57:00+00:00",
   "items": [
     {
       "featured": false,
@@ -21413,10 +21413,10 @@
       "locationFa": "آنلاین"
     }
   ],
-  "appLatestVersion": "10.41",
-  "appVersionCode": 131,
+  "appLatestVersion": "10.42",
+  "appVersionCode": 132,
   "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
-  "appReleaseNotes": "Smoother app opening with the ScholarTips logo and slogan on launch.",
+  "appReleaseNotes": "Deadline calendar row and More subtitles now fit neatly inside the screen.",
   "sellingEnabled": false,
   "subscriptionEnabled": true,
   "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
@@ -21493,8 +21493,8 @@
       "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
     }
   ],
-  "appReleaseNotesFa": "باز شدن اپ نرم‌تر شد؛ لوگو و شعار ScholarTips هنگام شروع نمایش داده می‌شود.",
-  "appReleaseNotesEn": "Smoother app opening with the ScholarTips logo and slogan on launch.",
+  "appReleaseNotesFa": "ردیف تقویم مهلت‌ها و زیرعنوان‌های بخش بیشتر مرتب شد و دیگر از صفحه بیرون نمی‌زند.",
+  "appReleaseNotesEn": "Deadline calendar row and More subtitles now fit neatly inside the screen.",
   "ausbildungItems": [
     {
       "slug": "aus-bo-shk-dreieich",
@@ -22422,8 +22422,8 @@
       "addedAt": "2026-12-26T10:35:00+00:00"
     }
   ],
-  "appUpdateNotesFa": "باز شدن اپ نرم‌تر شد؛ لوگو و شعار ScholarTips هنگام شروع نمایش داده می‌شود.",
-  "appUpdateNotesEn": "Smoother app opening with the ScholarTips logo and slogan on launch.",
+  "appUpdateNotesFa": "ردیف تقویم مهلت‌ها و زیرعنوان‌های بخش بیشتر مرتب شد و دیگر از صفحه بیرون نمی‌زند.",
+  "appUpdateNotesEn": "Deadline calendar row and More subtitles now fit neatly inside the screen.",
   "podcastItems": [
     {
       "slug": "how-to-find-the-right-scholarship-for-you",
