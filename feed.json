@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T00:41:41+00:00",
+ "updatedAt": "2026-12-27T01:01:00+00:00",
  "items": [
   {
    "featured": false,
@@ -20805,16 +20805,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.33",
- "appVersionCode": 123,
+ "appLatestVersion": "10.34",
+ "appVersionCode": 124,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts.",
+ "appReleaseNotes": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "دکمه‌های حذف ضبط و ضبط دوباره در پادکست اصلاح شدند؛ با تأیید، ضبط قبلی کامل پاک و ضبط تازه شروع می‌شود.",
-  "en": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts."
+  "fa": "هوشمندسازی اسکالرتیپس: پروفایل دقیق، درصد تناسب با دلیل و مانع، جستجوی معنایی فارسی و انگلیسی، برنامه شخصی درخواست، امتیاز اعتماد اطلاعات و یادآوری هوشمند.",
+  "en": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders."
  },
  "dailyImage": {
   "date": "2026-12-27",
@@ -20881,8 +20881,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "دکمه‌های حذف ضبط و ضبط دوباره در پادکست اصلاح شدند؛ با تأیید، ضبط قبلی کامل پاک و ضبط تازه شروع می‌شود.",
- "appReleaseNotesEn": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts.",
+ "appReleaseNotesFa": "هوشمندسازی اسکالرتیپس: پروفایل دقیق، درصد تناسب با دلیل و مانع، جستجوی معنایی فارسی و انگلیسی، برنامه شخصی درخواست، امتیاز اعتماد اطلاعات و یادآوری هوشمند.",
+ "appReleaseNotesEn": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -21540,8 +21540,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "دکمه‌های حذف ضبط و ضبط دوباره در پادکست اصلاح شدند؛ با تأیید، ضبط قبلی کامل پاک و ضبط تازه شروع می‌شود.",
- "appUpdateNotesEn": "Podcast Delete recording and Re-record buttons fixed; after confirmation the previous take is fully cleared and a fresh recording starts.",
+ "appUpdateNotesFa": "هوشمندسازی اسکالرتیپس: پروفایل دقیق، درصد تناسب با دلیل و مانع، جستجوی معنایی فارسی و انگلیسی، برنامه شخصی درخواست، امتیاز اعتماد اطلاعات و یادآوری هوشمند.",
+ "appUpdateNotesEn": "ScholarTips smart upgrade: precise profile, explainable match score with blockers, Persian/English semantic search, personal application plan, information trust score and smart reminders.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
