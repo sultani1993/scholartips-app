@@ -21052,7 +21052,7 @@
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "پروفایل کشورها ساده‌تر شد: بخش مقایسه دو کشور حذف شد و پروفایل کامل هر کشور باقی ماند.",
+  "fa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
   "en": "Country profiles simplified: the two-country comparison was removed; each full country profile remains."
  },
  "dailyImage": {
@@ -21120,7 +21120,7 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "پروفایل کشورها ساده‌تر شد: بخش مقایسه دو کشور حذف شد و پروفایل کامل هر کشور باقی ماند.",
+ "appReleaseNotesFa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
  "appReleaseNotesEn": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
  "ausbildungItems": [
   {
@@ -21914,7 +21914,7 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "پروفایل کشورها ساده‌تر شد: بخش مقایسه دو کشور حذف شد و پروفایل کامل هر کشور باقی ماند.",
+ "appUpdateNotesFa": "اصلاح لغو اشتراک روزانه و باز شدن فرصت‌ها از ایمیل مستقیم در اپ.",
  "appUpdateNotesEn": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
  "podcastItems": [
   {
