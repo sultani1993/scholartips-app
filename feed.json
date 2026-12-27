@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T18:57:07+00:00",
+ "updatedAt": "2026-12-27T22:36:55+00:00",
  "items": [
   {
    "featured": false,
@@ -21788,16 +21788,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.42",
- "appVersionCode": 132,
+ "appLatestVersion": "10.43",
+ "appVersionCode": 133,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Deadline calendar row and More subtitles now fit neatly inside the screen.",
+ "appReleaseNotes": "German Ausbildung is now smarter: Afghan eligibility, fit analysis, how to apply and the §16a visa route.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "نام و عکس روزانه به یاد دختران کاج اصلاح شد.",
-  "en": "Daily name and image corrected in memory of the Kaaj girls."
+  "fa": "بخش آوسبیلدونگ آلمان جامع‌تر و هوشمندتر شد: واجد شرایط بودن افغان‌ها، تحلیل تناسب، راه اقدام و ویزای §16a.",
+  "en": "German Ausbildung is now smarter: Afghan eligibility, fit analysis, how to apply and the §16a visa route."
  },
  "dailyImage": {
   "date": "2026-12-28",
@@ -21868,8 +21868,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "ردیف تقویم مهلت‌ها و زیرعنوان‌های بخش بیشتر مرتب شد و دیگر از صفحه بیرون نمی‌زند.",
- "appReleaseNotesEn": "Deadline calendar row and More subtitles now fit neatly inside the screen.",
+ "appReleaseNotesFa": "بخش آوسبیلدونگ آلمان جامع‌تر و هوشمندتر شد: واجد شرایط بودن افغان‌ها، تحلیل تناسب، راه اقدام و ویزای §16a.",
+ "appReleaseNotesEn": "German Ausbildung is now smarter: Afghan eligibility, fit analysis, how to apply and the §16a visa route.",
  "ausbildungItems": [
   {
    "slug": "aus-muenchen-verwaltung",
@@ -21896,7 +21896,11 @@
    "warningFa": "مهلت نزدیک است و مدرک B2 و معادل‌سازی باید آماده باشد. پذیرش از بیرون آلمان تضمین نیست؛ قرارداد برای ویزای §16a لازم است، کتبی تأیید کنید.",
    "warningEn": "Deadline is near; B2 certificate and recognition must be ready. Acceptance from abroad is not guaranteed; a contract is required for the §16a visa, confirm in writing.",
    "url": "https://stadt.muenchen.de/infos/ausbildung-verwaltungsfachangestellte.html",
-   "addedAt": "2026-12-27T18:37:13+00:00"
+   "addedAt": "2026-12-27T18:37:13+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "government",
+   "lastChecked": "2026-12-27",
+   "deadlineDate": "2027-01-15"
   },
   {
    "slug": "aus-hornbach-ecommerce-bornheim",
@@ -21923,7 +21927,10 @@
    "warningFa": "سطح زبان در آگهی نیامده؛ برای کار متنی آنلاین B2 واقع‌بینانه است. قرارداد برای ویزای §16a لازم است؛ کتبی تأیید کنید.",
    "warningEn": "Language level not stated; B2 is realistic for online text work. A contract is required for the §16a visa; confirm in writing.",
    "url": "https://karriere.hornbach.de/ausbildung-dualesstudium/stellenangebot/ausbildung-zum-kaufmann-im-e-commer/10115b93-a3b4-4794-9e90-ce36d67e9c83",
-   "addedAt": "2026-12-27T18:36:13+00:00"
+   "addedAt": "2026-12-27T18:36:13+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-henkel-ecommerce-duesseldorf",
@@ -21950,7 +21957,10 @@
    "warningFa": "نمره خوب آلمانی خواسته شده، پس B2 حداقل واقع‌بینانه است. قرارداد برای ویزای §16a لازم است؛ کتبی تأیید کنید.",
    "warningEn": "Good German grades are required, so B2 is a realistic minimum. A contract is required for the §16a visa; confirm in writing.",
    "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208224273-S",
-   "addedAt": "2026-12-27T18:35:13+00:00"
+   "addedAt": "2026-12-27T18:35:13+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-neusser-maler-neuss",
@@ -21977,34 +21987,10 @@
    "warningFa": "سطح زبان در آگهی نیامده؛ B1 حداقل ویزاست و برای کار تیمی B2 بهتر است. قرارداد برای ویزای §16a لازم است؛ کتبی تأیید کنید.",
    "warningEn": "Language level not stated; B1 is the visa minimum and B2 is better for team work. A contract is required for the §16a visa; confirm in writing.",
    "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208218933-S",
-   "addedAt": "2026-12-27T18:34:13+00:00"
-  },
-  {
-   "slug": "aus-tu-zahntechniker-helmstedt",
-   "occupationFa": "تخنیکر دندان‌سازی",
-   "occupationEn": "Dental Technician",
-   "occupationDe": "Zahntechniker/in",
-   "company": "T+U Dental Labor GmbH",
-   "city": "Helmstedt",
-   "field": "healthcare",
-   "startDate": "2027-09-01",
-   "salaryY1": "€682",
-   "salaryY2": "€805",
-   "salaryY3": "€921",
-   "germanLevel": "B1",
-   "education": "realschule",
-   "educationTextFa": "حداقل مدرک متوسطه معادل Realschulabschluss؛ مدرک خارجی باید در آلمان معادل‌سازی شود",
-   "educationTextEn": "At least Realschulabschluss; foreign certificates need German recognition",
-   "deadlineTextFa": "باز است؛ مهلت مشخص نشده",
-   "deadlineTextEn": "Open; no deadline stated",
-   "visaOutside": "check",
-   "experienceRequired": false,
-   "summaryFa": "دندان‌سازی سه‌ونیم‌ساله در لابراتوار T+U در هلمشتت؛ ساخت کرون، پل و پروتز دندان.",
-   "summaryEn": "3.5-year dental technician training at T+U laboratory in Helmstedt; making crowns, bridges and dentures.",
-   "warningFa": "معاش پایین است و شاید برای اثبات مالی ویزا کافی نباشد و حساب مسدود لازم شود؛ پیش از درخواست کتبی بپرسید. سطح زبان نیامده؛ B1 حداقل ویزاست. قرارداد برای ویزای §16a لازم است.",
-   "warningEn": "Pay is low and may not suffice for visa proof of funds; a blocked account may be needed, ask in writing first. Language level not stated; B1 is the visa minimum. A contract is required for the §16a visa.",
-   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208342227-S",
-   "addedAt": "2026-12-27T18:33:13+00:00"
+   "addedAt": "2026-12-27T18:34:13+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-bo-shk-dreieich",
@@ -22031,7 +22017,10 @@
    "warningFa": "تاریخ دقیق شروع و سطح زبان در آگهی نیامده؛ B1 حداقل ویزاست و برای تماس با مشتری B2 واقع‌بینانه‌تر است. قرارداد برای ویزای §16a لازم است؛ کتبی تأیید کنید.",
    "warningEn": "Exact start date and language level not stated; B1 is the visa minimum and B2 is more realistic for customer contact. A contract is required for the §16a visa; confirm in writing.",
    "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/13158-0069083347-S",
-   "addedAt": "2026-12-27T12:35:52+00:00"
+   "addedAt": "2026-12-27T12:35:52+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-rossmann-retail-amberg",
@@ -22058,7 +22047,10 @@
    "warningFa": "معاش سال‌های دوم و سوم، مدرک لازم و سطح زبان در آگهی نیامده؛ B1 حداقل ویزاست و برای مشتری B2 واقع‌بینانه‌تر است. قرارداد برای ویزای §16a لازم است؛ کتبی تأیید کنید.",
    "warningEn": "Year-2/3 pay, required certificate and language level not stated; B1 is the visa minimum and B2 is more realistic with customers. A contract is required for the §16a visa; confirm in writing.",
    "url": "https://jobs.rossmann.de/stellenanzeige/ausbildung-zum-verkaeufer-m-w-d-einzelhandelskaufmann-m-w-d-2027-am-standort-amberg-25-173677.html",
-   "addedAt": "2026-12-27T12:34:52+00:00"
+   "addedAt": "2026-12-27T12:34:52+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-knappschaft-it-bochum",
@@ -22085,7 +22077,11 @@
    "warningFa": "معاش سال دوم در آگهی نیامده. پذیرش از بیرون آلمان تضمین نیست؛ قرارداد برای ویزای §16a لازم است و شرایط را کتبی تأیید کنید.",
    "warningEn": "Year-2 pay is not stated. Acceptance from abroad is not guaranteed; a contract is required for the §16a visa, confirm conditions in writing.",
    "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003152636-S",
-   "addedAt": "2026-12-27T12:33:52+00:00"
+   "addedAt": "2026-12-27T12:33:52+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27",
+   "deadlineDate": "2027-05-31"
   },
   {
    "slug": "aus-weitblick-hotel-marktoberdorf",
@@ -22112,7 +22108,10 @@
    "warningFa": "سطح دقیق زبان در آگهی نیامده، اما بیان بسیار خوب کتبی و شفاهی خواسته شده؛ B2 واقع‌بینانه است. قرارداد برای ویزای §16a لازم است؛ کتبی تأیید کنید.",
    "warningEn": "Exact language level not stated, but very good written and spoken expression is required; B2 is realistic. A contract is required for the §16a visa; confirm in writing.",
    "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208600703-S",
-   "addedAt": "2026-12-27T12:32:52+00:00"
+   "addedAt": "2026-12-27T12:32:52+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-schneider-mechatronik-wiehl",
@@ -22139,7 +22138,10 @@
    "warningFa": "در آگهی آلمانی روان خواسته شده، پس B2 حداقل واقع‌بینانه است و شاید سطح بالاتر بخواهند؛ کتبی بپرسید. قرارداد برای ویزای §16a لازم است.",
    "warningEn": "The listing asks for fluent German, so B2 is a realistic minimum and a higher level may be expected; ask in writing. A contract is required for the §16a visa.",
    "url": "https://careers.se.com/jobs/126201?lang=de-de",
-   "addedAt": "2026-12-27T12:31:52+00:00"
+   "addedAt": "2026-12-27T12:31:52+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-mhb-zfa-brandenburg",
@@ -22166,7 +22168,11 @@
    "warningFa": "سطح زبان در آگهی مشخص نیست؛ B1 حداقل ویزاست و برای کار با مریض B2 واقع‌بینانه‌تر است. قرارداد برای ویزای §16a لازم است؛ کتبی تأیید کنید.",
    "warningEn": "Language level not stated; B1 is the visa minimum and B2 is more realistic for patient work. A contract is required for the §16a visa; confirm in writing.",
    "url": "https://jobs.mhb-fontane.de/de?id=9241cd",
-   "addedAt": "2026-12-27T09:52:39+00:00"
+   "addedAt": "2026-12-27T09:52:39+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27",
+   "deadlineDate": "2027-04-30"
   },
   {
    "slug": "aus-saarbruecken-tischler",
@@ -22193,7 +22199,11 @@
    "warningFa": "کارفرما درخواست متقاضیان غیرآلمانی را می‌پذیرد، اما پذیرش از بیرون آلمان تضمین نیست؛ قرارداد و معادل‌سازی مدرک برای ویزای §16a لازم است. سطح زبان در آگهی نیامده، B1 حداقل ویزاست.",
    "warningEn": "The employer welcomes non-German applicants, but acceptance from abroad is not guaranteed; a contract and certificate recognition are needed for the §16a visa. Language level not stated; B1 is the visa minimum.",
    "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/19126-v02mixi1m5-S",
-   "addedAt": "2026-12-27T09:51:39+00:00"
+   "addedAt": "2026-12-27T09:51:39+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27",
+   "deadlineDate": "2027-01-29"
   },
   {
    "slug": "aus-siemens-elektroniker-erlangen",
@@ -22220,7 +22230,10 @@
    "warningFa": "سطح زبان در آگهی نیامده؛ B1 حداقل ویزاست، از شرکت کتبی بپرسید. قرارداد برای ویزای §16a لازم است.",
    "warningEn": "Language level not stated; B1 is the visa minimum, ask the company in writing. A contract is required for the §16a visa.",
    "url": "https://www.ausbildung.siemens.com/offer/elektroniker-w-m-d-fur-betriebstech/96f21357-1ea5-438d-95a0-aee3dd9499a7?showApplicationForm=false",
-   "addedAt": "2026-12-27T09:50:39+00:00"
+   "addedAt": "2026-12-27T09:50:39+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-dsv-spedition-dresden",
@@ -22247,7 +22260,10 @@
    "warningFa": "معاش و سطح زبان در آگهی نیامده؛ پیش از درخواست هر دو را کتبی بپرسید، چون معاش قرارداد برای ویزای §16a باید هزینه زندگی را پوشش دهد. B1 حداقل ویزاست.",
    "warningEn": "Salary and language level not stated; ask both in writing before applying, as contract pay must cover living costs for the §16a visa. B1 is the visa minimum.",
    "url": "https://www.dsv.com/de-de/karriere/stellenangebote/joboffer/v2/ausbildung-kaufmann-fr-spedition-und-dresden-134853-de_DE",
-   "addedAt": "2026-12-27T09:49:39+00:00"
+   "addedAt": "2026-12-27T09:49:39+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "slug": "aus-muenchen-klinik-pflege",
@@ -22274,7 +22290,10 @@
    "warningFa": "آلمانی B2 با سند لازم است؛ قرارداد امضاشده برای ویزای §16a لازم است و پذیرش از بیرون آلمان تضمین نیست، شرایط را کتبی تأیید کنید.",
    "warningEn": "Certified German B2 is required; a signed contract is needed for the §16a visa and acceptance from abroad is not guaranteed, confirm conditions in writing.",
    "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/14108-0000460ada0001-S",
-   "addedAt": "2026-12-27T09:48:39+00:00"
+   "addedAt": "2026-12-27T09:48:39+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Berlin",
@@ -22301,7 +22320,11 @@
    "visaOutside": "check",
    "warningEn": "A signed contract is required for the §16a visa; confirm conditions in writing.",
    "warningFa": "قرارداد امضاشده برای ویزای §16a لازم است؛ شرایط را کتبی از شرکت تأیید کنید.",
-   "addedAt": "2026-12-26T10:59:00+00:00"
+   "addedAt": "2026-12-26T10:59:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27",
+   "deadlineDate": "2027-01-05"
   },
   {
    "city": "Leipzig",
@@ -22326,7 +22349,10 @@
    "visaOutside": "check",
    "warningEn": "Contract pay must cover living costs for the visa; confirm before applying.",
    "warningFa": "برای ویزا معاش قرارداد باید هزینه زندگی را پوشش دهد؛ پیش از درخواست تأیید کنید.",
-   "addedAt": "2026-12-26T10:58:00+00:00"
+   "addedAt": "2026-12-26T10:58:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Germersheim",
@@ -22353,7 +22379,10 @@
    "visaOutside": "check",
    "warningEn": "Contract and recognised certificate required for the visa.",
    "warningFa": "قرارداد و مدرک معادل‌سازی‌شده برای ویزا لازم است.",
-   "addedAt": "2026-12-26T10:57:00+00:00"
+   "addedAt": "2026-12-26T10:57:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Germany (multiple)",
@@ -22373,68 +22402,17 @@
    "salaryY2": "€1,442",
    "salaryY3": "€1,499",
    "slug": "aus-telekom-it-dev",
-   "startDate": "",
+   "startDate": "2027-09-01",
    "summaryEn": "Software development training at Deutsche Telekom; city set in contract.",
    "summaryFa": "آوسبیلدونگ برنامه‌نویسی در Deutsche Telekom؛ شهر در قرارداد مشخص می‌شود.",
    "url": "https://careers.telekom.com/de/jobs/apprenticeship-computer-science-expert-software-development-m-f-d-312524",
    "visaOutside": "check",
    "warningEn": "Start date must allow visa processing from abroad; confirm in writing.",
    "warningFa": "تاریخ شروع باید برای پروسه ویزا از بیرون آلمان کافی باشد؛ کتبی تأیید کنید.",
-   "addedAt": "2026-12-26T10:56:00+00:00"
-  },
-  {
-   "city": "Germany (multiple)",
-   "company": "Bundesagentur für Arbeit – IT-Systemhaus",
-   "deadlineTextEn": "Programme page open; check current vacancies",
-   "deadlineTextFa": "صفحه برنامه باز است؛ جای خالی فعلی را بررسی کنید",
-   "education": "realschule",
-   "educationTextEn": "Check on the official page",
-   "educationTextFa": "در صفحه رسمی بررسی کنید",
-   "experienceRequired": false,
-   "field": "it",
-   "germanLevel": "B1",
-   "occupationDe": "Fachinformatiker/in",
-   "occupationEn": "IT Specialist",
-   "occupationFa": "متخصص IT",
-   "salaryY1": "€1,518",
-   "salaryY2": "€1,568",
-   "salaryY3": "€1,614",
-   "slug": "aus-ba-it-systemhaus",
-   "startDate": "",
-   "summaryEn": "IT at the Federal Employment Agency; high salary.",
-   "summaryFa": "IT در اداره فدرال کار آلمان؛ معاش بالا.",
-   "url": "https://www.arbeitsagentur.de/vor-ort/it-systemhaus/karriere-start",
-   "visaOutside": "check",
-   "warningEn": "Public-sector employer; check residence/work-permit conditions per vacancy.",
-   "warningFa": "کارفرمای دولتی است؛ شرایط اقامت/اجازه کار هر جای خالی را پیش از درخواست بررسی کنید.",
-   "addedAt": "2026-12-26T10:55:00+00:00"
-  },
-  {
-   "city": "Frankfurt am Main",
-   "company": "Stadt Frankfurt am Main",
-   "deadlineTextEn": "Apply about a year before start; check current vacancies",
-   "deadlineTextFa": "درخواست حدود یک سال پیش از شروع؛ جای فعلی را بررسی کنید",
-   "education": "realschule",
-   "educationTextEn": "At least Realschulabschluss",
-   "educationTextFa": "حداقل مدرک متوسطه",
-   "experienceRequired": false,
-   "field": "it",
-   "germanLevel": "B1",
-   "occupationDe": "Fachinformatiker/in Systemintegration",
-   "occupationEn": "IT Specialist – System Integration",
-   "occupationFa": "متخصص IT ـ یکپارچه‌سازی سیستم",
-   "salaryY1": "€1,368",
-   "salaryY2": "€1,418",
-   "salaryY3": "€1,464",
-   "slug": "aus-frankfurt-it-sys",
-   "startDate": "2027-09-01",
-   "summaryEn": "IT with the City of Frankfurt; starts 1 September yearly.",
-   "summaryFa": "IT در شهرداری فرانکفورت؛ شروع هر سال ۱ سپتامبر.",
-   "url": "https://frankfurt.de/karriere/schueler_innen/ausbildung/fi-sys",
-   "visaOutside": "check",
-   "warningEn": "Public-sector employer; check vacancy conditions.",
-   "warningFa": "کارفرمای دولتی؛ شرایط هر جای خالی را بررسی کنید.",
-   "addedAt": "2026-12-26T10:54:00+00:00"
+   "addedAt": "2026-12-26T10:56:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Germany (multiple)",
@@ -22454,14 +22432,17 @@
    "salaryY2": "€1,442",
    "salaryY3": "€1,499",
    "slug": "aus-telekom-it-electronics",
-   "startDate": "",
+   "startDate": "2027-09-01",
    "summaryEn": "Electronics and networks at Deutsche Telekom.",
    "summaryFa": "الکترونیک و شبکه در Deutsche Telekom.",
    "url": "https://careers.telekom.com/de/jobs/apprenticeship-it-system-electronics-engineer-m-f-d-312742",
    "visaOutside": "check",
    "warningEn": "B2 helps for customer work; contract required for visa.",
    "warningFa": "برای کار با مشتری B2 بهتر است؛ قرارداد برای ویزا لازم است.",
-   "addedAt": "2026-12-26T10:53:00+00:00"
+   "addedAt": "2026-12-26T10:53:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Dresden",
@@ -22486,7 +22467,10 @@
    "visaOutside": "check",
    "warningEn": "B2 is the company requirement, above the usual visa level.",
    "warningFa": "B2 شرط شرکت است، بالاتر از سطح معمول ویزا.",
-   "addedAt": "2026-12-26T10:52:00+00:00"
+   "addedAt": "2026-12-26T10:52:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Dresden",
@@ -22498,7 +22482,7 @@
    "educationTextFa": "مکتب تمام‌شده؛ مدرک معادل‌سازی‌شده",
    "experienceRequired": false,
    "field": "electronics",
-   "germanLevel": "B1",
+   "germanLevel": "B2",
    "occupationDe": "Elektroniker/in für Betriebstechnik",
    "occupationEn": "Industrial Electronics Technician – Railway",
    "occupationFa": "تکنسین برق صنعتی راه‌آهن",
@@ -22511,7 +22495,10 @@
    "visaOutside": "check",
    "warningEn": "Contract required for the §16a visa.",
    "warningFa": "قرارداد برای ویزای §16a لازم است.",
-   "addedAt": "2026-12-26T10:51:00+00:00"
+   "addedAt": "2026-12-26T10:51:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Dreieich",
@@ -22538,34 +22525,10 @@
    "visaOutside": "check",
    "warningEn": "Year-1 pay is near the visa threshold; confirm exact contract pay.",
    "warningFa": "معاش سال اول نزدیک حد ویزاست؛ مبلغ دقیق قرارداد را تأیید کنید.",
-   "addedAt": "2026-12-26T10:50:00+00:00"
-  },
-  {
-   "city": "Hamburg",
-   "company": "Hamburg Marriott Hotel",
-   "deadlineTextEn": "Open; no deadline stated",
-   "deadlineTextFa": "باز است؛ مهلت مشخص نشده",
-   "education": "hauptschule",
-   "educationTextEn": "At least a good basic school certificate",
-   "educationTextFa": "حداقل مدرک پایه خوب",
-   "experienceRequired": false,
-   "field": "hospitality",
-   "germanLevel": "B1",
-   "occupationDe": "Hotelfachmann/Hotelfachfrau",
-   "occupationEn": "Hotel Specialist",
-   "occupationFa": "متخصص هتلداری",
-   "salaryY1": "€1,207",
-   "salaryY2": "€1,307",
-   "salaryY3": "€1,407",
-   "slug": "aus-marriott-hotel-hamburg",
-   "startDate": "2027-02-01",
-   "summaryEn": "Hotel training at Marriott Hamburg; February 2027 start is soon, act early for the visa.",
-   "summaryFa": "هتلداری در Marriott هامبورگ؛ شروع فبروری ۲۰۲۷ نزدیک است، برای ویزا زود اقدام کنید.",
-   "url": "https://careers.marriott.com/multi-property-auszubildender-hotelfachmann-frau-02-27-all-genders/job/P1-7616453-0",
-   "visaOutside": "check",
-   "warningEn": "Higher German helps for guest contact.",
-   "warningFa": "برای تماس با مهمان آلمانی بالاتر بهتر است.",
-   "addedAt": "2026-12-26T10:49:00+00:00"
+   "addedAt": "2026-12-26T10:50:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Köln",
@@ -22592,7 +22555,10 @@
    "visaOutside": "check",
    "warningEn": "Contract required for the visa.",
    "warningFa": "قرارداد برای ویزا لازم است.",
-   "addedAt": "2026-12-26T10:48:00+00:00"
+   "addedAt": "2026-12-26T10:48:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Reutlingen",
@@ -22608,7 +22574,7 @@
    "occupationDe": "Kaufmann/Kauffrau im Einzelhandel",
    "occupationEn": "Retail Sales Specialist",
    "occupationFa": "فروشنده و متخصص خرده‌فروشی",
-   "salaryY1": "€1,250–1,500",
+   "salaryY1": "€1,250",
    "slug": "aus-lidl-retail-reutlingen",
    "startDate": "2027-08-01",
    "summaryEn": "Retail at Lidl; the 3-year Kaufmann route suits the visa better.",
@@ -22617,7 +22583,10 @@
    "visaOutside": "check",
    "warningEn": "B2 recommended for customers; confirm contract type in writing.",
    "warningFa": "برای مشتری B2 توصیه می‌شود؛ نوع قرارداد را کتبی تأیید کنید.",
-   "addedAt": "2026-12-26T10:47:00+00:00"
+   "addedAt": "2026-12-26T10:47:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Gelsenkirchen",
@@ -22644,7 +22613,10 @@
    "visaOutside": "check",
    "warningEn": "Year-1 pay is only slightly above the visa threshold; confirm the calculation.",
    "warningFa": "معاش سال اول فقط کمی بالاتر از حد ویزاست؛ محاسبه دقیق را تأیید کنید.",
-   "addedAt": "2026-12-26T10:46:00+00:00"
+   "addedAt": "2026-12-26T10:46:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Verden (Aller)",
@@ -22669,7 +22641,10 @@
    "visaOutside": "check",
    "warningEn": "Physically demanding work; read conditions on the official link.",
    "warningFa": "کار فیزیکی سنگین است؛ شرایط را در لینک رسمی بخوانید.",
-   "addedAt": "2026-12-26T10:45:00+00:00"
+   "addedAt": "2026-12-26T10:45:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "München",
@@ -22696,7 +22671,10 @@
    "visaOutside": "check",
    "warningEn": "German B2 and a contract are required for the visa.",
    "warningFa": "آلمانی B2 و قرارداد برای ویزا لازم است.",
-   "addedAt": "2026-12-26T10:44:00+00:00"
+   "addedAt": "2026-12-26T10:44:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Regensburg",
@@ -22723,7 +22701,11 @@
    "visaOutside": "check",
    "warningEn": "You must also secure a Fachakademie school place in parallel.",
    "warningFa": "همزمان باید جای مکتب تخصصی (Fachakademie) هم بگیرید.",
-   "addedAt": "2026-12-26T10:43:00+00:00"
+   "addedAt": "2026-12-26T10:43:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27",
+   "deadlineDate": "2027-04-12"
   },
   {
    "city": "Dresden",
@@ -22750,32 +22732,11 @@
    "visaOutside": "check",
    "warningEn": "Year-1 pay is near the visa threshold; confirm exact amount.",
    "warningFa": "معاش سال اول نزدیک حد ویزاست؛ مبلغ دقیق را تأیید کنید.",
-   "addedAt": "2026-12-26T10:42:00+00:00"
-  },
-  {
-   "city": "Meerane",
-   "company": "OPmobility",
-   "deadlineTextEn": "Open; exact start and salary not stated",
-   "deadlineTextFa": "باز است؛ تاریخ شروع و معاش دقیق در آگهی نیامده",
-   "education": "realschule",
-   "educationTextEn": "Good intermediate certificate or Abitur; good German",
-   "educationTextFa": "مدرک متوسطه خوب یا دیپلم؛ آلمانی خوب",
-   "experienceRequired": false,
-   "field": "office",
-   "germanLevel": "B1",
-   "occupationDe": "Kaufmann/-frau für Büromanagement",
-   "occupationEn": "Office Management Clerk",
-   "occupationFa": "مدیریت دفتر",
-   "salaryY1": "",
-   "slug": "aus-bueromanagement-meerane",
-   "startDate": "",
-   "summaryEn": "Office management at OPmobility; ask start date and salary in writing.",
-   "summaryFa": "مدیریت دفتر در شرکت OPmobility؛ شروع و معاش را کتبی بپرسید.",
-   "url": "https://www.opmobility.com/de/karriere/ausbildung-kaufmann-frau-fuer-bueromanagement-mwd",
-   "visaOutside": "check",
-   "warningEn": "Confirm the start year with the company before applying.",
-   "warningFa": "پیش از درخواست، سال شروع را از شرکت تأیید کنید.",
-   "addedAt": "2026-12-26T10:41:00+00:00"
+   "addedAt": "2026-12-26T10:42:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27",
+   "deadlineDate": "2027-01-31"
   },
   {
    "city": "Stuttgart",
@@ -22802,7 +22763,10 @@
    "visaOutside": "check",
    "warningEn": "Language level not stated; B1 is the visa minimum, ask the company.",
    "warningFa": "سطح زبان در آگهی نیامده؛ B1 حداقل ویزاست، از شرکت بپرسید.",
-   "addedAt": "2026-12-26T10:40:00+00:00"
+   "addedAt": "2026-12-26T10:40:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Koblenz",
@@ -22829,7 +22793,10 @@
    "visaOutside": "check",
    "warningEn": "C1 is required; do not apply without it.",
    "warningFa": "C1 شرط شرکت است؛ بدون آن درخواست ندهید.",
-   "addedAt": "2026-12-26T10:39:00+00:00"
+   "addedAt": "2026-12-26T10:39:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Hilter",
@@ -22854,7 +22821,10 @@
    "visaOutside": "check",
    "warningEn": "Ask salary and language level in writing.",
    "warningFa": "معاش و سطح زبان را کتبی از شرکت بپرسید.",
-   "addedAt": "2026-12-26T10:38:00+00:00"
+   "addedAt": "2026-12-26T10:38:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Stuttgart",
@@ -22879,7 +22849,10 @@
    "visaOutside": "check",
    "warningEn": "Salary not stated; ask in writing.",
    "warningFa": "معاش در صفحه نیامده؛ کتبی بپرسید.",
-   "addedAt": "2026-12-26T10:37:00+00:00"
+   "addedAt": "2026-12-26T10:37:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Langenhagen",
@@ -22904,7 +22877,10 @@
    "visaOutside": "check",
    "warningEn": "Confirm age and driving-licence eligibility before applying from abroad.",
    "warningFa": "شرایط سن و لیسانس رانندگی را پیش از درخواست از بیرون آلمان تأیید کنید.",
-   "addedAt": "2026-12-26T10:36:00+00:00"
+   "addedAt": "2026-12-26T10:36:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   },
   {
    "city": "Berlin",
@@ -22929,11 +22905,14 @@
    "visaOutside": "check",
    "warningEn": "C1 and Abitur required; harder route from abroad.",
    "warningFa": "C1 و دیپلم شرط است؛ مسیر دشوارتر برای متقاضی بیرون آلمان.",
-   "addedAt": "2026-12-26T10:35:00+00:00"
+   "addedAt": "2026-12-26T10:35:00+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "company",
+   "lastChecked": "2026-12-27"
   }
  ],
- "appUpdateNotesFa": "ردیف تقویم مهلت‌ها و زیرعنوان‌های بخش بیشتر مرتب شد و دیگر از صفحه بیرون نمی‌زند.",
- "appUpdateNotesEn": "Deadline calendar row and More subtitles now fit neatly inside the screen.",
+ "appUpdateNotesFa": "بخش آوسبیلدونگ آلمان جامع‌تر و هوشمندتر شد: واجد شرایط بودن افغان‌ها، تحلیل تناسب، راه اقدام و ویزای §16a.",
+ "appUpdateNotesEn": "German Ausbildung is now smarter: Afghan eligibility, fit analysis, how to apply and the §16a visa route.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
