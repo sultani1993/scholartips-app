@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T02:37:00+00:00",
+ "updatedAt": "2026-12-27T02:50:00+00:00",
  "items": [
   {
    "featured": false,
@@ -20805,16 +20805,16 @@
    "locationFa": "آنلاین"
   }
  ],
- "appLatestVersion": "10.37",
- "appVersionCode": 127,
+ "appLatestVersion": "10.38",
+ "appVersionCode": 128,
  "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
- "appReleaseNotes": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen.",
+ "appReleaseNotes": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
  "sellingEnabled": false,
  "subscriptionEnabled": true,
  "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
  "appUpdateNotes": {
-  "fa": "اصلاح نمایش پروفایل کشورها: دکمه‌های فرصت‌های مرتبط و لینک‌ها داخل کارت می‌پیچند و از صفحه بیرون نمی‌زنند.",
-  "en": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen."
+  "fa": "پروفایل کشورها ساده‌تر شد: بخش مقایسه دو کشور حذف شد و پروفایل کامل هر کشور باقی ماند.",
+  "en": "Country profiles simplified: the two-country comparison was removed; each full country profile remains."
  },
  "dailyImage": {
   "date": "2026-12-27",
@@ -20881,8 +20881,8 @@
    "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
   }
  ],
- "appReleaseNotesFa": "اصلاح نمایش پروفایل کشورها: دکمه‌های فرصت‌های مرتبط و لینک‌ها داخل کارت می‌پیچند و از صفحه بیرون نمی‌زنند.",
- "appReleaseNotesEn": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen.",
+ "appReleaseNotesFa": "پروفایل کشورها ساده‌تر شد: بخش مقایسه دو کشور حذف شد و پروفایل کامل هر کشور باقی ماند.",
+ "appReleaseNotesEn": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
  "ausbildungItems": [
   {
    "city": "Berlin",
@@ -21540,8 +21540,8 @@
    "addedAt": "2026-12-26T10:35:00+00:00"
   }
  ],
- "appUpdateNotesFa": "اصلاح نمایش پروفایل کشورها: دکمه‌های فرصت‌های مرتبط و لینک‌ها داخل کارت می‌پیچند و از صفحه بیرون نمی‌زنند.",
- "appUpdateNotesEn": "Country profile display fix: linked opportunity buttons and links wrap inside the card and no longer overflow the screen.",
+ "appUpdateNotesFa": "پروفایل کشورها ساده‌تر شد: بخش مقایسه دو کشور حذف شد و پروفایل کامل هر کشور باقی ماند.",
+ "appUpdateNotesEn": "Country profiles simplified: the two-country comparison was removed; each full country profile remains.",
  "podcastItems": [
   {
    "slug": "how-to-find-the-right-scholarship-for-you",
