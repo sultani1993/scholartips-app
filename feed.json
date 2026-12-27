@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:17:32+00:00",
+  "updatedAt": "2026-12-27T14:26:00+00:00",
   "items": [
     {
       "featured": false,
@@ -21413,10 +21413,10 @@
       "locationFa": "آنلاین"
     }
   ],
-  "appLatestVersion": "10.40",
-  "appVersionCode": 130,
+  "appLatestVersion": "10.41",
+  "appVersionCode": 131,
   "appDownloadUrl": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
-  "appReleaseNotes": "Daily name and image corrected in memory of the Kaaj girls.",
+  "appReleaseNotes": "Smoother app opening with the ScholarTips logo and slogan on launch.",
   "sellingEnabled": false,
   "subscriptionEnabled": true,
   "subscriptionApiUrl": "https://scholartips-subscription.alem-sultani786.workers.dev",
@@ -21493,8 +21493,8 @@
       "url": "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk"
     }
   ],
-  "appReleaseNotesFa": "نام و عکس روزانه به یاد دختران کاج اصلاح شد.",
-  "appReleaseNotesEn": "Daily name and image corrected in memory of the Kaaj girls.",
+  "appReleaseNotesFa": "باز شدن اپ نرم‌تر شد؛ لوگو و شعار ScholarTips هنگام شروع نمایش داده می‌شود.",
+  "appReleaseNotesEn": "Smoother app opening with the ScholarTips logo and slogan on launch.",
   "ausbildungItems": [
     {
       "slug": "aus-bo-shk-dreieich",
@@ -22422,8 +22422,8 @@
       "addedAt": "2026-12-26T10:35:00+00:00"
     }
   ],
-  "appUpdateNotesFa": "نام و عکس روزانه به یاد دختران کاج اصلاح شد.",
-  "appUpdateNotesEn": "Daily name and image corrected in memory of the Kaaj girls.",
+  "appUpdateNotesFa": "باز شدن اپ نرم‌تر شد؛ لوگو و شعار ScholarTips هنگام شروع نمایش داده می‌شود.",
+  "appUpdateNotesEn": "Smoother app opening with the ScholarTips logo and slogan on launch.",
   "podcastItems": [
     {
       "slug": "how-to-find-the-right-scholarship-for-you",
