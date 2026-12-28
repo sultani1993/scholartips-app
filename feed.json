@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T12:43:24+00:00",
+ "updatedAt": "2026-12-28T13:58:38+00:00",
  "items": [
   {
    "featured": false,
@@ -24497,6 +24497,161 @@
  "appReleaseNotesEn": "New official ScholarTips slogan: “From dream to scholarship, step by step with you”, a daily sentence archive, and several important opportunities checked from official sources.",
  "ausbildungItems": [
   {
+   "slug": "aus-greifswald-pflege",
+   "occupationFa": "پرستار عمومی",
+   "occupationEn": "Generalist Nurse",
+   "occupationDe": "Pflegefachfrau/Pflegefachmann",
+   "company": "Universitätsmedizin Greifswald",
+   "city": "Greifswald",
+   "field": "nursing",
+   "startDate": "2027-09-01",
+   "salaryY1": "€1,500.70",
+   "salaryY2": "€1,566.70",
+   "salaryY3": "€1,673",
+   "germanLevel": "B2",
+   "education": "realschule",
+   "educationTextFa": "مدرک متوسطه معادل Mittlere Reife یا دیپلم با نمرات خوب؛ برای مدرک خارجی سند معادل‌سازی در آلمان خواسته شده است",
+   "educationTextEn": "Mittlere Reife or Abitur with good grades; recognition proof in Germany is requested for a foreign certificate",
+   "deadlineTextFa": "باز است؛ مهلت مشخص نشده",
+   "deadlineTextEn": "Open; no deadline stated",
+   "visaOutside": "check",
+   "experienceRequired": false,
+   "summaryFa": "پرستاری عمومی سه‌ساله در طب دانشگاهی گرایفسوالد؛ تجربه عملی در بخش‌های گوناگون پرستاری با راهنمایی مربیان عملی و مدرک شناخته‌شده در اتحادیه اروپا.",
+   "summaryEn": "Three-year generalist nursing training at Universitätsmedizin Greifswald; practical experience across nursing areas with practice instructors and a qualification recognised across the EU.",
+   "warningFa": "آلمانی حداقل B2 صریح لازم است. معاش سال اول بالاتر از خط ویزای ۱٬۰۴۸ یورو است. پذیرش از بیرون آلمان تضمین نیست؛ قرارداد برای ویزای §16a لازم است، کتبی تأیید کنید.",
+   "warningEn": "German at least B2 is explicitly required. First-year pay is above the EUR 1,048 visa line. Acceptance from abroad is not guaranteed; a contract is required for the §16a visa, confirm in writing.",
+   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208263575-S",
+   "addedAt": "2026-12-28T13:58:38+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-28",
+   "id": "aus-b7493dbdb1f87666"
+  },
+  {
+   "slug": "aus-fuerstenwalde-it-systemintegration",
+   "occupationFa": "متخصص آی‌تی، یکپارچه‌سازی سیستم",
+   "occupationEn": "IT Specialist - System Integration",
+   "occupationDe": "Fachinformatiker/in für Systemintegration",
+   "company": "Stadt Fürstenwalde/Spree",
+   "city": "Fürstenwalde/Spree",
+   "field": "it",
+   "startDate": "2027-09-01",
+   "salaryY1": "€1,368.26",
+   "salaryY2": "€1,418.20",
+   "salaryY3": "€1,464.02",
+   "germanLevel": "B2",
+   "education": "realschule",
+   "educationTextFa": "حداقل مدرک متوسطه معادل Mittlere Reife؛ نمرات خوب در آلمانی، ریاضی و انگلیسی. مدرک خارجی باید در آلمان معادل‌سازی شود",
+   "educationTextEn": "At least Mittlere Reife; good grades in German, maths and English. Foreign certificates need German recognition",
+   "deadlineTextFa": "مهلت درخواست با ایمیل یا پست: ۷ فبروری ۲۰۲۷؛ آزمون ورودی و مصاحبه دارد",
+   "deadlineTextEn": "Deadline by email or post: 7 February 2027; entrance test and interview",
+   "visaOutside": "check",
+   "experienceRequired": false,
+   "summaryFa": "آی‌تی یکپارچه‌سازی سیستم سه‌ساله در اداره شهر فورستنوالده؛ شبکه، سرور و زیرساخت آی‌تی شهرداری، مکتب مسلکی در فورست و شانس استخدام دایمی در بخش عامه.",
+   "summaryEn": "Three-year IT system integration training with the Fürstenwalde/Spree city administration; municipal networks, servers and IT infrastructure, vocational school in Forst and permanent public-service hire chances.",
+   "warningFa": "برای غیر آلمانی‌زبان‌ها سند آلمانی حداقل B2 صریح لازم است. معاش سال اول بالاتر از خط ویزای ۱٬۰۴۸ یورو است. پذیرش از بیرون آلمان تضمین نیست؛ قرارداد برای ویزای §16a لازم است، کتبی تأیید کنید.",
+   "warningEn": "A German certificate at least B2 is explicitly required for non-native speakers. First-year pay is above the EUR 1,048 visa line. Acceptance from abroad is not guaranteed; a contract is required for the §16a visa, confirm in writing.",
+   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1209135603-S",
+   "addedAt": "2026-12-28T13:57:38+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-28",
+   "id": "aus-470e265f75725e75"
+  },
+  {
+   "slug": "aus-smurfit-lagerlogistik-hoya",
+   "occupationFa": "متخصص لجستیک انبار",
+   "occupationEn": "Warehouse Logistics Specialist",
+   "occupationDe": "Fachkraft für Lagerlogistik",
+   "company": "Smurfit Westrock Hoya Paper & Board GmbH",
+   "city": "Hoya",
+   "field": "logistics",
+   "startDate": "2027-08-01",
+   "salaryY1": "€1,288",
+   "salaryY2": "€1,356",
+   "salaryY3": "€1,424",
+   "germanLevel": "B2",
+   "education": "realschule",
+   "educationTextFa": "مدرک متوسطه خوب معادل Realschulabschluss یا مدرک پایه بسیار خوب؛ مدرک خارجی باید در آلمان معادل‌سازی شود",
+   "educationTextEn": "Good Realschulabschluss or very good Hauptschulabschluss; foreign certificates need German recognition",
+   "deadlineTextFa": "باز است؛ مهلت مشخص نشده",
+   "deadlineTextEn": "Open; no deadline stated",
+   "visaOutside": "check",
+   "experienceRequired": false,
+   "summaryFa": "لجستیک انبار سه‌ساله در کارخانه کاغذ Smurfit Westrock در هویا؛ سازمان انبار، آماده‌سازی سفارش، کنترول کیفیت، بارگیری و اسناد گمرکی در SAP.",
+   "summaryEn": "Three-year warehouse logistics training at the Smurfit Westrock paper mill in Hoya; warehouse organisation, order picking, quality control, loading and customs documents in SAP.",
+   "warningFa": "سطح زبان در آگهی نیامده؛ برای اسناد و کار تیمی B2 واقع‌بینانه است. معاش سال اول بالاتر از خط ویزای ۱٬۰۴۸ یورو است. پذیرش از بیرون آلمان تضمین نیست؛ قرارداد برای ویزای §16a لازم است، کتبی تأیید کنید.",
+   "warningEn": "Language level not stated; B2 is realistic for documents and team work. First-year pay is above the EUR 1,048 visa line. Acceptance from abroad is not guaranteed; a contract is required for the §16a visa, confirm in writing.",
+   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208930787-S",
+   "addedAt": "2026-12-28T13:56:38+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-28",
+   "id": "aus-f468ca510c33ce37"
+  },
+  {
+   "slug": "aus-dgd-pflege-elbingerode",
+   "occupationFa": "پرستار عمومی",
+   "occupationEn": "Generalist Nurse",
+   "occupationDe": "Pflegefachkraft",
+   "company": "DGD Diakonie-Krankenhaus Harz GmbH",
+   "city": "Elbingerode",
+   "field": "nursing",
+   "startDate": "2027-09-01",
+   "salaryY1": "€1,412.87",
+   "salaryY2": "€1,501.95",
+   "salaryY3": "€1,650.42",
+   "germanLevel": "B2",
+   "education": "realschule",
+   "educationTextFa": "مدرک متوسطه معادل Realschulabschluss یا دیپلم؛ مدرک خارجی باید در آلمان معادل‌سازی شود",
+   "educationTextEn": "Realschulabschluss or Abitur/Fachhochschulreife; foreign certificates need German recognition",
+   "deadlineTextFa": "مهلت درخواست آنلاین: ۲۸ فبروری ۲۰۲۷",
+   "deadlineTextEn": "Deadline for the online application: 28 February 2027",
+   "visaOutside": "check",
+   "experienceRequired": false,
+   "summaryFa": "پرستاری سه‌ساله در شفاخانه DGD در البینگروده؛ طب داخلی، روان‌پزشکی، بازتوانی و پرستاری سالمندان، با کمک در پیدا کردن مسکن و غذای چاشت رایگان.",
+   "summaryEn": "Three-year nursing training at the DGD hospital in Elbingerode; internal medicine, psychiatry, rehabilitation and elderly care, with housing-search support and free lunch.",
+   "warningFa": "سطح زبان در آگهی نیامده؛ برای کار با مریض B2 واقع‌بینانه است. معاش سال اول بالاتر از خط ویزای ۱٬۰۴۸ یورو است. پذیرش از بیرون آلمان تضمین نیست؛ قرارداد برای ویزای §16a لازم است، کتبی تأیید کنید.",
+   "warningEn": "Language level not stated; B2 is realistic for patient work. First-year pay is above the EUR 1,048 visa line. Acceptance from abroad is not guaranteed; a contract is required for the §16a visa, confirm in writing.",
+   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004052377-S",
+   "addedAt": "2026-12-28T13:55:38+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-28",
+   "id": "aus-ab9be41235467b8a"
+  },
+  {
+   "slug": "aus-greifswald-zfa",
+   "occupationFa": "دستیار دندان‌پزشکی",
+   "occupationEn": "Dental Assistant (ZFA)",
+   "occupationDe": "Zahnmedizinische/r Fachangestellte/r",
+   "company": "Universitätsmedizin Greifswald",
+   "city": "Greifswald",
+   "field": "healthcare",
+   "startDate": "2027-09-01",
+   "salaryY1": "€1,356.82",
+   "salaryY2": "€1,410.96",
+   "salaryY3": "€1,460.61",
+   "germanLevel": "B2",
+   "education": "realschule",
+   "educationTextFa": "مدرک متوسطه معادل Realschulabschluss یا دیپلم خوب با نمرات خوب علوم؛ برای مدرک خارجی سند معادل‌سازی خواسته شده است",
+   "educationTextEn": "Realschulabschluss or good Abitur with good science grades; recognition proof is requested for a foreign certificate",
+   "deadlineTextFa": "مهلت درخواست: ۳۱ جنوری ۲۰۲۷",
+   "deadlineTextEn": "Application deadline: 31 January 2027",
+   "visaOutside": "check",
+   "experienceRequired": false,
+   "summaryFa": "دستیار دندان‌پزشکی سه‌ساله در مرکز دندان، دهن و فک طب دانشگاهی گرایفسوالد؛ کمک در تداوی، سازمان مطب، اسناد و حسابداری با بیمه‌ها و لابراتوارها.",
+   "summaryEn": "Three-year dental assistant training at the Greifswald university dental centre; treatment assistance, practice organisation, documentation and billing with insurers and laboratories.",
+   "warningFa": "آلمانی سطح B2 صریح لازم است. معاش سال اول بالاتر از خط ویزای ۱٬۰۴۸ یورو است. پذیرش از بیرون آلمان تضمین نیست؛ قرارداد برای ویزای §16a لازم است، کتبی تأیید کنید.",
+   "warningEn": "German at B2 level is explicitly required. First-year pay is above the EUR 1,048 visa line. Acceptance from abroad is not guaranteed; a contract is required for the §16a visa, confirm in writing.",
+   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208263692-S",
+   "addedAt": "2026-12-28T13:54:38+00:00",
+   "afghanEligibility": "check",
+   "sourceType": "bundesagentur",
+   "lastChecked": "2026-12-28",
+   "id": "aus-dc2adcfe6407f8d4"
+  },
+  {
    "slug": "aus-medimax-retail-schwentinental",
    "occupationFa": "کارمند فروش خرده‌فروشی",
    "occupationEn": "Retail Sales Specialist",
@@ -24834,7 +24989,7 @@
    "addedAt": "2026-12-27T18:37:13+00:00",
    "afghanEligibility": "check",
    "sourceType": "government",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "deadlineDate": "2027-01-15",
    "id": "aus-405dbb47db532928"
   },
@@ -24866,7 +25021,7 @@
    "addedAt": "2026-12-27T18:36:13+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-426abd55d556c828"
   },
   {
@@ -24897,7 +25052,7 @@
    "addedAt": "2026-12-27T18:35:13+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-4514cd5431cbc574"
   },
   {
@@ -24928,7 +25083,7 @@
    "addedAt": "2026-12-27T18:34:13+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-907493b37f8abbc0"
   },
   {
@@ -24959,7 +25114,7 @@
    "addedAt": "2026-12-27T12:35:52+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-35715b91a7cd334b"
   },
   {
@@ -24990,7 +25145,7 @@
    "addedAt": "2026-12-27T12:34:52+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-4d87dfcc5e0268f1"
   },
   {
@@ -25021,7 +25176,7 @@
    "addedAt": "2026-12-27T12:33:52+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "deadlineDate": "2027-05-31",
    "id": "aus-045230c514ebdda6"
   },
@@ -25053,7 +25208,7 @@
    "addedAt": "2026-12-27T12:32:52+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-bec36c4a025a00d8"
   },
   {
@@ -25084,7 +25239,7 @@
    "addedAt": "2026-12-27T12:31:52+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-c9bc0406cf34252d"
   },
   {
@@ -25115,7 +25270,7 @@
    "addedAt": "2026-12-27T09:52:39+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "deadlineDate": "2027-04-30",
    "id": "aus-a24bc7a34de0cb96"
   },
@@ -25147,7 +25302,7 @@
    "addedAt": "2026-12-27T09:51:39+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "deadlineDate": "2027-01-29",
    "id": "aus-96117d847982ee8b"
   },
@@ -25179,7 +25334,7 @@
    "addedAt": "2026-12-27T09:50:39+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-8fcb17ed5a77cc36"
   },
   {
@@ -25210,7 +25365,7 @@
    "addedAt": "2026-12-27T09:49:39+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-220dd6468abd78dc"
   },
   {
@@ -25241,40 +25396,8 @@
    "addedAt": "2026-12-27T09:48:39+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-2dcfd0f4337503b4"
-  },
-  {
-   "city": "Berlin",
-   "company": "Deutsches Herzzentrum der Charité (DHZC)",
-   "deadlineTextEn": "Open; deadline 5 January 2027",
-   "deadlineTextFa": "باز است؛ مهلت ۵ جنوری ۲۰۲۷",
-   "education": "realschule",
-   "educationTextEn": "Realschulabschluss or equivalent recognised in Germany, or 10 years of schooling",
-   "educationTextFa": "مدرک متوسطه معادل Realschulabschluss یا ۱۰ سال مکتب، معادل‌سازی‌شده در آلمان",
-   "experienceRequired": false,
-   "field": "nursing",
-   "germanLevel": "B2",
-   "occupationDe": "Pflegefachfrau/Pflegefachmann",
-   "occupationEn": "Generalist Nurse",
-   "occupationFa": "پرستار عمومی",
-   "salaryY1": "€1,491",
-   "salaryY2": "€1,552",
-   "salaryY3": "€1,653",
-   "slug": "aus-charite-pflege-berlin",
-   "startDate": "2027-04-01",
-   "summaryEn": "Nursing training at Charité Heart Centre Berlin. German B2 required.",
-   "summaryFa": "آوسبیلدونگ پرستاری در مرکز قلب Charité برلین. آلمانی B2 لازم است.",
-   "url": "https://www.dhzc.charite.de/stellensuche/detail/8530/",
-   "visaOutside": "check",
-   "warningEn": "A signed contract is required for the §16a visa; confirm conditions in writing.",
-   "warningFa": "قرارداد امضاشده برای ویزای §16a لازم است؛ شرایط را کتبی از شرکت تأیید کنید.",
-   "addedAt": "2026-12-26T10:59:00+00:00",
-   "afghanEligibility": "check",
-   "sourceType": "company",
-   "lastChecked": "2026-12-27",
-   "deadlineDate": "2027-01-05",
-   "id": "aus-982aa8ca8faad746"
   },
   {
    "city": "Leipzig",
@@ -25302,39 +25425,8 @@
    "addedAt": "2026-12-26T10:58:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-103c278466233ea6"
-  },
-  {
-   "city": "Germersheim",
-   "company": "Asklepios Südpfalzklinik Germersheim",
-   "deadlineTextEn": "Open; no deadline stated",
-   "deadlineTextFa": "باز است؛ مهلت مشخص نشده",
-   "education": "realschule",
-   "educationTextEn": "At least Realschulabschluss",
-   "educationTextFa": "حداقل مدرک متوسطه",
-   "experienceRequired": false,
-   "field": "nursing",
-   "germanLevel": "B2",
-   "occupationDe": "Pflegefachkraft",
-   "occupationEn": "Generalist Nurse",
-   "occupationFa": "پرستار عمومی",
-   "salaryY1": "€1,491",
-   "salaryY2": "€1,552",
-   "salaryY3": "€1,653",
-   "slug": "aus-asklepios-pflege-germersheim",
-   "startDate": "2027-04-01",
-   "summaryEn": "Nursing at Asklepios clinic; German B2 recommended.",
-   "summaryFa": "پرستاری در کلینیک Asklepios؛ آلمانی B2 توصیه می‌شود.",
-   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208954784-S",
-   "visaOutside": "check",
-   "warningEn": "Contract and recognised certificate required for the visa.",
-   "warningFa": "قرارداد و مدرک معادل‌سازی‌شده برای ویزا لازم است.",
-   "addedAt": "2026-12-26T10:57:00+00:00",
-   "afghanEligibility": "check",
-   "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
-   "id": "aus-fcdd005293cca724"
   },
   {
    "city": "Germany (multiple)",
@@ -25364,7 +25456,7 @@
    "addedAt": "2026-12-26T10:56:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-d62a9df433261351"
   },
   {
@@ -25395,7 +25487,7 @@
    "addedAt": "2026-12-26T10:53:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-fbf10839ee68136f"
   },
   {
@@ -25424,7 +25516,7 @@
    "addedAt": "2026-12-26T10:52:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-2fbd18d77ba500e9"
   },
   {
@@ -25453,7 +25545,7 @@
    "addedAt": "2026-12-26T10:51:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-30b408e6d74d373d"
   },
   {
@@ -25484,7 +25576,7 @@
    "addedAt": "2026-12-26T10:50:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-266ebb740565b44d"
   },
   {
@@ -25515,7 +25607,7 @@
    "addedAt": "2026-12-26T10:48:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-c0843815f1c6d19c"
   },
   {
@@ -25544,7 +25636,7 @@
    "addedAt": "2026-12-26T10:47:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-6399115793903262"
   },
   {
@@ -25575,7 +25667,7 @@
    "addedAt": "2026-12-26T10:46:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-730694d83ff82b4e"
   },
   {
@@ -25604,7 +25696,7 @@
    "addedAt": "2026-12-26T10:45:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "bundesagentur",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-dac68728cbe5ecb5"
   },
   {
@@ -25635,7 +25727,7 @@
    "addedAt": "2026-12-26T10:44:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-d08f2aa0ddc5461a"
   },
   {
@@ -25666,7 +25758,7 @@
    "addedAt": "2026-12-26T10:43:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "deadlineDate": "2027-04-12",
    "id": "aus-4b1e475dfca179c4"
   },
@@ -25698,7 +25790,7 @@
    "addedAt": "2026-12-26T10:42:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "deadlineDate": "2027-01-31",
    "id": "aus-0e0e08e00d035fa8"
   },
@@ -25730,7 +25822,7 @@
    "addedAt": "2026-12-26T10:40:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-83de2f1fe64a0aed"
   },
   {
@@ -25761,7 +25853,7 @@
    "addedAt": "2026-12-26T10:39:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-898b3fd149d98439"
   },
   {
@@ -25790,7 +25882,7 @@
    "addedAt": "2026-12-26T10:38:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-1c754ecee2b7c02e"
   },
   {
@@ -25819,7 +25911,7 @@
    "addedAt": "2026-12-26T10:37:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-171383dd0dda2ec1"
   },
   {
@@ -25848,7 +25940,7 @@
    "addedAt": "2026-12-26T10:36:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-a45b22598add9232"
   },
   {
@@ -25877,7 +25969,7 @@
    "addedAt": "2026-12-26T10:35:00+00:00",
    "afghanEligibility": "check",
    "sourceType": "company",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "id": "aus-5180878cde60d104"
   }
  ],
