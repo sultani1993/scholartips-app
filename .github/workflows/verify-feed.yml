@@ -1,0 +1,26 @@
+name: Verify ScholarTips feed
+on:
+  push:
+    paths: ['feed.json', '.github/workflows/verify-feed.yml']
+  pull_request:
+    paths: ['feed.json']
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate feed basics
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from datetime import date
+          feed=json.load(open('feed.json',encoding='utf-8'))
+          items=feed['items']; assert len(items)==len({i['slug'] for i in items})
+          assert len(items)==len({i['id'] for i in items})
+          for i in items:
+              assert i['degree'] in {'bachelor','master','both','phd'}, i['slug']
+              assert i['url'].startswith('https://') and not re.search(r'\.pdf($|\?)',i['url'],re.I), i['slug']
+              assert 'scholartips.github.io' not in i['url'] and 'drive.google.com' not in i['url'], i['slug']
+              if i.get('deadline'): assert i['deadline']>=date.today().isoformat(), i['slug']
+          print('feed verify OK',len(items),len(feed['events']))
+          PY
