@@ -85,7 +85,8 @@ function buildDigest(items, prefs, { now = /* @__PURE__ */ new Date(), sentSlugs
   return rows.slice(0, limit);
 }
 var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-function digestContent(rows, prefs, { unsubscribeUrl = "", date = /* @__PURE__ */ new Date() } = {}) {
+var APP_OPEN_URL = "https://scholartips-subscription.alem-sultani786.workers.dev/open/opportunities";
+function digestContent(rows, prefs, { unsubscribeUrl = "", appUrl = APP_OPEN_URL, date = /* @__PURE__ */ new Date() } = {}) {
   const en = prefs.lang === "en";
   const day = date.toISOString().slice(0, 10);
   const freqFa = { daily: "\u0631\u0648\u0632\u0627\u0646\u0647", weekly: "\u0647\u0641\u062A\u06AF\u06CC", monthly: "\u0645\u0627\u0647\u0627\u0646\u0647" }[prefs.frequency] || "\u0631\u0648\u0632\u0627\u0646\u0647";
@@ -108,7 +109,7 @@ ${it.url}`;
     "",
     ...lines.length ? lines : [en ? "No new suitable opportunity this time." : "\u0627\u06CC\u0646 \u0628\u0627\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u062A\u0627\u0632\u0647\u200C\u0627\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."],
     "",
-    en ? "See all opportunities in the app: https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk" : "\u062F\u06CC\u062F\u0646 \u0647\u0645\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E: https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk",
+    (en ? "See all opportunities in the app: " : "\u062F\u06CC\u062F\u0646 \u0647\u0645\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E: ") + (appUrl + (appUrl.includes("?") ? "&" : "?") + "lang=" + (en ? "en" : "fa")),
     "",
     closing,
     "",
@@ -119,7 +120,7 @@ ${it.url}`;
   const html = `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body dir="${dir}" style="direction:${dir};text-align:${align};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${dir}" lang="${en ? "en" : "fa"}" style="direction:${dir};text-align:${align};unicode-bidi:embed;max-width:640px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div dir="${dir}" style="text-align:${align};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 dir="${dir}" style="direction:${dir};text-align:${align};color:#10364c;margin:18px 0 8px">${esc(subject)}</h2><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(hello)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(intro)}</p>` + rows.map((r) => {
     const it = r.item;
     return `<div dir="${dir}" style="direction:${dir};text-align:${align};border:1px solid #dfe6e6;border-inline-start:4px solid #ef5b26;border-radius:12px;padding:14px;margin:12px 0;line-height:1.8"><b>${esc(en ? it.nameEn || it.nameFa : it.nameFa || it.nameEn)}</b> \u2014 ${esc(en ? it.countryEn || it.countryFa : it.countryFa || it.countryEn)} \xB7 ${r.score}% ${en ? "match" : "\u062A\u0646\u0627\u0633\u0628"}<div>${en ? "Deadline: " : "\u0645\u0647\u0644\u062A: "}${esc((en ? it.deadlineTextEn : it.deadlineText) || it.deadline || "")}</div><a href="${esc(it.url)}" style="color:#075f98;font-weight:700">${en ? "Official link" : "\u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC"}</a></div>`;
-  }).join("") + `<p style="text-align:center;margin:22px 0"><a href="https://raw.githubusercontent.com/sultani1993/scholartips-app/main/ScholarTips.apk" style="display:inline-block;background:#075f98;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "See all opportunities in the app" : "\u062F\u06CC\u062F\u0646 \u0647\u0645\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E"}</a></p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(closing)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(sign).replace("\n", "<br>")}</p>` + (unsubscribeUrl ? `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a"><a href="${esc(unsubscribeUrl)}" style="color:#6b7f8a">${en ? "Unsubscribe" : "\u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9"}</a> \xB7 scholartips.eu</p>` : `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a">scholartips.eu</p>`) + `</div></body></html>`;
+  }).join("") + `<p style="text-align:center;margin:22px 0"><a href="${esc(appUrl + (appUrl.includes("?") ? "&" : "?") + "lang=" + (en ? "en" : "fa"))}" style="display:inline-block;background:#075f98;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "See all opportunities in the app" : "\u062F\u06CC\u062F\u0646 \u0647\u0645\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E"}</a></p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(closing)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(sign).replace("\n", "<br>")}</p>` + (unsubscribeUrl ? `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a"><a href="${esc(unsubscribeUrl)}" style="color:#6b7f8a">${en ? "Unsubscribe" : "\u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9"}</a> \xB7 scholartips.eu</p>` : `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a">scholartips.eu</p>`) + `</div></body></html>`;
   const pushTitle = en ? "Suitable opportunities for you" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC \u0634\u0645\u0627";
   const pushBody = rows.length ? `${rows.length} ${en ? "suitable opportunities; best:" : "\u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u061B \u0628\u0647\u062A\u0631\u06CC\u0646:"} ${en ? rows[0].item.nameEn || rows[0].item.nameFa : rows[0].item.nameFa || rows[0].item.nameEn} (${rows[0].score}%) \u2014 ScholarTips` : en ? "No new suitable opportunity this time. \u2014 ScholarTips" : "\u0627\u06CC\u0646 \u0628\u0627\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u062A\u0627\u0632\u0647\u200C\u0627\u06CC \u0646\u06CC\u0633\u062A. \u2014 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633";
   return { subject, text, html, pushTitle, pushBody, day };
@@ -151,7 +152,7 @@ function newToken() {
 }
 
 // src/adapters.js
-async function sendBrevoEmail(env, { to, subject, text, html }, fetchFn = fetch) {
+async function sendBrevoEmail(env, { to, subject, text, html, headers }, fetchFn = fetch) {
   if (!env.BREVO_API_KEY || !env.SENDER_EMAIL) return { ok: false, skipped: true, detail: "brevo_not_configured" };
   try {
     const r = await fetchFn("https://api.brevo.com/v3/smtp/email", {
@@ -162,7 +163,8 @@ async function sendBrevoEmail(env, { to, subject, text, html }, fetchFn = fetch)
         to: [{ email: to }],
         subject,
         textContent: text,
-        htmlContent: html
+        htmlContent: html,
+        ...headers ? { headers } : {}
       })
     });
     return { ok: r.ok, status: r.status, detail: r.ok ? "sent" : (await r.text()).slice(0, 300) };
@@ -938,7 +940,7 @@ async function submit(){
 }
 go.onclick=submit;
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!go.disabled)submit();});
-</script></body></html>`;
+<\/script></body></html>`;
   return new Response(html, { headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store",
@@ -948,8 +950,979 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!go.disabled
   } });
 }
 
+// src/verify.js
+var DEFAULT_FEED_URL = "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json";
+var PAGE_TIMEOUT_MS = 6e3;
+var PAGE_MAX_BYTES = 512 * 1024;
+var MAX_REDIRECTS = 3;
+var FEED_CACHE_MS = 5 * 60 * 1e3;
+var RATE_LIMIT_MAX = 20;
+var RATE_LIMIT_WINDOW_MS = 10 * 60 * 1e3;
+var MAX_TEXT_CHARS = 2e4;
+var MAX_BODY_BYTES = 64 * 1024;
+var corsHeaders = {
+  "content-type": "application/json; charset=utf-8",
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "POST,OPTIONS",
+  "access-control-allow-headers": "content-type",
+  "cache-control": "no-store"
+};
+var json3 = (obj, status = 200, extra = {}) => new Response(JSON.stringify(obj), { status, headers: { ...corsHeaders, ...extra } });
+function normalizeText(s) {
+  return String(s ?? "").replace(/[۰-۹]/g, (d) => String("\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9".indexOf(d))).replace(/[٠-٩]/g, (d) => String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d))).replace(/ي/g, "\u06CC").replace(/ك/g, "\u06A9").replace(/ة/g, "\u0647").replace(/[‌‏‎ـ]/g, " ").replace(/\s+/g, " ").trim();
+}
+var lower = (s) => normalizeText(s).toLowerCase();
+function extractFirstUrl(text) {
+  if (!text) return null;
+  const m = String(text).match(/https?:\/\/[^\s<>"'»«)\]}]+/i);
+  if (!m) return null;
+  return m[0].replace(/[.,;:!?،؛]+$/, "");
+}
+function parseIpv4(host) {
+  const parts = host.split(".");
+  if (parts.length !== 4) return null;
+  const nums = parts.map((p) => /^\d{1,3}$/.test(p) ? Number(p) : NaN);
+  if (nums.some((n) => Number.isNaN(n) || n > 255)) return null;
+  return nums;
+}
+function isPrivateIpv4([a, b, c]) {
+  return a === 0 || // 0.0.0.0/8 "this host"
+  a === 10 || // 10/8 private
+  a === 127 || // 127/8 loopback
+  a === 100 && b >= 64 && b <= 127 || // 100.64/10 CGNAT
+  a === 169 && b === 254 || // link-local / cloud metadata
+  a === 172 && b >= 16 && b <= 31 || // 172.16/12 private
+  a === 192 && b === 0 && c === 0 || // 192.0.0/24 IETF special
+  a === 192 && b === 0 && c === 2 || // TEST-NET-1
+  a === 192 && b === 168 || // 192.168/16 private
+  a === 198 && (b === 18 || b === 19) || // 198.18/15 benchmarking
+  a === 198 && b === 51 && c === 100 || // TEST-NET-2
+  a === 203 && b === 0 && c === 113 || // TEST-NET-3
+  a >= 224;
+}
+function parseIpv6(host) {
+  let h = host.toLowerCase();
+  const v4Tail = h.match(/(\d{1,3}(?:\.\d{1,3}){3})$/);
+  if (v4Tail) {
+    const v4 = parseIpv4(v4Tail[1]);
+    if (!v4) return null;
+    const hi = (v4[0] << 8 | v4[1]).toString(16);
+    const lo = (v4[2] << 8 | v4[3]).toString(16);
+    h = h.slice(0, h.length - v4Tail[1].length) + hi + ":" + lo;
+  }
+  const halves = h.split("::");
+  if (halves.length > 2) return null;
+  const parseSide = (s) => s === "" ? [] : s.split(":").map((g) => /^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN);
+  let groups;
+  if (halves.length === 2) {
+    const left = parseSide(halves[0]), right = parseSide(halves[1]);
+    if (left.length + right.length > 7) return null;
+    groups = [...left, ...Array(8 - left.length - right.length).fill(0), ...right];
+  } else {
+    groups = parseSide(h);
+    if (groups.length !== 8) return null;
+  }
+  if (groups.some((g) => Number.isNaN(g))) return null;
+  return groups;
+}
+function isPrivateIpv6(g) {
+  const allZero = g.every((x) => x === 0);
+  if (allZero) return true;
+  if (g.slice(0, 7).every((x) => x === 0) && g[7] === 1) return true;
+  const mapped = g.slice(0, 5).every((x) => x === 0) && g[5] === 65535;
+  const nat64 = g[0] === 100 && g[1] === 65435 && g.slice(2, 6).every((x) => x === 0);
+  if (mapped || nat64) {
+    return isPrivateIpv4([g[6] >> 8, g[6] & 255, g[7] >> 8, g[7] & 255]);
+  }
+  if ((g[0] & 65472) === 65152) return true;
+  if ((g[0] & 65024) === 64512) return true;
+  if ((g[0] & 65280) === 65280) return true;
+  if (g[0] === 8193 && g[1] === 3512) return true;
+  if (g[0] === 256 && g[1] === 0 && g[2] === 0 && g[3] === 0) return true;
+  return false;
+}
+function validatePublicUrl(input) {
+  let u;
+  try {
+    u = new URL(String(input ?? "").trim());
+  } catch {
+    return { ok: false, error: "invalid_url" };
+  }
+  if (u.protocol !== "http:" && u.protocol !== "https:")
+    return { ok: false, error: "unsupported_scheme" };
+  if (u.username || u.password)
+    return { ok: false, error: "credentials_in_url" };
+  if (u.port && u.port !== "80" && u.port !== "443")
+    return { ok: false, error: "nonstandard_port" };
+  const host = u.hostname.toLowerCase().replace(/\.$/, "");
+  if (!host) return { ok: false, error: "invalid_url" };
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".intranet") || host.endsWith(".lan") || host === "home.arpa" || host.endsWith(".home.arpa"))
+    return { ok: false, error: "blocked_host" };
+  if (host.startsWith("[") || host.includes(":")) {
+    const groups = parseIpv6(host.replace(/^\[|\]$/g, ""));
+    if (!groups) return { ok: false, error: "invalid_url" };
+    if (isPrivateIpv6(groups)) return { ok: false, error: "blocked_host" };
+  } else {
+    const v4 = parseIpv4(host);
+    if (v4) {
+      if (isPrivateIpv4(v4)) return { ok: false, error: "blocked_host" };
+    } else if (!host.includes(".")) {
+      return { ok: false, error: "blocked_host" };
+    }
+  }
+  u.hash = "";
+  return { ok: true, url: u.toString(), hostname: host, domain: host.replace(/^www\./, "") };
+}
+function registrableDomain(host) {
+  const labels = String(host || "").replace(/^www\./, "").split(".").filter(Boolean);
+  if (labels.length <= 2) return labels.join(".");
+  const secondLevel = ["ac", "co", "com", "org", "net", "gov", "edu", "go", "gob", "sch"];
+  if (labels[labels.length - 1].length === 2 && secondLevel.includes(labels[labels.length - 2]))
+    return labels.slice(-3).join(".");
+  return labels.slice(-2).join(".");
+}
+var hostOf = (url) => {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/\.$/, "");
+  } catch {
+    return null;
+  }
+};
+var MONTHS = {
+  january: 1,
+  february: 2,
+  march: 3,
+  april: 4,
+  may: 5,
+  june: 6,
+  july: 7,
+  august: 8,
+  september: 9,
+  october: 10,
+  november: 11,
+  december: 12,
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  sept: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
+  "\u062C\u0646\u0648\u0631\u06CC": 1,
+  "\u0641\u0628\u0631\u0648\u0631\u06CC": 2,
+  "\u0645\u0627\u0631\u0686": 3,
+  "\u0627\u067E\u0631\u06CC\u0644": 4,
+  "\u0645\u06CC": 5,
+  "\u062C\u0648\u0646": 6,
+  "\u062C\u0648\u0644\u0627\u06CC": 7,
+  "\u0627\u06AF\u0633\u062A": 8,
+  "\u0633\u067E\u062A\u0645\u0628\u0631": 9,
+  "\u0627\u06A9\u062A\u0648\u0628\u0631": 10,
+  "\u0646\u0648\u0645\u0628\u0631": 11,
+  "\u062F\u0633\u0645\u0628\u0631": 12,
+  "\u0698\u0627\u0646\u0648\u06CC\u0647": 1,
+  "\u0641\u0648\u0631\u06CC\u0647": 2,
+  "\u0645\u0627\u0631\u0633": 3,
+  "\u0622\u0648\u0631\u06CC\u0644": 4,
+  "\u0645\u0647": 5,
+  "\u0698\u0648\u0626\u0646": 6,
+  "\u0698\u0648\u0626\u06CC\u0647": 7,
+  "\u0627\u0648\u062A": 8,
+  "\u0633\u067E\u062A\u0627\u0645\u0628\u0631": 9,
+  "\u0627\u06A9\u062A\u0628\u0631": 10,
+  "\u0646\u0648\u0627\u0645\u0628\u0631": 11,
+  "\u062F\u0633\u0627\u0645\u0628\u0631": 12
+};
+var isoDate = (y, m, d) => {
+  if (!(y >= 2020 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return dt.toISOString().slice(0, 10);
+};
+var DEADLINE_CONTEXT = /deadline|closing date|apply by|last date|applications? close|مهلت|آخرین مهلت|تاریخ ختم|پایان ثبت|ثبت نام تا|ثبت‌نام تا|ختم ثبت/i;
+function extractDates(text) {
+  const out = [], seen = /* @__PURE__ */ new Set();
+  const push = (raw, date, index) => {
+    if (!date || seen.has(date + "|" + raw)) return;
+    seen.add(date + "|" + raw);
+    const window = text.slice(Math.max(0, index - 70), index + raw.length + 30);
+    out.push({ raw, date, isDeadline: DEADLINE_CONTEXT.test(window) });
+  };
+  let m;
+  const iso = /\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/g;
+  while (m = iso.exec(text)) push(m[0], isoDate(+m[1], +m[2], +m[3]), m.index);
+  const dmy = /\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b/g;
+  while (m = dmy.exec(text)) {
+    let d = +m[1], mo = +m[2];
+    if (mo > 12 && d <= 12) [d, mo] = [mo, d];
+    push(m[0], isoDate(+m[3], mo, d), m.index);
+  }
+  const monthNames = Object.keys(MONTHS).join("|");
+  const dMonthY = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${monthNames})\\s+(20\\d{2})\\b`, "gi");
+  while (m = dMonthY.exec(text)) push(m[0], isoDate(+m[3], MONTHS[m[2].toLowerCase()], +m[1]), m.index);
+  const monthDY = new RegExp(`\\b(${monthNames})\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(20\\d{2})\\b`, "gi");
+  while (m = monthDY.exec(text)) push(m[0], isoDate(+m[3], MONTHS[m[1].toLowerCase()], +m[2]), m.index);
+  return out.slice(0, 10);
+}
+var CURRENCIES = { "\u20AC": "EUR", "$": "USD", "\xA3": "GBP", "\u06CC\u0648\u0631\u0648": "EUR", "\u062F\u0627\u0644\u0631": "USD", "\u062F\u0644\u0627\u0631": "USD", "\u067E\u0648\u0646\u062F": "GBP", "\u0627\u0641\u063A\u0627\u0646\u06CC": "AFN" };
+function extractAmounts(text) {
+  const out = [], seen = /* @__PURE__ */ new Set();
+  const classify = (index, rawLength = 0) => {
+    const start = Math.max(0, index - 70);
+    const w = text.slice(start, index + 70).toLowerCase();
+    const at = index - start;
+    const nearest = (re) => {
+      let best = Infinity, m2;
+      const g = new RegExp(re.source, "gi");
+      while (m2 = g.exec(w)) {
+        const gap = m2.index + m2[0].length <= at ? at - (m2.index + m2[0].length) : m2.index >= at + rawLength ? m2.index - (at + rawLength) : 0;
+        best = Math.min(best, gap);
+      }
+      return best;
+    };
+    const feeDist = nearest(/fee|payment|pay\b|charge|deposit|فیس|هزینه ثبت|هزینه درخواست|پرداخت|قیمت|پیش پرداخت/);
+    const fundDist = nearest(/stipend|allowance|monthly|per month|funding|grant|scholarship|کمک هزینه|ماهانه|بورسیه|معاش|کمک مالی/);
+    if (feeDist === Infinity && fundDist === Infinity) return "amount";
+    return feeDist <= fundDist ? "fee" : "funding";
+  };
+  const push = (raw, amount, currency, index) => {
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    const key = currency + amount + raw;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ raw: raw.trim(), amount, currency, kind: classify(index, raw.length) });
+  };
+  let m;
+  const before = /(€|\$|£|\bEUR\b|\bUSD\b|\bGBP\b|\bSEK\b|\bCHF\b|\bCAD\b|\bAUD\b|\bAFN\b|یورو|دالر|دلار|پوند|افغانی)\s?([\d][\d,]*(?:\.\d+)?)\s?(k|هزار)?/gi;
+  while (m = before.exec(text)) {
+    const cur = CURRENCIES[m[1]] || m[1].toUpperCase();
+    push(m[0], parseFloat(m[2].replace(/,/g, "")) * (m[3] ? 1e3 : 1), cur, m.index);
+  }
+  const after = /([\d][\d,]*(?:\.\d+)?)\s?(k|هزار)?\s?(€|\$|£|\bEUR\b|\bUSD\b|\bGBP\b|\bSEK\b|\bCHF\b|\bCAD\b|\bAUD\b|\bAFN\b|یورو|دالر|دلار|پوند|افغانی)/gi;
+  while (m = after.exec(text)) {
+    const cur = CURRENCIES[m[3]] || m[3].toUpperCase();
+    push(m[0], parseFloat(m[1].replace(/,/g, "")) * (m[2] ? 1e3 : 1), cur, m.index);
+  }
+  return out.slice(0, 10);
+}
+var LEVEL_PATTERNS = [
+  ["bachelor", /\bbachelor|undergraduate|لیسانس|کارشناسی(?!\s*ارشد)/i],
+  ["master", /\bmaster|postgraduate|ماستری|کارشناسی ارشد|ماستر/i],
+  ["phd", /\bph\.?d\b|doctorate|دکترا|دکتری/i],
+  ["ausbildung", /ausbildung|آوسبیلدونگ|آموزش حرفه ای/i]
+];
+function extractClaims(input) {
+  const text = normalizeText(input);
+  const low = text.toLowerCase();
+  const deadlines = extractDates(text);
+  const amounts = extractAmounts(text);
+  const emails = [...new Set(text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || [])].slice(0, 5);
+  const phones = [...new Set((text.match(/\+\d[\d\s()-]{7,}\d/g) || []).map((p) => p.replace(/[\s()-]/g, "")).filter((p) => p.replace(/\D/g, "").length >= 8 && p.replace(/\D/g, "").length <= 15))].slice(0, 5);
+  const whatsappNumbers = [...new Set([...text.matchAll(/wa\.me\/(\d{8,15})/gi)].map((m) => "+" + m[1]))];
+  const hasWhatsApp = /whatsapp|واتساپ|واتس اپ/i.test(text) || whatsappNumbers.length > 0;
+  const levels = LEVEL_PATTERNS.filter(([, re]) => re.test(text)).map(([name]) => name);
+  const feePhrases = /application fee|processing fee|registration fee|service fee|consultancy fee|فیس درخواست|فیس ثبت|هزینه ثبت نام|هزینه درخواست|حق الزحمه|کمیسیون/i.test(text);
+  return {
+    deadlines,
+    deadline: deadlines.filter((d) => d.isDeadline).map((d) => d.date).sort().pop() || deadlines.map((d) => d.date).sort().pop() || null,
+    amounts,
+    fees: amounts.filter((a) => a.kind === "fee"),
+    hasFeeMention: feePhrases || amounts.some((a) => a.kind === "fee"),
+    contacts: { emails, phones, whatsapp: whatsappNumbers, hasWhatsApp },
+    levels,
+    guaranteed: /guaranteed|100\s*%\s*(admission|visa|scholarship|success|قبولی)|تضمین|صد فیصد|قبولی حتمی|ویزای حتمی/i.test(low),
+    urgent: /urgent|hurry|act now|limited seats|only today|last chance|عاجل|فوری|همین حالا|فقط امروز|ظرفیت محدود|فرصت محدود/i.test(low)
+  };
+}
+var SHORTENERS = /* @__PURE__ */ new Set([
+  "bit.ly",
+  "tinyurl.com",
+  "t.co",
+  "goo.gl",
+  "rb.gy",
+  "cutt.ly",
+  "shorturl.at",
+  "is.gd",
+  "buff.ly",
+  "ow.ly",
+  "s.id",
+  "rebrand.ly",
+  "tiny.cc",
+  "v.gd",
+  "qr.ae"
+]);
+var FREE_HOSTING = [
+  "wordpress.com",
+  "weebly.com",
+  "wixsite.com",
+  "sites.google.com",
+  "forms.gle",
+  "docs.google.com",
+  "t.me",
+  "telegram.me",
+  "facebook.com",
+  "fb.com",
+  "instagram.com"
+];
+var isFreeHosting = (host) => !!host && (host.split(".").includes("blogspot") || // blogspot.com/.de/.co.uk ...
+FREE_HOSTING.some((h) => host === h || host.endsWith("." + h)));
+var EVIDENCE_TEXT = {
+  matched_feed: ["positive", "\u0627\u06CC\u0646 \u0641\u0631\u0635\u062A \u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0628\u0631\u0631\u0633\u06CC\u200C\u0634\u062F\u0647 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u067E\u06CC\u062F\u0627 \u0634\u062F.", "This opportunity was found in the verified ScholarTips list."],
+  official_domain: ["positive", "\u0644\u06CC\u0646\u06A9 \u0628\u0647 \u062F\u0627\u0645\u0646\u0647 \u0631\u0633\u0645\u06CC \u062F\u0627\u0646\u0634\u06AF\u0627\u0647/\u062F\u0648\u0644\u062A \u0645\u06CC\u200C\u0631\u0648\u062F.", "The link goes to an official university/government domain."],
+  page_reachable: ["positive", "\u0635\u0641\u062D\u0647 \u0644\u06CC\u0646\u06A9 \u0632\u0646\u062F\u0647 \u0628\u0631\u0631\u0633\u06CC \u0634\u062F.", "The linked page was checked live."],
+  scholarship_terms: ["positive", "\u0635\u0641\u062D\u0647 \u062F\u0631\u0628\u0627\u0631\u0647 \u0628\u0648\u0631\u0633\u06CC\u0647/\u067E\u0630\u06CC\u0631\u0634 \u062F\u0627\u0646\u0634\u06AF\u0627\u0647 \u0627\u0633\u062A.", "The page is about a scholarship / university admission."],
+  deadline_future: ["positive", "\u0645\u0647\u0644\u062A \u0627\u0639\u0644\u0627\u0645\u200C\u0634\u062F\u0647 \u0647\u0646\u0648\u0632 \u0646\u06AF\u0630\u0634\u062A\u0647 \u0627\u0633\u062A.", "The stated deadline has not passed yet."],
+  not_in_feed: ["info", "\u0627\u06CC\u0646 \u0641\u0631\u0635\u062A \u0647\u0646\u0648\u0632 \u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0646\u06CC\u0633\u062A\u061B \u0628\u0647\u200C\u062A\u0646\u0647\u0627\u06CC\u06CC \u0646\u0634\u0627\u0646\u0647 \u062C\u0639\u0644\u06CC \u0628\u0648\u062F\u0646 \u0646\u06CC\u0633\u062A.", "Not in the ScholarTips list yet; that alone does not make it fake."],
+  no_live_check: ["info", "\u0644\u06CC\u0646\u06A9 \u0632\u0646\u062F\u0647 \u0628\u0631\u0631\u0633\u06CC \u0646\u0634\u062F (\u0644\u06CC\u0646\u06A9 \u062F\u0627\u062F\u0647 \u0646\u0634\u062F\u0647 \u06CC\u0627 \u0635\u0641\u062D\u0647 \u0628\u0627\u0632 \u0646\u0634\u062F).", "No live page check was possible (no link, or the page did not open)."],
+  personal_payment: ["danger", "\u067E\u0631\u062F\u0627\u062E\u062A \u0628\u0647 \u062D\u0633\u0627\u0628 \u0634\u062E\u0635\u06CC/\u062D\u0648\u0627\u0644\u0647 \u062E\u0648\u0627\u0633\u062A\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A.", "Payment to a personal account / money transfer is requested."],
+  crypto_gift_card: ["danger", "\u067E\u0631\u062F\u0627\u062E\u062A \u0628\u0627 \u0631\u0645\u0632\u0627\u0631\u0632 \u06CC\u0627 \u06A9\u0627\u0631\u062A \u0647\u062F\u06CC\u0647 \u062E\u0648\u0627\u0633\u062A\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A.", "Payment by crypto or gift card is requested."],
+  agent_fee_whatsapp: ["danger", "\u0646\u0645\u0627\u06CC\u0646\u062F\u0647/\u0648\u0627\u0633\u0637\u0647 \u062F\u0631 \u0648\u0627\u062A\u0633\u0627\u067E \u0628\u0631\u0627\u06CC \u062B\u0628\u062A\u200C\u0646\u0627\u0645 \u067E\u0648\u0644 \u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u062F.", "An agent/intermediary on WhatsApp asks for money to apply."],
+  guaranteed_admission_visa: ["danger", "\u0642\u0628\u0648\u0644\u06CC \u06CC\u0627 \u0648\u06CC\u0632\u0627\u06CC \xAB\u062A\u0636\u0645\u06CC\u0646\u06CC\xBB \u0648\u0639\u062F\u0647 \u062F\u0627\u062F\u0647 \u0634\u062F\u0647\u061B \u0647\u06CC\u0686\u200C\u06A9\u0633 \u0646\u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u062F \u062A\u0636\u0645\u06CC\u0646 \u06A9\u0646\u062F.", "\u201CGuaranteed\u201D admission/visa is promised; nobody can guarantee that."],
+  fee_before_admission: ["danger", "\u067E\u06CC\u0634 \u0627\u0632 \u0642\u0628\u0648\u0644\u06CC \u0631\u0633\u0645\u06CC \u067E\u0648\u0644 \u062E\u0648\u0627\u0633\u062A\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A.", "Money is asked before any official admission."],
+  urgent_pay_now: ["warning", "\u0641\u0634\u0627\u0631 \u0628\u0631\u0627\u06CC \u067E\u0631\u062F\u0627\u062E\u062A \u0641\u0648\u0631\u06CC (\xAB\u0647\u0645\u06CC\u0646 \u062D\u0627\u0644\u0627 \u067E\u0631\u062F\u0627\u062E\u062A \u06A9\u0646\xBB).", "Pressure to pay immediately (\u201Cpay now\u201D)."],
+  urgent_language: ["warning", "\u0632\u0628\u0627\u0646 \u0639\u0627\u062C\u0644 \u0648 \u0641\u0634\u0627\u0631 \u0632\u0645\u0627\u0646\u06CC \u062F\u0631 \u0645\u062A\u0646 \u0627\u0633\u062A.", "Urgent, pressuring language in the text."],
+  shortened_url: ["warning", "\u0644\u06CC\u0646\u06A9 \u06A9\u0648\u062A\u0627\u0647\u200C\u0634\u062F\u0647 \u0627\u0633\u062A \u0648 \u0645\u0642\u0635\u062F \u0648\u0627\u0642\u0639\u06CC \u0631\u0627 \u067E\u0646\u0647\u0627\u0646 \u0645\u06CC\u200C\u06A9\u0646\u062F.", "Shortened link; it hides the real destination."],
+  free_hosting_or_social: ["warning", "\u0645\u0646\u0628\u0639 \u0641\u0642\u0637 \u0648\u0628\u0644\u0627\u06AF \u0631\u0627\u06CC\u06AF\u0627\u0646/\u0641\u0631\u0645 \u06AF\u0648\u06AF\u0644/\u0634\u0628\u06A9\u0647 \u0627\u062C\u062A\u0645\u0627\u0639\u06CC \u0627\u0633\u062A\u060C \u0646\u0647 \u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC.", "The only source is a free blog/Google form/social page, not an official site."],
+  lookalike_domain: ["warning", "\u062F\u0627\u0645\u0646\u0647 \u0634\u0628\u06CC\u0647 \u0646\u0627\u0645 \u062F\u0627\u0646\u0634\u06AF\u0627\u0647/\u0628\u0648\u0631\u0633\u06CC\u0647 \u0627\u0633\u062A \u0648\u0644\u06CC \u062F\u0627\u0645\u0646\u0647 \u0631\u0633\u0645\u06CC \u0646\u06CC\u0633\u062A.", "The domain imitates a university/scholarship name but is not an official domain."],
+  expired_deadline: ["warning", "\u0645\u0647\u0644\u062A \u0627\u06CC\u0646 \u0641\u0631\u0635\u062A \u06AF\u0630\u0634\u062A\u0647 \u0627\u0633\u062A.", "The deadline for this opportunity has passed."],
+  no_official_source: ["warning", "\u0647\u06CC\u0686 \u0645\u0646\u0628\u0639 \u0631\u0633\u0645\u06CC (\u062F\u0627\u0646\u0634\u06AF\u0627\u0647/\u062F\u0648\u0644\u062A) \u0628\u0631\u0627\u06CC \u0627\u06CC\u0646 \u0627\u062F\u0639\u0627 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "No official (university/government) source was found for this claim."],
+  whatsapp_contact_only: ["warning", "\u062A\u0646\u0647\u0627 \u0631\u0627\u0647 \u062A\u0645\u0627\u0633 \u0648\u0627\u062A\u0633\u0627\u067E/\u062A\u0644\u06AF\u0631\u0627\u0645 \u0627\u0633\u062A.", "The only contact channel is WhatsApp/Telegram."],
+  too_good_to_be_true: ["warning", "\u0648\u0639\u062F\u0647\u200C\u0647\u0627\u06CC \u063A\u06CC\u0631\u0648\u0627\u0642\u0639\u06CC: \u0628\u062F\u0648\u0646 \u0645\u062F\u0631\u06A9 \u0632\u0628\u0627\u0646\u060C \u0628\u062F\u0648\u0646 \u0633\u0646\u062F\u060C \u0628\u0631\u0627\u06CC \u0647\u0645\u0647.", "Unrealistic promises: no language test, no documents, for everyone."],
+  blocked_or_invalid_url: ["danger", "\u0644\u06CC\u0646\u06A9 \u0646\u0627\u0645\u0639\u062A\u0628\u0631 \u0627\u0633\u062A \u06CC\u0627 \u0628\u0647 \u0622\u062F\u0631\u0633 \u062F\u0627\u062E\u0644\u06CC/\u062E\u0635\u0648\u0635\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F\u061B \u0628\u0627\u0632\u0634 \u0646\u06A9\u0646\u06CC\u062F.", "The link is invalid or points to an internal/private address; do not open it."],
+  redirect_blocked: ["danger", "\u0644\u06CC\u0646\u06A9 \u0628\u0647 \u0622\u062F\u0631\u0633 \u062F\u0627\u062E\u0644\u06CC/\u062E\u0635\u0648\u0635\u06CC \u0647\u062F\u0627\u06CC\u062A \u0645\u06CC\u200C\u0634\u062F \u0648 \u0645\u062A\u0648\u0642\u0641 \u0634\u062F.", "The link redirected to an internal/private address and was stopped."],
+  page_unreachable: ["warning", "\u0635\u0641\u062D\u0647 \u0644\u06CC\u0646\u06A9 \u0628\u0627\u0632 \u0646\u0634\u062F \u06CC\u0627 \u062E\u0637\u0627 \u062F\u0627\u062F.", "The linked page did not open or returned an error."],
+  page_timeout: ["warning", "\u0635\u0641\u062D\u0647 \u062F\u0631 \u0632\u0645\u0627\u0646 \u0645\u062C\u0627\u0632 \u067E\u0627\u0633\u062E \u0646\u062F\u0627\u062F.", "The page did not respond in time."],
+  page_too_large: ["warning", "\u0635\u0641\u062D\u0647 \u0628\u06CC\u0634 \u0627\u0632 \u062D\u062F \u0628\u0632\u0631\u06AF \u0628\u0648\u062F \u0648 \u0628\u0631\u0631\u0633\u06CC \u0646\u0634\u062F.", "The page was too large to check."],
+  unsupported_content_type: ["warning", "\u0644\u06CC\u0646\u06A9 \u0628\u0647 \u0635\u0641\u062D\u0647 \u0648\u0628 \u0645\u0639\u0645\u0648\u0644\u06CC \u0646\u0645\u06CC\u200C\u0631\u0648\u062F (\u0645\u062B\u0644\u0627\u064B \u0641\u0627\u06CC\u0644 \u0627\u0633\u062A).", "The link does not lead to a normal web page (e.g. it is a file)."],
+  http_not_https: ["warning", "\u0644\u06CC\u0646\u06A9 \u0627\u0645\u0646 (https) \u0646\u06CC\u0633\u062A\u061B \u062F\u0631 \u0622\u0646 \u0645\u0639\u0644\u0648\u0645\u0627\u062A \u06CC\u0627 \u067E\u0648\u0644 \u0646\u062F\u0647\u06CC\u062F.", "The link is not secure (https); do not enter details or pay there."]
+};
+var evidence = (code) => {
+  const [severity, messageFa, messageEn] = EVIDENCE_TEXT[code] || ["info", code, code];
+  return { code, severity, messageFa, messageEn };
+};
+var NEXT_STEPS = {
+  official_open: [
+    "\u0627\u0632 \u0647\u0645\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u062E\u0648\u062F\u062A\u0627\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0628\u062F\u0647\u06CC\u062F\u061B \u0628\u0631\u0627\u06CC \u062B\u0628\u062A\u200C\u0646\u0627\u0645 \u0628\u0647 \u0647\u06CC\u0686 \u0648\u0627\u0633\u0637\u0647\u200C\u0627\u06CC \u067E\u0648\u0644 \u0646\u062F\u0647\u06CC\u062F.",
+    "Apply yourself through this official link; do not pay any intermediary to apply for you."
+  ],
+  official_expired: [
+    "\u0627\u06CC\u0646 \u062F\u0648\u0631 \u062A\u0645\u0627\u0645 \u0634\u062F\u0647 \u0627\u0633\u062A\u061B \u0635\u0641\u062D\u0647 \u0631\u0633\u0645\u06CC \u0631\u0627 \u0628\u0631\u0627\u06CC \u062F\u0648\u0631 \u0628\u0639\u062F\u06CC \u0646\u06AF\u0647 \u062F\u0627\u0631\u06CC\u062F \u0648 \u0628\u0647 \u06A9\u0633\u06CC \u0628\u0631\u0627\u06CC \xAB\u062B\u0628\u062A\u200C\u0646\u0627\u0645 \u062F\u06CC\u0631\u0647\u0646\u06AF\u0627\u0645\xBB \u067E\u0648\u0644 \u0646\u062F\u0647\u06CC\u062F.",
+    "This round is closed; keep the official page for the next round and do not pay anyone for \u201Clate registration\u201D."
+  ],
+  incomplete: [
+    "\u067E\u06CC\u0634 \u0627\u0632 \u0647\u0631 \u067E\u0631\u062F\u0627\u062E\u062A\u060C \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u062F\u0627\u0646\u0634\u06AF\u0627\u0647/\u062F\u0648\u0644\u062A \u0631\u0627 \u067E\u06CC\u062F\u0627 \u06A9\u0646\u06CC\u062F \u0648 \u0634\u0631\u0627\u06CC\u0637 \u0648 \u0645\u0647\u0644\u062A \u0631\u0627 \u0647\u0645\u0627\u0646\u200C\u062C\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F\u061B \u0627\u06AF\u0631 \u062E\u0648\u0627\u0633\u062A\u06CC\u062F \u0644\u06CC\u0646\u06A9 \u0631\u0627 \u0628\u0631\u0627\u06CC \u0628\u0631\u0631\u0633\u06CC \u062F\u0648\u0628\u0627\u0631\u0647 \u0628\u0641\u0631\u0633\u062A\u06CC\u062F.",
+    "Before paying anything, find the official university/government page and check the conditions and deadline there; you can send that link for another check."
+  ],
+  suspicious: [
+    "\u067E\u0648\u0644 \u0646\u062F\u0647\u06CC\u062F \u0648 \u0633\u0646\u062F \u0646\u0641\u0631\u0633\u062A\u06CC\u062F. \u0627\u0648\u0644 \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u0631\u0627 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u06A9\u0646\u06CC\u062F \u0648 \u0627\u0632 \u0647\u0645\u0627\u0646\u200C\u062C\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F.",
+    "Do not pay or send documents. First find the official page independently and verify there."
+  ],
+  likely_fake: [
+    "\u0628\u0647 \u0627\u062D\u062A\u0645\u0627\u0644 \u0632\u06CC\u0627\u062F \u062C\u0639\u0644\u06CC \u0627\u0633\u062A: \u067E\u0648\u0644 \u0646\u062F\u0647\u06CC\u062F\u060C \u0633\u0646\u062F \u0646\u0641\u0631\u0633\u062A\u06CC\u062F \u0648 \u0628\u0627 \u0622\u0646 \u0634\u0645\u0627\u0631\u0647/\u062D\u0633\u0627\u0628 \u0627\u062F\u0627\u0645\u0647 \u0646\u062F\u0647\u06CC\u062F.",
+    "This is very likely fake: do not pay, do not send documents, and stop dealing with that number/account."
+  ]
+};
+var KNOWN_OFFICIAL = /* @__PURE__ */ new Set([
+  "europa.eu",
+  "daad.de",
+  "campusfrance.org",
+  "britishcouncil.org",
+  "chevening.org",
+  "fulbrightonline.org",
+  "iie.org",
+  "un.org",
+  "unesco.org",
+  "worldbank.org",
+  "adb.org",
+  "isdb.org",
+  "oecd.org",
+  "studyinsweden.se",
+  "studyinnorway.no",
+  "studyinfinland.fi",
+  "studyindenmark.dk",
+  "studyinholland.nl",
+  "studyinaustralia.gov.au",
+  "educanada.ca"
+]);
+function officialDomainKind(host) {
+  if (!host) return null;
+  const h = host.replace(/^www\./, "");
+  if (KNOWN_OFFICIAL.has(registrableDomain(h))) return "known";
+  if (/\.edu$/.test(h) || /\.edu\.[a-z]{2}$/.test(h)) return "edu";
+  if (/\.ac\.[a-z]{2}$/.test(h)) return "ac";
+  if (/\.gov$/.test(h) || /\.(gov|go|gob|gouv)\.[a-z]{2}$/.test(h) || /\.mil$/.test(h) || /\.int$/.test(h)) return "gov";
+  const label = registrableDomain(h).split(".")[0];
+  if (/^(uni|tu|fh|hs|th|ph)-/.test(label) || /universit(y|aet|at|e|a|as|et)/.test(label) || /hochschule/.test(label))
+    return "university-like";
+  return null;
+}
+var STOPWORDS = /* @__PURE__ */ new Set([
+  "scholarship",
+  "scholarships",
+  "university",
+  "programme",
+  "program",
+  "fully",
+  "funded",
+  "international",
+  "students",
+  "student",
+  "application",
+  "applications",
+  "the",
+  "and",
+  "for",
+  "with",
+  "from",
+  "\u0628\u0648\u0631\u0633\u06CC\u0647",
+  "\u062F\u0627\u0646\u0634\u06AF\u0627\u0647",
+  "\u0628\u0631\u0646\u0627\u0645\u0647",
+  "\u0628\u06CC\u0646",
+  "\u0627\u0644\u0645\u0644\u0644\u06CC",
+  "\u062F\u0627\u0646\u0634\u062C\u0648\u06CC\u0627\u0646",
+  "\u062F\u0627\u0646\u0634\u062C\u0648",
+  "\u06A9\u0627\u0645\u0644",
+  "\u0631\u0627\u06CC\u06AF\u0627\u0646",
+  "\u062A\u062D\u0635\u06CC\u0644\u06CC",
+  "\u062A\u062D\u0635\u06CC\u0644"
+]);
+function tokens(s) {
+  return new Set(lower(s).split(/[^\p{L}\p{N}]+/u).filter((t) => t.length >= 3 && !STOPWORDS.has(t)));
+}
+function normalizeUrlForCompare(url) {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    const path = u.pathname.replace(/\/+$/, "") || "/";
+    const params = [...u.searchParams.entries()].filter(([k]) => !/^(utm_|fbclid|gclid|ref$)/.test(k)).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join("&");
+    return `${host}${path}${params ? "?" + params : ""}`;
+  } catch {
+    return null;
+  }
+}
+function feedCollections(feed) {
+  if (!feed) return [];
+  if (Array.isArray(feed)) return feed.map((item) => ({ item, type: "scholarship" }));
+  return [
+    ...(feed.items || []).map((item) => ({ item, type: "scholarship" })),
+    ...(feed.ausbildung || []).map((item) => ({ item, type: "ausbildung" })),
+    ...(feed.germanyProgrammes || []).map((item) => ({ item, type: "germany_programme" }))
+  ];
+}
+function matchFeed(feed, { submittedUrl, finalUrl, text, pageTitle }) {
+  const entries = feedCollections(feed);
+  if (!entries.length) return null;
+  const candidateUrls = [submittedUrl, finalUrl].filter(Boolean);
+  const candidateHosts = candidateUrls.map(hostOf).filter(Boolean);
+  const haystack = tokens(`${text || ""} ${pageTitle || ""} ${candidateUrls.map((u) => {
+    try {
+      return new URL(u).pathname.replace(/[-_/]/g, " ");
+    } catch {
+      return "";
+    }
+  }).join(" ")}`);
+  const hostCounts = /* @__PURE__ */ new Map();
+  for (const { item: item2 } of entries) {
+    const h = hostOf(item2.url || item2.officialUrl || item2.link || "");
+    if (h) hostCounts.set(h, (hostCounts.get(h) || 0) + 1);
+  }
+  let best = null;
+  for (const { item: item2, type: type2 } of entries) {
+    const itemUrl = item2.url || item2.officialUrl || item2.link || null;
+    const itemHost = itemUrl ? hostOf(itemUrl) : null;
+    const nameTokens = /* @__PURE__ */ new Set([
+      ...tokens(item2.nameEn || item2.titleEn || ""),
+      ...tokens(item2.nameFa || item2.titleFa || ""),
+      ...tokens(String(item2.slug || item2.id || "").replace(/[-_]/g, " "))
+    ]);
+    const hitTokens = [...nameTokens].filter((t) => haystack.has(t)).length;
+    const tokenRatio = nameTokens.size ? hitTokens / nameTokens.size : 0;
+    let score = tokenRatio * 40;
+    const exact = itemUrl && candidateUrls.some((u) => normalizeUrlForCompare(u) && normalizeUrlForCompare(u) === normalizeUrlForCompare(itemUrl));
+    const sameHost = itemHost && candidateHosts.includes(itemHost);
+    const sameDomain = itemHost && candidateHosts.some((h) => registrableDomain(h) === registrableDomain(itemHost));
+    if (exact) score = 100;
+    else if (sameHost) {
+      const itemPath = (() => {
+        try {
+          return new URL(itemUrl).pathname.replace(/\/+$/, "");
+        } catch {
+          return "";
+        }
+      })();
+      const pathOverlap = itemPath.length > 1 && candidateUrls.some((u) => {
+        try {
+          const p = new URL(u).pathname.replace(/\/+$/, "");
+          return p === itemPath || p.startsWith(itemPath + "/") || itemPath.startsWith(p + "/");
+        } catch {
+          return false;
+        }
+      });
+      score = Math.max(score, pathOverlap ? 85 : tokenRatio >= 0.34 ? 75 : hostCounts.get(itemHost) === 1 ? 65 : 40);
+    } else if (sameDomain && tokenRatio >= 0.5) score = Math.max(score, 80);
+    else if (tokenRatio >= 0.8 && hitTokens >= 3) score = Math.max(score, 70);
+    else if (tokenRatio >= 0.6 && hitTokens >= 2) score = Math.max(score, 55);
+    if (!best || score > best.score) best = { item: item2, type: type2, score, exact: !!exact, sameHost: !!sameHost, sameDomain: !!sameDomain };
+  }
+  if (!best || best.score < 55) return null;
+  const { item, type } = best;
+  const germany = type === "ausbildung" || type === "germany_programme";
+  return {
+    slug: item.slug || item.id || null,
+    nameFa: item.nameFa || item.titleFa || item.nameEn || item.titleEn || null,
+    nameEn: item.nameEn || item.titleEn || item.nameFa || item.titleFa || null,
+    url: item.url || item.officialUrl || item.link || null,
+    deadline: item.deadline || item.deadlineDate || null,
+    status: item.status || null,
+    countryFa: item.countryFa || (germany ? "\u0622\u0644\u0645\u0627\u0646" : item.country || null),
+    countryEn: item.countryEn || (germany ? "Germany" : item.country || null),
+    type,
+    matchScore: Math.round(best.score),
+    _exact: best.exact,
+    _sameHost: best.sameHost,
+    _sameDomain: best.sameDomain
+  };
+}
+function parseDeadlineValue(v) {
+  if (!v) return null;
+  const s = String(v);
+  const iso = s.match(/(20\d{2})-(\d{1,2})-(\d{1,2})/);
+  if (iso) return isoDate(+iso[1], +iso[2], +iso[3]);
+  return extractDates(normalizeText(s))[0]?.date || null;
+}
+function analyzeOpportunity({ text = "", url = null, lang = "fa", page: page2 = null, feed = null, now = /* @__PURE__ */ new Date(), fetchError = null } = {}) {
+  const submittedText = String(text || "").slice(0, MAX_TEXT_CHARS);
+  const submittedUrl = url || extractFirstUrl(submittedText);
+  const finalUrl = page2?.finalUrl || null;
+  const finalHost = page2?.domain || (finalUrl ? hostOf(finalUrl) : null);
+  const originalHost = submittedUrl ? hostOf(submittedUrl) : null;
+  const pageTitle = page2?.title || null;
+  const pageText = page2?.bodyText || page2?.text || "";
+  const liveCheck = page2 ? typeof page2.liveCheck === "boolean" ? page2.liveCheck : page2.status >= 200 && page2.status < 300 && !page2.error : false;
+  const matchedRaw = matchFeed(feed, { submittedUrl, finalUrl, text: submittedText, pageTitle });
+  const matched = matchedRaw ? (({ _exact, _sameHost, _sameDomain, ...rest }) => rest)(matchedRaw) : null;
+  const officialKind = officialDomainKind(finalHost || originalHost);
+  const matchedDomain = !!(matchedRaw && (matchedRaw._exact || matchedRaw._sameHost || matchedRaw._sameDomain));
+  const isOfficial = matchedDomain || !!officialKind;
+  const textClaims = extractClaims(submittedText);
+  const pageClaims = pageText ? extractClaims(`${pageTitle || ""} ${pageText.slice(0, 6e4)}`) : null;
+  const mergeList = (a, b, key) => {
+    const seen = new Set(a.map(key));
+    return [...a, ...(b || []).filter((x) => !seen.has(key(x)))].slice(0, 10);
+  };
+  const extracted = pageClaims ? {
+    deadlines: mergeList(textClaims.deadlines, pageClaims.deadlines, (d) => d.date + d.raw),
+    deadline: textClaims.deadline || pageClaims.deadline,
+    amounts: mergeList(textClaims.amounts, pageClaims.amounts, (a) => a.currency + a.amount + a.raw),
+    fees: mergeList(textClaims.fees, pageClaims.fees, (a) => a.currency + a.amount + a.raw),
+    hasFeeMention: textClaims.hasFeeMention || pageClaims.hasFeeMention,
+    contacts: {
+      emails: mergeList(textClaims.contacts.emails, pageClaims.contacts.emails, (e) => e),
+      phones: mergeList(textClaims.contacts.phones, pageClaims.contacts.phones, (p) => p),
+      whatsapp: mergeList(textClaims.contacts.whatsapp, pageClaims.contacts.whatsapp, (p) => p),
+      hasWhatsApp: textClaims.contacts.hasWhatsApp || pageClaims.contacts.hasWhatsApp
+    },
+    levels: [.../* @__PURE__ */ new Set([...textClaims.levels, ...pageClaims.levels])],
+    guaranteed: textClaims.guaranteed || pageClaims.guaranteed,
+    urgent: textClaims.urgent || pageClaims.urgent
+  } : textClaims;
+  const today = (now instanceof Date ? now : new Date(now)).toISOString().slice(0, 10);
+  const matchedDeadline = matched ? parseDeadlineValue(matched.deadline) : null;
+  const claimDeadlineDates = extracted.deadlines.filter((d) => d.isDeadline).map((d) => d.date).sort();
+  const claimDeadline = claimDeadlineDates.pop() || null;
+  const effectiveDeadline = matchedDeadline || claimDeadline || (!submittedUrl && !page2 ? extracted.deadline : null);
+  const statusClosed = matched && /closed|expired|finished/i.test(String(matched.status || ""));
+  const expired = statusClosed && !(matchedDeadline && matchedDeadline >= today) ? true : !!(effectiveDeadline && effectiveDeadline < today);
+  const signalText = lower(submittedText + (!isOfficial && pageText ? " " + pageText.slice(0, 2e4) : ""));
+  const hasWhatsAppSignal = /whatsapp|واتساپ|واتس اپ|wa\.me/.test(signalText);
+  const feeSignal = /fee|payment|pay\b|charge|deposit|فیس|هزینه|پرداخت|پول/.test(signalText);
+  const signals = [];
+  const addSignal = (code, weight, doNotPay2 = false) => signals.push({ code, weight, doNotPay: doNotPay2 });
+  if (/personal account|bank transfer|wire transfer|western union|moneygram|send (the )?money|حساب شخصی|حواله بانکی|حواله کنید|پول بفرستید|پول را بفرستید|به حسابم|به حساب من/.test(signalText))
+    addSignal("personal_payment", 35, true);
+  if (/bitcoin|btc\b|usdt|crypto|gift card|بیت کوین|بیت‌کوین|رمزارز|کارت هدیه|تتر/.test(signalText))
+    addSignal("crypto_gift_card", 35, true);
+  if (hasWhatsAppSignal && /agent|intermediary|consultant|apply through (us|me)|we (will )?apply for you|نماینده|واسطه|مشاور|از طریق ما|ما برای تان ثبت|ما برایتان ثبت|ثبت نام تان را انجام/.test(signalText) && feeSignal)
+    addSignal("agent_fee_whatsapp", 30, true);
+  else if (hasWhatsAppSignal && feeSignal && !isOfficial)
+    addSignal("agent_fee_whatsapp", 30, true);
+  if (/guaranteed (admission|visa|scholarship|acceptance)|100\s*%\s*(admission|visa|scholarship|قبولی)|قبولی تضمینی|ویزای تضمینی|بورسیه تضمینی|تضمین قبولی|تضمین ویزا|صد فیصد قبولی/.test(signalText))
+    addSignal("guaranteed_admission_visa", 30, true);
+  if (/pay before (admission|acceptance)|before (admission|acceptance)[^.]{0,40}pay|advance payment|upfront payment|قبل از قبولی|پیش از قبولی|پیش پرداخت|پیش‌پرداخت|اول پول|اول پرداخت/.test(signalText))
+    addSignal("fee_before_admission", 30, true);
+  if (/(urgent|عاجل|فوری|همین حالا|فقط امروز|only today|act now)[^.]{0,60}(pay|payment|پرداخت|پول)|(pay|پرداخت)[^.]{0,40}(now|today|همین حالا|امروز|فوری)/.test(signalText))
+    addSignal("urgent_pay_now", 25, true);
+  else if (extractClaims(submittedText).urgent && !isOfficial)
+    addSignal("urgent_language", 8);
+  if (originalHost && SHORTENERS.has(registrableDomain(originalHost)))
+    addSignal("shortened_url", 15);
+  if (isFreeHosting(finalHost || originalHost))
+    addSignal("free_hosting_or_social", 20);
+  const hostLabel = registrableDomain(finalHost || originalHost || "").split(".")[0] || "";
+  if (!isOfficial && /(scholarship|daad|erasmus|chevening|fulbright|university|admissions?)/.test(hostLabel))
+    addSignal("lookalike_domain", 15);
+  if (/no ielts|without ielts|no documents|without documents|no language (test|certificate)|بدون آیلتس|بدون مدرک زبان|بدون سند|بدون اسناد/.test(signalText) && /fully funded|free|guaranteed|بورسیه کامل|رایگان|تضمین/.test(signalText))
+    addSignal("too_good_to_be_true", 12);
+  if (hasWhatsAppSignal && !submittedUrl && !extracted.contacts.emails.length && !signals.some((s) => s.code === "agent_fee_whatsapp"))
+    addSignal("whatsapp_contact_only", 8);
+  if (submittedUrl && !isOfficial && !matched)
+    addSignal("no_official_source", 10);
+  if (!submittedUrl && !matched)
+    addSignal("no_official_source", 10);
+  const fetchErr = fetchError || page2?.error || null;
+  if (fetchErr === "redirect_blocked" || fetchErr === "blocked_redirect") addSignal("redirect_blocked", 30, true);
+  else if (fetchErr === "blocked_or_invalid_url") addSignal("blocked_or_invalid_url", 30, true);
+  let scamScore = signals.reduce((sum, s) => sum + s.weight, 0);
+  const scholarshipTerms = /scholarship|university|admission|apply|بورسیه|دانشگاه|پذیرش|ثبت نام/i.test(`${pageTitle || ""} ${pageText.slice(0, 8e3)} ${submittedText}`);
+  const matchedOpen = matched && !expired && (/open|soon|active/i.test(String(matched.status || "")) || matchedDeadline && matchedDeadline >= today || !matched.status);
+  let verdict, confidence;
+  if (scamScore >= 50) {
+    verdict = "likely_fake";
+    confidence = Math.min(95, 68 + Math.round(scamScore / 4));
+  } else if (expired && (isOfficial || matched) && scamScore < 30 && submittedUrl) {
+    verdict = "official_expired";
+    confidence = matched ? 88 : 80;
+  } else if (submittedUrl && isOfficial && liveCheck && !expired && scamScore < 25 && (matchedOpen || effectiveDeadline && effectiveDeadline >= today || scholarshipTerms)) {
+    verdict = "official_open";
+    confidence = matchedRaw?._exact ? 92 : matched ? 85 : officialKind === "university-like" ? 72 : 78;
+  } else if (scamScore >= 25) {
+    verdict = "suspicious";
+    confidence = Math.min(85, 52 + Math.round(scamScore / 2));
+  } else {
+    verdict = "incomplete";
+    confidence = matched ? 60 : isOfficial ? 55 : 45;
+  }
+  if (!submittedUrl && (verdict === "official_open" || verdict === "official_expired")) {
+    verdict = "incomplete";
+    confidence = Math.min(confidence, 60);
+  }
+  const ev = [];
+  if (matched) ev.push(evidence("matched_feed"));
+  if (isOfficial && submittedUrl) ev.push(evidence("official_domain"));
+  if (liveCheck) ev.push(evidence("page_reachable"));
+  if (scholarshipTerms && page2) ev.push(evidence("scholarship_terms"));
+  if (effectiveDeadline && effectiveDeadline >= today && !expired) ev.push(evidence("deadline_future"));
+  if (expired) ev.push(evidence("expired_deadline"));
+  for (const s of signals) ev.push(evidence(s.code));
+  if (fetchErr && !["redirect_blocked", "blocked_redirect", "blocked_or_invalid_url"].includes(fetchErr)) {
+    ev.push(evidence(fetchErr === "timeout" ? "page_timeout" : fetchErr === "too_large" ? "page_too_large" : fetchErr === "unsupported_content_type" ? "unsupported_content_type" : "page_unreachable"));
+  }
+  if (submittedUrl && submittedUrl.startsWith("http://")) ev.push(evidence("http_not_https"));
+  if (!matched && feed) ev.push(evidence("not_in_feed"));
+  if (!liveCheck) ev.push(evidence("no_live_check"));
+  const rank = { danger: 0, warning: 1, positive: 2, info: 3 };
+  const seenCodes = /* @__PURE__ */ new Set();
+  const evidenceList = ev.filter((e) => !seenCodes.has(e.code) && seenCodes.add(e.code)).sort((a, b) => rank[a.severity] - rank[b.severity]);
+  const paymentSignal = signals.some((s) => s.doNotPay);
+  const doNotPay = verdict === "likely_fake" || paymentSignal || verdict === "suspicious" && extracted.hasFeeMention;
+  const officialUrl = matched?.url || (isOfficial ? finalUrl || submittedUrl : null);
+  const [nextStepFa, nextStepEn] = NEXT_STEPS[verdict];
+  return {
+    ok: true,
+    verdict,
+    confidence: Math.max(0, Math.min(100, Math.round(confidence))),
+    lang: lang === "en" ? "en" : "fa",
+    liveCheck,
+    evidence: evidenceList,
+    extracted,
+    page: {
+      finalUrl: finalUrl || null,
+      domain: finalHost ? finalHost.replace(/^www\./, "") : null,
+      title: pageTitle || null,
+      status: page2?.status ?? null
+    },
+    matched,
+    officialUrl: officialUrl || null,
+    nextStepFa,
+    nextStepEn,
+    doNotPay
+  };
+}
+function withTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(new Error("timeout"), { code: "timeout" })), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+function stripHtml(html) {
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const decode = (s) => s.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n));
+  const title = titleMatch ? decode(titleMatch[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 300) : null;
+  const bodyText = decode(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<noscript[\s\S]*?<\/noscript>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 1e5);
+  return { title: title || null, bodyText };
+}
+var ALLOWED_CONTENT = /^(text\/|application\/xhtml\+xml\b|application\/json\b|application\/[\w.+-]+\+json\b)/i;
+async function readBodyCapped(res, maxBytes, remainingMs) {
+  const declared = Number(res.headers?.get?.("content-length") || 0);
+  if (declared > maxBytes) {
+    try {
+      await res.body?.cancel?.();
+    } catch {
+    }
+    throw Object.assign(new Error("too_large"), { code: "too_large" });
+  }
+  if (res.body && typeof res.body.getReader === "function") {
+    const reader = res.body.getReader();
+    const chunks = [];
+    let total = 0;
+    for (; ; ) {
+      const { done, value } = await withTimeout(reader.read(), remainingMs());
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        try {
+          await reader.cancel();
+        } catch {
+        }
+        throw Object.assign(new Error("too_large"), { code: "too_large" });
+      }
+      chunks.push(value);
+    }
+    const buf = new Uint8Array(total);
+    let off = 0;
+    for (const c of chunks) {
+      buf.set(c, off);
+      off += c.byteLength;
+    }
+    return new TextDecoder().decode(buf);
+  }
+  const text = await withTimeout(res.text(), remainingMs());
+  if (new TextEncoder().encode(text).byteLength > maxBytes)
+    throw Object.assign(new Error("too_large"), { code: "too_large" });
+  return text;
+}
+async function fetchPageSafely(startUrl, deps = {}) {
+  const fetchImpl = deps.fetchImpl || fetch;
+  const timeoutMs = deps.timeoutMs ?? PAGE_TIMEOUT_MS;
+  const maxBytes = deps.maxBytes ?? PAGE_MAX_BYTES;
+  const started = Date.now();
+  const remainingMs = () => Math.max(1, timeoutMs - (Date.now() - started));
+  let current = startUrl;
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const check = validatePublicUrl(current);
+    if (!check.ok)
+      return {
+        finalUrl: null,
+        domain: null,
+        title: null,
+        status: null,
+        bodyText: "",
+        liveCheck: false,
+        error: hop === 0 ? "blocked_or_invalid_url" : "redirect_blocked"
+      };
+    current = check.url;
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    let res;
+    try {
+      res = await withTimeout(fetchImpl(current, {
+        method: "GET",
+        redirect: "manual",
+        signal: controller?.signal,
+        headers: {
+          accept: "text/html,application/xhtml+xml,text/plain,application/json",
+          "accept-language": "fa,en;q=0.8",
+          "user-agent": "ScholarTipsVerify/1.0 (+https://scholartips.eu)"
+        }
+      }), remainingMs());
+    } catch (e) {
+      controller?.abort();
+      return {
+        finalUrl: current,
+        domain: hostOf(current),
+        title: null,
+        status: null,
+        bodyText: "",
+        liveCheck: false,
+        error: e?.code === "timeout" || e?.name === "AbortError" ? "timeout" : "fetch_failed"
+      };
+    }
+    const status = res.status;
+    if ([301, 302, 303, 307, 308].includes(status)) {
+      const location = res.headers?.get?.("location");
+      try {
+        await res.body?.cancel?.();
+      } catch {
+      }
+      if (!location)
+        return { finalUrl: current, domain: hostOf(current), title: null, status, bodyText: "", liveCheck: false, error: "fetch_failed" };
+      if (hop === MAX_REDIRECTS)
+        return { finalUrl: current, domain: hostOf(current), title: null, status, bodyText: "", liveCheck: false, error: "too_many_redirects" };
+      let next;
+      try {
+        next = new URL(location, current).toString();
+      } catch {
+        return { finalUrl: current, domain: hostOf(current), title: null, status, bodyText: "", liveCheck: false, error: "fetch_failed" };
+      }
+      const nextCheck = validatePublicUrl(next);
+      if (!nextCheck.ok)
+        return { finalUrl: null, domain: null, title: null, status: null, bodyText: "", liveCheck: false, error: "redirect_blocked" };
+      current = nextCheck.url;
+      continue;
+    }
+    const contentType = (res.headers?.get?.("content-type") || "").split(";")[0].trim().toLowerCase();
+    if (contentType && !ALLOWED_CONTENT.test(contentType)) {
+      try {
+        await res.body?.cancel?.();
+      } catch {
+      }
+      return {
+        finalUrl: current,
+        domain: hostOf(current),
+        title: null,
+        status,
+        bodyText: "",
+        liveCheck: false,
+        error: "unsupported_content_type"
+      };
+    }
+    if (!contentType) {
+      try {
+        await res.body?.cancel?.();
+      } catch {
+      }
+      return {
+        finalUrl: current,
+        domain: hostOf(current),
+        title: null,
+        status,
+        bodyText: "",
+        liveCheck: false,
+        error: "unsupported_content_type"
+      };
+    }
+    let raw;
+    try {
+      raw = await readBodyCapped(res, maxBytes, remainingMs);
+    } catch (e) {
+      controller?.abort();
+      return {
+        finalUrl: current,
+        domain: hostOf(current),
+        title: null,
+        status,
+        bodyText: "",
+        liveCheck: false,
+        error: e?.code || "fetch_failed"
+      };
+    }
+    const isHtml = contentType.includes("html");
+    const { title, bodyText } = isHtml ? stripHtml(raw) : { title: null, bodyText: raw.slice(0, 1e5) };
+    const okStatus = status >= 200 && status < 300;
+    return {
+      finalUrl: current,
+      domain: hostOf(current),
+      title,
+      status,
+      bodyText,
+      liveCheck: okStatus,
+      error: okStatus ? null : "http_error"
+    };
+  }
+  return { finalUrl: current, domain: hostOf(current), title: null, status: null, bodyText: "", liveCheck: false, error: "too_many_redirects" };
+}
+var feedCache = { url: null, expiresAt: 0, data: null };
+async function loadFeed(env, deps) {
+  if (deps.feed !== void 0) return deps.feed;
+  const url = env?.FEED_URL || DEFAULT_FEED_URL;
+  const nowMs = Date.now();
+  if (feedCache.url === url && feedCache.expiresAt > nowMs) return feedCache.data;
+  const fetchImpl = deps.feedFetchImpl || deps.fetchImpl || fetch;
+  try {
+    const res = await withTimeout(fetchImpl(url, {
+      headers: { accept: "application/json" }
+    }), deps.feedTimeoutMs ?? 5e3);
+    if (!res || res.status && (res.status < 200 || res.status >= 300)) throw new Error("feed_http");
+    const data = typeof res.json === "function" ? await res.json() : JSON.parse(await res.text());
+    feedCache = { url, expiresAt: nowMs + (deps.feedCacheMs ?? FEED_CACHE_MS), data };
+    return data;
+  } catch {
+    feedCache = { url, expiresAt: nowMs + 3e4, data: null };
+    return null;
+  }
+}
+var rateBuckets = /* @__PURE__ */ new Map();
+function rateLimited(req, deps) {
+  const store = deps.rateLimitStore || rateBuckets;
+  const max = deps.rateLimitMax ?? RATE_LIMIT_MAX;
+  const windowMs = deps.rateLimitWindowMs ?? RATE_LIMIT_WINDOW_MS;
+  const nowMs = deps.now ? new Date(deps.now).getTime() : Date.now();
+  const ip = req.headers.get("cf-connecting-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const recent = (store.get(ip) || []).filter((t) => nowMs - t < windowMs);
+  if (recent.length >= max) {
+    store.set(ip, recent);
+    return { limited: true, retryAfter: Math.ceil((windowMs - (nowMs - recent[0])) / 1e3) };
+  }
+  recent.push(nowMs);
+  store.set(ip, recent);
+  if (store.size > 5e3) {
+    for (const [k, v] of store) if (!v.some((t) => nowMs - t < windowMs)) store.delete(k);
+  }
+  return { limited: false };
+}
+async function handleVerifyOpportunity(req, env = {}, deps = {}) {
+  if (req.method !== "POST")
+    return json3({ ok: false, error: "method_not_allowed" }, 405);
+  const rate = rateLimited(req, deps);
+  if (rate.limited)
+    return json3(
+      { ok: false, error: "rate_limited", retryAfterSeconds: rate.retryAfter },
+      429,
+      { "retry-after": String(rate.retryAfter) }
+    );
+  let body;
+  try {
+    const raw = await req.text();
+    if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES)
+      return json3({ ok: false, error: "body_too_large" }, 413);
+    body = JSON.parse(raw || "{}");
+  } catch {
+    return json3({ ok: false, error: "bad_json" }, 400);
+  }
+  const text = typeof body.text === "string" ? body.text.slice(0, MAX_TEXT_CHARS) : "";
+  const lang = body.lang === "en" ? "en" : "fa";
+  let url = typeof body.url === "string" && body.url.trim() ? body.url.trim() : extractFirstUrl(text);
+  if (!text.trim() && !url)
+    return json3({ ok: false, error: "empty_input" }, 400);
+  if (url) {
+    const check = validatePublicUrl(url);
+    if (!check.ok) {
+      const result2 = analyzeOpportunity({
+        text,
+        url: null,
+        lang,
+        feed: await loadFeed(env, deps),
+        now: deps.now ? new Date(deps.now) : /* @__PURE__ */ new Date(),
+        fetchError: "blocked_or_invalid_url"
+      });
+      result2.verdict = result2.verdict === "likely_fake" ? "likely_fake" : "suspicious";
+      result2.doNotPay = true;
+      result2.liveCheck = false;
+      return json3({ ...result2, error: check.error });
+    }
+    url = check.url;
+  }
+  const feedPromise = loadFeed(env, deps);
+  const page2 = url ? await fetchPageSafely(url, deps) : null;
+  const feed = await feedPromise;
+  const result = analyzeOpportunity({
+    text,
+    url,
+    lang,
+    page: page2,
+    feed,
+    now: deps.now ? new Date(deps.now) : /* @__PURE__ */ new Date()
+  });
+  return json3(result);
+}
+
 // src/worker.js
-var json3 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
+var json4 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 var page = (title, body, lang = "fa") => {
   const en = lang === "en", dir = en ? "ltr" : "rtl", align = en ? "left" : "right";
   return new Response(
@@ -978,18 +1951,18 @@ async function handleSubscribe(req, env, deps = {}) {
   try {
     body = await req.json();
   } catch (e) {
-    return json3({ ok: false, error: "bad_json" }, 400);
+    return json4({ ok: false, error: "bad_json" }, 400);
   }
   const email = normEmail(body.email);
-  if (!validEmail(email)) return json3({ ok: false, error: "invalid_email" }, 400);
-  if (body.consent !== true) return json3({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
+  if (!validEmail(email)) return json4({ ok: false, error: "invalid_email" }, 400);
+  if (body.consent !== true) return json4({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
   const prefs = cleanPrefs(body.prefs || {});
   const existing = await env.DB.prepare("SELECT * FROM subscribers WHERE email=?").bind(email).first();
   if (existing && existing.status === "confirmed" && body.manageToken) {
     const mh = await sha256Hex(String(body.manageToken));
     if (mh === existing.manage_token_hash) {
       await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso2(), existing.id).run();
-      return json3({
+      return json4({
         ok: true,
         status: "confirmed",
         alreadyConfirmed: true,
@@ -1054,7 +2027,7 @@ ${confirmUrl}
 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
     html: `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8"></head><body dir="${en ? "ltr" : "rtl"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${en ? "ltr" : "rtl"}" lang="${en ? "en" : "fa"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};unicode-bidi:embed;max-width:600px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div style="text-align:${en ? "left" : "right"};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};color:#10364c">${en ? "Welcome, dear friend" : "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F\u060C \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632"}</h2><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? `You asked to receive suitable scholarship opportunities <b>${freqEn}</b>, chosen for your profile. Please confirm your subscription with the button below.` : `\u0634\u0645\u0627 \u062E\u0648\u0627\u0633\u062A\u0647\u200C\u0627\u06CC\u062F \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0648\u0631\u0633\u06CC\u0647 \u0631\u0627 <b>${freqFa}</b> \u0648 \u0628\u0631 \u0627\u0633\u0627\u0633 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644\u200C\u062A\u0627\u0646 \u062F\u0631\u06CC\u0627\u0641\u062A \u06A9\u0646\u06CC\u062F. \u0644\u0637\u0641\u0627 \u0628\u0627 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0627\u0634\u062A\u0631\u0627\u06A9\u200C\u062A\u0627\u0646 \u0631\u0627 \u062A\u0627\u06CC\u06CC\u062F \u06A9\u0646\u06CC\u062F.`}</p><p style="text-align:center;margin:24px 0"><a href="${confirmUrl}" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "Confirm my subscription" : "\u062A\u0627\u06CC\u06CC\u062F \u0627\u0634\u062A\u0631\u0627\u06A9 \u0645\u0646"}</a></p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "After confirmation, we will send you up to 5 suitable opportunities with match percentage, deadline and official link. If nothing suitable is found, we will not disturb you." : "\u0628\u0639\u062F \u0627\u0632 \u062A\u0627\u06CC\u06CC\u062F\u060C \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F5 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0627 \u062F\u0631\u0635\u062F \u062A\u0646\u0627\u0633\u0628\u060C \u0645\u0647\u0644\u062A \u0648 \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u0645. \u0627\u06AF\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u0648\u062F\u060C \u0645\u0632\u0627\u062D\u0645\u200C\u062A\u0627\u0646 \u0646\u0645\u06CC\u200C\u0634\u0648\u06CC\u0645."}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "With warm wishes,<br><b>ScholarTips</b>" : "\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>"}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-size:13px;color:#6b7f8a">${en ? "If you did not request this, ignore this email." : "\u0627\u06AF\u0631 \u0634\u0645\u0627 \u0627\u06CC\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0631\u0627 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."} \xB7 scholartips.eu</p></div></body></html>`
   }));
-  return json3({
+  return json4({
     ok: true,
     status: "pending_confirmation",
     emailSent: !!mail.ok,
@@ -1077,33 +2050,57 @@ async function handleConfirm(url, env) {
 }
 async function handleUnsubscribe(req, url, env) {
   let token = url.searchParams.get("token") || "";
+  let parsedJson = false;
   if (req.method === "POST") {
+    const ct = req.headers.get("content-type") || "";
     try {
-      token = (await req.json()).token || token;
+      if (ct.includes("form")) {
+        const f = await req.formData();
+        token = f.get("token") || token;
+      } else {
+        const raw = await req.text();
+        if (raw.trim().startsWith("{")) {
+          token = JSON.parse(raw).token || token;
+          parsedJson = true;
+        }
+      }
     } catch (e) {
     }
   }
   const row = await byManageToken(env, token);
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
-  if (!row) return req.method === "POST" ? json3({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
+  const wantsJson = parsedJson || (req.headers.get("content-type") || "").includes("application/json");
+  if (!row) return wantsJson ? json4({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
+  if (req.method === "GET") {
+    if (row.status === "unsubscribed")
+      return lang === "en" ? page("Subscription cancelled", "Your subscription is already cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0642\u0628\u0644\u0627\u064B \u0644\u063A\u0648 \u0634\u062F\u0647 \u0627\u0633\u062A \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
+    const action = `/unsubscribe?token=${encodeURIComponent(token)}&lang=${lang}`;
+    return lang === "en" ? page("Cancel your subscription?", 'Tap the button below to stop ScholarTips digests. Nothing is cancelled until you tap it.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">Yes, unsubscribe me</button></form>', "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0631\u0627 \u0644\u063A\u0648 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F\u061F", '\u0628\u0631\u0627\u06CC \u062A\u0648\u0642\u0641 \u062E\u0644\u0627\u0635\u0647\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u062A\u0627 \u0648\u0642\u062A\u06CC \u062F\u06A9\u0645\u0647 \u0631\u0627 \u0646\u0632\u0646\u06CC\u062F\u060C \u0686\u06CC\u0632\u06CC \u0644\u063A\u0648 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">\u0628\u0644\u0647\u060C \u0627\u0634\u062A\u0631\u0627\u06A9\u0645 \u0631\u0627 \u0644\u063A\u0648 \u06A9\u0646</button></form>', "fa");
+  }
   await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso2(), nowIso2(), row.id).run();
   await env.DB.prepare("DELETE FROM push_tokens WHERE subscriber_id=?").bind(row.id).run();
-  return req.method === "POST" ? json3({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
+  return wantsJson ? json4({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
+}
+function handleOpenOpportunities(url) {
+  const en = url.searchParams.get("lang") === "en";
+  const intent = "intent://opportunities#Intent;scheme=scholartips;package=org.scholartips.portal;S.browser_fallback_url=" + encodeURIComponent("https://sultani1993.github.io/scholartips-app/") + ";end";
+  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + '</a></p><p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);<\/script>";
+  return page(en ? "ScholarTips opportunities" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633", body, en ? "en" : "fa");
 }
 async function handlePreferences(req, url, env) {
   const row = await byManageToken(env, url.searchParams.get("token") || "");
-  if (!row) return json3({ ok: false, error: "not_found" }, 404);
+  if (!row) return json4({ ok: false, error: "not_found" }, 404);
   if (req.method === "GET") {
-    const { results: tokens } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
+    const { results: tokens2 } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
     const { results: logs } = await env.DB.prepare("SELECT day,channel,ok,detail,created_at FROM sent_log WHERE subscriber_id=? ORDER BY id DESC LIMIT 6").bind(row.id).all();
-    return json3({
+    return json4({
       ok: true,
       status: row.status,
       email: row.email,
       prefs: JSON.parse(row.prefs_json),
       lastSentDay: row.last_sent_day || null,
-      pushRegistered: tokens.length > 0,
-      pushDevices: tokens.length,
+      pushRegistered: tokens2.length > 0,
+      pushDevices: tokens2.length,
       recentSends: logs,
       serverTime: nowIso2(),
       cronMinute: 7
@@ -1113,26 +2110,26 @@ async function handlePreferences(req, url, env) {
   try {
     body = await req.json();
   } catch (e) {
-    return json3({ ok: false, error: "bad_json" }, 400);
+    return json4({ ok: false, error: "bad_json" }, 400);
   }
   const prefs = cleanPrefs(body.prefs || body);
   await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso2(), row.id).run();
-  return json3({ ok: true, prefs });
+  return json4({ ok: true, prefs });
 }
 async function handlePushToken(req, env) {
   let body;
   try {
     body = await req.json();
   } catch (e) {
-    return json3({ ok: false, error: "bad_json" }, 400);
+    return json4({ ok: false, error: "bad_json" }, 400);
   }
   const row = await byManageToken(env, body.token || "");
-  if (!row) return json3({ ok: false, error: "not_found" }, 404);
+  if (!row) return json4({ ok: false, error: "not_found" }, 404);
   const deviceToken = String(body.deviceToken || "");
-  if (deviceToken.length < 20) return json3({ ok: false, error: "invalid_device_token" }, 400);
+  if (deviceToken.length < 20) return json4({ ok: false, error: "invalid_device_token" }, 400);
   await env.DB.prepare(`INSERT INTO push_tokens (device_token,subscriber_id,platform,created_at,updated_at)
     VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso2(), nowIso2()).run();
-  return json3({ ok: true });
+  return json4({ ok: true });
 }
 async function runDaily(env, deps = {}) {
   const fetchFn = deps.fetchFn || fetch, sendEmail = deps.sendEmail || sendBrevoEmail, sendPush = deps.sendPush || sendFcmPush;
@@ -1183,19 +2180,20 @@ async function runDaily(env, deps = {}) {
     }
     const unsubscribeToken = await sha256Hex("unsubscribe:" + row.manage_token_hash);
     await env.DB.prepare("UPDATE subscribers SET unsubscribe_token_hash=? WHERE id=?").bind(await sha256Hex(unsubscribeToken), row.id).run();
-    const content = digestContent(rows, prefs, { unsubscribeUrl: `${base2(env)}/unsubscribe?token=${unsubscribeToken}&lang=${prefs.lang}`, date: now });
+    const unsubscribeUrl = `${base2(env)}/unsubscribe?token=${unsubscribeToken}&lang=${prefs.lang}`;
+    const content = digestContent(rows, prefs, { unsubscribeUrl, appUrl: `${base2(env)}/open/opportunities`, date: now });
     const slugs = rows.map((r) => r.item.slug);
     const results = {};
     if (pending.includes("email")) {
-      const r = await sendWithRetry(() => sendEmail(env, { to: row.email, subject: content.subject, text: content.text, html: content.html }));
+      const r = await sendWithRetry(() => sendEmail(env, { to: row.email, subject: content.subject, text: content.text, html: content.html, headers: { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }));
       results.email = r;
       await logSend(row, day, "email", slugs, r);
       if (!r.ok && !r.skipped) failed++;
     }
     if (pending.includes("push")) {
-      const { results: tokens } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
-      let pushOk = false, detail = tokens.length ? "" : "no_device_token", status = null;
-      for (const t of tokens) {
+      const { results: tokens2 } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
+      let pushOk = false, detail = tokens2.length ? "" : "no_device_token", status = null;
+      for (const t of tokens2) {
         const r2 = await sendWithRetry(() => sendPush(env, {
           deviceToken: t.device_token,
           title: content.pushTitle,
@@ -1225,7 +2223,7 @@ var worker_default = {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type,authorization", "access-control-allow-methods": "GET,POST,OPTIONS" } });
-    if (url.pathname === "/health") return json3({
+    if (url.pathname === "/health") return json4({
       ok: true,
       service: "scholartips-subscription",
       emailConfigured: !!(env.BREVO_API_KEY && env.SENDER_EMAIL),
@@ -1236,8 +2234,11 @@ var worker_default = {
     if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env);
     if (url.pathname === "/confirm") return handleConfirm(url, env);
     if (url.pathname === "/unsubscribe") return handleUnsubscribe(req, url, env);
+    if (url.pathname === "/open/opportunities") return handleOpenOpportunities(url);
+    if (url.pathname === "/.well-known/assetlinks.json") return new Response(JSON.stringify([{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: "org.scholartips.portal", sha256_cert_fingerprints: ["32:1C:5C:74:34:65:AA:C2:33:2E:9F:86:13:BF:A6:69:9B:50:D5:24:06:84:7F:79:09:37:2A:28:C4:AD:55:AC"] } }]), { headers: { "content-type": "application/json" } });
     if (url.pathname === "/preferences") return handlePreferences(req, url, env);
     if (url.pathname === "/push-token" && req.method === "POST") return handlePushToken(req, env);
+    if (url.pathname === "/verify-opportunity" && req.method === "POST") return handleVerifyOpportunity(req, env);
     if (url.pathname.startsWith("/admin/")) return handleAdmin(req, env, url);
     if (url.pathname === "/podcast-upload" && req.method === "POST") {
       const auth = await requirePerm(req, env, "podcast:upload");
@@ -1248,10 +2249,10 @@ var worker_default = {
     }
     if (url.pathname === "/run-daily" && req.method === "POST") {
       if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`)
-        return json3({ ok: false, error: "unauthorized" }, 401);
-      return json3(await runDaily(env));
+        return json4({ ok: false, error: "unauthorized" }, 401);
+      return json4(await runDaily(env));
     }
-    return json3({ ok: false, error: "not_found" }, 404);
+    return json4({ ok: false, error: "not_found" }, 404);
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runDaily(env));
@@ -1260,6 +2261,7 @@ var worker_default = {
 export {
   worker_default as default,
   handleConfirm,
+  handleOpenOpportunities,
   handlePreferences,
   handlePushToken,
   handleSubscribe,
