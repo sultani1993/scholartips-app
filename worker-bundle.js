@@ -283,7 +283,7 @@ function fromB64Text(s) {
 async function gh(env, path, init = {}) {
   const repo = env.GITHUB_REPO || "sultani1993/scholartips-app";
   const fetchFn = env.__fetch || fetch;
-  return fetchFn(`https://api.github.com/repos/${repo}/contents/${path}`, {
+  return fetchFn(`https://api.github.com/repos/${repo}/${path}`, {
     ...init,
     headers: {
       authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -293,6 +293,25 @@ async function gh(env, path, init = {}) {
       ...init.headers || {}
     }
   });
+}
+async function ghJson(env, path, init = {}) {
+  const r = await gh(env, path, init);
+  let data = null;
+  try {
+    data = await r.json();
+  } catch (e) {
+  }
+  return { r, data };
+}
+function ghError(error, r, data, extra = {}) {
+  return json({
+    ok: false,
+    error,
+    status: r ? r.status : 0,
+    detail: String(data && data.message || "").slice(0, 300),
+    retryable: true,
+    ...extra
+  }, 502);
 }
 async function handlePodcastUpload(req, env) {
   if (!env.GITHUB_TOKEN) return json({
@@ -321,33 +340,41 @@ async function handlePodcastUpload(req, env) {
   const stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[-:]/g, "").replace(/\..+$/, "").replace("T", "-");
   const audioPath = `podcast/${slug}-${stamp}.${ext}`;
   const bytes = new Uint8Array(await audio.arrayBuffer());
-  const up = await gh(env, audioPath, { method: "PUT", body: JSON.stringify({
-    message: `Add podcast audio ${slug}`,
-    content: b64(bytes),
-    branch: "main"
-  }) });
-  if (!up.ok) return json({
-    ok: false,
-    error: "github_audio_failed",
-    status: up.status,
-    detail: (await up.text()).slice(0, 300)
-  }, 502);
   const repo = env.GITHUB_REPO || "sultani1993/scholartips-app";
   const audioUrl = `https://raw.githubusercontent.com/${repo}/main/${audioPath}`;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const got = await gh(env, "feed.json?ref=main");
-    if (!got.ok) return json({ ok: false, error: "github_feed_read_failed", status: got.status, audioUrl }, 502);
-    const meta = await got.json();
+  let audioBlobSha = "";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ref = await ghJson(env, "git/ref/heads/main");
+    if (!ref.r.ok || !ref.data || !ref.data.object || !ref.data.object.sha)
+      return ghError("github_ref_read_failed", ref.r, ref.data, { audioUrl });
+    const headSha = ref.data.object.sha;
+    const commit = await ghJson(env, `git/commits/${headSha}`);
+    if (!commit.r.ok || !commit.data || !commit.data.tree || !commit.data.tree.sha)
+      return ghError("github_commit_read_failed", commit.r, commit.data, { audioUrl });
+    const meta = await ghJson(env, "contents/feed.json?ref=main");
+    if (!meta.r.ok || !meta.data || !meta.data.sha)
+      return ghError("github_feed_read_failed", meta.r, meta.data, { audioUrl });
+    const blob = await ghJson(env, `git/blobs/${meta.data.sha}`);
+    if (!blob.r.ok || !blob.data || typeof blob.data.content !== "string")
+      return ghError("github_feed_blob_failed", blob.r, blob.data, { audioUrl });
     let feed;
     try {
-      feed = JSON.parse(fromB64Text(meta.content));
+      feed = JSON.parse(fromB64Text(blob.data.content));
+      if (!feed || typeof feed !== "object" || Array.isArray(feed)) throw new Error("feed_not_object");
     } catch (e) {
-      return json({ ok: false, error: "feed_parse_failed", audioUrl }, 502);
+      return json({
+        ok: false,
+        error: "feed_parse_failed",
+        retryable: false,
+        audioUrl,
+        detail: "feed.json blob could not be parsed; draft kept"
+      }, 502);
     }
     const now = (/* @__PURE__ */ new Date()).toISOString().replace(/\.\d+Z$/, "+00:00");
     const items = Array.isArray(feed.podcastItems) ? feed.podcastItems : [];
     const idx = items.findIndex((p) => p && p.slug === slug);
     const prev = idx >= 0 ? items[idx] : {};
+    const chapters = parseChapters(form.get("chapters"));
     const ep = {
       ...prev,
       id: prev.id || "podcast-" + slug,
@@ -368,30 +395,66 @@ async function handlePodcastUpload(req, env) {
       voiceLabelEn: "Human voice \u2014 recorded by ScholarTips",
       publishedAt: now,
       addedAt: prev.addedAt || now,
-      chapters: parseChapters(form.get("chapters")).length ? parseChapters(form.get("chapters")) : Array.isArray(prev.chapters) ? prev.chapters : [],
+      chapters: chapters.length ? chapters : Array.isArray(prev.chapters) ? prev.chapters : [],
       relatedLinks: Array.isArray(prev.relatedLinks) ? prev.relatedLinks : []
     };
     if (idx >= 0) items[idx] = ep;
     else items.unshift(ep);
     feed.podcastItems = items;
     feed.updatedAt = now;
-    const put = await gh(env, "feed.json", { method: "PUT", body: JSON.stringify({
-      message: `Publish podcast episode ${slug}`,
-      sha: meta.sha,
-      branch: "main",
-      content: b64Text(JSON.stringify(feed, null, 1) + "\n")
+    if (!audioBlobSha) {
+      const ab = await ghJson(env, "git/blobs", {
+        method: "POST",
+        body: JSON.stringify({ content: b64(bytes), encoding: "base64" })
+      });
+      if (!ab.r.ok || !ab.data || !ab.data.sha)
+        return ghError("github_audio_failed", ab.r, ab.data, { audioUrl });
+      audioBlobSha = ab.data.sha;
+    }
+    const fb = await ghJson(env, "git/blobs", {
+      method: "POST",
+      body: JSON.stringify({ content: b64Text(JSON.stringify(feed, null, 1) + "\n"), encoding: "base64" })
+    });
+    if (!fb.r.ok || !fb.data || !fb.data.sha)
+      return ghError("github_feed_blob_write_failed", fb.r, fb.data, { audioUrl });
+    const tree = await ghJson(env, "git/trees", { method: "POST", body: JSON.stringify({
+      base_tree: commit.data.tree.sha,
+      tree: [
+        { path: audioPath, mode: "100644", type: "blob", sha: audioBlobSha },
+        { path: "feed.json", mode: "100644", type: "blob", sha: fb.data.sha }
+      ]
     }) });
-    if (put.ok) return json({ ok: true, slug, audioUrl, episodes: items.length, publishedAt: now });
-    if (put.status !== 409 && put.status !== 422)
-      return json({
-        ok: false,
-        error: "github_feed_write_failed",
-        status: put.status,
-        audioUrl,
-        detail: (await put.text()).slice(0, 300)
-      }, 502);
+    if (!tree.r.ok || !tree.data || !tree.data.sha)
+      return ghError("github_tree_failed", tree.r, tree.data, { audioUrl });
+    const nc = await ghJson(env, "git/commits", { method: "POST", body: JSON.stringify({
+      message: `Publish podcast episode ${slug}`,
+      tree: tree.data.sha,
+      parents: [headSha]
+    }) });
+    if (!nc.r.ok || !nc.data || !nc.data.sha)
+      return ghError("github_commit_failed", nc.r, nc.data, { audioUrl });
+    const upd = await ghJson(env, "git/refs/heads/main", {
+      method: "PATCH",
+      body: JSON.stringify({ sha: nc.data.sha, force: false })
+    });
+    if (upd.r.ok) return json({
+      ok: true,
+      slug,
+      audioUrl,
+      episodes: items.length,
+      publishedAt: now,
+      commit: nc.data.sha
+    });
+    if (upd.r.status !== 409 && upd.r.status !== 422)
+      return ghError("github_ref_update_failed", upd.r, upd.data, { audioUrl });
   }
-  return json({ ok: false, error: "github_feed_conflict", audioUrl }, 409);
+  return json({
+    ok: false,
+    error: "github_feed_conflict",
+    retryable: true,
+    audioUrl,
+    detail: "main kept moving; tap Publish again, draft kept"
+  }, 409);
 }
 
 // src/auth.js
@@ -940,7 +1003,7 @@ async function submit(){
 }
 go.onclick=submit;
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!go.disabled)submit();});
-<\/script></body></html>`;
+</script></body></html>`;
   return new Response(html, { headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store",
@@ -2745,7 +2808,7 @@ async function handleUnsubscribe(req, url, env) {
 function handleOpenOpportunities(url) {
   const en = url.searchParams.get("lang") === "en";
   const intent = "intent://opportunities#Intent;scheme=scholartips;package=org.scholartips.portal;S.browser_fallback_url=" + encodeURIComponent("https://sultani1993.github.io/scholartips-app/") + ";end";
-  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + '</a></p><p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);<\/script>";
+  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + '</a></p><p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);</script>";
   return page(en ? "ScholarTips opportunities" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633", body, en ? "en" : "fa");
 }
 async function handlePreferences(req, url, env) {
