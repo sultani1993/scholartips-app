@@ -1,4 +1,4 @@
-// scholartips-subscription/src/core.js
+// src/core.js
 var CONSENT_VERSION = "2026-12-23-v1";
 function validEmail(e) {
   return typeof e === "string" && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
@@ -151,7 +151,7 @@ function newToken() {
   return [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// scholartips-subscription/src/adapters.js
+// src/adapters.js
 async function sendBrevoEmail(env, { to, subject, text, html, headers }, fetchFn = fetch) {
   if (!env.BREVO_API_KEY || !env.SENDER_EMAIL) return { ok: false, skipped: true, detail: "brevo_not_configured" };
   try {
@@ -241,7 +241,7 @@ async function sendFcmPush(env, { deviceToken, title, body, data = {} }, fetchFn
   }
 }
 
-// scholartips-subscription/src/podcast.js
+// src/podcast.js
 var json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 var MAX_AUDIO_BYTES = 20 * 1024 * 1024;
 var EXT = { "audio/webm": "webm", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/mpeg": "mp3", "audio/ogg": "ogg", "audio/wav": "wav", "audio/x-wav": "wav", "audio/aac": "aac" };
@@ -394,7 +394,7 @@ async function handlePodcastUpload(req, env) {
   return json({ ok: false, error: "github_feed_conflict", audioUrl }, 409);
 }
 
-// scholartips-subscription/src/auth.js
+// src/auth.js
 var ROLES = ["owner", "admin", "editor"];
 var PERMISSIONS = {
   owner: ["podcast:upload", "admins:manage", "audit:view", "content:manage"],
@@ -940,7 +940,7 @@ async function submit(){
 }
 go.onclick=submit;
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!go.disabled)submit();});
-</script></body></html>`;
+<\/script></body></html>`;
   return new Response(html, { headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store",
@@ -950,11 +950,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!go.disabled
   } });
 }
 
-// scholartips-subscription/src/ai.js
+// src/ai.js
 var DEFAULT_WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 var json3 = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), {
   status,
-  headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...extra }
+  headers: {
+    "content-type": "application/json",
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "POST,OPTIONS",
+    "access-control-allow-headers": "content-type",
+    ...extra
+  }
 });
 var cap = (v, n) => String(v ?? "").slice(0, n);
 var cleanText = (v, n) => cap(v, n).replace(/https?:\/\/[^\s<>"')\]]+/gi, "").replace(/\s+/g, " ").trim();
@@ -984,8 +990,8 @@ async function callWorkersAi(env, deps, { system, user }) {
       { role: "user", content: user }
     ],
     temperature: 0.1,
-    max_tokens: 800
-  }), deps.aiTimeoutMs ?? 15e3);
+    max_tokens: 600
+  }), deps.aiTimeoutMs ?? 25e3);
   const content = out?.response ?? out?.result?.response ?? out?.choices?.[0]?.message?.content ?? out;
   return { parsed: parseAiJson(content), provider: "workers-ai", model };
 }
@@ -1055,7 +1061,7 @@ async function handleAssistantAi(req, env = {}, deps = {}) {
   } catch {
     return json3({ ok: false, error: "bad_json" }, 400);
   }
-  const query = cap(body.query, 1e3).trim();
+  const query = cap(body.query ?? body.question, 1e3).trim();
   const lang = body.lang === "en" ? "en" : "fa";
   const items = sanitizeItems(body.items);
   if (!query) return json3({ ok: false, error: "empty_input" }, 400);
@@ -1089,6 +1095,13 @@ RECORDS: ${JSON.stringify(items)}
       blockerFa: cleanText(r.blockerFa, 240),
       blockerEn: cleanText(r.blockerEn, 240)
     }));
+    const bySlug = new Map(items.map((it) => [it.slug, it]));
+    for (const r of recs) {
+      const src = bySlug.get(r.slug);
+      const notNamed = /نام برده نشده|not named|تأیید کتبی|written confirmation/i.test(`${src?.afghanFa || ""} ${src?.afghanEn || ""}`);
+      if (notNamed && !r.blockerFa) r.blockerFa = "\u0627\u0641\u063A\u0627\u0646\u0633\u062A\u0627\u0646 \u0646\u0627\u0645 \u0628\u0631\u062F\u0647 \u0646\u0634\u062F\u0647 \u2014 \u067E\u06CC\u0634 \u0627\u0632 \u067E\u0631\u062F\u0627\u062E\u062A \u062A\u0623\u06CC\u06CC\u062F \u06A9\u062A\u0628\u06CC \u0628\u06AF\u06CC\u0631\u06CC\u062F";
+      if (notNamed && !r.blockerEn) r.blockerEn = "Afghanistan not named \u2014 get written confirmation before paying";
+    }
     const summaryFa = cleanText(parsed.summaryFa, 320);
     const summaryEn = cleanText(parsed.summaryEn, 320);
     if (!summaryFa && !summaryEn) throw new Error("ai_empty");
@@ -1102,8 +1115,9 @@ RECORDS: ${JSON.stringify(items)}
       recommendations: recs.length ? recs : fallback.recommendations,
       sources: [...allowedUrls]
     });
-  } catch {
-    return json3(fallback);
+  } catch (e) {
+    const code = String(e?.code || e?.message || "ai_failed").slice(0, 60);
+    return json3({ ...fallback, aiError: /quota|neuron|limit/i.test(code) ? "quota" : /timeout/i.test(code) ? "timeout" : "model_unavailable" });
   }
 }
 async function enhanceVerifyWithAi(result, { text = "", pageText = "", lang = "fa" } = {}, env = {}, deps = {}) {
@@ -1163,7 +1177,7 @@ async function enhanceVerifyWithAi(result, { text = "", pageText = "", lang = "f
   }
 }
 
-// scholartips-subscription/src/verify.js
+// src/verify.js
 var DEFAULT_FEED_URL = "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json";
 var PAGE_TIMEOUT_MS = 6e3;
 var PAGE_MAX_BYTES = 512 * 1024;
@@ -2140,7 +2154,7 @@ async function handleVerifyOpportunity(req, env = {}, deps = {}) {
   return json4(enhanced);
 }
 
-// scholartips-subscription/src/worker.js
+// src/worker.js
 var json5 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 var page = (title, body, lang = "fa") => {
   const en = lang === "en", dir = en ? "ltr" : "rtl", align = en ? "left" : "right";
@@ -2303,7 +2317,7 @@ async function handleUnsubscribe(req, url, env) {
 function handleOpenOpportunities(url) {
   const en = url.searchParams.get("lang") === "en";
   const intent = "intent://opportunities#Intent;scheme=scholartips;package=org.scholartips.portal;S.browser_fallback_url=" + encodeURIComponent("https://sultani1993.github.io/scholartips-app/") + ";end";
-  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + '</a></p><p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);</script>";
+  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + '</a></p><p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);<\/script>";
   return page(en ? "ScholarTips opportunities" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633", body, en ? "en" : "fa");
 }
 async function handlePreferences(req, url, env) {
