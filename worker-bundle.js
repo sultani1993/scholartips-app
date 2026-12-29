@@ -397,8 +397,8 @@ async function handlePodcastUpload(req, env) {
 // src/auth.js
 var ROLES = ["owner", "admin", "editor"];
 var PERMISSIONS = {
-  owner: ["podcast:upload", "admins:manage", "audit:view", "content:manage"],
-  admin: ["podcast:upload", "content:manage"],
+  owner: ["podcast:upload", "admins:manage", "audit:view", "content:manage", "feedback:manage", "analytics:view"],
+  admin: ["podcast:upload", "content:manage", "feedback:manage", "analytics:view"],
   editor: ["podcast:upload"]
 };
 var can = (user, perm) => !!user && user.status === "active" && (PERMISSIONS[user.role] || []).includes(perm);
@@ -2154,8 +2154,436 @@ async function handleVerifyOpportunity(req, env = {}, deps = {}) {
   return json4(enhanced);
 }
 
+// src/feedback.js
+var json5 = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: {
+  "content-type": "application/json",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  ...extra
+} });
+var nowIso2 = () => (/* @__PURE__ */ new Date()).toISOString();
+var ipOf2 = (req) => req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+var FEEDBACK_CATEGORIES = {
+  feedback: ["general", "idea", "content", "design", "praise"],
+  problem: ["crash", "not_working", "wrong_info", "link", "login", "recording", "other"]
+};
+var ANALYTICS_EVENTS = [
+  "app_open",
+  "section_view",
+  "search",
+  "filter",
+  "scholarship_detail",
+  "scholarship_save",
+  "official_link_click",
+  "assistant_use",
+  "verification_use",
+  "ausbildung_view",
+  "germany_view",
+  "podcast_view",
+  "feedback_submit",
+  "report_submit",
+  "update_prompt",
+  "update_click",
+  "wallet_wallet_open",
+  "wallet_wallet_group",
+  "wallet_wallet_filter",
+  "wallet_wallet_detail",
+  "wallet_wallet_save",
+  "wallet_wallet_status",
+  "wallet_wallet_checklist",
+  "wallet_wallet_reminder",
+  "wallet_wallet_hide",
+  "wallet_wallet_premium_interest",
+  "wallet_wallet_open_original",
+  "wallet_wallet_profile_refine"
+];
+var SECTIONS = [
+  "home",
+  "scholarships",
+  "applications",
+  "events",
+  "more",
+  "ausbildung",
+  "germany",
+  "podcast",
+  "assistant",
+  "documents",
+  "countries",
+  "academy",
+  "profile",
+  "settings",
+  "feedback",
+  "report",
+  "about",
+  "wallet",
+  "other"
+];
+var ready = false;
+async function ensureFeedbackTables(env) {
+  if (ready && !env.__testDb) return;
+  await ensureAuthTables(env);
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS feedback_reports(
+     id TEXT PRIMARY KEY,type TEXT NOT NULL,category TEXT NOT NULL,
+     rating INTEGER,message TEXT NOT NULL,contact TEXT,
+     app_version TEXT,language TEXT,platform TEXT,screen TEXT,
+     context_json TEXT,screenshot_mime TEXT,screenshot_b64 TEXT,
+     status TEXT NOT NULL DEFAULT 'new',ip_hash TEXT,
+     created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
+    `CREATE INDEX IF NOT EXISTS idx_feedback_created
+      ON feedback_reports(created_at DESC)`,
+    `CREATE INDEX IF NOT EXISTS idx_feedback_status
+      ON feedback_reports(status,type)`,
+    `CREATE TABLE IF NOT EXISTS public_rate(
+     key TEXT PRIMARY KEY,count INTEGER NOT NULL DEFAULT 0,
+     window_start TEXT NOT NULL)`,
+    // Aggregate counters only. No user/device identifier columns exist.
+    `CREATE TABLE IF NOT EXISTS analytics_daily(
+     day TEXT NOT NULL,event TEXT NOT NULL,section TEXT NOT NULL DEFAULT '',
+     dimension TEXT NOT NULL DEFAULT '',language TEXT NOT NULL DEFAULT '',
+     app_version TEXT NOT NULL DEFAULT '',platform TEXT NOT NULL DEFAULT '',
+     count INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY(day,event,section,dimension,language,app_version,platform))`,
+    `CREATE INDEX IF NOT EXISTS idx_analytics_day ON analytics_daily(day)`
+  ];
+  for (const s of stmts) await env.DB.prepare(s).run();
+  ready = true;
+}
+async function rateHit2(env, key, limit, windowMs) {
+  const now = Date.now();
+  const row = await env.DB.prepare("SELECT * FROM public_rate WHERE key=?").bind(key).first();
+  if (!row || now - Date.parse(row.window_start) > windowMs) {
+    await env.DB.prepare(`INSERT INTO public_rate (key,count,window_start) VALUES (?,1,?)
+      ON CONFLICT(key) DO UPDATE SET count=1,window_start=excluded.window_start`).bind(key, new Date(now).toISOString()).run();
+    return { limited: false };
+  }
+  const count = row.count + 1;
+  await env.DB.prepare("UPDATE public_rate SET count=? WHERE key=?").bind(count, key).run();
+  return {
+    limited: count > limit,
+    retryAfterSec: Math.ceil((windowMs - (now - Date.parse(row.window_start))) / 1e3)
+  };
+}
+var clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, max);
+function validateFeedback(body) {
+  const type = body?.type === "problem" ? "problem" : body?.type === "feedback" ? "feedback" : null;
+  if (!type) return { error: "invalid_type" };
+  if (body?.website) return { error: "spam" };
+  const cats = FEEDBACK_CATEGORIES[type];
+  const category = cats.includes(body.category) ? body.category : "other" in cats ? "other" : "general";
+  const message = clean(body.message, 4e3);
+  if (message.length < 3) return { error: "message_too_short" };
+  if ((message.match(/https?:\/\//gi) || []).length > 3) return { error: "too_many_links" };
+  let rating = null;
+  if (type === "feedback" && body.rating != null) {
+    rating = Math.round(Number(body.rating));
+    if (!(rating >= 1 && rating <= 5)) return { error: "invalid_rating" };
+  }
+  let contact = clean(body.contact, 160);
+  if (contact && contact.includes("@") && !validEmail(contact)) return { error: "invalid_contact" };
+  const ctx = body.context && typeof body.context === "object" ? body.context : {};
+  const context = {
+    appVersion: clean(ctx.appVersion, 20),
+    language: ctx.language === "en" ? "en" : "fa",
+    platform: ["android-direct", "android-play", "web", "other"].includes(ctx.platform) ? ctx.platform : "other",
+    screen: SECTIONS.includes(ctx.screen) ? ctx.screen : "other",
+    theme: ["light", "dark", "system"].includes(ctx.theme) ? ctx.theme : "",
+    online: ctx.online !== false
+  };
+  let shotMime = null, shotB64 = null;
+  if (body.screenshot) {
+    const m = /^data:image\/(jpeg|png);base64,([A-Za-z0-9+/=]+)$/.exec(String(body.screenshot));
+    if (!m) return { error: "invalid_screenshot" };
+    const approxBytes = Math.floor(m[2].length * 3 / 4);
+    if (approxBytes > 350 * 1024) return { error: "screenshot_too_large", maxBytes: 350 * 1024 };
+    shotMime = "image/" + m[1];
+    shotB64 = m[2];
+  }
+  return { value: {
+    type,
+    category,
+    rating,
+    message,
+    contact: contact || null,
+    context,
+    screenshotMime: shotMime,
+    screenshotB64: shotB64
+  } };
+}
+async function handleFeedbackSubmit(req, env) {
+  await ensureFeedbackTables(env);
+  let body;
+  try {
+    body = await req.json();
+  } catch (e) {
+    return json5({ ok: false, error: "bad_json" }, 400);
+  }
+  const v = validateFeedback(body);
+  if (v.error) return json5(
+    { ok: false, error: v.error, ...v.maxBytes ? { maxBytes: v.maxBytes } : {} },
+    v.error === "spam" ? 400 : 422
+  );
+  const ipHash = await sha256Hex("feedback:" + ipOf2(req));
+  const hourly = await rateHit2(env, "feedback-h:" + ipHash, 5, 36e5);
+  if (hourly.limited) return json5({
+    ok: false,
+    error: "rate_limited",
+    retryAfterSec: hourly.retryAfterSec
+  }, 429, { "retry-after": String(hourly.retryAfterSec) });
+  const daily = await rateHit2(env, "feedback-d:" + ipHash, 20, 24 * 36e5);
+  if (daily.limited) return json5({
+    ok: false,
+    error: "rate_limited",
+    retryAfterSec: daily.retryAfterSec
+  }, 429, { "retry-after": String(daily.retryAfterSec) });
+  const f = v.value, id = crypto.randomUUID(), t = nowIso2();
+  await env.DB.prepare(`INSERT INTO feedback_reports
+    (id,type,category,rating,message,contact,app_version,language,platform,
+     screen,context_json,screenshot_mime,screenshot_b64,status,ip_hash,
+     created_at,updated_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'new',?,?,?)`).bind(
+    id,
+    f.type,
+    f.category,
+    f.rating,
+    f.message,
+    f.contact,
+    f.context.appVersion,
+    f.context.language,
+    f.context.platform,
+    f.context.screen,
+    JSON.stringify(f.context),
+    f.screenshotMime,
+    f.screenshotB64,
+    ipHash,
+    t,
+    t
+  ).run();
+  return json5({ ok: true, id, status: "received" });
+}
+function cleanAnalyticsEvent(e) {
+  if (!e || !ANALYTICS_EVENTS.includes(e.name)) return null;
+  return {
+    name: e.name,
+    section: SECTIONS.includes(e.section) ? e.section : "",
+    // Only a public content slug (scholarship/programme) may ride along;
+    // never free text, search terms, or anything typed by the user.
+    dimension: /^[a-z0-9][a-z0-9-]{0,79}$/.test(String(e.dimension || "")) ? String(e.dimension) : "",
+    language: e.language === "en" ? "en" : "fa",
+    appVersion: clean(e.appVersion, 20).replace(/[^0-9.]/g, ""),
+    platform: ["android-direct", "android-play", "web", "other"].includes(e.platform) ? e.platform : "other"
+  };
+}
+async function handleAnalyticsEvents(req, env) {
+  await ensureFeedbackTables(env);
+  let body;
+  try {
+    body = await req.json();
+  } catch (e) {
+    return json5({ ok: false, error: "bad_json" }, 400);
+  }
+  const events = (Array.isArray(body?.events) ? body.events : []).slice(0, 50).map(cleanAnalyticsEvent).filter(Boolean);
+  if (!events.length) return json5({ ok: false, error: "no_valid_events" }, 422);
+  const ipHash = await sha256Hex("analytics:" + ipOf2(req));
+  const r = await rateHit2(env, "analytics:" + ipHash, 120, 36e5);
+  if (r.limited) return json5({
+    ok: false,
+    error: "rate_limited",
+    retryAfterSec: r.retryAfterSec
+  }, 429, { "retry-after": String(r.retryAfterSec) });
+  const day = nowIso2().slice(0, 10);
+  for (const e of events) {
+    await env.DB.prepare(`INSERT INTO analytics_daily
+      (day,event,section,dimension,language,app_version,platform,count)
+      VALUES (?,?,?,?,?,?,?,1)
+      ON CONFLICT(day,event,section,dimension,language,app_version,platform)
+      DO UPDATE SET count=count+1`).bind(day, e.name, e.section, e.dimension, e.language, e.appVersion, e.platform).run();
+  }
+  return json5({ ok: true, accepted: events.length });
+}
+var publicRow = (r) => ({
+  id: r.id,
+  type: r.type,
+  category: r.category,
+  rating: r.rating,
+  message: r.message,
+  contact: r.contact,
+  appVersion: r.app_version,
+  language: r.language,
+  platform: r.platform,
+  screen: r.screen,
+  context: (() => {
+    try {
+      return JSON.parse(r.context_json || "{}");
+    } catch (e) {
+      return {};
+    }
+  })(),
+  hasScreenshot: !!r.screenshot_b64,
+  status: r.status,
+  createdAt: r.created_at,
+  updatedAt: r.updated_at
+});
+var csvCell = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+async function handleFeedbackAdmin(req, env, url) {
+  await ensureFeedbackTables(env);
+  const path = url.pathname;
+  if (path === "/admin/feedback" && req.method === "GET") {
+    const auth = await requirePerm(req, env, "feedback:manage");
+    if (auth.error) return auth.error;
+    const status = ["new", "seen", "in_progress", "done", "spam"].includes(url.searchParams.get("status")) ? url.searchParams.get("status") : null;
+    const type = ["feedback", "problem"].includes(url.searchParams.get("type")) ? url.searchParams.get("type") : null;
+    const limit = Math.min(200, Math.max(1, parseInt(url.searchParams.get("limit") || "50", 10) || 50));
+    let sql = `SELECT id,type,category,rating,message,contact,app_version,language,
+      platform,screen,context_json,(screenshot_b64 IS NOT NULL) AS screenshot_b64,
+      status,created_at,updated_at FROM feedback_reports WHERE 1=1`;
+    const binds = [];
+    if (status) {
+      sql += " AND status=?";
+      binds.push(status);
+    }
+    if (type) {
+      sql += " AND type=?";
+      binds.push(type);
+    }
+    sql += " ORDER BY created_at DESC LIMIT ?";
+    binds.push(limit);
+    const { results } = await env.DB.prepare(sql).bind(...binds).all();
+    const counts = await env.DB.prepare(
+      `SELECT type,status,COUNT(*) AS n FROM feedback_reports GROUP BY type,status`
+    ).all();
+    return json5({ ok: true, items: results.map(publicRow), counts: counts.results });
+  }
+  if (path === "/admin/feedback/export.csv" && req.method === "GET") {
+    const auth = await requirePerm(req, env, "feedback:manage");
+    if (auth.error) return auth.error;
+    const { results } = await env.DB.prepare(
+      `SELECT id,type,category,rating,message,contact,app_version,language,
+       platform,screen,status,created_at FROM feedback_reports
+       ORDER BY created_at DESC LIMIT 1000`
+    ).all();
+    const head = [
+      "id",
+      "type",
+      "category",
+      "rating",
+      "message",
+      "contact",
+      "app_version",
+      "language",
+      "platform",
+      "screen",
+      "status",
+      "created_at"
+    ];
+    const csv = [head.join(",")].concat(results.map((r) => head.map((h) => csvCell(r[h])).join(","))).join("\n");
+    await audit(env, req, { user: auth.user, action: "feedback_export", detail: "rows=" + results.length });
+    return new Response(csv, { headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": 'attachment; filename="scholartips-feedback.csv"',
+      "cache-control": "no-store"
+    } });
+  }
+  const shot = /^\/admin\/feedback\/([a-zA-Z0-9-]+)\/screenshot$/.exec(path);
+  if (shot && req.method === "GET") {
+    const auth = await requirePerm(req, env, "feedback:manage");
+    if (auth.error) return auth.error;
+    const row = await env.DB.prepare(
+      "SELECT screenshot_mime,screenshot_b64 FROM feedback_reports WHERE id=?"
+    ).bind(shot[1]).first();
+    if (!row || !row.screenshot_b64) return json5({ ok: false, error: "not_found" }, 404);
+    const bin = atob(row.screenshot_b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Response(bytes, { headers: {
+      "content-type": row.screenshot_mime || "image/jpeg",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "content-disposition": "inline"
+    } });
+  }
+  const stat = /^\/admin\/feedback\/([a-zA-Z0-9-]+)\/status$/.exec(path);
+  if (stat && req.method === "POST") {
+    const auth = await requirePerm(req, env, "feedback:manage");
+    if (auth.error) return auth.error;
+    let body;
+    try {
+      body = await req.json();
+    } catch (e) {
+      body = {};
+    }
+    if (!["new", "seen", "in_progress", "done", "spam"].includes(body.status))
+      return json5({ ok: false, error: "invalid_status" }, 422);
+    const r = await env.DB.prepare(
+      "UPDATE feedback_reports SET status=?,updated_at=? WHERE id=?"
+    ).bind(body.status, nowIso2(), stat[1]).run();
+    await audit(env, req, {
+      user: auth.user,
+      action: "feedback_status",
+      detail: stat[1] + " -> " + body.status
+    });
+    return json5({ ok: true, status: body.status, changed: !!r.meta?.changes });
+  }
+  if (path === "/admin/analytics/summary" && req.method === "GET") {
+    const auth = await requirePerm(req, env, "analytics:view");
+    if (auth.error) return auth.error;
+    const days = Math.min(400, Math.max(1, parseInt(url.searchParams.get("days") || "30", 10) || 30));
+    const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
+    const byEvent = await env.DB.prepare(
+      `SELECT event,SUM(count) AS n FROM analytics_daily WHERE day>=?
+       GROUP BY event ORDER BY n DESC`
+    ).bind(since).all();
+    const byDay = await env.DB.prepare(
+      `SELECT day,event,SUM(count) AS n FROM analytics_daily WHERE day>=?
+       GROUP BY day,event ORDER BY day`
+    ).bind(since).all();
+    const bySection = await env.DB.prepare(
+      `SELECT section,SUM(count) AS n FROM analytics_daily
+       WHERE day>=? AND section<>'' GROUP BY section ORDER BY n DESC`
+    ).bind(since).all();
+    const byLang = await env.DB.prepare(
+      `SELECT language,SUM(count) AS n FROM analytics_daily WHERE day>=?
+       GROUP BY language`
+    ).bind(since).all();
+    const byVersion = await env.DB.prepare(
+      `SELECT app_version,SUM(count) AS n FROM analytics_daily
+       WHERE day>=? AND event='app_open' GROUP BY app_version ORDER BY n DESC`
+    ).bind(since).all();
+    const topContent = await env.DB.prepare(
+      `SELECT dimension,event,SUM(count) AS n FROM analytics_daily
+       WHERE day>=? AND dimension<>'' GROUP BY dimension,event
+       ORDER BY n DESC LIMIT 30`
+    ).bind(since).all();
+    return json5({
+      ok: true,
+      days,
+      since,
+      byEvent: byEvent.results,
+      byDay: byDay.results,
+      bySection: bySection.results,
+      byLanguage: byLang.results,
+      byVersion: byVersion.results,
+      topContent: topContent.results,
+      note: "Aggregate counters only; no per-user data is stored."
+    });
+  }
+  return null;
+}
+async function cleanupFeedbackAnalytics(env) {
+  await ensureFeedbackTables(env);
+  const reportCutoff = new Date(Date.now() - 180 * 864e5).toISOString();
+  const analyticsCutoff = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
+  await env.DB.prepare("DELETE FROM feedback_reports WHERE created_at<?").bind(reportCutoff).run();
+  await env.DB.prepare("DELETE FROM analytics_daily WHERE day<?").bind(analyticsCutoff).run();
+  await env.DB.prepare(
+    "DELETE FROM public_rate WHERE window_start<?"
+  ).bind(new Date(Date.now() - 2 * 864e5).toISOString()).run();
+}
+
 // src/worker.js
-var json5 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
+var json6 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 var page = (title, body, lang = "fa") => {
   const en = lang === "en", dir = en ? "ltr" : "rtl", align = en ? "left" : "right";
   return new Response(
@@ -2171,7 +2599,7 @@ var rowLang = (row) => {
     return "fa";
   }
 };
-var nowIso2 = () => (/* @__PURE__ */ new Date()).toISOString();
+var nowIso3 = () => (/* @__PURE__ */ new Date()).toISOString();
 var base2 = (env) => (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
 async function byManageToken(env, token) {
   if (!token) return null;
@@ -2184,18 +2612,18 @@ async function handleSubscribe(req, env, deps = {}) {
   try {
     body = await req.json();
   } catch (e) {
-    return json5({ ok: false, error: "bad_json" }, 400);
+    return json6({ ok: false, error: "bad_json" }, 400);
   }
   const email = normEmail(body.email);
-  if (!validEmail(email)) return json5({ ok: false, error: "invalid_email" }, 400);
-  if (body.consent !== true) return json5({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
+  if (!validEmail(email)) return json6({ ok: false, error: "invalid_email" }, 400);
+  if (body.consent !== true) return json6({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
   const prefs = cleanPrefs(body.prefs || {});
   const existing = await env.DB.prepare("SELECT * FROM subscribers WHERE email=?").bind(email).first();
   if (existing && existing.status === "confirmed" && body.manageToken) {
     const mh = await sha256Hex(String(body.manageToken));
     if (mh === existing.manage_token_hash) {
-      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso2(), existing.id).run();
-      return json5({
+      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso3(), existing.id).run();
+      return json6({
         ok: true,
         status: "confirmed",
         alreadyConfirmed: true,
@@ -2206,7 +2634,7 @@ async function handleSubscribe(req, env, deps = {}) {
     }
   }
   const confirmToken = newToken(), manageToken = newToken();
-  const id = crypto.randomUUID(), t = nowIso2();
+  const id = crypto.randomUUID(), t = nowIso3();
   const expires = new Date(Date.now() + 48 * 36e5).toISOString();
   await env.DB.prepare(`INSERT INTO subscribers
     (id,email,status,prefs_json,confirm_token_hash,confirm_expires_at,manage_token_hash,consent_version,consent_at,created_at,updated_at)
@@ -2260,7 +2688,7 @@ ${confirmUrl}
 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
     html: `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8"></head><body dir="${en ? "ltr" : "rtl"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${en ? "ltr" : "rtl"}" lang="${en ? "en" : "fa"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};unicode-bidi:embed;max-width:600px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div style="text-align:${en ? "left" : "right"};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};color:#10364c">${en ? "Welcome, dear friend" : "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F\u060C \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632"}</h2><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? `You asked to receive suitable scholarship opportunities <b>${freqEn}</b>, chosen for your profile. Please confirm your subscription with the button below.` : `\u0634\u0645\u0627 \u062E\u0648\u0627\u0633\u062A\u0647\u200C\u0627\u06CC\u062F \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0648\u0631\u0633\u06CC\u0647 \u0631\u0627 <b>${freqFa}</b> \u0648 \u0628\u0631 \u0627\u0633\u0627\u0633 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644\u200C\u062A\u0627\u0646 \u062F\u0631\u06CC\u0627\u0641\u062A \u06A9\u0646\u06CC\u062F. \u0644\u0637\u0641\u0627 \u0628\u0627 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0627\u0634\u062A\u0631\u0627\u06A9\u200C\u062A\u0627\u0646 \u0631\u0627 \u062A\u0627\u06CC\u06CC\u062F \u06A9\u0646\u06CC\u062F.`}</p><p style="text-align:center;margin:24px 0"><a href="${confirmUrl}" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "Confirm my subscription" : "\u062A\u0627\u06CC\u06CC\u062F \u0627\u0634\u062A\u0631\u0627\u06A9 \u0645\u0646"}</a></p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "After confirmation, we will send you up to 5 suitable opportunities with match percentage, deadline and official link. If nothing suitable is found, we will not disturb you." : "\u0628\u0639\u062F \u0627\u0632 \u062A\u0627\u06CC\u06CC\u062F\u060C \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F5 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0627 \u062F\u0631\u0635\u062F \u062A\u0646\u0627\u0633\u0628\u060C \u0645\u0647\u0644\u062A \u0648 \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u0645. \u0627\u06AF\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u0648\u062F\u060C \u0645\u0632\u0627\u062D\u0645\u200C\u062A\u0627\u0646 \u0646\u0645\u06CC\u200C\u0634\u0648\u06CC\u0645."}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "With warm wishes,<br><b>ScholarTips</b>" : "\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>"}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-size:13px;color:#6b7f8a">${en ? "If you did not request this, ignore this email." : "\u0627\u06AF\u0631 \u0634\u0645\u0627 \u0627\u06CC\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0631\u0627 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."} \xB7 scholartips.eu</p></div></body></html>`
   }));
-  return json5({
+  return json6({
     ok: true,
     status: "pending_confirmation",
     emailSent: !!mail.ok,
@@ -2276,9 +2704,9 @@ async function handleConfirm(url, env) {
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
   if (row && row.status === "confirmed")
     return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! Your subscription is already active and suitable opportunities will be sent according to your settings.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A \u0648 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
-  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso2())
+  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso3())
     return lang === "en" ? page("This link is not valid", "This confirmation link has expired or was already used. Please subscribe again from the app.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u06CC\u06CC\u062F \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u0627\u0632 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0634\u062A\u0631\u0627\u06A9 \u0628\u062F\u0647\u06CC\u062F.", "fa");
-  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,updated_at=? WHERE id=?").bind(nowIso2(), nowIso2(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,updated_at=? WHERE id=?").bind(nowIso3(), nowIso3(), row.id).run();
   return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! From now on, suitable opportunities for your profile will be sent according to your settings. You can unsubscribe in every email and in the app.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handleUnsubscribe(req, url, env) {
@@ -2303,16 +2731,16 @@ async function handleUnsubscribe(req, url, env) {
   const row = await byManageToken(env, token);
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
   const wantsJson = parsedJson || (req.headers.get("content-type") || "").includes("application/json");
-  if (!row) return wantsJson ? json5({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
+  if (!row) return wantsJson ? json6({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
   if (req.method === "GET") {
     if (row.status === "unsubscribed")
       return lang === "en" ? page("Subscription cancelled", "Your subscription is already cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0642\u0628\u0644\u0627\u064B \u0644\u063A\u0648 \u0634\u062F\u0647 \u0627\u0633\u062A \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
     const action = `/unsubscribe?token=${encodeURIComponent(token)}&lang=${lang}`;
     return lang === "en" ? page("Cancel your subscription?", 'Tap the button below to stop ScholarTips digests. Nothing is cancelled until you tap it.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">Yes, unsubscribe me</button></form>', "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0631\u0627 \u0644\u063A\u0648 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F\u061F", '\u0628\u0631\u0627\u06CC \u062A\u0648\u0642\u0641 \u062E\u0644\u0627\u0635\u0647\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u062A\u0627 \u0648\u0642\u062A\u06CC \u062F\u06A9\u0645\u0647 \u0631\u0627 \u0646\u0632\u0646\u06CC\u062F\u060C \u0686\u06CC\u0632\u06CC \u0644\u063A\u0648 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">\u0628\u0644\u0647\u060C \u0627\u0634\u062A\u0631\u0627\u06A9\u0645 \u0631\u0627 \u0644\u063A\u0648 \u06A9\u0646</button></form>', "fa");
   }
-  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso2(), nowIso2(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso3(), nowIso3(), row.id).run();
   await env.DB.prepare("DELETE FROM push_tokens WHERE subscriber_id=?").bind(row.id).run();
-  return wantsJson ? json5({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
+  return wantsJson ? json6({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 function handleOpenOpportunities(url) {
   const en = url.searchParams.get("lang") === "en";
@@ -2322,11 +2750,11 @@ function handleOpenOpportunities(url) {
 }
 async function handlePreferences(req, url, env) {
   const row = await byManageToken(env, url.searchParams.get("token") || "");
-  if (!row) return json5({ ok: false, error: "not_found" }, 404);
+  if (!row) return json6({ ok: false, error: "not_found" }, 404);
   if (req.method === "GET") {
     const { results: tokens2 } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
     const { results: logs } = await env.DB.prepare("SELECT day,channel,ok,detail,created_at FROM sent_log WHERE subscriber_id=? ORDER BY id DESC LIMIT 6").bind(row.id).all();
-    return json5({
+    return json6({
       ok: true,
       status: row.status,
       email: row.email,
@@ -2335,7 +2763,7 @@ async function handlePreferences(req, url, env) {
       pushRegistered: tokens2.length > 0,
       pushDevices: tokens2.length,
       recentSends: logs,
-      serverTime: nowIso2(),
+      serverTime: nowIso3(),
       cronMinute: 7
     });
   }
@@ -2343,26 +2771,26 @@ async function handlePreferences(req, url, env) {
   try {
     body = await req.json();
   } catch (e) {
-    return json5({ ok: false, error: "bad_json" }, 400);
+    return json6({ ok: false, error: "bad_json" }, 400);
   }
   const prefs = cleanPrefs(body.prefs || body);
-  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso2(), row.id).run();
-  return json5({ ok: true, prefs });
+  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso3(), row.id).run();
+  return json6({ ok: true, prefs });
 }
 async function handlePushToken(req, env) {
   let body;
   try {
     body = await req.json();
   } catch (e) {
-    return json5({ ok: false, error: "bad_json" }, 400);
+    return json6({ ok: false, error: "bad_json" }, 400);
   }
   const row = await byManageToken(env, body.token || "");
-  if (!row) return json5({ ok: false, error: "not_found" }, 404);
+  if (!row) return json6({ ok: false, error: "not_found" }, 404);
   const deviceToken = String(body.deviceToken || "");
-  if (deviceToken.length < 20) return json5({ ok: false, error: "invalid_device_token" }, 400);
+  if (deviceToken.length < 20) return json6({ ok: false, error: "invalid_device_token" }, 400);
   await env.DB.prepare(`INSERT INTO push_tokens (device_token,subscriber_id,platform,created_at,updated_at)
-    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso2(), nowIso2()).run();
-  return json5({ ok: true });
+    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso3(), nowIso3()).run();
+  return json6({ ok: true });
 }
 async function runDaily(env, deps = {}) {
   const fetchFn = deps.fetchFn || fetch, sendEmail = deps.sendEmail || sendBrevoEmail, sendPush = deps.sendPush || sendFcmPush;
@@ -2377,7 +2805,7 @@ async function runDaily(env, deps = {}) {
      VALUES (?,?,?,?,?,?,?)
      ON CONFLICT(subscriber_id,day,channel) DO UPDATE SET
        slugs_json=excluded.slugs_json,ok=excluded.ok,detail=excluded.detail,created_at=excluded.created_at`
-  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso2()).run();
+  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso3()).run();
   for (const row of subscribers) {
     const prefs = cleanPrefs(JSON.parse(row.prefs_json));
     const day = isDue(prefs, now, row.last_sent_day);
@@ -2393,7 +2821,7 @@ async function runDaily(env, deps = {}) {
     const wanted = ["email", "push"].filter((c) => prefs.channel === "both" || prefs.channel === c);
     const pending = wanted.filter((c) => !doneToday.has(c));
     if (!pending.length) {
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso2(), row.id).run();
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso3(), row.id).run();
       skipped++;
       continue;
     }
@@ -2447,7 +2875,7 @@ async function runDaily(env, deps = {}) {
     const allDone = wanted.every((c) => doneToday.has(c) || results[c]?.ok);
     if (allDone) {
       sent++;
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso2(), row.id).run();
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso3(), row.id).run();
     }
   }
   return { ok: true, subscribers: subscribers.length, sent, skipped, failed, retried, noSuitable };
@@ -2456,14 +2884,16 @@ var worker_default = {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type,authorization", "access-control-allow-methods": "GET,POST,OPTIONS" } });
-    if (url.pathname === "/health") return json5({
+    if (url.pathname === "/health") return json6({
       ok: true,
       service: "scholartips-subscription",
       emailConfigured: !!(env.BREVO_API_KEY && env.SENDER_EMAIL),
       pushConfigured: !!env.FCM_SERVICE_ACCOUNT_JSON,
       podcastUploadConfigured: !!env.GITHUB_TOKEN,
       adminAccounts: true,
-      aiConfigured: !!env.AI
+      aiConfigured: !!env.AI,
+      feedback: true,
+      analytics: "aggregate"
     });
     if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env);
     if (url.pathname === "/confirm") return handleConfirm(url, env);
@@ -2474,6 +2904,12 @@ var worker_default = {
     if (url.pathname === "/push-token" && req.method === "POST") return handlePushToken(req, env);
     if (url.pathname === "/verify-opportunity" && req.method === "POST") return handleVerifyOpportunity(req, env);
     if (url.pathname === "/assistant-ai" && req.method === "POST") return handleAssistantAi(req, env);
+    if (url.pathname === "/feedback" && req.method === "POST") return handleFeedbackSubmit(req, env);
+    if (url.pathname === "/analytics/events" && req.method === "POST") return handleAnalyticsEvents(req, env);
+    if (url.pathname.startsWith("/admin/feedback") || url.pathname.startsWith("/admin/analytics")) {
+      const r = await handleFeedbackAdmin(req, env, url);
+      if (r) return r;
+    }
     if (url.pathname.startsWith("/admin/")) return handleAdmin(req, env, url);
     if (url.pathname === "/podcast-upload" && req.method === "POST") {
       const auth = await requirePerm(req, env, "podcast:upload");
@@ -2484,13 +2920,15 @@ var worker_default = {
     }
     if (url.pathname === "/run-daily" && req.method === "POST") {
       if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`)
-        return json5({ ok: false, error: "unauthorized" }, 401);
-      return json5(await runDaily(env));
+        return json6({ ok: false, error: "unauthorized" }, 401);
+      return json6(await runDaily(env));
     }
-    return json5({ ok: false, error: "not_found" }, 404);
+    return json6({ ok: false, error: "not_found" }, 404);
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runDaily(env));
+    ctx.waitUntil(cleanupFeedbackAnalytics(env).catch(() => {
+    }));
   }
 };
 export {
