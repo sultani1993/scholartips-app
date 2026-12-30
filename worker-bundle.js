@@ -26,10 +26,15 @@ function cleanPrefs(p = {}) {
     profile: {
       citizenship: String(p.profile?.citizenship || "AF").slice(0, 3).toUpperCase(),
       residence: String(p.profile?.residence || "AF").slice(0, 3).toUpperCase(),
-      level: ["bachelor", "master", "phd"].includes(p.profile?.level) ? p.profile.level : "",
+      level: ["bachelor", "master", "phd", "all"].includes(p.profile?.level) ? p.profile.level : "all",
       field: String(p.profile?.field || "general").slice(0, 40),
       destinations: Array.isArray(p.profile?.destinations) ? p.profile.destinations.slice(0, 12).map((x) => String(x).slice(0, 60)) : [],
-      funding: ["any", "full", "tuition_stipend"].includes(p.profile?.funding) ? p.profile.funding : "any"
+      funding: ["any", "full", "tuition_stipend"].includes(p.profile?.funding) ? p.profile.funding : "any",
+      ...Object.fromEntries(["ielts", "toefl", "duolingo", "pte", "gpa", "gpaScale", "age", "experienceYears"].map((k) => [k, Number.isFinite(Number(p.profile?.[k])) && p.profile?.[k] !== "" && p.profile?.[k] != null ? Number(p.profile[k]) : null])),
+      degreeHeld: ["none", "secondary", "bachelor", "master", "phd"].includes(p.profile?.degreeHeld) ? p.profile.degreeHeld : "",
+      englishLevel: ["A1", "A2", "B1", "B2", "C1", "C2"].includes(p.profile?.englishLevel) ? p.profile.englishLevel : "",
+      german: ["A1", "A2", "B1", "B2", "C1", "C2"].includes(p.profile?.german) ? p.profile.german : "",
+      gender: ["female", "male"].includes(p.profile?.gender) ? p.profile.gender : ""
     }
   };
 }
@@ -46,23 +51,139 @@ function itemLevels(item) {
   if (item.eligibility?.levels?.length) return item.eligibility.levels;
   return item.degree === "both" ? ["bachelor", "master"] : [item.degree].filter(Boolean);
 }
+function gateItem(item, profile) {
+  const t = [item.nameEn, item.fieldsEn, item.summaryEn, item.conditionsEn, item.warningEn].join(" ").toLowerCase();
+  let fail = false, unknown = false, unknownDegreeOnly = true;
+  const blockers = [];
+  const markUnknown = (degreeOnly) => {
+    unknown = true;
+    if (!degreeOnly) unknownDegreeOnly = false;
+  };
+  const mins = {};
+  let m = t.match(/ielts[^0-9]{0,35}([4-9](?:\.\d)?)/);
+  if (m) mins.ielts = +m[1];
+  m = t.match(/toefl[^0-9]{0,35}([4-9][0-9]|1[0-1][0-9]|120)\b/);
+  if (m) mins.toefl = +m[1];
+  m = t.match(/duolingo[^0-9]{0,35}([6-9][0-9]|1[0-5][0-9]|160)\b/);
+  if (m) mins.duolingo = +m[1];
+  m = t.match(/\bpte\b[^0-9]{0,35}([3-8][0-9]|90)\b/);
+  if (m) mins.pte = +m[1];
+  const keys = Object.keys(mins);
+  if (keys.length) {
+    const have = keys.map((k) => profile[k]).filter((v) => v != null);
+    if (keys.some((k) => profile[k] != null && profile[k] >= mins[k])) {
+    } else if (!have.length) {
+      markUnknown(false);
+      blockers.push("language score not in profile; required " + keys.map((k) => k.toUpperCase() + " " + mins[k]).join(" / "));
+    } else if (keys.every((k) => profile[k] != null)) {
+      fail = true;
+      blockers.push("language score below stated minimum " + keys.map((k) => k.toUpperCase() + " " + mins[k]).join(" / "));
+    } else {
+      markUnknown(false);
+      blockers.push("recorded language score below required " + keys.map((k) => k.toUpperCase() + " " + mins[k]).join(" / "));
+    }
+  }
+  let gReq = null;
+  m = t.match(/(?:cgpa|gpa)[^0-9]{0,40}(\d+(?:\.\d+)?)\s*(?:\/|out of)\s*(4(?:\.0)?|4\.5|5(?:\.0)?|20|100)\b/);
+  if (m) gReq = +m[1] / +m[2] * 100;
+  else {
+    m = t.match(/(?:minimum|at least|min\.?)\s*(?:cgpa|gpa)[^0-9]{0,25}(\d+(?:\.\d+)?)/) || t.match(/(?:cgpa|gpa)\s*(?:of\s*)?(?:at least|minimum|over|above|>=|\u2265)\s*(\d+(?:\.\d+)?)/);
+    if (m) {
+      const v = +m[1];
+      gReq = v / (v > 20 ? 100 : v > 5 ? 20 : 4) * 100;
+    }
+  }
+  if (gReq != null) {
+    if (profile.gpa == null) {
+      markUnknown(false);
+      blockers.push("GPA not in profile; minimum about " + Math.round(gReq) + "%");
+    } else {
+      const pct = profile.gpa / (profile.gpaScale || (profile.gpa > 20 ? 100 : profile.gpa > 5 ? 20 : 4)) * 100;
+      if (pct + 0.01 < gReq) {
+        fail = true;
+        blockers.push("GPA below stated minimum about " + Math.round(gReq) + "%");
+      }
+    }
+  }
+  m = t.match(/(?:age(?:d)?\s*(?:between|from)?\s*)(\d{2})\s*(?:-|\u2013|to|and)\s*(\d{2})/);
+  const ageM = m || t.match(/(?:not older than|maximum age(?: of)?|age limit(?: of)?|under|below|younger than)\s*(?:the age of\s*)?(\d{2})\b/);
+  if (ageM) {
+    const lo = m ? +m[1] : null, hi = m ? +m[2] : +ageM[1];
+    if (hi >= 16 && hi <= 60) {
+      if (profile.age == null) {
+        markUnknown(false);
+        blockers.push("age not in profile; condition " + (lo ? lo + "-" + hi : "<=" + hi));
+      } else if (lo != null && profile.age < lo || profile.age > hi) {
+        fail = true;
+        blockers.push("age outside stated condition");
+      }
+    }
+  }
+  const lv = itemLevels(item)[0];
+  const rd = lv === "phd" ? "master" : lv === "master" ? "bachelor" : lv === "bachelor" || lv === "both" ? "secondary" : null;
+  const DEG = { none: 0, secondary: 1, bachelor: 2, master: 3, phd: 4 };
+  if (rd) {
+    if (!profile.degreeHeld) {
+      markUnknown(true);
+      blockers.push("highest degree not in profile; requires " + rd);
+    } else if ((DEG[profile.degreeHeld] || 0) < DEG[rd]) {
+      fail = true;
+      blockers.push("degree below required " + rd);
+    }
+  }
+  m = t.match(/(?:at least|minimum(?: of)?|requires?|required)\s*(\d+)\s*(?:years?|yrs?)[^.]{0,40}(?:experience|work)/);
+  if (m) {
+    if (profile.experienceYears == null) {
+      markUnknown(false);
+      blockers.push("experience not in profile; requires " + m[1] + " years");
+    } else if (profile.experienceYears < +m[1]) {
+      fail = true;
+      blockers.push("experience below required " + m[1] + " years");
+    }
+  }
+  if (/women.only|female.only|only women|only female/.test(t)) {
+    if (profile.gender === "male") {
+      fail = true;
+      blockers.push("women-only opportunity");
+    } else if (profile.gender !== "female") {
+      markUnknown(false);
+      blockers.push("women-only; gender not in profile");
+    }
+  }
+  return { status: fail ? "fail" : unknown ? "unknown" : "pass", blockers, unknownDegreeOnly: unknown && unknownDegreeOnly };
+}
 function scoreItem(item, profile, now = /* @__PURE__ */ new Date()) {
   const el = eligibilityOf(item, profile);
   let score = 0;
   if (el === "eligible") score += 40;
   else if (el === "check") score += 14;
   else return { score: 0, eligibility: el };
-  if (profile.level && itemLevels(item).includes(profile.level)) score += 25;
+  if (!profile.level || profile.level === "all") score += 12;
+  else if (itemLevels(item).includes(profile.level)) score += 25;
   const tags = item.eligibility?.fieldTags || [];
-  if (profile.field && profile.field !== "general" && (tags.includes(profile.field) || tags.includes("general"))) score += 12;
+  if (!profile.field || profile.field === "general" || profile.field === "all") score += 6;
+  else if (tags.includes(profile.field) || tags.includes("general")) score += 12;
   if (item.fundingLevel === "full") score += 12;
   else if ((item.covers || []).includes("stipend")) score += 8;
   if (item.status === "open") score += 8;
   else if (item.status === "soon") score += 5;
-  if (profile.destinations?.length && profile.destinations.some((d) => String(item.countryEn || "").toLowerCase().includes(String(d).toLowerCase()))) score += 8;
+  const dests = profile.destinations || [];
+  if (!dests.length || dests.includes("__all__") || dests.includes("all")) score += 4;
+  else if (dests.some((d) => String(item.countryEn || "").toLowerCase().includes(String(d).toLowerCase()))) score += 8;
   const lv = item.lastVerified ? new Date(item.lastVerified) : null;
   const isNew = !!lv && now - lv >= 0 && now - lv <= 7 * 864e5;
-  return { score: Math.min(98, score), eligibility: el, isNew };
+  const gate = gateItem(item, profile);
+  score = Math.min(98, score);
+  if (gate.status === "fail") score = Math.min(score, 39);
+  else if (gate.status === "unknown") score = Math.min(score, 54);
+  return {
+    score,
+    eligibility: gate.status === "fail" ? "ineligible" : gate.status === "unknown" && el === "eligible" ? "check" : el,
+    gateStatus: gate.status,
+    unknownDegreeOnly: !!gate.unknownDegreeOnly,
+    blockers: gate.blockers,
+    isNew
+  };
 }
 function buildDigest(items, prefs, { now = /* @__PURE__ */ new Date(), sentSlugs = /* @__PURE__ */ new Set(), limit = 5 } = {}) {
   const profile = prefs.profile;
@@ -73,12 +194,12 @@ function buildDigest(items, prefs, { now = /* @__PURE__ */ new Date(), sentSlugs
     const age = now - a;
     return !isNaN(a) && age >= -864e5 && age <= maxDays * 864e5;
   };
-  let fresh = rows.filter((r) => inWindow(r, days));
-  if (prefs.onlySuitable) fresh = fresh.filter((r) => r.score >= 55 && (!profile.level || itemLevels(r.item).includes(profile.level)));
-  if (!fresh.length) {
+  const suitable = (r) => !prefs.onlySuitable || (r.score >= 55 || r.unknownDegreeOnly && r.score >= 54) && (!profile.level || profile.level === "all" || itemLevels(r.item).includes(profile.level)) && (r.eligibility === "eligible" || r.item.status === "open");
+  let fresh = rows.filter((r) => inWindow(r, days) && suitable(r));
+  if (fresh.length < limit) {
     const wide = prefs.frequency === "monthly" ? 45 : prefs.frequency === "weekly" ? 21 : 14;
-    fresh = rows.filter((r) => inWindow(r, wide));
-    if (prefs.onlySuitable) fresh = fresh.filter((r) => r.score >= 55 && (!profile.level || itemLevels(r.item).includes(profile.level)));
+    const seen = new Set(fresh.map((r) => r.item.slug));
+    fresh = fresh.concat(rows.filter((r) => !seen.has(r.item.slug) && inWindow(r, wide) && suitable(r)));
   }
   rows = fresh;
   rows.sort((a, b) => b.isNew - a.isNew || b.score - a.score || String(a.item.deadline || "9999").localeCompare(String(b.item.deadline || "9999")));
@@ -86,6 +207,24 @@ function buildDigest(items, prefs, { now = /* @__PURE__ */ new Date(), sentSlugs
 }
 var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 var APP_OPEN_URL = "https://scholartips-subscription.alem-sultani786.workers.dev/open/opportunities";
+var DIGEST_MAX_ITEMS = 5;
+function parseDigestSlugs(value) {
+  const raw = Array.isArray(value) ? value.join(",") : String(value || "");
+  const out = [];
+  for (const part of raw.split(",")) {
+    const slug = part.trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{0,89}$/.test(slug)) continue;
+    if (!out.includes(slug)) out.push(slug);
+    if (out.length >= DIGEST_MAX_ITEMS) break;
+  }
+  return out;
+}
+function digestDeepLink(baseUrl, slugs, lang) {
+  const clean3 = parseDigestSlugs(slugs);
+  const base3 = String(baseUrl || APP_OPEN_URL).replace(/\/$/, "");
+  const path = base3.endsWith("/open/opportunities") ? base3 : base3 + "/open/opportunities";
+  return path + "?" + (clean3.length ? "slugs=" + clean3.join(",") + "&" : "") + "lang=" + (lang === "en" ? "en" : "fa");
+}
 function digestContent(rows, prefs, { unsubscribeUrl = "", appUrl = APP_OPEN_URL, date = /* @__PURE__ */ new Date() } = {}) {
   const en = prefs.lang === "en";
   const day = date.toISOString().slice(0, 10);
@@ -102,6 +241,9 @@ function digestContent(rows, prefs, { unsubscribeUrl = "", appUrl = APP_OPEN_URL
 ${en ? "Deadline: " : "\u0645\u0647\u0644\u062A: "}${(en ? it.deadlineTextEn : it.deadlineText) || it.deadline || (en ? "on official page" : "\u062F\u0631 \u0635\u0641\u062D\u0647 \u0631\u0633\u0645\u06CC")}
 ${it.url}`;
   });
+  const appLink = appUrl + (/[?&]lang=/.test(appUrl) ? "" : (appUrl.includes("?") ? "&" : "?") + "lang=" + (en ? "en" : "fa"));
+  const exactList = /[?&]slugs=/.test(appUrl) && rows.length > 0;
+  const ctaText = exactList ? en ? `See these ${rows.length} ${rows.length === 1 ? "opportunity" : "opportunities"} in the app` : `\u062F\u06CC\u062F\u0646 \u0647\u0645\u06CC\u0646 ${rows.length} \u0641\u0631\u0635\u062A \u062F\u0631 \u0627\u067E` : en ? "See all opportunities in the app" : "\u062F\u06CC\u062F\u0646 \u0647\u0645\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E";
   const text = [
     hello,
     "",
@@ -109,7 +251,7 @@ ${it.url}`;
     "",
     ...lines.length ? lines : [en ? "No new suitable opportunity this time." : "\u0627\u06CC\u0646 \u0628\u0627\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u062A\u0627\u0632\u0647\u200C\u0627\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."],
     "",
-    (en ? "See all opportunities in the app: " : "\u062F\u06CC\u062F\u0646 \u0647\u0645\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E: ") + (appUrl + (appUrl.includes("?") ? "&" : "?") + "lang=" + (en ? "en" : "fa")),
+    ctaText + ": " + appLink,
     "",
     closing,
     "",
@@ -120,19 +262,26 @@ ${it.url}`;
   const html = `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body dir="${dir}" style="direction:${dir};text-align:${align};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${dir}" lang="${en ? "en" : "fa"}" style="direction:${dir};text-align:${align};unicode-bidi:embed;max-width:640px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div dir="${dir}" style="text-align:${align};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 dir="${dir}" style="direction:${dir};text-align:${align};color:#10364c;margin:18px 0 8px">${esc(subject)}</h2><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(hello)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(intro)}</p>` + rows.map((r) => {
     const it = r.item;
     return `<div dir="${dir}" style="direction:${dir};text-align:${align};border:1px solid #dfe6e6;border-inline-start:4px solid #ef5b26;border-radius:12px;padding:14px;margin:12px 0;line-height:1.8"><b>${esc(en ? it.nameEn || it.nameFa : it.nameFa || it.nameEn)}</b> \u2014 ${esc(en ? it.countryEn || it.countryFa : it.countryFa || it.countryEn)} \xB7 ${r.score}% ${en ? "match" : "\u062A\u0646\u0627\u0633\u0628"}<div>${en ? "Deadline: " : "\u0645\u0647\u0644\u062A: "}${esc((en ? it.deadlineTextEn : it.deadlineText) || it.deadline || "")}</div><a href="${esc(it.url)}" style="color:#075f98;font-weight:700">${en ? "Official link" : "\u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC"}</a></div>`;
-  }).join("") + `<p style="text-align:center;margin:22px 0"><a href="${esc(appUrl + (appUrl.includes("?") ? "&" : "?") + "lang=" + (en ? "en" : "fa"))}" style="display:inline-block;background:#075f98;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "See all opportunities in the app" : "\u062F\u06CC\u062F\u0646 \u0647\u0645\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E"}</a></p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(closing)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(sign).replace("\n", "<br>")}</p>` + (unsubscribeUrl ? `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a"><a href="${esc(unsubscribeUrl)}" style="color:#6b7f8a">${en ? "Unsubscribe" : "\u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9"}</a> \xB7 scholartips.eu</p>` : `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a">scholartips.eu</p>`) + `</div></body></html>`;
+  }).join("") + `<p style="text-align:center;margin:22px 0"><a href="${esc(appLink)}" style="display:inline-block;background:#075f98;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700">${esc(ctaText)}</a></p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(closing)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(sign).replace("\n", "<br>")}</p>` + (unsubscribeUrl ? `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a"><a href="${esc(unsubscribeUrl)}" style="color:#6b7f8a">${en ? "Unsubscribe" : "\u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9"}</a> \xB7 scholartips.eu</p>` : `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a">scholartips.eu</p>`) + `</div></body></html>`;
   const pushTitle = en ? "Suitable opportunities for you" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC \u0634\u0645\u0627";
   const pushBody = rows.length ? `${rows.length} ${en ? "suitable opportunities; best:" : "\u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u061B \u0628\u0647\u062A\u0631\u06CC\u0646:"} ${en ? rows[0].item.nameEn || rows[0].item.nameFa : rows[0].item.nameFa || rows[0].item.nameEn} (${rows[0].score}%) \u2014 ScholarTips` : en ? "No new suitable opportunity this time. \u2014 ScholarTips" : "\u0627\u06CC\u0646 \u0628\u0627\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u062A\u0627\u0632\u0647\u200C\u0627\u06CC \u0646\u06CC\u0633\u062A. \u2014 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633";
-  return { subject, text, html, pushTitle, pushBody, day };
+  return { subject, text, html, pushTitle, pushBody, day, slugs: parseDigestSlugs(rows.map((r) => r.item.slug)) };
 }
 function localParts(date, timezone) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(date);
   const g = (t) => parts.find((p) => p.type === t)?.value;
   return { day: `${g("year")}-${g("month")}-${g("day")}`, time: `${g("hour")}:${g("minute")}` };
 }
+var CRON_INTERVAL_MINUTES = 5;
+var DUE_WINDOW_MINUTES = 180;
+var toMinutes = (t) => {
+  const [h, m] = String(t).split(":").map(Number);
+  return h * 60 + m;
+};
 function isDue(prefs, now, lastSentDay) {
   const lp = localParts(now, prefs.timezone);
-  if (lp.day === lastSentDay || lp.time < prefs.time) return null;
+  const lateBy = toMinutes(lp.time) - toMinutes(prefs.time);
+  if (lp.day === lastSentDay || lateBy < 0 || lateBy > DUE_WINDOW_MINUTES) return null;
   if (prefs.frequency === "weekly" && lastSentDay && new Date(lp.day) - new Date(lastSentDay) < 7 * 864e5) return null;
   if (prefs.frequency === "monthly" && lastSentDay) {
     const last = /* @__PURE__ */ new Date(lastSentDay + "T00:00:00Z");
@@ -177,7 +326,7 @@ async function sendWithRetry(fn, attempts = 2) {
   for (let i = 0; i < attempts; i++) {
     last = await fn();
     if (last.ok || last.skipped) return last;
-    const transient = !last.status || last.status === 408 || last.status === 429 || last.status >= 500;
+    const transient = !last.status || last.status === 408 || last.status >= 500;
     if (!transient) break;
   }
   return last;
@@ -231,7 +380,7 @@ async function sendFcmPush(env, { deviceToken, title, body, data = {} }, fetchFn
           token: deviceToken,
           notification: { title, body },
           data: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, String(v)])),
-          android: { priority: "high", ttl: "604800s", collapse_key: "scholartips_daily_digest", notification: { channel_id: "scholartips_daily_v2", notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC", sticky: false, local_only: false, default_sound: true, default_vibrate_timings: true } }
+          android: { priority: "high", ttl: "604800s", collapse_key: "scholartips_daily_digest", notification: { channel_id: "scholartips_daily_v2", notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC", sticky: false, local_only: false, default_sound: true, default_vibrate_timings: true, ...data.day ? { tag: "scholartips_digest_" + String(data.day) } : {} } }
         } })
       }
     );
@@ -460,8 +609,8 @@ async function handlePodcastUpload(req, env) {
 // src/auth.js
 var ROLES = ["owner", "admin", "editor"];
 var PERMISSIONS = {
-  owner: ["podcast:upload", "admins:manage", "audit:view", "content:manage", "feedback:manage", "analytics:view"],
-  admin: ["podcast:upload", "content:manage", "feedback:manage", "analytics:view"],
+  owner: ["podcast:upload", "admins:manage", "audit:view", "content:manage", "feedback:manage", "analytics:view", "packages:manage", "services:manage"],
+  admin: ["podcast:upload", "content:manage", "feedback:manage", "analytics:view", "packages:manage", "services:manage"],
   editor: ["podcast:upload"]
 };
 var can = (user, perm) => !!user && user.status === "active" && (PERMISSIONS[user.role] || []).includes(perm);
@@ -1104,6 +1253,30 @@ function sanitizeItems(items) {
     summaryEn: cap(it?.summaryEn, 400)
   })).filter((it) => it.slug || it.titleFa || it.titleEn);
 }
+function groundedSummary(text, items, fallbackText) {
+  const s = String(text || "");
+  if (!s) return fallbackText;
+  const allowed = /* @__PURE__ */ new Set([items.length]);
+  for (const m of JSON.stringify(items).matchAll(/[0-9]+/g))
+    allowed.add(parseInt(m[0], 10));
+  const latin = s.replace(/[۰-۹]/g, (d) => "\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9".indexOf(d)).replace(/[٠-٩]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d));
+  for (const m of latin.matchAll(/[0-9][0-9,]*/g)) {
+    if (!allowed.has(parseInt(m[0].replace(/,/g, ""), 10)))
+      return fallbackText;
+  }
+  const anyNotNamed = items.some((it) => /نام برده نشده|not named/i.test(`${it.afghanFa || ""} ${it.afghanEn || ""}`));
+  if (anyNotNamed && /افغان‌ها واجد|افغانها واجد|afghans are eligible|afghanistan is eligible/i.test(s))
+    return fallbackText;
+  return s;
+}
+function sanitizeRecNumbers(recs, items) {
+  for (const r of recs) {
+    r.whyFa = groundedSummary(r.whyFa, items, "");
+    r.whyEn = groundedSummary(r.whyEn, items, "");
+    r.blockerFa = groundedSummary(r.blockerFa, items, "");
+    r.blockerEn = groundedSummary(r.blockerEn, items, "");
+  }
+}
 async function handleAssistantAi(req, env = {}, deps = {}) {
   if (req.method !== "POST") return json3({ ok: false, error: "method_not_allowed" }, 405);
   const rate = aiRateLimited(req, deps);
@@ -1144,7 +1317,7 @@ async function handleAssistantAi(req, env = {}, deps = {}) {
   try {
     const { parsed, provider, model } = await callAi(env, deps, {
       complex: false,
-      system: GROUND_RULES + ' JSON shape: {"summaryFa":"one short sentence","summaryEn":"one short sentence","recommendations":[{"slug":"from data only","whyFa":"short","whyEn":"short","blockerFa":"short or empty","blockerEn":"short or empty"}]}. Recommend at most 5, only slugs from the data. No URLs in text.',
+      system: GROUND_RULES + ' JSON shape: {"summaryFa":"one short sentence","summaryEn":"one short sentence","recommendations":[{"slug":"from data only","whyFa":"short","whyEn":"short","blockerFa":"short or empty","blockerEn":"short or empty"}]}. Recommend at most 5, only slugs from the data. No URLs in text. The summary must describe only the provided records: if it states a count, it must be exactly the number of records provided, never a catalogue total. Do not add generic Afghan-eligibility statements; mention eligibility only per record, exactly as that record states it.',
       user: `<data>
 QUERY: ${query}
 LANG: ${lang}
@@ -1165,9 +1338,12 @@ RECORDS: ${JSON.stringify(items)}
       if (notNamed && !r.blockerFa) r.blockerFa = "\u0627\u0641\u063A\u0627\u0646\u0633\u062A\u0627\u0646 \u0646\u0627\u0645 \u0628\u0631\u062F\u0647 \u0646\u0634\u062F\u0647 \u2014 \u067E\u06CC\u0634 \u0627\u0632 \u067E\u0631\u062F\u0627\u062E\u062A \u062A\u0623\u06CC\u06CC\u062F \u06A9\u062A\u0628\u06CC \u0628\u06AF\u06CC\u0631\u06CC\u062F";
       if (notNamed && !r.blockerEn) r.blockerEn = "Afghanistan not named \u2014 get written confirmation before paying";
     }
-    const summaryFa = cleanText(parsed.summaryFa, 320);
-    const summaryEn = cleanText(parsed.summaryEn, 320);
-    if (!summaryFa && !summaryEn) throw new Error("ai_empty");
+    sanitizeRecNumbers(recs, items);
+    const rawSummaryFa = cleanText(parsed.summaryFa, 320);
+    const rawSummaryEn = cleanText(parsed.summaryEn, 320);
+    if (!rawSummaryFa && !rawSummaryEn) throw new Error("ai_empty");
+    const summaryFa = groundedSummary(rawSummaryFa, items, fallback.summaryFa);
+    const summaryEn = groundedSummary(rawSummaryEn, items, fallback.summaryEn);
     return json3({
       ok: true,
       aiUsed: true,
@@ -2377,6 +2553,8 @@ function validateFeedback(body) {
 }
 async function handleFeedbackSubmit(req, env) {
   await ensureFeedbackTables(env);
+  if (Number(req.headers.get("content-length") || 0) > 700 * 1024)
+    return json5({ ok: false, error: "body_too_large" }, 413);
   let body;
   try {
     body = await req.json();
@@ -2489,7 +2667,11 @@ var publicRow = (r) => ({
   createdAt: r.created_at,
   updatedAt: r.updated_at
 });
-var csvCell = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+var csvCell = (v) => {
+  let s = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+};
 async function handleFeedbackAdmin(req, env, url) {
   await ensureFeedbackTables(env);
   const path = url.pathname;
@@ -2645,8 +2827,1409 @@ async function cleanupFeedbackAnalytics(env) {
   ).bind(new Date(Date.now() - 2 * 864e5).toISOString()).run();
 }
 
+// src/packages.js
+var PACKAGE_PLANS = [
+  { code: "af_1", seats: 1, priceAfn: 300, labelFa: "\u06F1 \u0646\u0641\u0631\u0647", labelEn: "1 person" },
+  { code: "af_2", seats: 2, priceAfn: 500, labelFa: "\u06F2 \u0646\u0641\u0631\u0647", labelEn: "2 people" },
+  { code: "af_5", seats: 5, priceAfn: 1e3, labelFa: "\u06F5 \u0646\u0641\u0631\u0647", labelEn: "5 people" },
+  { code: "af_10", seats: 10, priceAfn: 1800, labelFa: "\u06F1\u06F0 \u0646\u0641\u0631\u0647", labelEn: "10 people" },
+  { code: "af_30", seats: 30, priceAfn: 4800, labelFa: "\u06F3\u06F0 \u0646\u0641\u0631\u0647", labelEn: "30 people" },
+  { code: "af_50", seats: 50, priceAfn: 7500, labelFa: "\u06F5\u06F0 \u0646\u0641\u0631\u0647", labelEn: "50 people" },
+  { code: "af_100", seats: 100, priceAfn: 12e3, labelFa: "\u06F1\u06F0\u06F0 \u0646\u0641\u0631\u0647", labelEn: "100 people" }
+];
+var TRIAL_DAYS = 7;
+var LIMITED_FEATURES = ["home", "sample_opportunities", "near_deadlines", "saved_data_view"];
+var FULL_FEATURES = ["home", "search", "wallet", "countries", "phd", "ausbildung", "germany", "assistant", "reminders", "save", "applications", "documents", "events", "podcast"];
+var planByCode = (code) => PACKAGE_PLANS.find((p) => p.code === code) || null;
+var packagesEnabled = (env) => String(env?.PACKAGES_ENABLED || "").toLowerCase() === "true";
+var json6 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: {
+  "content-type": "application/json",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer"
+} });
+var nowIso3 = (d = /* @__PURE__ */ new Date()) => d.toISOString();
+var bodyJson2 = async (req) => {
+  try {
+    return await req.json();
+  } catch (e) {
+    return {};
+  }
+};
+var cleanDeviceId = (v) => /^[A-Za-z0-9._-]{16,128}$/.test(String(v || "")) ? String(v) : "";
+var deviceHash = async (v) => sha256Hex("pkg-device:" + v);
+var tokenHash = async (v) => sha256Hex("pkg-token:" + String(v || "").trim().toLowerCase());
+var tablesReady2 = false;
+async function ensurePackageTables(env) {
+  if (tablesReady2 && !env.__testDb) return;
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS package_accounts(
+     id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,
+     status TEXT NOT NULL DEFAULT 'active',primary_device_hash TEXT,
+     trial_started_at TEXT NOT NULL,trial_ends_at TEXT NOT NULL,
+     failed_count INTEGER NOT NULL DEFAULT 0,locked_until TEXT,
+     last_device_transfer_at TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,
+     deleted_at TEXT)`,
+    `CREATE TABLE IF NOT EXISTS package_sessions(
+     token_hash TEXT PRIMARY KEY,account_id TEXT NOT NULL,device_hash TEXT,
+     created_at TEXT NOT NULL,expires_at TEXT NOT NULL,revoked_at TEXT)`,
+    `CREATE TABLE IF NOT EXISTS package_groups(
+     id TEXT PRIMARY KEY,plan_code TEXT NOT NULL,seats INTEGER NOT NULL,
+     price_afn INTEGER NOT NULL,manager_account_id TEXT,
+     status TEXT NOT NULL DEFAULT 'test',starts_at TEXT,ends_at TEXT,
+     payment_provider TEXT,payment_ref TEXT,created_by TEXT,
+     created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS package_members(
+     id TEXT PRIMARY KEY,group_id TEXT NOT NULL,account_id TEXT NOT NULL,
+     role TEXT NOT NULL DEFAULT 'member',status TEXT NOT NULL DEFAULT 'active',
+     device_hash TEXT,joined_at TEXT NOT NULL,removed_at TEXT,
+     UNIQUE(group_id,account_id))`,
+    `CREATE TABLE IF NOT EXISTS package_invites(
+     token_hash TEXT PRIMARY KEY,group_id TEXT NOT NULL,created_by TEXT,
+     expires_at TEXT NOT NULL,used_at TEXT,used_by TEXT,revoked_at TEXT,
+     created_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS package_activation_codes(
+     code_hash TEXT PRIMARY KEY,plan_code TEXT NOT NULL,months INTEGER NOT NULL DEFAULT 1,
+     status TEXT NOT NULL DEFAULT 'issued',expires_at TEXT NOT NULL,
+     redeemed_at TEXT,redeemed_group_id TEXT,created_by TEXT,created_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS package_events(
+     id INTEGER PRIMARY KEY AUTOINCREMENT,group_id TEXT,account_id TEXT,
+     action TEXT NOT NULL,detail TEXT,created_at TEXT NOT NULL)`,
+    `CREATE INDEX IF NOT EXISTS idx_pkg_members_group ON package_members(group_id,status)`,
+    `CREATE INDEX IF NOT EXISTS idx_pkg_members_account ON package_members(account_id,status)`,
+    `CREATE INDEX IF NOT EXISTS idx_pkg_sessions_account ON package_sessions(account_id)`,
+    `CREATE INDEX IF NOT EXISTS idx_pkg_events_group ON package_events(group_id,created_at)`
+  ];
+  for (const s of stmts) await env.DB.prepare(s).run();
+  tablesReady2 = true;
+}
+async function event(env, { groupId = null, accountId = null, action, detail = "" }) {
+  try {
+    await env.DB.prepare(
+      "INSERT INTO package_events (group_id,account_id,action,detail,created_at) VALUES (?,?,?,?,?)"
+    ).bind(groupId, accountId, action, String(detail).slice(0, 200), nowIso3()).run();
+  } catch (e) {
+  }
+}
+function packageConfig(env) {
+  const enabled = packagesEnabled(env);
+  return {
+    ok: true,
+    enabled,
+    status: enabled ? "active" : "inactive",
+    activationGate: "after_google_play_public_release_and_popularity",
+    currency: "AFN",
+    period: "month",
+    trialDays: TRIAL_DAYS,
+    plans: PACKAGE_PLANS,
+    limitedFeatures: LIMITED_FEATURES,
+    fullFeatures: FULL_FEATURES,
+    paymentClaim: enabled ? "configured_provider_only" : "none_inactive",
+    serverTime: nowIso3()
+  };
+}
+async function accountFromSession(req, env) {
+  const m = /^Bearer\s+([a-f0-9]{64})$/i.exec(req.headers.get("authorization") || "");
+  if (!m) return null;
+  const row = await env.DB.prepare(
+    `SELECT s.token_hash,s.expires_at,s.revoked_at,s.device_hash AS session_device_hash,a.*
+     FROM package_sessions s JOIN package_accounts a ON a.id=s.account_id
+     WHERE s.token_hash=?`
+  ).bind(await sha256Hex(m[1].toLowerCase())).first();
+  if (!row || row.revoked_at || row.expires_at < nowIso3() || row.status !== "active" || row.deleted_at) return null;
+  return row;
+}
+async function createMemberSession(env, accountId, devHash) {
+  const token = newToken(), t = nowIso3();
+  const expires = new Date(Date.now() + 30 * 864e5).toISOString();
+  await env.DB.prepare(
+    "INSERT INTO package_sessions (token_hash,account_id,device_hash,created_at,expires_at) VALUES (?,?,?,?,?)"
+  ).bind(await sha256Hex(token), accountId, devHash, t, expires).run();
+  return { sessionToken: token, expiresAt: expires };
+}
+var publicAccount = (a) => ({
+  id: a.id,
+  email: a.email,
+  trialStartedAt: a.trial_started_at,
+  trialEndsAt: a.trial_ends_at,
+  createdAt: a.created_at
+});
+async function entitlementFor(env, account, now = /* @__PURE__ */ new Date()) {
+  if (!packagesEnabled(env))
+    return { enabled: false, access: "full", reason: "packages_inactive", trial: null, group: null };
+  if (!account)
+    return {
+      enabled: true,
+      access: "limited",
+      reason: "sign_in_required",
+      trial: null,
+      group: null,
+      features: LIMITED_FEATURES
+    };
+  const t = nowIso3(now);
+  const member = await env.DB.prepare(
+    `SELECT m.role,m.joined_at,g.id AS group_id,g.plan_code,g.seats,g.status AS group_status,
+            g.starts_at,g.ends_at
+     FROM package_members m JOIN package_groups g ON g.id=m.group_id
+     WHERE m.account_id=? AND m.status='active' AND g.status='active'
+       AND (g.starts_at IS NULL OR g.starts_at<=?) AND (g.ends_at IS NULL OR g.ends_at>?)
+     ORDER BY g.ends_at DESC LIMIT 1`
+  ).bind(account.id, t, t).first();
+  if (member) return {
+    enabled: true,
+    access: "full",
+    reason: "package_active",
+    features: FULL_FEATURES,
+    group: {
+      id: member.group_id,
+      planCode: member.plan_code,
+      seats: member.seats,
+      role: member.role,
+      endsAt: member.ends_at
+    },
+    trial: { startedAt: account.trial_started_at, endsAt: account.trial_ends_at }
+  };
+  if (account.trial_ends_at > t) return {
+    enabled: true,
+    access: "full",
+    reason: "trial_active",
+    features: FULL_FEATURES,
+    group: null,
+    trial: {
+      startedAt: account.trial_started_at,
+      endsAt: account.trial_ends_at,
+      daysLeft: Math.max(0, Math.ceil((Date.parse(account.trial_ends_at) - now) / 864e5))
+    }
+  };
+  return {
+    enabled: true,
+    access: "limited",
+    reason: "trial_expired",
+    features: LIMITED_FEATURES,
+    group: null,
+    trial: { startedAt: account.trial_started_at, endsAt: account.trial_ends_at }
+  };
+}
+async function registerOrLogin(req, env, mode) {
+  const body = await bodyJson2(req);
+  const email = normEmail(body.email), password = String(body.password || "");
+  const dev = cleanDeviceId(body.deviceId);
+  if (!validEmail(email) || !dev) return json6({ ok: false, error: "invalid_email_or_device" }, 400);
+  const rl = await rateHit2(env, "pkg-auth:" + await sha256Hex(ipOf2(req) + ":" + email), 10, 36e5);
+  if (rl.limited) return json6({ ok: false, error: "rate_limited", retryAfterSec: rl.retryAfterSec }, 429);
+  const devHash = await deviceHash(dev), t = nowIso3();
+  let account = await env.DB.prepare("SELECT * FROM package_accounts WHERE email=?").bind(email).first();
+  if (mode === "register") {
+    const problem = passwordProblem(password);
+    if (problem) return json6({ ok: false, error: problem }, 400);
+    if (account && !account.deleted_at) return json6({ ok: false, error: "account_exists" }, 409);
+    const deviceTrial = await env.DB.prepare(
+      "SELECT id FROM package_accounts WHERE primary_device_hash=? AND deleted_at IS NULL LIMIT 1"
+    ).bind(devHash).first();
+    if (deviceTrial) return json6({ ok: false, error: "trial_already_used_on_device" }, 409);
+    const id = crypto.randomUUID();
+    const trialEnds = new Date(Date.now() + TRIAL_DAYS * 864e5).toISOString();
+    await env.DB.prepare(
+      `INSERT INTO package_accounts
+       (id,email,password_hash,primary_device_hash,trial_started_at,trial_ends_at,created_at,updated_at)
+       VALUES (?,?,?,?,?,?,?,?)`
+    ).bind(id, email, await hashPassword(password), devHash, t, trialEnds, t, t).run();
+    account = await env.DB.prepare("SELECT * FROM package_accounts WHERE id=?").bind(id).first();
+    await event(env, { accountId: id, action: "account_registered_trial_started" });
+  } else {
+    if (!account || account.deleted_at || account.status !== "active" || !await verifyPassword(password, account.password_hash)) {
+      if (account) await env.DB.prepare(
+        "UPDATE package_accounts SET failed_count=failed_count+1,updated_at=? WHERE id=?"
+      ).bind(t, account.id).run().catch(() => {
+      });
+      return json6({ ok: false, error: "invalid_credentials" }, 401);
+    }
+    if (account.locked_until && account.locked_until > t)
+      return json6({ ok: false, error: "account_locked" }, 423);
+    if (account.primary_device_hash && account.primary_device_hash !== devHash)
+      return json6({ ok: false, error: "device_transfer_required" }, 409);
+    await env.DB.prepare(
+      "UPDATE package_accounts SET failed_count=0,primary_device_hash=COALESCE(primary_device_hash,?),updated_at=? WHERE id=?"
+    ).bind(devHash, t, account.id).run();
+  }
+  const session = await createMemberSession(env, account.id, devHash);
+  return json6({
+    ok: true,
+    account: publicAccount(account),
+    ...session,
+    entitlement: await entitlementFor(env, account)
+  });
+}
+async function redeemInvite(req, env, account) {
+  const body = await bodyJson2(req);
+  const raw = String(body.inviteToken || "").trim();
+  if (!/^[a-f0-9]{64}$/i.test(raw)) return json6({ ok: false, error: "invalid_invite" }, 400);
+  const dev = cleanDeviceId(body.deviceId);
+  if (!dev || await deviceHash(dev) !== account.primary_device_hash)
+    return json6({ ok: false, error: "device_transfer_required" }, 409);
+  const inviteHash = await tokenHash(raw), t = nowIso3();
+  const invite = await env.DB.prepare("SELECT * FROM package_invites WHERE token_hash=?").bind(inviteHash).first();
+  if (!invite || invite.used_at || invite.revoked_at || invite.expires_at <= t)
+    return json6({ ok: false, error: "invite_unavailable" }, 409);
+  const group = await env.DB.prepare("SELECT * FROM package_groups WHERE id=?").bind(invite.group_id).first();
+  if (!group || group.status !== "active" || group.ends_at && group.ends_at <= t)
+    return json6({ ok: false, error: "package_not_active" }, 409);
+  const existing = await env.DB.prepare(
+    "SELECT id FROM package_members WHERE account_id=? AND status='active' LIMIT 1"
+  ).bind(account.id).first();
+  if (existing) return json6({ ok: false, error: "already_in_package" }, 409);
+  const churn = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM package_events
+     WHERE group_id=? AND action='member_removed' AND created_at>?`
+  ).bind(group.id, new Date(Date.now() - 30 * 864e5).toISOString()).first();
+  const active = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM package_members WHERE group_id=? AND status='active'"
+  ).bind(group.id).first();
+  if ((active?.n || 0) >= group.seats) return json6({ ok: false, error: "package_full", seats: group.seats }, 409);
+  if ((churn?.n || 0) >= group.seats && (active?.n || 0) > 0)
+    return json6({ ok: false, error: "seat_change_limit_reached" }, 429);
+  const memberId = crypto.randomUUID();
+  const insert = env.DB.prepare(
+    `INSERT INTO package_members (id,group_id,account_id,role,status,device_hash,joined_at)
+     SELECT ?,?,?, 'member','active',?,?
+     WHERE EXISTS (SELECT 1 FROM package_invites
+                   WHERE token_hash=? AND used_at IS NULL AND revoked_at IS NULL AND expires_at>?)
+       AND (SELECT COUNT(*) FROM package_members WHERE group_id=? AND status='active')
+           < (SELECT seats FROM package_groups WHERE id=?)
+       AND NOT EXISTS (SELECT 1 FROM package_members WHERE account_id=? AND status='active')`
+  ).bind(
+    memberId,
+    group.id,
+    account.id,
+    account.primary_device_hash,
+    t,
+    inviteHash,
+    t,
+    group.id,
+    group.id,
+    account.id
+  );
+  const consume = env.DB.prepare(
+    `UPDATE package_invites SET used_at=?,used_by=?
+     WHERE token_hash=? AND used_at IS NULL
+       AND EXISTS (SELECT 1 FROM package_members WHERE id=?)`
+  ).bind(t, account.id, inviteHash, memberId);
+  const results = env.DB.batch ? await env.DB.batch([insert, consume]) : [await insert.run(), await consume.run()];
+  const inserted = results[0]?.meta?.changes ?? results[0]?.changes ?? 0;
+  if (!inserted) return json6({ ok: false, error: "package_full_or_invite_used", seats: group.seats }, 409);
+  await event(env, { groupId: group.id, accountId: account.id, action: "member_joined_via_invite" });
+  return json6({
+    ok: true,
+    groupId: group.id,
+    planCode: group.plan_code,
+    seats: group.seats,
+    entitlement: await entitlementFor(env, account)
+  });
+}
+async function managerGroup(env, account, groupId) {
+  const g = await env.DB.prepare("SELECT * FROM package_groups WHERE id=?").bind(groupId).first();
+  if (!g) return { error: json6({ ok: false, error: "group_not_found" }, 404) };
+  if (g.manager_account_id !== account.id) return { error: json6({ ok: false, error: "not_group_manager" }, 403) };
+  return { group: g };
+}
+async function createInvite(req, env, account) {
+  const body = await bodyJson2(req);
+  const { group, error } = await managerGroup(env, account, String(body.groupId || ""));
+  if (error) return error;
+  const active = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM package_members WHERE group_id=? AND status='active'"
+  ).bind(group.id).first();
+  const pending = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM package_invites
+     WHERE group_id=? AND used_at IS NULL AND revoked_at IS NULL AND expires_at>?`
+  ).bind(group.id, nowIso3()).first();
+  if ((active?.n || 0) + (pending?.n || 0) >= group.seats)
+    return json6({ ok: false, error: "no_free_seat_for_invite", seats: group.seats }, 409);
+  const token = newToken(), t = nowIso3();
+  const expires = new Date(Date.now() + 72 * 36e5).toISOString();
+  await env.DB.prepare(
+    "INSERT INTO package_invites (token_hash,group_id,created_by,expires_at,created_at) VALUES (?,?,?,?,?)"
+  ).bind(await tokenHash(token), group.id, account.id, expires, t).run();
+  await event(env, { groupId: group.id, accountId: account.id, action: "invite_created" });
+  return json6({ ok: true, inviteToken: token, expiresAt: expires, oneTime: true });
+}
+async function removeMember(req, env, account) {
+  const body = await bodyJson2(req);
+  const { group, error } = await managerGroup(env, account, String(body.groupId || ""));
+  if (error) return error;
+  const target = String(body.accountId || "");
+  if (target === account.id) return json6({ ok: false, error: "manager_cannot_remove_self" }, 409);
+  const r = await env.DB.prepare(
+    `UPDATE package_members SET status='removed',removed_at=?
+     WHERE group_id=? AND account_id=? AND status='active'`
+  ).bind(nowIso3(), group.id, target).run();
+  if (!(r?.meta?.changes ?? r?.changes ?? 0)) return json6({ ok: false, error: "member_not_found" }, 404);
+  await event(env, {
+    groupId: group.id,
+    accountId: target,
+    action: "member_removed",
+    detail: "by_manager"
+  });
+  return json6({ ok: true, removed: true });
+}
+async function transferDevice(req, env, account) {
+  const body = await bodyJson2(req);
+  const dev = cleanDeviceId(body.newDeviceId);
+  if (!dev) return json6({ ok: false, error: "invalid_device" }, 400);
+  if (!await verifyPassword(String(body.password || ""), account.password_hash))
+    return json6({ ok: false, error: "invalid_credentials" }, 401);
+  const cooldownMs = 30 * 864e5;
+  if (account.last_device_transfer_at && Date.now() - Date.parse(account.last_device_transfer_at) < cooldownMs)
+    return json6({ ok: false, error: "device_transfer_cooldown" }, 429);
+  const devHash = await deviceHash(dev), t = nowIso3();
+  await env.DB.prepare(
+    "UPDATE package_accounts SET primary_device_hash=?,last_device_transfer_at=?,updated_at=? WHERE id=?"
+  ).bind(devHash, t, t, account.id).run();
+  await env.DB.prepare(
+    "UPDATE package_members SET device_hash=? WHERE account_id=? AND status='active'"
+  ).bind(devHash, account.id).run();
+  await env.DB.prepare(
+    "UPDATE package_sessions SET revoked_at=? WHERE account_id=? AND revoked_at IS NULL"
+  ).bind(t, account.id).run();
+  await event(env, { accountId: account.id, action: "device_transferred" });
+  const fresh = await env.DB.prepare("SELECT * FROM package_accounts WHERE id=?").bind(account.id).first();
+  return json6({
+    ok: true,
+    ...await createMemberSession(env, account.id, devHash),
+    entitlement: await entitlementFor(env, fresh)
+  });
+}
+async function redeemActivationCode(req, env, account) {
+  const body = await bodyJson2(req);
+  const raw = String(body.code || "").trim();
+  if (raw.length < 16 || raw.length > 128) return json6({ ok: false, error: "invalid_code" }, 400);
+  const rl = await rateHit2(env, "pkg-code:" + account.id, 10, 36e5);
+  if (rl.limited) return json6({ ok: false, error: "rate_limited", retryAfterSec: rl.retryAfterSec }, 429);
+  const codeHash = await tokenHash(raw), t = nowIso3();
+  const code = await env.DB.prepare("SELECT * FROM package_activation_codes WHERE code_hash=?").bind(codeHash).first();
+  if (!code || code.status !== "issued" || code.expires_at <= t)
+    return json6({ ok: false, error: "code_unavailable" }, 409);
+  const plan = planByCode(code.plan_code);
+  if (!plan) return json6({ ok: false, error: "unknown_plan" }, 409);
+  const groupId = crypto.randomUUID(), memberId = crypto.randomUUID();
+  const ends = new Date(Date.now() + code.months * 30 * 864e5).toISOString();
+  const claim = env.DB.prepare(
+    `UPDATE package_activation_codes SET status='redeemed',redeemed_at=?,redeemed_group_id=?
+     WHERE code_hash=? AND status='issued' AND expires_at>?`
+  ).bind(t, groupId, codeHash, t);
+  const group = env.DB.prepare(
+    `INSERT INTO package_groups
+     (id,plan_code,seats,price_afn,manager_account_id,status,starts_at,ends_at,payment_provider,created_by,created_at,updated_at)
+     SELECT ?,?,?,?,?, 'active',?,?, 'activation_code',?,?,?
+     WHERE EXISTS (SELECT 1 FROM package_activation_codes
+                   WHERE code_hash=? AND status='redeemed' AND redeemed_group_id=?)`
+  ).bind(groupId, plan.code, plan.seats, plan.priceAfn, account.id, t, ends, account.id, t, t, codeHash, groupId);
+  const member = env.DB.prepare(
+    `INSERT INTO package_members (id,group_id,account_id,role,status,device_hash,joined_at)
+     SELECT ?,?,?, 'manager','active',?,?
+     WHERE EXISTS (SELECT 1 FROM package_groups WHERE id=?)
+       AND NOT EXISTS (SELECT 1 FROM package_members WHERE account_id=? AND status='active')`
+  ).bind(memberId, groupId, account.id, account.primary_device_hash, t, groupId, account.id);
+  const results = env.DB.batch ? await env.DB.batch([claim, group, member]) : [await claim.run(), await group.run(), await member.run()];
+  const claimed = results[0]?.meta?.changes ?? results[0]?.changes ?? 0;
+  const joined = results[2]?.meta?.changes ?? results[2]?.changes ?? 0;
+  if (!claimed || !joined) return json6({ ok: false, error: "code_unavailable_or_already_in_package" }, 409);
+  await event(env, {
+    groupId,
+    accountId: account.id,
+    action: "activation_code_redeemed",
+    detail: plan.code
+  });
+  return json6({
+    ok: true,
+    groupId,
+    planCode: plan.code,
+    seats: plan.seats,
+    endsAt: ends,
+    entitlement: await entitlementFor(env, account)
+  });
+}
+async function adminPreview(req, env) {
+  const auth = await requirePerm(req, env, "packages:manage");
+  if (auth.error) return auth.error;
+  const counts = await env.DB.prepare(
+    "SELECT status,COUNT(*) AS n FROM package_groups GROUP BY status"
+  ).all().catch(() => ({ results: [] }));
+  return json6({
+    ...packageConfig(env),
+    preview: true,
+    testMode: !packagesEnabled(env),
+    groupsByStatus: counts.results || [],
+    activationChecklist: [
+      "google_play_public_release_live",
+      "popularity_threshold_met_by_alem",
+      "play_billing_or_approved_payment_route",
+      "privacy_policy_updated",
+      "data_safety_updated",
+      "account_deletion_verified",
+      "support_refund_policy_published",
+      "feed_flag_and_server_flag_enabled_together"
+    ]
+  });
+}
+async function adminCreateTestGroup(req, env) {
+  const auth = await requirePerm(req, env, "packages:manage");
+  if (auth.error) return auth.error;
+  const body = await bodyJson2(req);
+  const plan = planByCode(String(body.planCode || ""));
+  if (!plan) return json6({ ok: false, error: "unknown_plan" }, 400);
+  const id = crypto.randomUUID(), t = nowIso3();
+  await env.DB.prepare(
+    `INSERT INTO package_groups
+     (id,plan_code,seats,price_afn,status,created_by,created_at,updated_at)
+     VALUES (?,?,?,?, 'test',?,?,?)`
+  ).bind(id, plan.code, plan.seats, plan.priceAfn, auth.user.id, t, t).run();
+  await audit(env, req, { user: auth.user, action: "package_test_group_created", detail: plan.code });
+  await event(env, { groupId: id, action: "test_group_created", detail: plan.code });
+  return json6({
+    ok: true,
+    groupId: id,
+    planCode: plan.code,
+    seats: plan.seats,
+    priceAfn: plan.priceAfn,
+    status: "test",
+    grantsPublicAccess: false
+  });
+}
+async function adminIssueCode(req, env) {
+  const auth = await requirePerm(req, env, "packages:manage");
+  if (auth.error) return auth.error;
+  if (!packagesEnabled(env))
+    return json6({ ok: false, error: "packages_inactive_codes_not_issued" }, 423);
+  const body = await bodyJson2(req);
+  const plan = planByCode(String(body.planCode || ""));
+  const months = Math.min(12, Math.max(1, parseInt(body.months || "1", 10) || 1));
+  if (!plan) return json6({ ok: false, error: "unknown_plan" }, 400);
+  const code = newToken(), t = nowIso3();
+  const expires = new Date(Date.now() + 90 * 864e5).toISOString();
+  await env.DB.prepare(
+    `INSERT INTO package_activation_codes
+     (code_hash,plan_code,months,expires_at,created_by,created_at) VALUES (?,?,?,?,?,?)`
+  ).bind(await tokenHash(code), plan.code, months, expires, auth.user.id, t).run();
+  await audit(env, req, { user: auth.user, action: "package_code_issued", detail: plan.code });
+  return json6({ ok: true, code, planCode: plan.code, months, expiresAt: expires, oneTime: true });
+}
+async function handlePackages(req, env, url) {
+  await ensurePackageTables(env);
+  await ensureFeedbackTables(env);
+  const path = url.pathname, method = req.method;
+  if (path === "/packages/config" && method === "GET") return json6(packageConfig(env));
+  if (path === "/admin/packages/preview" && method === "GET") return adminPreview(req, env);
+  if (path === "/admin/packages/test-group" && method === "POST") return adminCreateTestGroup(req, env);
+  if (path === "/admin/packages/issue-code" && method === "POST") return adminIssueCode(req, env);
+  if (path === "/packages/entitlement" && method === "GET") {
+    if (!packagesEnabled(env)) return json6({ ok: true, ...await entitlementFor(env, null) });
+    const account2 = await accountFromSession(req, env);
+    return json6({ ok: true, ...await entitlementFor(env, account2) });
+  }
+  if (!packagesEnabled(env))
+    return json6({
+      ok: false,
+      error: "packages_inactive",
+      activationGate: "after_google_play_public_release_and_popularity"
+    }, 423);
+  if (path === "/packages/register" && method === "POST") return registerOrLogin(req, env, "register");
+  if (path === "/packages/login" && method === "POST") return registerOrLogin(req, env, "login");
+  const account = await accountFromSession(req, env);
+  if (!account) return json6({ ok: false, error: "unauthorized" }, 401);
+  if (path === "/packages/redeem-invite" && method === "POST") return redeemInvite(req, env, account);
+  if (path === "/packages/invites" && method === "POST") return createInvite(req, env, account);
+  if (path === "/packages/remove-member" && method === "POST") return removeMember(req, env, account);
+  if (path === "/packages/transfer-device" && method === "POST") return transferDevice(req, env, account);
+  if (path === "/packages/redeem-code" && method === "POST") return redeemActivationCode(req, env, account);
+  if (path === "/packages/logout" && method === "POST") {
+    await env.DB.prepare("UPDATE package_sessions SET revoked_at=? WHERE token_hash=?").bind(nowIso3(), account.token_hash).run();
+    return json6({ ok: true });
+  }
+  if (path === "/packages/export" && method === "GET") {
+    const members = await env.DB.prepare(
+      "SELECT group_id,role,status,joined_at,removed_at FROM package_members WHERE account_id=?"
+    ).bind(account.id).all();
+    return json6({ ok: true, account: publicAccount(account), memberships: members.results || [] });
+  }
+  if (path === "/packages/delete-account" && method === "POST") {
+    const body = await bodyJson2(req);
+    if (!await verifyPassword(String(body.password || ""), account.password_hash))
+      return json6({ ok: false, error: "invalid_credentials" }, 401);
+    const t = nowIso3();
+    await env.DB.prepare(
+      `UPDATE package_members SET status='removed',removed_at=?
+       WHERE account_id=? AND status='active'`
+    ).bind(t, account.id).run();
+    await env.DB.prepare(
+      "UPDATE package_sessions SET revoked_at=? WHERE account_id=? AND revoked_at IS NULL"
+    ).bind(t, account.id).run();
+    await env.DB.prepare(
+      `UPDATE package_accounts SET status='deleted',deleted_at=?,password_hash='deleted',
+       primary_device_hash=NULL,updated_at=? WHERE id=?`
+    ).bind(t, t, account.id).run();
+    await event(env, { accountId: account.id, action: "account_deleted" });
+    return json6({ ok: true, deleted: true });
+  }
+  return json6({ ok: false, error: "not_found" }, 404);
+}
+
+// src/services.js
+var DOCUMENT_TYPES = ["cv", "motivation", "essay", "recommendation", "application_checklist"];
+var CONSULTATION_TOPICS = [
+  "scholarship_strategy",
+  "application_planning",
+  "country_program_choice",
+  "document_guidance",
+  "interview_preparation",
+  "ausbildung_guidance",
+  "germany_study",
+  "general"
+];
+var MEETING_PLATFORMS = [
+  "google_meet",
+  "zoom",
+  "microsoft_teams",
+  "whatsapp_call",
+  "phone",
+  "other",
+  "no_preference"
+];
+var SERVICE_STATUSES = [
+  "submitted",
+  "in_review",
+  "awaiting_user",
+  "scheduled",
+  "completed",
+  "cancelled",
+  "rejected"
+];
+var TERMINAL = ["completed", "cancelled", "rejected"];
+var SERVICE_PRICING = { currency: "AFN", documentReviewPerDocument: 100, consultationPer30Minutes: 300, paymentClaim: "none_no_charge_yet" };
+var MAX_FILE_BYTES = 5 * 1024 * 1024;
+var MAX_FILES = 5;
+var RETENTION_DAYS = 90;
+var SERVICES_CONSENT_VERSION = "2026-12-30-v1";
+var servicesEnabled = (env) => String(env?.SERVICES_ENABLED || "").toLowerCase() === "true";
+var servicesPaymentActive = (env) => String(env?.SERVICES_PAYMENT_ACTIVE || "").toLowerCase() === "true";
+var servicePriceAfn = (kind, fileCount = 1) => kind === "consultation" ? 300 : 100 * Math.max(1, fileCount || 1);
+var DISCLAIMERS_EN = [
+  "Education guidance only: this service is not legal or immigration advice. For legal, visa-status or asylum questions, consult a qualified lawyer or the official authority.",
+  "No outcome is guaranteed: document review and consultation do not guarantee a scholarship, admission, visa or job.",
+  "Do not send passwords or bank details. Where possible, hide passport and national ID numbers in uploaded documents.",
+  "If you are under 18, a parent or guardian must consent, and a guardian may be asked to join the consultation.",
+  "Your request and files are kept for at most 90 days after completion, and you can delete them at any time with your access token."
+];
+var DISCLAIMERS_FA = [
+  "\u0627\u06CC\u0646 \u062E\u062F\u0645\u062A \u0641\u0642\u0637 \u0631\u0627\u0647\u0646\u0645\u0627\u06CC\u06CC \u0622\u0645\u0648\u0632\u0634\u06CC \u0627\u0633\u062A \u0648 \u0645\u0634\u0627\u0648\u0631\u0647 \u062D\u0642\u0648\u0642\u06CC \u06CC\u0627 \u0645\u0647\u0627\u062C\u0631\u062A\u06CC \u0646\u06CC\u0633\u062A. \u0628\u0631\u0627\u06CC \u0645\u0633\u0627\u0626\u0644 \u062D\u0642\u0648\u0642\u06CC\u060C \u0648\u0636\u0639\u06CC\u062A \u0648\u06CC\u0632\u0627 \u06CC\u0627 \u067E\u0646\u0627\u0647\u0646\u062F\u06AF\u06CC \u0628\u0627 \u0648\u06A9\u06CC\u0644 \u0645\u062C\u0631\u0628 \u06CC\u0627 \u0627\u062F\u0627\u0631\u0647 \u0631\u0633\u0645\u06CC \u0645\u0634\u0648\u0631\u062A \u06A9\u0646\u06CC\u062F.",
+  "\u0647\u06CC\u0686 \u0646\u062A\u06CC\u062C\u0647\u200C\u0627\u06CC \u062A\u0636\u0645\u06CC\u0646 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F: \u0628\u0631\u0631\u0633\u06CC \u0627\u0633\u0646\u0627\u062F \u0648 \u0645\u0634\u0627\u0648\u0631\u0647\u060C \u0628\u0648\u0631\u0633\u06CC\u0647\u060C \u067E\u0630\u06CC\u0631\u0634\u060C \u0648\u06CC\u0632\u0627 \u06CC\u0627 \u06A9\u0627\u0631 \u0631\u0627 \u062A\u0636\u0645\u06CC\u0646 \u0646\u0645\u06CC\u200C\u06A9\u0646\u062F.",
+  "\u0631\u0645\u0632 \u0639\u0628\u0648\u0631 \u06CC\u0627 \u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0628\u0627\u0646\u06A9\u06CC \u0646\u0641\u0631\u0633\u062A\u06CC\u062F. \u0627\u06AF\u0631 \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A\u060C \u0634\u0645\u0627\u0631\u0647 \u067E\u0627\u0633\u067E\u0648\u0631\u062A \u0648 \u062A\u0630\u06A9\u0631\u0647 \u0631\u0627 \u062F\u0631 \u0627\u0633\u0646\u0627\u062F \u067E\u0646\u0647\u0627\u0646 \u06A9\u0646\u06CC\u062F.",
+  "\u0627\u06AF\u0631 \u0632\u06CC\u0631 \u06F1\u06F8 \u0633\u0627\u0644 \u0647\u0633\u062A\u06CC\u062F\u060C \u0631\u0636\u0627\u06CC\u062A \u0648\u0627\u0644\u062F \u06CC\u0627 \u0633\u0631\u067E\u0631\u0633\u062A \u0644\u0627\u0632\u0645 \u0627\u0633\u062A \u0648 \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u0627\u0632 \u0633\u0631\u067E\u0631\u0633\u062A \u062E\u0648\u0627\u0633\u062A\u0647 \u0634\u0648\u062F \u062F\u0631 \u0645\u0634\u0627\u0648\u0631\u0647 \u062D\u0627\u0636\u0631 \u0628\u0627\u0634\u062F.",
+  "\u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0648 \u0641\u0627\u06CC\u0644\u200C\u0647\u0627\u06CC \u0634\u0645\u0627 \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F9\u06F0 \u0631\u0648\u0632 \u067E\u0633 \u0627\u0632 \u062A\u06A9\u0645\u06CC\u0644 \u0646\u06AF\u0647 \u062F\u0627\u0634\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u0647\u0631 \u0648\u0642\u062A \u0628\u0627 \u06A9\u062F \u062F\u0633\u062A\u0631\u0633\u06CC\u200C\u062A\u0627\u0646 \u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u06CC\u062F \u0622\u0646\u200C\u0647\u0627 \u0631\u0627 \u062D\u0630\u0641 \u06A9\u0646\u06CC\u062F."
+];
+function servicesConfig(env) {
+  const enabled = servicesEnabled(env);
+  const paymentActive = servicesPaymentActive(env);
+  return {
+    ok: true,
+    enabled,
+    submissionsEnabled: enabled,
+    paidSalesActive: paymentActive,
+    status: !enabled ? "inactive" : paymentActive ? "active" : "active_preparation",
+    documentTypes: DOCUMENT_TYPES,
+    consultationTopics: CONSULTATION_TOPICS,
+    meetingPlatforms: MEETING_PLATFORMS,
+    languages: ["fa", "en"],
+    statuses: SERVICE_STATUSES,
+    consentVersion: SERVICES_CONSENT_VERSION,
+    limits: {
+      maxFiles: MAX_FILES,
+      maxFileBytes: MAX_FILE_BYTES,
+      fileTypes: ["pdf", "doc", "docx", "txt", "jpg", "png"]
+    },
+    retentionDays: RETENTION_DAYS,
+    pricing: { ...SERVICE_PRICING, paymentClaim: !enabled ? "none_inactive" : paymentActive ? "payment_active" : "none_no_charge_yet" },
+    legalImmigrationAdvice: false,
+    outcomeGuaranteed: false,
+    disclaimers: DISCLAIMERS_EN,
+    disclaimersFa: DISCLAIMERS_FA,
+    serverTime: (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+var json7 = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: {
+  "content-type": "application/json",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  ...extra
+} });
+var nowIso4 = (d = /* @__PURE__ */ new Date()) => d.toISOString();
+var clean2 = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max);
+var tokenHash2 = async (t) => sha256Hex("service-token:" + t);
+var tablesReady3 = false;
+async function ensureServiceTables(env) {
+  if (tablesReady3 && !env.__testDb) return;
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS service_requests(
+     id TEXT PRIMARY KEY,kind TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'submitted',
+     email TEXT NOT NULL,name TEXT NOT NULL DEFAULT '',language TEXT NOT NULL DEFAULT 'fa',
+     age_band TEXT NOT NULL DEFAULT 'adult',guardian_consent INTEGER NOT NULL DEFAULT 0,
+     consent_version TEXT NOT NULL,consent_at TEXT NOT NULL,
+     document_type TEXT,target TEXT,deadline TEXT,notes TEXT,
+     checklist_json TEXT,topic TEXT,preferred_times_json TEXT,timezone TEXT,
+     meeting_platform TEXT,prep_json TEXT,
+     feedback TEXT,meeting_at TEXT,meeting_link TEXT,reminder_at TEXT,
+     payment_status TEXT NOT NULL DEFAULT 'not_charged_preparation',
+     price_afn INTEGER,push_token TEXT,
+     access_token_hash TEXT NOT NULL,ip_hash TEXT,
+     completed_at TEXT,retain_until TEXT,deleted_at TEXT,
+     created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS service_files(
+     id TEXT PRIMARY KEY,request_id TEXT NOT NULL,name TEXT NOT NULL,
+     mime TEXT NOT NULL,size INTEGER NOT NULL,sha256 TEXT NOT NULL,
+     created_at TEXT NOT NULL)`,
+    // Base64 in <=800KB chunks: a 5MB file is ~6.7MB of base64, above
+    // safe single-row sizes in D1; chunks reassemble on admin download.
+    `CREATE TABLE IF NOT EXISTS service_file_chunks(
+     file_id TEXT NOT NULL,idx INTEGER NOT NULL,data_b64 TEXT NOT NULL,
+     PRIMARY KEY(file_id,idx))`,
+    `CREATE TABLE IF NOT EXISTS service_events(
+     id INTEGER PRIMARY KEY AUTOINCREMENT,request_id TEXT,action TEXT NOT NULL,
+     detail TEXT,created_at TEXT NOT NULL)`,
+    `CREATE INDEX IF NOT EXISTS idx_service_requests_status
+      ON service_requests(status,kind,created_at DESC)`,
+    `CREATE INDEX IF NOT EXISTS idx_service_requests_retain
+      ON service_requests(retain_until)`,
+    `CREATE INDEX IF NOT EXISTS idx_service_files_request
+      ON service_files(request_id)`
+  ];
+  for (const s of stmts) await env.DB.prepare(s).run();
+  try {
+    const cols = await env.DB.prepare("PRAGMA table_info(service_requests)").all();
+    const have = new Set((cols.results || []).map((c) => c.name));
+    for (const [name, ddl] of [
+      ["payment_status", "TEXT NOT NULL DEFAULT 'not_charged_preparation'"],
+      ["price_afn", "INTEGER"],
+      ["push_token", "TEXT"]
+    ])
+      if (!have.has(name))
+        await env.DB.prepare(`ALTER TABLE service_requests ADD COLUMN ${name} ${ddl}`).run();
+  } catch (e) {
+  }
+  tablesReady3 = true;
+}
+async function event2(env, requestId, action, detail = "") {
+  try {
+    await env.DB.prepare(
+      "INSERT INTO service_events (request_id,action,detail,created_at) VALUES (?,?,?,?)"
+    ).bind(requestId, action, String(detail).slice(0, 200), nowIso4()).run();
+  } catch (e) {
+  }
+}
+var FILE_TYPES = {
+  pdf: { mime: "application/pdf", magic: [37, 80, 68, 70, 45] },
+  // %PDF-
+  doc: { mime: "application/msword", magic: [208, 207, 17, 224] },
+  // OLE2
+  docx: {
+    mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    magic: [80, 75, 3, 4]
+  },
+  // PK zip
+  txt: { mime: "text/plain", magic: null },
+  jpg: { mime: "image/jpeg", magic: [255, 216, 255] },
+  jpeg: { mime: "image/jpeg", magic: [255, 216, 255], ext: "jpg" },
+  png: { mime: "image/png", magic: [137, 80, 78, 71, 13, 10, 26, 10] }
+};
+function sanitizeFilename(raw) {
+  let name = String(raw || "").split(/[\\/]/).pop() || "";
+  name = name.replace(/[\u0000-\u001f\u007f<>:"|?*]/g, "").trim().replace(/^\.+/, "").replace(/\s+/g, "_");
+  const dot = name.lastIndexOf(".");
+  if (dot <= 0) return "";
+  const ext = name.slice(dot + 1).toLowerCase();
+  let stem = name.slice(0, dot).replace(/\.+/g, "_").replace(/[^\p{L}\p{N}_-]+/gu, "_").replace(/^_+|_+$/g, "").slice(0, 100) || "file";
+  return stem + "." + ext;
+}
+function decodeBase64(s) {
+  let v = String(s || "").trim();
+  const m = /^data:[^;,]+;base64,(.*)$/s.exec(v);
+  if (m) v = m[1];
+  v = v.replace(/\s+/g, "");
+  if (!v || v.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(v)) return null;
+  try {
+    const bin = atob(v);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return { bytes, b64: v };
+  } catch (e) {
+    return null;
+  }
+}
+async function validateFile(f) {
+  if (!f || typeof f !== "object") return { error: "invalid_file" };
+  const name = sanitizeFilename(f.name);
+  if (!name) return { error: "invalid_filename" };
+  const ext = name.split(".").pop();
+  const spec = FILE_TYPES[ext];
+  if (!spec) return { error: "file_type_not_allowed", file: name };
+  const declared = clean2(f.mime, 120).toLowerCase().split(";")[0].trim();
+  if (declared && declared !== spec.mime && !(ext === "jpg" && declared === "image/jpg") && declared !== "application/octet-stream")
+    return { error: "file_mime_mismatch", file: name };
+  const dec = decodeBase64(f.dataBase64);
+  if (!dec) return { error: "invalid_file_data", file: name };
+  const { bytes, b64: b642 } = dec;
+  if (bytes.length < 1) return { error: "empty_file", file: name };
+  if (bytes.length > MAX_FILE_BYTES)
+    return { error: "file_too_large", file: name, maxFileBytes: MAX_FILE_BYTES };
+  if (f.size != null && Number(f.size) !== bytes.length)
+    return { error: "file_size_mismatch", file: name };
+  if (spec.magic) {
+    for (let i = 0; i < spec.magic.length; i++)
+      if (bytes[i] !== spec.magic[i]) return { error: "file_content_mismatch", file: name };
+  }
+  if (ext === "docx") {
+    const head = new TextDecoder("latin1").decode(bytes.slice(0, 262144));
+    if (!head.includes("[Content_Types].xml") || !head.includes("word/"))
+      return { error: "file_content_mismatch", file: name };
+  }
+  if (ext === "txt") {
+    if (bytes.includes(0)) return { error: "file_content_mismatch", file: name };
+    try {
+      new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch (e) {
+      return { error: "file_content_mismatch", file: name };
+    }
+  }
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const sha = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return { value: {
+    name: spec.ext ? name.slice(0, -ext.length) + spec.ext : name,
+    mime: spec.mime,
+    size: bytes.length,
+    sha256: sha,
+    b64: b642
+  } };
+}
+var validTimezone = (tz) => {
+  try {
+    Intl.DateTimeFormat("en", { timeZone: tz });
+    return true;
+  } catch (e) {
+    return false;
+  }
+};
+function parseIso(v) {
+  const t = Date.parse(String(v || ""));
+  return Number.isFinite(t) ? new Date(t) : null;
+}
+async function validateServiceRequest(body, now = /* @__PURE__ */ new Date()) {
+  if (!body || typeof body !== "object") return { error: "invalid_body" };
+  if (body.website) return { error: "spam" };
+  const kind = ["document_review", "consultation"].includes(body.kind) ? body.kind : null;
+  if (!kind) return { error: "invalid_kind" };
+  const email = normEmail(body.email);
+  if (!validEmail(email)) return { error: "invalid_email" };
+  if (body.consent !== true) return {
+    error: "consent_required",
+    consentVersion: SERVICES_CONSENT_VERSION
+  };
+  const ageBand = ["adult", "minor"].includes(body.ageBand) ? body.ageBand : null;
+  if (!ageBand) return { error: "invalid_age_band" };
+  if (ageBand === "minor" && body.guardianConsent !== true)
+    return { error: "guardian_consent_required" };
+  const language = body.language == null ? "fa" : ["fa", "en"].includes(body.language) ? body.language : null;
+  if (!language) return { error: "invalid_language" };
+  const v = {
+    kind,
+    email,
+    name: clean2(body.name, 120),
+    language,
+    ageBand,
+    guardianConsent: ageBand === "minor",
+    notes: clean2(body.notes, 4e3) || null,
+    documentType: null,
+    target: null,
+    deadline: null,
+    checklist: null,
+    topic: null,
+    preferredTimes: null,
+    timezone: null,
+    meetingPlatform: null,
+    prep: null,
+    pushToken: null,
+    files: []
+  };
+  if (body.pushToken != null && body.pushToken !== "") {
+    const pt = String(body.pushToken).trim();
+    if (pt.length < 20 || pt.length > 4096 || /\s/.test(pt)) return { error: "invalid_push_token" };
+    v.pushToken = pt;
+  }
+  const rawFiles = body.files == null ? [] : body.files;
+  if (!Array.isArray(rawFiles)) return { error: "invalid_files" };
+  if (rawFiles.length > MAX_FILES) return { error: "too_many_files", maxFiles: MAX_FILES };
+  for (const f of rawFiles) {
+    const r = await validateFile(f);
+    if (r.error) return r;
+    v.files.push(r.value);
+  }
+  if (kind === "document_review") {
+    if (!DOCUMENT_TYPES.includes(body.documentType))
+      return { error: "invalid_document_type", documentTypes: DOCUMENT_TYPES };
+    v.documentType = body.documentType;
+    v.target = clean2(body.target, 300) || null;
+    if (body.deadline) {
+      const d = String(body.deadline).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && parseIso(d + "T00:00:00Z")) v.deadline = d;
+      else {
+        const p = parseIso(d);
+        if (!p) return { error: "invalid_deadline" };
+        v.deadline = p.toISOString();
+      }
+    }
+    if (body.checklist != null) {
+      if (!Array.isArray(body.checklist) || body.checklist.length > 50)
+        return { error: "invalid_checklist" };
+      v.checklist = body.checklist.map((x) => clean2(x, 200)).filter(Boolean);
+    }
+    if (!v.files.length && !(v.documentType === "application_checklist" && v.checklist && v.checklist.length))
+      return { error: "files_required" };
+  } else {
+    if (!CONSULTATION_TOPICS.includes(body.topic))
+      return { error: "invalid_topic", consultationTopics: CONSULTATION_TOPICS };
+    v.topic = body.topic;
+    v.target = clean2(body.target, 300) || null;
+    if (!Array.isArray(body.preferredTimes) || !body.preferredTimes.length || body.preferredTimes.length > 5) return { error: "invalid_preferred_times" };
+    const times = [];
+    for (const t of body.preferredTimes) {
+      const p = parseIso(t);
+      if (!p || !String(t).includes("T")) return { error: "invalid_preferred_times" };
+      if (p.getTime() <= now.getTime()) return { error: "preferred_time_in_past" };
+      if (p.getTime() > now.getTime() + 180 * 864e5)
+        return { error: "preferred_time_too_far" };
+      times.push(p.toISOString());
+    }
+    v.preferredTimes = [...new Set(times)].sort();
+    const tz = clean2(body.timezone, 64);
+    if (!tz || !validTimezone(tz)) return { error: "invalid_timezone" };
+    v.timezone = tz;
+    const platform = clean2(body.meetingPlatform, 40).toLowerCase().replace(/[\s-]+/g, "_") || "no_preference";
+    const alias = {
+      meet: "google_meet",
+      googlemeet: "google_meet",
+      teams: "microsoft_teams",
+      whatsapp: "whatsapp_call"
+    }[platform] || platform;
+    if (!MEETING_PLATFORMS.includes(alias)) return {
+      error: "invalid_meeting_platform",
+      meetingPlatforms: MEETING_PLATFORMS
+    };
+    v.meetingPlatform = alias;
+    const prep = body.prep && typeof body.prep === "object" ? body.prep : {};
+    v.prep = {
+      goal: clean2(prep.goal, 2e3),
+      background: clean2(prep.background, 4e3),
+      questions: clean2(prep.questions, 4e3)
+    };
+    if (!v.prep.goal && !v.prep.questions) return { error: "prep_required" };
+  }
+  return { value: v };
+}
+var parseJson = (s, fallback) => {
+  try {
+    return JSON.parse(s || "");
+  } catch (e) {
+    return fallback;
+  }
+};
+async function filesOf(env, requestId) {
+  const { results } = await env.DB.prepare(
+    "SELECT id,name,mime,size,sha256,created_at FROM service_files WHERE request_id=? ORDER BY created_at,id"
+  ).bind(requestId).all();
+  return (results || []).map((f) => ({
+    id: f.id,
+    name: f.name,
+    mime: f.mime,
+    size: f.size,
+    sha256: f.sha256,
+    createdAt: f.created_at
+  }));
+}
+function requestView(r, files, { admin = false } = {}) {
+  const view = {
+    id: r.id,
+    kind: r.kind,
+    status: r.status,
+    language: r.language,
+    email: r.email,
+    name: r.name,
+    ageBand: r.age_band,
+    minor: r.age_band === "minor",
+    guardianConsent: !!r.guardian_consent,
+    documentType: r.document_type,
+    target: r.target,
+    deadline: r.deadline,
+    notes: r.notes,
+    checklist: parseJson(r.checklist_json, null),
+    topic: r.topic,
+    preferredTimes: parseJson(r.preferred_times_json, null),
+    timezone: r.timezone,
+    meetingPlatform: r.meeting_platform,
+    prep: parseJson(r.prep_json, null),
+    feedback: r.feedback,
+    meetingAt: r.meeting_at,
+    meetingLink: r.meeting_link,
+    reminderAt: r.reminder_at,
+    paymentStatus: r.payment_status || "not_charged_preparation",
+    priceAfn: r.price_afn ?? null,
+    currency: "AFN",
+    files: files || [],
+    createdAt: r.created_at,
+    updatedAt: r.updated_at,
+    completedAt: r.completed_at
+  };
+  if (admin) view.retainUntil = r.retain_until;
+  return view;
+}
+async function deleteRequest(env, id) {
+  const { results } = await env.DB.prepare(
+    "SELECT id FROM service_files WHERE request_id=?"
+  ).bind(id).all();
+  for (const f of results || [])
+    await env.DB.prepare("DELETE FROM service_file_chunks WHERE file_id=?").bind(f.id).run();
+  await env.DB.prepare("DELETE FROM service_files WHERE request_id=?").bind(id).run();
+  const r = await env.DB.prepare("DELETE FROM service_requests WHERE id=?").bind(id).run();
+  return !!(r?.meta?.changes ?? r?.changes);
+}
+async function cleanupServices(env, now = /* @__PURE__ */ new Date()) {
+  await ensureServiceTables(env);
+  const t = nowIso4(now);
+  const cutoff = new Date(now.getTime() - RETENTION_DAYS * 864e5).toISOString();
+  const { results } = await env.DB.prepare(
+    `SELECT id FROM service_requests
+     WHERE (retain_until IS NOT NULL AND retain_until<?)
+        OR (deleted_at IS NOT NULL AND deleted_at<?)
+        OR (status IN ('completed','cancelled','rejected')
+            AND completed_at IS NOT NULL AND completed_at<?)`
+  ).bind(t, cutoff, cutoff).all();
+  let deleted = 0;
+  for (const r of results || []) if (await deleteRequest(env, r.id)) {
+    deleted++;
+    await event2(env, r.id, "retention_deleted");
+  }
+  return { ok: true, deleted, checkedAt: t };
+}
+var STATUS_FA = {
+  submitted: "\u062B\u0628\u062A \u0634\u062F",
+  in_review: "\u062F\u0631 \u062D\u0627\u0644 \u0628\u0631\u0631\u0633\u06CC",
+  awaiting_user: "\u0645\u0646\u062A\u0638\u0631 \u067E\u0627\u0633\u062E \u0634\u0645\u0627",
+  scheduled: "\u062C\u0644\u0633\u0647 \u062A\u0646\u0638\u06CC\u0645 \u0634\u062F",
+  completed: "\u062A\u06A9\u0645\u06CC\u0644 \u0634\u062F",
+  cancelled: "\u0644\u063A\u0648 \u0634\u062F",
+  rejected: "\u067E\u0630\u06CC\u0631\u0641\u062A\u0647 \u0646\u0634\u062F"
+};
+var kindLabel = (kind, fa) => kind === "consultation" ? fa ? "\u0645\u0634\u0627\u0648\u0631\u0647 \u0634\u062E\u0635\u06CC" : "Personal Consultation" : fa ? "\u0645\u0631\u0648\u0631 \u0627\u0633\u0646\u0627\u062F" : "Document Review";
+async function notifyUser(env, row, eventType) {
+  const fa = row.language !== "en", kind = kindLabel(row.kind, fa);
+  const status = fa ? STATUS_FA[row.status] || row.status : row.status;
+  const subject = fa ? `ScholarTips \u2014 \u0648\u0636\u0639\u06CC\u062A ${kind}: ${status}` : `ScholarTips \u2014 ${kind} status: ${status}`;
+  const lines = fa ? [`\u0633\u0644\u0627\u0645\u060C`, `\u0648\u0636\u0639\u06CC\u062A \u062F\u0631\u062E\u0648\u0627\u0633\u062A \xAB${kind}\xBB \u0634\u0645\u0627: ${status}.`] : [`Hello,`, `Your ${kind} request status is now: ${status}.`];
+  if (row.feedback) lines.push(fa ? "\u0628\u0627\u0632\u062E\u0648\u0631\u062F \u062A\u0627\u0632\u0647 \u062F\u0631 \u0628\u062E\u0634 \xAB\u062F\u0631\u062E\u0648\u0627\u0633\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\xBB \u0627\u067E \u0622\u0645\u0627\u062F\u0647 \u0627\u0633\u062A." : "New feedback is ready in My requests in the app.");
+  if (row.meeting_at) lines.push((fa ? "\u0648\u0642\u062A \u062C\u0644\u0633\u0647: " : "Meeting time: ") + row.meeting_at + (row.timezone ? ` (${row.timezone})` : ""));
+  if (row.meeting_link) lines.push((fa ? "\u0644\u06CC\u0646\u06A9 \u062C\u0644\u0633\u0647: " : "Meeting link: ") + row.meeting_link);
+  lines.push(fa ? "\u0647\u06CC\u0686 \u067E\u0631\u062F\u0627\u062E\u062A\u06CC \u0627\u0632 \u0634\u0645\u0627 \u06AF\u0631\u0641\u062A\u0647 \u0646\u0634\u062F\u0647 \u0627\u0633\u062A. \u0628\u0631\u0627\u06CC \u062F\u06CC\u062F\u0646 \u062C\u0632\u0626\u06CC\u0627\u062A\u060C \u0627\u067E ScholarTips \u0631\u0627 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F." : "No payment has been taken from you. Open the ScholarTips app for details.");
+  const text = lines.join("\n\n");
+  const sendEmail = env.__serviceSendEmail || sendBrevoEmail;
+  const sendPush = env.__serviceSendPush || sendFcmPush;
+  let email = { ok: false, skipped: true }, push = { ok: false, skipped: true };
+  try {
+    email = await sendWithRetry(() => sendEmail(env, { to: row.email, subject, text }));
+  } catch (e) {
+  }
+  if (row.push_token) {
+    try {
+      push = await sendWithRetry(() => sendPush(env, {
+        deviceToken: row.push_token,
+        title: "ScholarTips",
+        body: fa ? `${kind}: ${status}` : `${kind}: ${status}`,
+        data: { open: "services", service_request_id: row.id, service_status: row.status }
+      }));
+    } catch (e) {
+    }
+  }
+  await event2(
+    env,
+    row.id,
+    "notified_" + eventType,
+    "email=" + (email.ok ? "sent" : email.skipped ? "skipped" : "failed") + " push=" + (push.ok ? "sent" : push.skipped ? "skipped" : "failed")
+  );
+  return { email: !!email.ok, push: !!push.ok };
+}
+async function notifyAdmins(env, row) {
+  let admins = [];
+  try {
+    const r = await env.DB.prepare(
+      `SELECT email FROM admin_users WHERE status='active'
+       AND role IN ('owner','admin') LIMIT 10`
+    ).all();
+    admins = (r.results || []).map((x) => x.email).filter(Boolean);
+  } catch (e) {
+  }
+  if (env.SERVICES_ADMIN_EMAIL) admins = [.../* @__PURE__ */ new Set([...admins, env.SERVICES_ADMIN_EMAIL])];
+  const sendEmail = env.__serviceSendEmail || sendBrevoEmail;
+  let sent = 0;
+  for (const to of admins) {
+    try {
+      const r = await sendWithRetry(() => sendEmail(env, {
+        to,
+        subject: `ScholarTips \u2014 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u062A\u0627\u0632\u0647 ${kindLabel(row.kind, true)}`,
+        text: `\u062F\u0631\u062E\u0648\u0627\u0633\u062A \u062A\u0627\u0632\u0647 \u062F\u0631 \u0627\u067E \u062B\u0628\u062A \u0634\u062F.
+
+\u0646\u0648\u0639: ${kindLabel(row.kind, true)}
+\u0634\u0646\u0627\u0633\u0647: ${row.id}
+\u0648\u0636\u0639\u06CC\u062A: ${row.status}
+
+\u0628\u0631\u0627\u06CC \u062F\u06CC\u062F\u0646 \u0627\u0633\u0646\u0627\u062F \u0648 \u062F\u0627\u062F\u0646 \u0628\u0627\u0632\u062E\u0648\u0631\u062F\u060C \u062F\u0631 \u0627\u067E \u0648\u0627\u0631\u062F \u0645\u062F\u06CC\u0631\u06CC\u062A \u0634\u0648\u06CC\u062F. \u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0634\u062E\u0635\u06CC \u062F\u0631 \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0646\u06CC\u0633\u062A.`
+      }));
+      if (r.ok) sent++;
+    } catch (e) {
+    }
+  }
+  await event2(env, row.id, "admins_notified", "sent=" + sent + "/" + admins.length);
+  return { sent, total: admins.length };
+}
+var inactive = () => json7({ ok: false, error: "services_inactive", enabled: false }, 423);
+async function submit(req, env) {
+  if (Number(req.headers.get("content-length") || 0) > 36 * 1024 * 1024)
+    return json7({ ok: false, error: "body_too_large" }, 413);
+  const ipHash = await sha256Hex("services:" + ipOf2(req));
+  const ipRl = await rateHit2(env, "services-submit-ip:" + ipHash, 30, 36e5);
+  if (ipRl.limited) return json7({
+    ok: false,
+    error: "rate_limited",
+    retryAfterSec: ipRl.retryAfterSec
+  }, 429, { "retry-after": String(ipRl.retryAfterSec) });
+  let raw;
+  try {
+    raw = await req.text();
+  } catch (e) {
+    return json7({ ok: false, error: "bad_json" }, 400);
+  }
+  if (raw.length > 36 * 1024 * 1024) return json7({ ok: false, error: "body_too_large" }, 413);
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch (e) {
+    return json7({ ok: false, error: "bad_json" }, 400);
+  }
+  const v = await validateServiceRequest(body);
+  if (v.error) {
+    const { error, ...rest } = v;
+    return json7({ ok: false, error, ...rest }, error === "spam" ? 400 : 422);
+  }
+  const f = v.value;
+  const mailRl = await rateHit2(
+    env,
+    "services-submit-mail:" + await sha256Hex(f.email),
+    5,
+    24 * 36e5
+  );
+  if (mailRl.limited) return json7({
+    ok: false,
+    error: "rate_limited",
+    retryAfterSec: mailRl.retryAfterSec
+  }, 429, { "retry-after": String(mailRl.retryAfterSec) });
+  const id = crypto.randomUUID(), accessToken = newToken(), t = nowIso4();
+  try {
+    await env.DB.prepare(`INSERT INTO service_requests
+      (id,kind,status,email,name,language,age_band,guardian_consent,
+       consent_version,consent_at,document_type,target,deadline,notes,
+       checklist_json,topic,preferred_times_json,timezone,meeting_platform,
+       prep_json,payment_status,price_afn,push_token,
+       access_token_hash,ip_hash,created_at,updated_at)
+      VALUES (?,?, 'submitted', ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
+      id,
+      f.kind,
+      f.email,
+      f.name,
+      f.language,
+      f.ageBand,
+      f.guardianConsent ? 1 : 0,
+      SERVICES_CONSENT_VERSION,
+      t,
+      f.documentType,
+      f.target,
+      f.deadline,
+      f.notes,
+      f.checklist ? JSON.stringify(f.checklist) : null,
+      f.topic,
+      f.preferredTimes ? JSON.stringify(f.preferredTimes) : null,
+      f.timezone,
+      f.meetingPlatform,
+      f.prep ? JSON.stringify(f.prep) : null,
+      servicesPaymentActive(env) ? "pending_payment" : "not_charged_preparation",
+      servicePriceAfn(f.kind, f.files.length),
+      f.pushToken,
+      await tokenHash2(accessToken),
+      ipHash,
+      t,
+      t
+    ).run();
+    for (const file of f.files) {
+      const fileId = crypto.randomUUID();
+      await env.DB.prepare(`INSERT INTO service_files
+        (id,request_id,name,mime,size,sha256,created_at) VALUES (?,?,?,?,?,?,?)`).bind(fileId, id, file.name, file.mime, file.size, file.sha256, t).run();
+      for (let i = 0, idx = 0; i < file.b64.length; i += 8e5, idx++)
+        await env.DB.prepare(`INSERT INTO service_file_chunks
+          (file_id,idx,data_b64) VALUES (?,?,?)`).bind(fileId, idx, file.b64.slice(i, i + 8e5)).run();
+    }
+  } catch (e) {
+    await deleteRequest(env, id).catch(() => {
+    });
+    return json7({ ok: false, error: "store_failed" }, 500);
+  }
+  await event2(env, id, "submitted", f.kind);
+  const row = await env.DB.prepare("SELECT * FROM service_requests WHERE id=?").bind(id).first();
+  const notification = row ? await notifyUser(env, row, "submitted") : { email: false, push: false };
+  const adminNotification = row ? await notifyAdmins(env, row) : { sent: 0, total: 0 };
+  return json7({
+    ok: true,
+    id,
+    status: "submitted",
+    accessToken,
+    paymentStatus: row?.payment_status || "not_charged_preparation",
+    priceAfn: row?.price_afn ?? servicePriceAfn(f.kind, f.files.length),
+    currency: "AFN",
+    paidSalesActive: servicesPaymentActive(env),
+    notification,
+    adminNotification,
+    consentVersion: SERVICES_CONSENT_VERSION,
+    retentionDays: RETENTION_DAYS
+  });
+}
+async function ownRequest(req, env, id) {
+  const m = /^Bearer\s+([a-f0-9]{64})$/i.exec(req.headers.get("authorization") || "");
+  if (!m) return { error: json7({ ok: false, error: "unauthorized" }, 401) };
+  const ipHash = await sha256Hex("services:" + ipOf2(req));
+  const rl = await rateHit2(env, "services-own:" + ipHash, 120, 36e5);
+  if (rl.limited) return { error: json7({
+    ok: false,
+    error: "rate_limited",
+    retryAfterSec: rl.retryAfterSec
+  }, 429) };
+  const row = await env.DB.prepare("SELECT * FROM service_requests WHERE id=?").bind(id).first();
+  if (!row || row.access_token_hash !== await tokenHash2(m[1].toLowerCase()))
+    return { error: json7({ ok: false, error: "not_found" }, 404) };
+  return { row };
+}
+async function adminList(req, env, url) {
+  const auth = await requirePerm(req, env, "services:manage");
+  if (auth.error) return auth.error;
+  const kind = ["document_review", "consultation"].includes(url.searchParams.get("kind")) ? url.searchParams.get("kind") : null;
+  const status = SERVICE_STATUSES.includes(url.searchParams.get("status")) ? url.searchParams.get("status") : null;
+  const limit = Math.min(200, Math.max(1, parseInt(url.searchParams.get("limit") || "50", 10) || 50));
+  const offset = Math.max(0, parseInt(url.searchParams.get("offset") || "0", 10) || 0);
+  let sql = `SELECT r.*,(SELECT COUNT(*) FROM service_files f
+             WHERE f.request_id=r.id) AS file_count
+           FROM service_requests r WHERE 1=1`;
+  const binds = [];
+  if (kind) {
+    sql += " AND r.kind=?";
+    binds.push(kind);
+  }
+  if (status) {
+    sql += " AND r.status=?";
+    binds.push(status);
+  }
+  sql += " ORDER BY r.created_at DESC LIMIT ? OFFSET ?";
+  binds.push(limit, offset);
+  const { results } = await env.DB.prepare(sql).bind(...binds).all();
+  const counts = await env.DB.prepare(
+    "SELECT kind,status,COUNT(*) AS n FROM service_requests GROUP BY kind,status"
+  ).all();
+  const items = (results || []).map((r) => ({
+    ...requestView(r, [], { admin: true }),
+    fileCount: r.file_count
+  }));
+  return json7({ ok: true, enabled: servicesEnabled(env), items, counts: counts.results || [] });
+}
+async function adminDetail(req, env, id) {
+  const auth = await requirePerm(req, env, "services:manage");
+  if (auth.error) return auth.error;
+  const row = await env.DB.prepare("SELECT * FROM service_requests WHERE id=?").bind(id).first();
+  if (!row) return json7({ ok: false, error: "not_found" }, 404);
+  await audit(env, req, { user: auth.user, action: "service_viewed", detail: id });
+  return json7({ ok: true, request: requestView(row, await filesOf(env, id), { admin: true }) });
+}
+async function adminStatus(req, env, id) {
+  const auth = await requirePerm(req, env, "services:manage");
+  if (auth.error) return auth.error;
+  let body;
+  try {
+    body = await req.json();
+  } catch (e) {
+    body = {};
+  }
+  const row = await env.DB.prepare("SELECT * FROM service_requests WHERE id=?").bind(id).first();
+  if (!row) return json7({ ok: false, error: "not_found" }, 404);
+  const status = body.status == null ? row.status : body.status;
+  if (!SERVICE_STATUSES.includes(status))
+    return json7({ ok: false, error: "invalid_status", statuses: SERVICE_STATUSES }, 422);
+  const set = {
+    status,
+    feedback: row.feedback,
+    meeting_at: row.meeting_at,
+    meeting_link: row.meeting_link,
+    reminder_at: row.reminder_at
+  };
+  if ("feedback" in body)
+    set.feedback = body.feedback == null ? null : clean2(body.feedback, 8e3) || null;
+  for (const [field, col] of [["meetingAt", "meeting_at"], ["reminderAt", "reminder_at"]]) {
+    if (field in body) {
+      if (body[field] == null) set[col] = null;
+      else {
+        const p = parseIso(body[field]);
+        if (!p) return json7({ ok: false, error: "invalid_" + field }, 422);
+        set[col] = p.toISOString();
+      }
+    }
+  }
+  if ("meetingLink" in body) {
+    if (body.meetingLink == null || body.meetingLink === "") set.meeting_link = null;
+    else {
+      const link = clean2(body.meetingLink, 500);
+      let u;
+      try {
+        u = new URL(link);
+      } catch (e) {
+        u = null;
+      }
+      if (!u || u.protocol !== "https:")
+        return json7({ ok: false, error: "invalid_meeting_link" }, 422);
+      set.meeting_link = link;
+    }
+  }
+  if (status === "scheduled" && !set.meeting_at)
+    return json7({ ok: false, error: "meeting_at_required" }, 422);
+  if (set.meeting_at && !("reminderAt" in body) && !set.reminder_at) {
+    const meet = Date.parse(set.meeting_at);
+    const cand = meet - 24 * 36e5;
+    set.reminder_at = new Date(cand > Date.now() ? cand : meet - 36e5).toISOString();
+  }
+  const t = nowIso4(), terminal = TERMINAL.includes(status);
+  const completedAt = terminal ? row.completed_at && TERMINAL.includes(row.status) ? row.completed_at : t : null;
+  const retainUntil = terminal ? new Date(Date.parse(completedAt) + RETENTION_DAYS * 864e5).toISOString() : null;
+  await env.DB.prepare(`UPDATE service_requests SET status=?,feedback=?,
+      meeting_at=?,meeting_link=?,reminder_at=?,completed_at=?,
+      retain_until=?,updated_at=? WHERE id=?`).bind(
+    set.status,
+    set.feedback,
+    set.meeting_at,
+    set.meeting_link,
+    set.reminder_at,
+    completedAt,
+    retainUntil,
+    t,
+    id
+  ).run();
+  await audit(env, req, {
+    user: auth.user,
+    action: "service_status",
+    detail: id + " -> " + status
+  });
+  await event2(env, id, "status_changed", status);
+  const fresh = await env.DB.prepare("SELECT * FROM service_requests WHERE id=?").bind(id).first();
+  const changed = fresh && (fresh.status !== row.status || fresh.feedback !== row.feedback || fresh.meeting_at !== row.meeting_at || fresh.meeting_link !== row.meeting_link);
+  const notification = changed ? await notifyUser(env, fresh, "status") : { email: false, push: false };
+  return json7({
+    ok: true,
+    notification,
+    request: requestView(fresh, await filesOf(env, id), { admin: true })
+  });
+}
+async function adminFile(req, env, id, fileId) {
+  const auth = await requirePerm(req, env, "services:manage");
+  if (auth.error) return auth.error;
+  const file = await env.DB.prepare(
+    "SELECT * FROM service_files WHERE id=? AND request_id=?"
+  ).bind(fileId, id).first();
+  if (!file) return json7({ ok: false, error: "not_found" }, 404);
+  const { results } = await env.DB.prepare(
+    "SELECT data_b64 FROM service_file_chunks WHERE file_id=? ORDER BY idx"
+  ).bind(fileId).all();
+  const b642 = (results || []).map((c) => c.data_b64).join("");
+  const dec = decodeBase64(b642);
+  if (!dec) return json7({ ok: false, error: "file_corrupt" }, 500);
+  await audit(env, req, {
+    user: auth.user,
+    action: "service_file_downloaded",
+    detail: id + "/" + fileId
+  });
+  const safe = sanitizeFilename(file.name) || "file";
+  return new Response(dec.bytes, { headers: {
+    "content-type": file.mime,
+    "content-length": String(dec.bytes.length),
+    "content-disposition": 'attachment; filename="' + safe.replace(/"/g, "") + '"',
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer"
+  } });
+}
+async function adminDelete(req, env, id) {
+  const auth = await requirePerm(req, env, "services:manage");
+  if (auth.error) return auth.error;
+  if (!await deleteRequest(env, id))
+    return json7({ ok: false, error: "not_found" }, 404);
+  await audit(env, req, { user: auth.user, action: "service_deleted", detail: id });
+  await event2(env, id, "admin_deleted");
+  return json7({ ok: true, deleted: true });
+}
+async function handleServices(req, env, url) {
+  await ensureServiceTables(env);
+  await ensureFeedbackTables(env);
+  const path = url.pathname, method = req.method;
+  if (path === "/services/config" && method === "GET")
+    return json7(servicesConfig(env));
+  if (path === "/services/requests" && method === "POST") {
+    if (!servicesEnabled(env)) return inactive();
+    return submit(req, env);
+  }
+  const own = /^\/services\/requests\/([A-Za-z0-9-]+)$/.exec(path);
+  if (own && (method === "GET" || method === "DELETE")) {
+    const { row, error } = await ownRequest(req, env, own[1]);
+    if (error) return error;
+    if (method === "GET")
+      return json7({ ok: true, request: requestView(row, await filesOf(env, row.id)) });
+    await deleteRequest(env, row.id);
+    await event2(env, row.id, "user_deleted");
+    return json7({ ok: true, deleted: true });
+  }
+  if (path === "/admin/services" && method === "GET") return adminList(req, env, url);
+  if (path === "/admin/services/cleanup" && method === "POST") {
+    const auth = await requirePerm(req, env, "services:manage");
+    if (auth.error) return auth.error;
+    const r = await cleanupServices(env);
+    await audit(env, req, {
+      user: auth.user,
+      action: "service_retention_cleanup",
+      detail: "deleted=" + r.deleted
+    });
+    return json7(r);
+  }
+  const adm = /^\/admin\/services\/([A-Za-z0-9-]+)$/.exec(path);
+  if (adm && method === "GET") return adminDetail(req, env, adm[1]);
+  if (adm && method === "DELETE") return adminDelete(req, env, adm[1]);
+  const admStatus = /^\/admin\/services\/([A-Za-z0-9-]+)\/status$/.exec(path);
+  if (admStatus && (method === "POST" || method === "PATCH"))
+    return adminStatus(req, env, admStatus[1]);
+  const admFile = /^\/admin\/services\/([A-Za-z0-9-]+)\/file\/([A-Za-z0-9-]+)$/.exec(path);
+  if (admFile && method === "GET") return adminFile(req, env, admFile[1], admFile[2]);
+  return json7({ ok: false, error: "not_found" }, 404);
+}
+
 // src/worker.js
-var json6 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
+var json8 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 var page = (title, body, lang = "fa") => {
   const en = lang === "en", dir = en ? "ltr" : "rtl", align = en ? "left" : "right";
   return new Response(
@@ -2662,7 +4245,7 @@ var rowLang = (row) => {
     return "fa";
   }
 };
-var nowIso3 = () => (/* @__PURE__ */ new Date()).toISOString();
+var nowIso5 = () => (/* @__PURE__ */ new Date()).toISOString();
 var base2 = (env) => (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
 async function byManageToken(env, token) {
   if (!token) return null;
@@ -2675,18 +4258,22 @@ async function handleSubscribe(req, env, deps = {}) {
   try {
     body = await req.json();
   } catch (e) {
-    return json6({ ok: false, error: "bad_json" }, 400);
+    return json8({ ok: false, error: "bad_json" }, 400);
   }
   const email = normEmail(body.email);
-  if (!validEmail(email)) return json6({ ok: false, error: "invalid_email" }, 400);
-  if (body.consent !== true) return json6({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
+  if (!validEmail(email)) return json8({ ok: false, error: "invalid_email" }, 400);
+  if (body.consent !== true) return json8({ ok: false, error: "consent_required", consentVersion: CONSENT_VERSION }, 400);
+  await ensureFeedbackTables(env);
+  const subIp = await rateHit2(env, "subscribe-ip:" + await sha256Hex(ipOf2(req)), 5, 36e5);
+  if (subIp.limited) return json8({ ok: false, error: "rate_limited", retryAfterSec: subIp.retryAfterSec }, 429);
+  const subMail = await rateHit2(env, "subscribe-mail:" + await sha256Hex(email), 3, 36e5);
+  if (subMail.limited) return json8({ ok: false, error: "rate_limited", retryAfterSec: subMail.retryAfterSec }, 429);
   const prefs = cleanPrefs(body.prefs || {});
   const existing = await env.DB.prepare("SELECT * FROM subscribers WHERE email=?").bind(email).first();
-  if (existing && existing.status === "confirmed" && body.manageToken) {
-    const mh = await sha256Hex(String(body.manageToken));
-    if (mh === existing.manage_token_hash) {
-      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso3(), existing.id).run();
-      return json6({
+  if (existing && existing.status === "confirmed") {
+    if (body.manageToken && await sha256Hex(String(body.manageToken)) === existing.manage_token_hash) {
+      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso5(), existing.id).run();
+      return json8({
         ok: true,
         status: "confirmed",
         alreadyConfirmed: true,
@@ -2695,9 +4282,16 @@ async function handleSubscribe(req, env, deps = {}) {
         consentVersion: CONSENT_VERSION
       });
     }
+    return json8({
+      ok: true,
+      status: "confirmed",
+      alreadyConfirmed: true,
+      emailSent: false,
+      consentVersion: CONSENT_VERSION
+    });
   }
   const confirmToken = newToken(), manageToken = newToken();
-  const id = crypto.randomUUID(), t = nowIso3();
+  const id = crypto.randomUUID(), t = nowIso5();
   const expires = new Date(Date.now() + 48 * 36e5).toISOString();
   await env.DB.prepare(`INSERT INTO subscribers
     (id,email,status,prefs_json,confirm_token_hash,confirm_expires_at,manage_token_hash,consent_version,consent_at,created_at,updated_at)
@@ -2751,7 +4345,7 @@ ${confirmUrl}
 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
     html: `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8"></head><body dir="${en ? "ltr" : "rtl"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${en ? "ltr" : "rtl"}" lang="${en ? "en" : "fa"}" style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};unicode-bidi:embed;max-width:600px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div style="text-align:${en ? "left" : "right"};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};color:#10364c">${en ? "Welcome, dear friend" : "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F\u060C \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632"}</h2><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? `You asked to receive suitable scholarship opportunities <b>${freqEn}</b>, chosen for your profile. Please confirm your subscription with the button below.` : `\u0634\u0645\u0627 \u062E\u0648\u0627\u0633\u062A\u0647\u200C\u0627\u06CC\u062F \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0648\u0631\u0633\u06CC\u0647 \u0631\u0627 <b>${freqFa}</b> \u0648 \u0628\u0631 \u0627\u0633\u0627\u0633 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644\u200C\u062A\u0627\u0646 \u062F\u0631\u06CC\u0627\u0641\u062A \u06A9\u0646\u06CC\u062F. \u0644\u0637\u0641\u0627 \u0628\u0627 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0627\u0634\u062A\u0631\u0627\u06A9\u200C\u062A\u0627\u0646 \u0631\u0627 \u062A\u0627\u06CC\u06CC\u062F \u06A9\u0646\u06CC\u062F.`}</p><p style="text-align:center;margin:24px 0"><a href="${confirmUrl}" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">${en ? "Confirm my subscription" : "\u062A\u0627\u06CC\u06CC\u062F \u0627\u0634\u062A\u0631\u0627\u06A9 \u0645\u0646"}</a></p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "After confirmation, we will send you up to 5 suitable opportunities with match percentage, deadline and official link. If nothing suitable is found, we will not disturb you." : "\u0628\u0639\u062F \u0627\u0632 \u062A\u0627\u06CC\u06CC\u062F\u060C \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F5 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0627 \u062F\u0631\u0635\u062F \u062A\u0646\u0627\u0633\u0628\u060C \u0645\u0647\u0644\u062A \u0648 \u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u0645. \u0627\u06AF\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u0648\u062F\u060C \u0645\u0632\u0627\u062D\u0645\u200C\u062A\u0627\u0646 \u0646\u0645\u06CC\u200C\u0634\u0648\u06CC\u0645."}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};line-height:1.9">${en ? "With warm wishes,<br><b>ScholarTips</b>" : "\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>"}</p><p style="direction:${en ? "ltr" : "rtl"};text-align:${en ? "left" : "right"};font-size:13px;color:#6b7f8a">${en ? "If you did not request this, ignore this email." : "\u0627\u06AF\u0631 \u0634\u0645\u0627 \u0627\u06CC\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0631\u0627 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."} \xB7 scholartips.eu</p></div></body></html>`
   }));
-  return json6({
+  return json8({
     ok: true,
     status: "pending_confirmation",
     emailSent: !!mail.ok,
@@ -2767,9 +4361,9 @@ async function handleConfirm(url, env) {
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
   if (row && row.status === "confirmed")
     return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! Your subscription is already active and suitable opportunities will be sent according to your settings.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A \u0648 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
-  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso3())
+  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso5())
     return lang === "en" ? page("This link is not valid", "This confirmation link has expired or was already used. Please subscribe again from the app.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u06CC\u06CC\u062F \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u0627\u0632 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0634\u062A\u0631\u0627\u06A9 \u0628\u062F\u0647\u06CC\u062F.", "fa");
-  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,updated_at=? WHERE id=?").bind(nowIso3(), nowIso3(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,updated_at=? WHERE id=?").bind(nowIso5(), nowIso5(), row.id).run();
   return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! From now on, suitable opportunities for your profile will be sent according to your settings. You can unsubscribe in every email and in the app.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handleUnsubscribe(req, url, env) {
@@ -2794,30 +4388,53 @@ async function handleUnsubscribe(req, url, env) {
   const row = await byManageToken(env, token);
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
   const wantsJson = parsedJson || (req.headers.get("content-type") || "").includes("application/json");
-  if (!row) return wantsJson ? json6({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
+  if (!row) return wantsJson ? json8({ ok: false, error: "not_found" }, 404) : lang === "en" ? page("This link is not valid", "No subscription was found for this link.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u0634\u062A\u0631\u0627\u06A9\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.", "fa");
   if (req.method === "GET") {
     if (row.status === "unsubscribed")
       return lang === "en" ? page("Subscription cancelled", "Your subscription is already cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0642\u0628\u0644\u0627\u064B \u0644\u063A\u0648 \u0634\u062F\u0647 \u0627\u0633\u062A \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
     const action = `/unsubscribe?token=${encodeURIComponent(token)}&lang=${lang}`;
     return lang === "en" ? page("Cancel your subscription?", 'Tap the button below to stop ScholarTips digests. Nothing is cancelled until you tap it.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">Yes, unsubscribe me</button></form>', "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0631\u0627 \u0644\u063A\u0648 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F\u061F", '\u0628\u0631\u0627\u06CC \u062A\u0648\u0642\u0641 \u062E\u0644\u0627\u0635\u0647\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u062A\u0627 \u0648\u0642\u062A\u06CC \u062F\u06A9\u0645\u0647 \u0631\u0627 \u0646\u0632\u0646\u06CC\u062F\u060C \u0686\u06CC\u0632\u06CC \u0644\u063A\u0648 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">\u0628\u0644\u0647\u060C \u0627\u0634\u062A\u0631\u0627\u06A9\u0645 \u0631\u0627 \u0644\u063A\u0648 \u06A9\u0646</button></form>', "fa");
   }
-  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso3(), nowIso3(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso5(), nowIso5(), row.id).run();
   await env.DB.prepare("DELETE FROM push_tokens WHERE subscriber_id=?").bind(row.id).run();
-  return wantsJson ? json6({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
+  return wantsJson ? json8({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
-function handleOpenOpportunities(url) {
+var escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+async function handleOpenOpportunities(url, env = {}, deps = {}) {
   const en = url.searchParams.get("lang") === "en";
-  const intent = "intent://opportunities#Intent;scheme=scholartips;package=org.scholartips.portal;S.browser_fallback_url=" + encodeURIComponent("https://sultani1993.github.io/scholartips-app/") + ";end";
-  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + '</a></p><p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);</script>";
+  const slugs = parseDigestSlugs(url.searchParams.get("slugs") || "");
+  const query = slugs.length ? "?slugs=" + encodeURIComponent(slugs.join(",")) + "&lang=" + (en ? "en" : "fa") : "";
+  const intent = "intent://opportunities" + query + "#Intent;scheme=scholartips;package=org.scholartips.portal;S.browser_fallback_url=" + encodeURIComponent("https://sultani1993.github.io/scholartips-app/") + ";end";
+  let listHtml = "";
+  if (slugs.length) {
+    let bySlug = /* @__PURE__ */ new Map();
+    try {
+      const fetchFn = deps.fetchFn || fetch;
+      const fr = await fetchFn(env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json");
+      if (fr && fr.ok !== false) {
+        const feed = await fr.json();
+        bySlug = new Map((Array.isArray(feed.items) ? feed.items : []).map((it) => [it.slug, it]));
+      }
+    } catch (e) {
+    }
+    listHtml = '<div style="margin-top:18px;text-align:' + (en ? "left" : "right") + '">' + slugs.map((slug) => {
+      const it = bySlug.get(slug);
+      if (!it) return '<p style="line-height:1.9">\u2022 ' + (en ? "This opportunity is no longer in the list." : "\u0627\u06CC\u0646 \u0641\u0631\u0635\u062A \u062F\u06CC\u06AF\u0631 \u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0646\u06CC\u0633\u062A.") + "</p>";
+      const name = en ? it.nameEn || it.nameFa : it.nameFa || it.nameEn;
+      const passed = it.deadline && String(it.deadline) < (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      return '<p style="line-height:1.9">\u2022 <b>' + escHtml(name) + "</b>" + (passed ? en ? " \u2014 deadline passed; check the next cycle on the official page." : " \u2014 \u0645\u0647\u0644\u062A\u0634 \u06AF\u0630\u0634\u062A\u0647 \u0627\u0633\u062A\u061B \u062F\u0648\u0631\u0647 \u0628\u0639\u062F\u06CC \u0631\u0627 \u062F\u0631 \u0635\u0641\u062D\u0647 \u0631\u0633\u0645\u06CC \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F." : "") + (it.url ? ' <a href="' + escHtml(it.url) + '" style="color:#075f98;font-weight:700">' + (en ? "Official link" : "\u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC") + "</a>" : "") + "</p>";
+    }).join("") + "</div>";
+  }
+  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (slugs.length ? en ? "Open these opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0647\u0645\u06CC\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E" : en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + "</a></p>" + listHtml + '<p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);</script>";
   return page(en ? "ScholarTips opportunities" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633", body, en ? "en" : "fa");
 }
 async function handlePreferences(req, url, env) {
   const row = await byManageToken(env, url.searchParams.get("token") || "");
-  if (!row) return json6({ ok: false, error: "not_found" }, 404);
+  if (!row) return json8({ ok: false, error: "not_found" }, 404);
   if (req.method === "GET") {
     const { results: tokens2 } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
     const { results: logs } = await env.DB.prepare("SELECT day,channel,ok,detail,created_at FROM sent_log WHERE subscriber_id=? ORDER BY id DESC LIMIT 6").bind(row.id).all();
-    return json6({
+    return json8({
       ok: true,
       status: row.status,
       email: row.email,
@@ -2826,65 +4443,108 @@ async function handlePreferences(req, url, env) {
       pushRegistered: tokens2.length > 0,
       pushDevices: tokens2.length,
       recentSends: logs,
-      serverTime: nowIso3(),
-      cronMinute: 7
+      serverTime: nowIso5(),
+      cronIntervalMinutes: CRON_INTERVAL_MINUTES
     });
   }
   let body;
   try {
     body = await req.json();
   } catch (e) {
-    return json6({ ok: false, error: "bad_json" }, 400);
+    return json8({ ok: false, error: "bad_json" }, 400);
   }
   const prefs = cleanPrefs(body.prefs || body);
-  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso3(), row.id).run();
-  return json6({ ok: true, prefs });
+  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso5(), row.id).run();
+  return json8({ ok: true, prefs });
 }
 async function handlePushToken(req, env) {
   let body;
   try {
     body = await req.json();
   } catch (e) {
-    return json6({ ok: false, error: "bad_json" }, 400);
+    return json8({ ok: false, error: "bad_json" }, 400);
   }
   const row = await byManageToken(env, body.token || "");
-  if (!row) return json6({ ok: false, error: "not_found" }, 404);
+  if (!row) return json8({ ok: false, error: "not_found" }, 404);
   const deviceToken = String(body.deviceToken || "");
-  if (deviceToken.length < 20) return json6({ ok: false, error: "invalid_device_token" }, 400);
+  if (deviceToken.length < 20) return json8({ ok: false, error: "invalid_device_token" }, 400);
   await env.DB.prepare(`INSERT INTO push_tokens (device_token,subscriber_id,platform,created_at,updated_at)
-    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso3(), nowIso3()).run();
-  return json6({ ok: true });
+    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso5(), nowIso5()).run();
+  return json8({ ok: true });
 }
 async function runDaily(env, deps = {}) {
   const fetchFn = deps.fetchFn || fetch, sendEmail = deps.sendEmail || sendBrevoEmail, sendPush = deps.sendPush || sendFcmPush;
   const now = deps.now || /* @__PURE__ */ new Date();
-  const feedUrl = env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json";
-  const feed = await (await fetchFn(feedUrl)).json();
-  const items = feed.items || [];
   const { results: subscribers } = await env.DB.prepare("SELECT * FROM subscribers WHERE status='confirmed'").all();
-  let sent = 0, skipped = 0, failed = 0, retried = 0, noSuitable = 0;
+  const dueList = [];
+  for (const row of subscribers) {
+    const prefs = cleanPrefs(JSON.parse(row.prefs_json));
+    const day = isDue(prefs, now, row.last_sent_day);
+    if (day) dueList.push({ row, prefs, day });
+  }
+  let sent = 0, skipped = subscribers.length - dueList.length, failed = 0, retried = 0, noSuitable = 0, claimed = 0;
+  if (!dueList.length)
+    return { ok: true, subscribers: subscribers.length, due: 0, sent: 0, skipped, failed: 0, retried: 0, noSuitable: 0, claimed: 0 };
+  const feedUrl = env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json";
+  let feed;
+  try {
+    const fr = await fetchFn(feedUrl);
+    if (fr && fr.ok === false) throw new Error("feed_http_" + fr.status);
+    feed = await fr.json();
+  } catch (e) {
+    return {
+      ok: false,
+      error: "feed_fetch_failed",
+      detail: String(e).slice(0, 200),
+      subscribers: subscribers.length,
+      due: dueList.length,
+      sent: 0,
+      skipped,
+      failed: 0,
+      retried: 0,
+      noSuitable: 0,
+      claimed: 0
+    };
+  }
+  const items = Array.isArray(feed.items) ? feed.items : [];
   const logSend = async (row, day, channel, slugs, r) => env.DB.prepare(
     `INSERT INTO sent_log (subscriber_id,day,channel,slugs_json,ok,detail,created_at)
      VALUES (?,?,?,?,?,?,?)
      ON CONFLICT(subscriber_id,day,channel) DO UPDATE SET
        slugs_json=excluded.slugs_json,ok=excluded.ok,detail=excluded.detail,created_at=excluded.created_at`
-  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso3()).run();
-  for (const row of subscribers) {
-    const prefs = cleanPrefs(JSON.parse(row.prefs_json));
-    const day = isDue(prefs, now, row.last_sent_day);
-    if (!day) {
-      skipped++;
-      continue;
-    }
+  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso5()).run();
+  const CLAIM_STALE_MS = 20 * 6e4;
+  const claimChannel = async (row, day, channel, slugs) => {
+    const stamp = nowIso5();
+    const ins = await env.DB.prepare(
+      `INSERT INTO sent_log (subscriber_id,day,channel,slugs_json,ok,detail,created_at)
+       VALUES (?,?,?,?,0,?,?) ON CONFLICT(subscriber_id,day,channel) DO NOTHING`
+    ).bind(row.id, day, channel, JSON.stringify(slugs), "sending:" + stamp, stamp).run();
+    if (!ins?.meta || ins.meta.changes > 0) return true;
+    const staleBefore = new Date(now.getTime() - CLAIM_STALE_MS).toISOString();
+    const upd = await env.DB.prepare(
+      `UPDATE sent_log SET slugs_json=?,detail=?,created_at=?
+       WHERE subscriber_id=? AND day=? AND channel=? AND ok=0
+         AND (detail IS NULL OR detail NOT LIKE 'sending:%' OR created_at<?)`
+    ).bind(JSON.stringify(slugs), "sending:" + stamp, stamp, row.id, day, channel, staleBefore).run();
+    return !upd?.meta || upd.meta.changes > 0;
+  };
+  for (const { row, prefs, day } of dueList) {
     const { results: log } = await env.DB.prepare(
-      "SELECT day,channel,slugs_json,ok FROM sent_log WHERE subscriber_id=?"
+      "SELECT day,channel,slugs_json,ok,detail,created_at FROM sent_log WHERE subscriber_id=?"
     ).bind(row.id).all();
     const todayLog = log.filter((l) => l.day === day);
     const doneToday = new Set(todayLog.filter((l) => l.ok).map((l) => l.channel));
+    const claimedFresh = new Set(todayLog.filter((l) => !l.ok && String(l.detail || "").startsWith("sending:") && now - new Date(l.created_at) < CLAIM_STALE_MS).map((l) => l.channel));
     const wanted = ["email", "push"].filter((c) => prefs.channel === "both" || prefs.channel === c);
-    const pending = wanted.filter((c) => !doneToday.has(c));
+    const pending = wanted.filter((c) => !doneToday.has(c) && !claimedFresh.has(c));
     if (!pending.length) {
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso3(), row.id).run();
+      if (claimedFresh.size) {
+        claimed++;
+        skipped++;
+        continue;
+      }
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso5(), row.id).run();
       skipped++;
       continue;
     }
@@ -2905,16 +4565,28 @@ async function runDaily(env, deps = {}) {
     const unsubscribeToken = await sha256Hex("unsubscribe:" + row.manage_token_hash);
     await env.DB.prepare("UPDATE subscribers SET unsubscribe_token_hash=? WHERE id=?").bind(await sha256Hex(unsubscribeToken), row.id).run();
     const unsubscribeUrl = `${base2(env)}/unsubscribe?token=${unsubscribeToken}&lang=${prefs.lang}`;
-    const content = digestContent(rows, prefs, { unsubscribeUrl, appUrl: `${base2(env)}/open/opportunities`, date: now });
-    const slugs = rows.map((r) => r.item.slug);
+    const slugs = parseDigestSlugs(rows.map((r) => r.item.slug));
+    const content = digestContent(rows, prefs, {
+      unsubscribeUrl,
+      appUrl: digestDeepLink(base2(env), slugs, prefs.lang),
+      date: now
+    });
     const results = {};
-    if (pending.includes("email")) {
+    const owned = /* @__PURE__ */ new Set();
+    for (const channel of pending) {
+      if (await claimChannel(row, day, channel, slugs)) owned.add(channel);
+      else {
+        results[channel] = { ok: false, detail: "claimed_elsewhere" };
+        claimed++;
+      }
+    }
+    if (owned.has("email")) {
       const r = await sendWithRetry(() => sendEmail(env, { to: row.email, subject: content.subject, text: content.text, html: content.html, headers: { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }));
       results.email = r;
       await logSend(row, day, "email", slugs, r);
       if (!r.ok && !r.skipped) failed++;
     }
-    if (pending.includes("push")) {
+    if (owned.has("push")) {
       const { results: tokens2 } = await env.DB.prepare("SELECT device_token FROM push_tokens WHERE subscriber_id=?").bind(row.id).all();
       let pushOk = false, detail = tokens2.length ? "" : "no_device_token", status = null;
       for (const t of tokens2) {
@@ -2922,7 +4594,9 @@ async function runDaily(env, deps = {}) {
           deviceToken: t.device_token,
           title: content.pushTitle,
           body: content.pushBody,
-          data: { day, slug: rows[0]?.item?.slug || "", open: "notifications" }
+          /* slugs = the exact digest list; slug kept for older app
+             versions, which open the first opportunity's detail. */
+          data: { day, slug: slugs[0] || "", slugs: slugs.join(","), open: "digest" }
         }));
         pushOk = pushOk || r2.ok;
         detail = r2.detail || detail;
@@ -2935,19 +4609,23 @@ async function runDaily(env, deps = {}) {
       await logSend(row, day, "push", slugs, r);
       if (!r.ok) failed++;
     }
-    const allDone = wanted.every((c) => doneToday.has(c) || results[c]?.ok);
+    const { results: freshLog } = await env.DB.prepare(
+      "SELECT day,channel,ok FROM sent_log WHERE subscriber_id=?"
+    ).bind(row.id).all();
+    for (const l of freshLog) if (l.day === day && l.ok) doneToday.add(l.channel);
+    const allDone = wanted.every((c) => doneToday.has(c) || results[c]?.ok || c === "push" && results.push?.detail === "no_device_token" && wanted.includes("email"));
     if (allDone) {
       sent++;
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso3(), row.id).run();
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso5(), row.id).run();
     }
   }
-  return { ok: true, subscribers: subscribers.length, sent, skipped, failed, retried, noSuitable };
+  return { ok: true, subscribers: subscribers.length, due: dueList.length, sent, skipped, failed, retried, noSuitable, claimed };
 }
 var worker_default = {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type,authorization", "access-control-allow-methods": "GET,POST,OPTIONS" } });
-    if (url.pathname === "/health") return json6({
+    if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type,authorization", "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS" } });
+    if (url.pathname === "/health") return json8({
       ok: true,
       service: "scholartips-subscription",
       emailConfigured: !!(env.BREVO_API_KEY && env.SENDER_EMAIL),
@@ -2956,12 +4634,14 @@ var worker_default = {
       adminAccounts: true,
       aiConfigured: !!env.AI,
       feedback: true,
-      analytics: "aggregate"
+      analytics: "aggregate",
+      packagesEnabled: packagesEnabled(env),
+      servicesEnabled: servicesEnabled(env)
     });
     if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env);
     if (url.pathname === "/confirm") return handleConfirm(url, env);
     if (url.pathname === "/unsubscribe") return handleUnsubscribe(req, url, env);
-    if (url.pathname === "/open/opportunities") return handleOpenOpportunities(url);
+    if (url.pathname === "/open/opportunities") return handleOpenOpportunities(url, env);
     if (url.pathname === "/.well-known/assetlinks.json") return new Response(JSON.stringify([{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: "org.scholartips.portal", sha256_cert_fingerprints: ["32:1C:5C:74:34:65:AA:C2:33:2E:9F:86:13:BF:A6:69:9B:50:D5:24:06:84:7F:79:09:37:2A:28:C4:AD:55:AC"] } }]), { headers: { "content-type": "application/json" } });
     if (url.pathname === "/preferences") return handlePreferences(req, url, env);
     if (url.pathname === "/push-token" && req.method === "POST") return handlePushToken(req, env);
@@ -2969,6 +4649,8 @@ var worker_default = {
     if (url.pathname === "/assistant-ai" && req.method === "POST") return handleAssistantAi(req, env);
     if (url.pathname === "/feedback" && req.method === "POST") return handleFeedbackSubmit(req, env);
     if (url.pathname === "/analytics/events" && req.method === "POST") return handleAnalyticsEvents(req, env);
+    if (url.pathname.startsWith("/services/") || url.pathname.startsWith("/admin/services")) return handleServices(req, env, url);
+    if (url.pathname.startsWith("/packages/") || url.pathname.startsWith("/admin/packages/")) return handlePackages(req, env, url);
     if (url.pathname.startsWith("/admin/feedback") || url.pathname.startsWith("/admin/analytics")) {
       const r = await handleFeedbackAdmin(req, env, url);
       if (r) return r;
@@ -2981,17 +4663,48 @@ var worker_default = {
       await audit(env, req, { user: auth.user, action: "podcast_upload", detail: "status=" + res.status });
       return res;
     }
+    if (url.pathname === "/subscription-stats" && req.method === "GET") {
+      if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`)
+        return json8({ ok: false, error: "unauthorized" }, 401);
+      const day = nowIso5().slice(0, 10);
+      const byStatus = await env.DB.prepare("SELECT status,COUNT(*) n FROM subscribers GROUP BY status").all();
+      const todayLog = await env.DB.prepare(
+        "SELECT channel,ok,COUNT(*) n FROM sent_log WHERE day=? GROUP BY channel,ok"
+      ).bind(day).all();
+      const failDetail = await env.DB.prepare(
+        "SELECT channel,substr(detail,1,60) detail,COUNT(*) n FROM sent_log WHERE day=? AND ok=0 GROUP BY channel,detail"
+      ).bind(day).all();
+      const pushN = await env.DB.prepare("SELECT COUNT(*) n FROM push_tokens").first();
+      const sentToday = await env.DB.prepare(
+        "SELECT COUNT(*) n FROM subscribers WHERE last_sent_day=?"
+      ).bind(day).first();
+      return json8({
+        ok: true,
+        day,
+        subscribersByStatus: byStatus.results,
+        sentLogToday: todayLog.results,
+        failuresToday: failDetail.results,
+        pushTokens: pushN?.n ?? 0,
+        lastSentToday: sentToday?.n ?? 0,
+        serverTime: nowIso5()
+      });
+    }
     if (url.pathname === "/run-daily" && req.method === "POST") {
       if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`)
-        return json6({ ok: false, error: "unauthorized" }, 401);
-      return json6(await runDaily(env));
+        return json8({ ok: false, error: "unauthorized" }, 401);
+      return json8(await runDaily(env));
     }
-    return json6({ ok: false, error: "not_found" }, 404);
+    return json8({ ok: false, error: "not_found" }, 404);
   },
-  async scheduled(event, env, ctx) {
+  async scheduled(event3, env, ctx) {
     ctx.waitUntil(runDaily(env));
-    ctx.waitUntil(cleanupFeedbackAnalytics(env).catch(() => {
-    }));
+    const minute = new Date(event3?.scheduledTime || Date.now()).getUTCMinutes();
+    if (minute < CRON_INTERVAL_MINUTES) {
+      ctx.waitUntil(cleanupFeedbackAnalytics(env).catch(() => {
+      }));
+      ctx.waitUntil(cleanupServices(env).catch(() => {
+      }));
+    }
   }
 };
 export {
