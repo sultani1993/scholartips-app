@@ -1,29 +1,36 @@
 name = "scholartips-subscription"
 main = "worker-bundle.js"
-compatibility_date = "2025-12-25"
+compatibility_date = "2026-12-23"
 workers_dev = true
 
-# Every 5 minutes (UTC): digest at each subscriber's chosen local time.
+# Every 5 minutes (UTC): each subscriber is sent once per local day at
+# their chosen local time (first tick at/after it, <=5 min late).
+# Was hourly "7 * * * *", which delivered up to 59 minutes late.
 [triggers]
 crons = ["*/5 * * * *"]
 
 [vars]
 FEED_URL = "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json"
 SENDER_NAME = "ScholarTips"
+# Set after first deploy (the workers.dev URL or api.scholartips.eu):
+PUBLIC_BASE_URL = "https://scholartips-subscription.alem-sultani786.workers.dev"
 SENDER_EMAIL = "daily@scholartips.eu"
 # Afghanistan packages: prepared but INACTIVE until after Play public release/popularity.
 PACKAGES_ENABLED = "false"
 # Human services (document review / consultation): prepared, INACTIVE by default.
 SERVICES_ENABLED = "true"
 SERVICES_PAYMENT_ACTIVE = "false"
-PUBLIC_BASE_URL = "https://scholartips-subscription.alem-sultani786.workers.dev"
 
+# Create with: npx wrangler d1 create scholartips-subscription
+# then paste the database_id here.
 [[d1_databases]]
 binding = "DB"
 database_name = "scholartips-subscription"
 database_id = "3d05a09e-3072-4a9c-b269-deeeb624c4cb"
 
-# Trigger Cloudflare Workers build (comment only, no functional change).
+# Secrets (never commit): npx wrangler secret put BREVO_API_KEY
+#                         npx wrangler secret put FCM_SERVICE_ACCOUNT_JSON
+#                         npx wrangler secret put ADMIN_TOKEN
 
 # Cloudflare Workers AI fallback (free daily Neurons; rules fallback after quota).
 [ai]
