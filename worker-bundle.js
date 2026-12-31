@@ -605,12 +605,182 @@ async function handlePodcastUpload(req, env) {
     detail: "main kept moving; tap Publish again, draft kept"
   }, 409);
 }
+async function handlePodcastDelete(req, env) {
+  if (!env.GITHUB_TOKEN) return json({ ok: false, error: "podcast_not_configured" }, 503);
+  let body;
+  try {
+    body = await req.json();
+  } catch (e) {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+  const slug = String(body && body.slug || "").trim();
+  if (!slug || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(slug)) return json({ ok: false, error: "bad_slug" }, 400);
+  const repo = env.GITHUB_REPO || "sultani1993/scholartips-app";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ref = await ghJson(env, "git/ref/heads/main");
+    if (!ref.r.ok || !ref.data?.object?.sha) return ghError("github_ref_read_failed", ref.r, ref.data);
+    const headSha = ref.data.object.sha;
+    const commit = await ghJson(env, `git/commits/${headSha}`);
+    if (!commit.r.ok || !commit.data?.tree?.sha) return ghError("github_commit_read_failed", commit.r, commit.data);
+    const meta = await ghJson(env, "contents/feed.json?ref=main");
+    if (!meta.r.ok || !meta.data?.sha) return ghError("github_feed_read_failed", meta.r, meta.data);
+    const blob = await ghJson(env, `git/blobs/${meta.data.sha}`);
+    if (!blob.r.ok || typeof blob.data?.content !== "string") return ghError("github_feed_blob_failed", blob.r, blob.data);
+    let feed;
+    try {
+      feed = JSON.parse(fromB64Text(blob.data.content));
+    } catch (e) {
+      return json({ ok: false, error: "feed_parse_failed", retryable: false }, 502);
+    }
+    const items = Array.isArray(feed.podcastItems) ? feed.podcastItems : [];
+    const idx = items.findIndex((p) => p && p.slug === slug);
+    if (idx < 0) return json({ ok: false, error: "episode_not_found" }, 404);
+    const ep = items[idx];
+    feed.podcastItems = items.filter((_, i) => i !== idx);
+    feed.updatedAt = (/* @__PURE__ */ new Date()).toISOString().replace(/\.\d+Z$/, "+00:00");
+    const fb = await ghJson(env, "git/blobs", {
+      method: "POST",
+      body: JSON.stringify({ content: b64Text(JSON.stringify(feed, null, 1) + "\n"), encoding: "base64" })
+    });
+    if (!fb.r.ok || !fb.data?.sha) return ghError("github_feed_blob_write_failed", fb.r, fb.data);
+    const treeEntries = [{ path: "feed.json", mode: "100644", type: "blob", sha: fb.data.sha }];
+    let audioPath = "";
+    const m = String(ep.audioUrl || "").match(new RegExp("^https://raw\\.githubusercontent\\.com/" + repo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "/main/(podcast/[A-Za-z0-9._-]+)$"));
+    if (m) {
+      audioPath = m[1];
+      treeEntries.push({ path: audioPath, mode: "100644", type: "blob", sha: null });
+    }
+    const tree = await ghJson(env, "git/trees", { method: "POST", body: JSON.stringify({
+      base_tree: commit.data.tree.sha,
+      tree: treeEntries
+    }) });
+    if (!tree.r.ok || !tree.data?.sha) return ghError("github_tree_failed", tree.r, tree.data);
+    const nc = await ghJson(env, "git/commits", { method: "POST", body: JSON.stringify({
+      message: `Delete podcast episode ${slug}`,
+      tree: tree.data.sha,
+      parents: [headSha]
+    }) });
+    if (!nc.r.ok || !nc.data?.sha) return ghError("github_commit_failed", nc.r, nc.data);
+    const upd = await ghJson(env, "git/refs/heads/main", {
+      method: "PATCH",
+      body: JSON.stringify({ sha: nc.data.sha, force: false })
+    });
+    if (upd.r.ok) return json({
+      ok: true,
+      slug,
+      episodes: feed.podcastItems.length,
+      audioDeleted: !!audioPath,
+      commit: nc.data.sha
+    });
+    if (upd.r.status !== 409 && upd.r.status !== 422)
+      return ghError("github_ref_update_failed", upd.r, upd.data);
+  }
+  return json({ ok: false, error: "github_feed_conflict", retryable: true }, 409);
+}
+async function handlePodcastEdit(req, env) {
+  if (!env.GITHUB_TOKEN) return json({ ok: false, error: "podcast_not_configured" }, 503);
+  let body;
+  try {
+    body = await req.json();
+  } catch (e) {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+  const slug = String(body && body.slug || "").trim();
+  if (!slug || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(slug)) return json({ ok: false, error: "bad_slug" }, 400);
+  const str = (v, max) => v == null ? null : String(v).slice(0, max);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ref = await ghJson(env, "git/ref/heads/main");
+    if (!ref.r.ok || !ref.data?.object?.sha) return ghError("github_ref_read_failed", ref.r, ref.data);
+    const headSha = ref.data.object.sha;
+    const commit = await ghJson(env, `git/commits/${headSha}`);
+    if (!commit.r.ok || !commit.data?.tree?.sha) return ghError("github_commit_read_failed", commit.r, commit.data);
+    const meta = await ghJson(env, "contents/feed.json?ref=main");
+    if (!meta.r.ok || !meta.data?.sha) return ghError("github_feed_read_failed", meta.r, meta.data);
+    const blob = await ghJson(env, `git/blobs/${meta.data.sha}`);
+    if (!blob.r.ok || typeof blob.data?.content !== "string") return ghError("github_feed_blob_failed", blob.r, blob.data);
+    let feed;
+    try {
+      feed = JSON.parse(fromB64Text(blob.data.content));
+    } catch (e) {
+      return json({ ok: false, error: "feed_parse_failed", retryable: false }, 502);
+    }
+    const items = Array.isArray(feed.podcastItems) ? feed.podcastItems : [];
+    const idx = items.findIndex((p) => p && p.slug === slug);
+    if (idx < 0) return json({ ok: false, error: "episode_not_found" }, 404);
+    const prev = items[idx], ep = { ...prev };
+    const fields = {
+      titleFa: 200,
+      titleEn: 200,
+      descriptionFa: 4e3,
+      descriptionEn: 4e3,
+      categoryFa: 80,
+      categoryEn: 80,
+      transcriptFa: 6e4,
+      transcriptEn: 6e4
+    };
+    for (const [k, max] of Object.entries(fields)) {
+      const v = str(body[k], max);
+      if (v != null) ep[k] = v.trim();
+    }
+    if (!ep.titleFa && !ep.titleEn) return json({ ok: false, error: "title_required" }, 400);
+    if (typeof body.chapters === "string") ep.chapters = parseChapters(body.chapters);
+    else if (Array.isArray(body.chapters)) {
+      ep.chapters = body.chapters.filter((c) => c && (c.titleFa || c.titleEn)).slice(0, 50).map((c) => ({
+        t: Math.max(0, Math.round(Number(c.t) || 0)),
+        titleFa: String(c.titleFa || c.titleEn).slice(0, 120),
+        titleEn: String(c.titleEn || c.titleFa).slice(0, 120)
+      })).sort((a, b) => a.t - b.t);
+    }
+    if (Array.isArray(body.relatedLinks)) {
+      ep.relatedLinks = body.relatedLinks.slice(0, 10).filter((x) => x && (x.titleFa || x.titleEn)).map((x) => ({
+        titleFa: String(x.titleFa || x.titleEn).slice(0, 120),
+        titleEn: String(x.titleEn || x.titleFa).slice(0, 120),
+        ...x.view && /^[a-z-]{2,30}$/.test(x.view) ? { view: x.view } : {},
+        ...x.url && /^https:\/\//.test(x.url) ? { url: String(x.url).slice(0, 500) } : {}
+      })).filter((x) => x.view || x.url);
+    }
+    ep.id = prev.id || "podcast-" + slug;
+    ep.slug = slug;
+    ep.audioUrl = prev.audioUrl || "";
+    ep.durationSec = prev.durationSec || 0;
+    ep.publishedAt = prev.publishedAt;
+    ep.addedAt = prev.addedAt || prev.publishedAt;
+    ep.updatedAt = (/* @__PURE__ */ new Date()).toISOString().replace(/\.\d+Z$/, "+00:00");
+    items[idx] = ep;
+    feed.podcastItems = items;
+    feed.updatedAt = ep.updatedAt;
+    const fb = await ghJson(env, "git/blobs", {
+      method: "POST",
+      body: JSON.stringify({ content: b64Text(JSON.stringify(feed, null, 1) + "\n"), encoding: "base64" })
+    });
+    if (!fb.r.ok || !fb.data?.sha) return ghError("github_feed_blob_write_failed", fb.r, fb.data);
+    const tree = await ghJson(env, "git/trees", { method: "POST", body: JSON.stringify({
+      base_tree: commit.data.tree.sha,
+      tree: [{ path: "feed.json", mode: "100644", type: "blob", sha: fb.data.sha }]
+    }) });
+    if (!tree.r.ok || !tree.data?.sha) return ghError("github_tree_failed", tree.r, tree.data);
+    const nc = await ghJson(env, "git/commits", { method: "POST", body: JSON.stringify({
+      message: `Edit podcast episode ${slug}`,
+      tree: tree.data.sha,
+      parents: [headSha]
+    }) });
+    if (!nc.r.ok || !nc.data?.sha) return ghError("github_commit_failed", nc.r, nc.data);
+    const upd = await ghJson(env, "git/refs/heads/main", {
+      method: "PATCH",
+      body: JSON.stringify({ sha: nc.data.sha, force: false })
+    });
+    if (upd.r.ok) return json({ ok: true, slug, episode: ep, commit: nc.data.sha });
+    if (upd.r.status !== 409 && upd.r.status !== 422)
+      return ghError("github_ref_update_failed", upd.r, upd.data);
+  }
+  return json({ ok: false, error: "github_feed_conflict", retryable: true }, 409);
+}
 
 // src/auth.js
 var ROLES = ["owner", "admin", "editor"];
 var PERMISSIONS = {
-  owner: ["podcast:upload", "admins:manage", "audit:view", "content:manage", "feedback:manage", "analytics:view", "packages:manage", "services:manage"],
-  admin: ["podcast:upload", "content:manage", "feedback:manage", "analytics:view", "packages:manage", "services:manage"],
+  owner: ["podcast:upload", "podcast:delete", "admins:manage", "audit:view", "content:manage", "feedback:manage", "analytics:view", "packages:manage", "services:manage"],
+  admin: ["podcast:upload", "podcast:delete", "content:manage", "feedback:manage", "analytics:view", "packages:manage", "services:manage"],
   editor: ["podcast:upload"]
 };
 var can = (user, perm) => !!user && user.status === "active" && (PERMISSIONS[user.role] || []).includes(perm);
@@ -4661,6 +4831,20 @@ var worker_default = {
       if (auth.error) return auth.error;
       const res = await handlePodcastUpload(req, env);
       await audit(env, req, { user: auth.user, action: "podcast_upload", detail: "status=" + res.status });
+      return res;
+    }
+    if (url.pathname === "/podcast-delete" && req.method === "POST") {
+      const auth = await requirePerm(req, env, "podcast:delete");
+      if (auth.error) return auth.error;
+      const res = await handlePodcastDelete(req, env);
+      await audit(env, req, { user: auth.user, action: "podcast_delete", detail: "status=" + res.status });
+      return res;
+    }
+    if (url.pathname === "/podcast-edit" && req.method === "POST") {
+      const auth = await requirePerm(req, env, "podcast:upload");
+      if (auth.error) return auth.error;
+      const res = await handlePodcastEdit(req, env);
+      await audit(env, req, { user: auth.user, action: "podcast_edit", detail: "status=" + res.status });
       return res;
     }
     if (url.pathname === "/subscription-stats" && req.method === "GET") {
