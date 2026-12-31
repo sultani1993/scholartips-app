@@ -1585,6 +1585,120 @@ async function enhanceVerifyWithAi(result, { text = "", pageText = "", lang = "f
     return base3;
   }
 }
+var decodeEntities = (s) => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+function parseBingRss(xml) {
+  const out = [];
+  for (const m of String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const b = m[1];
+    const get = (t) => decodeEntities((b.match(new RegExp("<" + t + ">([\\s\\S]*?)</" + t + ">")) || [])[1]);
+    const title = get("title"), url = get("link"), snippet = get("description");
+    if (title && /^https?:\/\//.test(url)) out.push({ title: cap(title, 180), url: cap(url, 500), snippet: cap(snippet, 320) });
+    if (out.length >= 6) break;
+  }
+  return out;
+}
+function parseDdgLite(html) {
+  const out = [];
+  const re = /<a[^>]+class=['"]result-link['"][^>]+href=['"]([^'"]+)['"][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const m of String(html || "").matchAll(re)) {
+    let url = decodeEntities(m[1]);
+    const u = url.match(/[?&]uddg=([^&]+)/);
+    if (u) {
+      try {
+        url = decodeURIComponent(u[1]);
+      } catch {
+      }
+    }
+    const title = decodeEntities(m[2]);
+    if (title && /^https?:\/\//.test(url)) out.push({ title: cap(title, 180), url: cap(url, 500), snippet: "" });
+    if (out.length >= 6) break;
+  }
+  return out;
+}
+async function webSearch(query, deps) {
+  const fetchFn = deps.fetchFn || fetch;
+  const ua = { "user-agent": "Mozilla/5.0 (compatible; ScholarTips/1.0)" };
+  try {
+    const r = await withTimeout(fetchFn(
+      "https://www.bing.com/search?format=rss&q=" + encodeURIComponent(query),
+      { headers: ua }
+    ), deps.webTimeoutMs ?? 9e3);
+    if (r.ok) {
+      const items = parseBingRss(await r.text());
+      if (items.length) return items;
+    }
+  } catch {
+  }
+  try {
+    const r = await withTimeout(fetchFn(
+      "https://lite.duckduckgo.com/lite/?q=" + encodeURIComponent(query),
+      { headers: ua }
+    ), deps.webTimeoutMs ?? 9e3);
+    if (r.ok) return parseDdgLite(await r.text());
+  } catch {
+  }
+  return [];
+}
+async function handleAssistantChat(req, env = {}, deps = {}) {
+  if (req.method !== "POST") return json3({ ok: false, error: "method_not_allowed" }, 405);
+  const rate = aiRateLimited(req, deps);
+  if (rate.limited) return json3({ ok: false, error: "rate_limited", retryAfterSeconds: rate.retryAfter }, 429);
+  let body;
+  try {
+    const raw = await req.text();
+    if (new TextEncoder().encode(raw).byteLength > 49152) return json3({ ok: false, error: "body_too_large" }, 413);
+    body = JSON.parse(raw || "{}");
+  } catch {
+    return json3({ ok: false, error: "bad_json" }, 400);
+  }
+  const query = cap(body.query ?? body.question, 1e3).trim();
+  const lang = body.lang === "en" ? "en" : "fa";
+  const items = sanitizeItems(body.items);
+  const history = (Array.isArray(body.history) ? body.history : []).slice(-6).map((h) => ({ role: h?.role === "assistant" ? "assistant" : "user", text: cap(h?.text, 500) })).filter((h) => h.text);
+  if (!query) return json3({ ok: false, error: "empty_input" }, 400);
+  const web = await webSearch(query, deps);
+  const googleUrl = "https://www.google.com/search?q=" + encodeURIComponent(query);
+  const fallbackFa = (items.length ? `\u0627\u0648\u0644 ${items.length} \u0641\u0631\u0635\u062A \u0628\u0631\u0631\u0633\u06CC\u200C\u0634\u062F\u0647 \u0627\u0632 \u0627\u067E \u0631\u0627 \u0646\u0634\u0627\u0646 \u062F\u0627\u062F\u0645. ` : "\u062F\u0631 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0628\u0631\u0631\u0633\u06CC\u200C\u0634\u062F\u0647 \u0627\u067E \u0645\u0648\u0631\u062F \u062F\u0642\u06CC\u0642\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F. ") + (web.length ? "\u0628\u0639\u062F \u0627\u0632 \u0622\u0646 \u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0639\u0645\u0648\u0645\u06CC \u0648\u0628 \u0622\u0645\u062F\u0647 \u0627\u0633\u062A\u061B \u0628\u0631\u0631\u0633\u06CC\u200C\u0634\u062F\u0647 \u0646\u06CC\u0633\u062A \u0648 \u067E\u06CC\u0634 \u0627\u0632 \u0647\u0631 \u067E\u0631\u062F\u0627\u062E\u062A \u062F\u0631 \u0635\u0641\u062D\u0647 \u0631\u0633\u0645\u06CC \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F." : "\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0639\u0645\u0648\u0645\u06CC \u0648\u0628 \u0647\u0645 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u067E\u0631\u0633\u0634 \u0631\u0627 \u062F\u0642\u06CC\u0642\u200C\u062A\u0631 \u0628\u0646\u0648\u06CC\u0633\u06CC\u062F \u06CC\u0627 \xAB\u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0641\u0631\u0635\u062A\xBB \u0628\u062F\u0647\u06CC\u062F.");
+  const fallbackEn = (items.length ? `First, ${items.length} verified app opportunities are shown. ` : "No exact match in the app verified opportunities. ") + (web.length ? "General web information follows; it is unverified \u2014 check the official page before paying anything." : "No general web information found either; refine the question or request an opportunity.");
+  const base3 = {
+    ok: true,
+    aiUsed: false,
+    aiProvider: null,
+    aiModel: null,
+    answerFa: fallbackFa,
+    answerEn: fallbackEn,
+    web,
+    googleUrl,
+    followUpsFa: ["\u0641\u0642\u0637 \u0641\u0627\u0646\u062F \u06A9\u0627\u0645\u0644 \u0646\u0634\u0627\u0646 \u0628\u062F\u0647", "\u0645\u0647\u0644\u062A \u0646\u0632\u062F\u06CC\u06A9\u200C\u062A\u0631\u0647\u0627 \u06A9\u062F\u0627\u0645 \u0627\u0633\u062A\u061F", "\u0628\u0631\u0627\u06CC \u0627\u0641\u063A\u0627\u0646\u200C\u0647\u0627 \u0648\u0627\u062C\u062F \u0634\u0631\u0627\u06CC\u0637 \u0627\u0633\u062A\u061F"],
+    followUpsEn: ["Show fully funded only", "Which deadlines are nearest?", "Is it eligible for Afghans?"]
+  };
+  try {
+    const { parsed, provider, model } = await callAi(env, deps, {
+      system: GROUND_RULES + ' You are a chatbot. Answer the user question conversationally in the user language, using ONLY: (1) APP_RECORDS = verified ScholarTips opportunities, mention these FIRST; (2) WEB_RESULTS = general unverified web snippets, mention after, clearly as unverified general information. Never invent eligibility, deadlines, funding or fees; Afghanistan-not-named must be flagged; warn before any payment. JSON shape: {"answerFa":"2-4 short sentences","answerEn":"2-4 short sentences","followUpsFa":["short follow-up question"],"followUpsEn":["short follow-up question"]}. No URLs in text. At most 3 follow-ups.',
+      user: "<data>\n" + JSON.stringify({ query, lang, history, APP_RECORDS: items, WEB_RESULTS: web }) + "\n</data>"
+    });
+    const answerFa = cleanText(parsed.answerFa, 900);
+    const answerEn = cleanText(parsed.answerEn, 900);
+    if (!answerFa && !answerEn) return json3(base3);
+    const fu = (v, d) => {
+      const a = (Array.isArray(v) ? v : []).slice(0, 3).map((x) => cleanText(x, 90)).filter(Boolean);
+      return a.length ? a : d;
+    };
+    return json3({
+      ...base3,
+      aiUsed: true,
+      aiProvider: provider,
+      aiModel: model,
+      answerFa: groundedSummary(answerFa, items, fallbackFa),
+      answerEn: groundedSummary(answerEn, items, fallbackEn),
+      followUpsFa: fu(parsed.followUpsFa, base3.followUpsFa),
+      followUpsEn: fu(parsed.followUpsEn, base3.followUpsEn)
+    });
+  } catch (e) {
+    const code = String(e?.code || e?.message || "ai_failed").slice(0, 60);
+    return json3({ ...base3, aiError: /quota|neuron|limit/i.test(code) ? "quota" : /timeout/i.test(code) ? "timeout" : "model_unavailable" });
+  }
+}
 
 // src/verify.js
 var DEFAULT_FEED_URL = "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json";
@@ -5262,6 +5376,7 @@ var worker_default = {
     if (url.pathname === "/push-token" && req.method === "POST") return handlePushToken(req, env);
     if (url.pathname === "/verify-opportunity" && req.method === "POST") return handleVerifyOpportunity(req, env);
     if (url.pathname === "/assistant-ai" && req.method === "POST") return handleAssistantAi(req, env);
+    if (url.pathname === "/assistant-chat" && req.method === "POST") return handleAssistantChat(req, env);
     if (url.pathname === "/feedback" && req.method === "POST") return handleFeedbackSubmit(req, env);
     if (url.pathname === "/analytics/events" && req.method === "POST") return handleAnalyticsEvents(req, env);
     if (url.pathname === "/demand/signal" && req.method === "POST") return handleDemandSignal(req, env);
