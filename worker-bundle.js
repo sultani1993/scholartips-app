@@ -230,14 +230,18 @@ function digestContent(rows, prefs, { unsubscribeUrl = "", appUrl = APP_OPEN_URL
   const day = date.toISOString().slice(0, 10);
   const freqFa = { daily: "\u0631\u0648\u0632\u0627\u0646\u0647", weekly: "\u0647\u0641\u062A\u06AF\u06CC", monthly: "\u0645\u0627\u0647\u0627\u0646\u0647" }[prefs.frequency] || "\u0631\u0648\u0632\u0627\u0646\u0647";
   const freqEn = { daily: "daily", weekly: "weekly", monthly: "monthly" }[prefs.frequency] || "daily";
-  const subject = en ? `Your ${freqEn} ScholarTips digest \u2014 ${rows.length} suitable ${rows.length === 1 ? "opportunity" : "opportunities"} for you` : `\u062E\u0644\u0627\u0635\u0647 ${freqFa} \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u2014 ${rows.length} \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC \u0634\u0645\u0627`;
+  const rowUnknown = (r) => r.gateStatus === "unknown";
+  const profileIncomplete = rows.some(rowUnknown);
+  const completeProfile = en ? "Complete your profile for an exact match" : "\u0628\u0631\u0627\u06CC \u062A\u0646\u0627\u0633\u0628 \u062F\u0642\u06CC\u0642\u060C \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0631\u0627 \u06A9\u0627\u0645\u0644 \u06A9\u0646\u06CC\u062F";
+  const matchLabel = (r) => rowUnknown(r) ? completeProfile : `${r.score}% ${en ? "match" : "\u062A\u0646\u0627\u0633\u0628"}`;
+  const subject = profileIncomplete ? en ? `Your ${freqEn} ScholarTips digest \u2014 ${rows.length} fresh ${rows.length === 1 ? "opportunity" : "opportunities"}; complete your profile for an exact match` : `\u062E\u0644\u0627\u0635\u0647 ${freqFa} \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u2014 ${rows.length} \u0641\u0631\u0635\u062A \u062A\u0627\u0632\u0647\u061B \u0628\u0631\u0627\u06CC \u062A\u0646\u0627\u0633\u0628 \u062F\u0642\u06CC\u0642\u060C \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0631\u0627 \u06A9\u0627\u0645\u0644 \u06A9\u0646\u06CC\u062F` : en ? `Your ${freqEn} ScholarTips digest \u2014 ${rows.length} suitable ${rows.length === 1 ? "opportunity" : "opportunities"} for you` : `\u062E\u0644\u0627\u0635\u0647 ${freqFa} \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u2014 ${rows.length} \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC \u0634\u0645\u0627`;
   const hello = en ? "Hello dear friend," : "\u0633\u0644\u0627\u0645 \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632\u060C";
-  const intro = en ? `We searched the newest scholarships for your profile and found ${rows.length} suitable ${rows.length === 1 ? "opportunity" : "opportunities"} for you. Take a look \u2014 one of them may be the door you have been waiting for.` : `\u062A\u0627\u0632\u0647\u200C\u062A\u0631\u06CC\u0646 \u0628\u0648\u0631\u0633\u06CC\u0647\u200C\u0647\u0627 \u0631\u0627 \u0628\u0631\u0627\u06CC \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0631\u062F\u06CC\u0645 \u0648 ${rows.length} \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u067E\u06CC\u062F\u0627 \u0634\u062F. \u0646\u06AF\u0627\u0647\u06CC \u0628\u06CC\u0646\u062F\u0627\u0632\u06CC\u062F\u061B \u0634\u0627\u06CC\u062F \u06CC\u06A9\u06CC \u0627\u0632 \u0647\u0645\u06CC\u0646\u200C\u0647\u0627 \u0647\u0645\u0627\u0646 \u062F\u0631\u06CC \u0628\u0627\u0634\u062F \u06A9\u0647 \u0645\u0646\u062A\u0638\u0631\u0634 \u0628\u0648\u062F\u06CC\u062F.`;
+  const intro = profileIncomplete ? en ? `Here are ${rows.length} fresh ${rows.length === 1 ? "opportunity" : "opportunities"} to look at. Your profile is not complete yet, so we cannot show an exact match percentage \u2014 complete your profile in the app and we will show the exact match for each opportunity.` : `${rows.length} \u0641\u0631\u0635\u062A \u062A\u0627\u0632\u0647 \u0631\u0627 \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0622\u0648\u0631\u062F\u06CC\u0645 \u062A\u0627 \u0646\u06AF\u0627\u0647\u06CC \u0628\u06CC\u0646\u062F\u0627\u0632\u06CC\u062F. \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0647\u0646\u0648\u0632 \u06A9\u0627\u0645\u0644 \u0646\u06CC\u0633\u062A\u060C \u067E\u0633 \u062F\u0631\u0635\u062F \u062A\u0646\u0627\u0633\u0628 \u062F\u0642\u06CC\u0642 \u0631\u0627 \u0646\u0634\u0627\u0646 \u0646\u0645\u06CC\u200C\u062F\u0647\u06CC\u0645\u061B \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0631\u0627 \u062F\u0631 \u0627\u067E \u06A9\u0627\u0645\u0644 \u06A9\u0646\u06CC\u062F \u062A\u0627 \u062A\u0646\u0627\u0633\u0628 \u062F\u0642\u06CC\u0642 \u0647\u0631 \u0641\u0631\u0635\u062A \u0631\u0627 \u0646\u0634\u0627\u0646 \u062F\u0647\u06CC\u0645.` : en ? `We searched the newest scholarships for your profile and found ${rows.length} suitable ${rows.length === 1 ? "opportunity" : "opportunities"} for you. Take a look \u2014 one of them may be the door you have been waiting for.` : `\u062A\u0627\u0632\u0647\u200C\u062A\u0631\u06CC\u0646 \u0628\u0648\u0631\u0633\u06CC\u0647\u200C\u0647\u0627 \u0631\u0627 \u0628\u0631\u0627\u06CC \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0631\u062F\u06CC\u0645 \u0648 ${rows.length} \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u067E\u06CC\u062F\u0627 \u0634\u062F. \u0646\u06AF\u0627\u0647\u06CC \u0628\u06CC\u0646\u062F\u0627\u0632\u06CC\u062F\u061B \u0634\u0627\u06CC\u062F \u06CC\u06A9\u06CC \u0627\u0632 \u0647\u0645\u06CC\u0646\u200C\u0647\u0627 \u0647\u0645\u0627\u0646 \u062F\u0631\u06CC \u0628\u0627\u0634\u062F \u06A9\u0647 \u0645\u0646\u062A\u0638\u0631\u0634 \u0628\u0648\u062F\u06CC\u062F.`;
   const closing = en ? "We are with you on this journey. Keep going \u2014 your future is worth it." : "\u062F\u0631 \u0627\u06CC\u0646 \u0645\u0633\u06CC\u0631 \u06A9\u0646\u0627\u0631 \u0634\u0645\u0627 \u0647\u0633\u062A\u06CC\u0645. \u0627\u062F\u0627\u0645\u0647 \u0628\u062F\u0647\u06CC\u062F\u061B \u0622\u06CC\u0646\u062F\u0647 \u0634\u0645\u0627 \u0627\u0631\u0632\u0634\u0634 \u0631\u0627 \u062F\u0627\u0631\u062F.";
   const sign = en ? "With warm wishes,\nScholarTips" : "\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C\n\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633";
   const lines = rows.map((r, i) => {
     const it = r.item;
-    return `${i + 1}. ${en ? it.nameEn || it.nameFa : it.nameFa || it.nameEn} \u2014 ${en ? it.countryEn || it.countryFa : it.countryFa || it.countryEn} \xB7 ${r.score}% ${en ? "match" : "\u062A\u0646\u0627\u0633\u0628"}${r.isNew ? en ? " \xB7 new" : " \xB7 \u062A\u0627\u0632\u0647" : ""}
+    return `${i + 1}. ${en ? it.nameEn || it.nameFa : it.nameFa || it.nameEn} \u2014 ${en ? it.countryEn || it.countryFa : it.countryFa || it.countryEn} \xB7 ${matchLabel(r)}${r.isNew ? en ? " \xB7 new" : " \xB7 \u062A\u0627\u0632\u0647" : ""}
 ${en ? "Deadline: " : "\u0645\u0647\u0644\u062A: "}${(en ? it.deadlineTextEn : it.deadlineText) || it.deadline || (en ? "on official page" : "\u062F\u0631 \u0635\u0641\u062D\u0647 \u0631\u0633\u0645\u06CC")}
 ${it.url}`;
   });
@@ -261,11 +265,20 @@ ${it.url}`;
   const dir = en ? "ltr" : "rtl", align = en ? "left" : "right";
   const html = `<!doctype html><html lang="${en ? "en" : "fa"}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body dir="${dir}" style="direction:${dir};text-align:${align};font-family:Tahoma,Arial,sans-serif;color:#163b4e;background:#f4f8f9;margin:0;padding:24px 12px"><div dir="${dir}" lang="${en ? "en" : "fa"}" style="direction:${dir};text-align:${align};unicode-bidi:embed;max-width:640px;margin:auto;background:#ffffff;border-radius:20px;padding:28px 24px;border-top:6px solid #ef5b26"><div dir="${dir}" style="text-align:${align};font-size:22px;font-weight:800;color:#10364c">ScholarTips <span style="color:#ef5b26">\xB7</span> \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</div><h2 dir="${dir}" style="direction:${dir};text-align:${align};color:#10364c;margin:18px 0 8px">${esc(subject)}</h2><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(hello)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(intro)}</p>` + rows.map((r) => {
     const it = r.item;
-    return `<div dir="${dir}" style="direction:${dir};text-align:${align};border:1px solid #dfe6e6;border-inline-start:4px solid #ef5b26;border-radius:12px;padding:14px;margin:12px 0;line-height:1.8"><b>${esc(en ? it.nameEn || it.nameFa : it.nameFa || it.nameEn)}</b> \u2014 ${esc(en ? it.countryEn || it.countryFa : it.countryFa || it.countryEn)} \xB7 ${r.score}% ${en ? "match" : "\u062A\u0646\u0627\u0633\u0628"}<div>${en ? "Deadline: " : "\u0645\u0647\u0644\u062A: "}${esc((en ? it.deadlineTextEn : it.deadlineText) || it.deadline || "")}</div><a href="${esc(it.url)}" style="color:#075f98;font-weight:700">${en ? "Official link" : "\u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC"}</a></div>`;
+    return `<div dir="${dir}" style="direction:${dir};text-align:${align};border:1px solid #dfe6e6;border-inline-start:4px solid #ef5b26;border-radius:12px;padding:14px;margin:12px 0;line-height:1.8"><b>${esc(en ? it.nameEn || it.nameFa : it.nameFa || it.nameEn)}</b> \u2014 ${esc(en ? it.countryEn || it.countryFa : it.countryFa || it.countryEn)} \xB7 ${esc(matchLabel(r))}<div>${en ? "Deadline: " : "\u0645\u0647\u0644\u062A: "}${esc((en ? it.deadlineTextEn : it.deadlineText) || it.deadline || "")}</div><a href="${esc(it.url)}" style="color:#075f98;font-weight:700">${en ? "Official link" : "\u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC"}</a></div>`;
   }).join("") + `<p style="text-align:center;margin:22px 0"><a href="${esc(appLink)}" style="display:inline-block;background:#075f98;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700">${esc(ctaText)}</a></p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(closing)}</p><p dir="${dir}" style="direction:${dir};text-align:${align};line-height:1.9">${esc(sign).replace("\n", "<br>")}</p>` + (unsubscribeUrl ? `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a"><a href="${esc(unsubscribeUrl)}" style="color:#6b7f8a">${en ? "Unsubscribe" : "\u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9"}</a> \xB7 scholartips.eu</p>` : `<p dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;color:#6b7f8a">scholartips.eu</p>`) + `</div></body></html>`;
-  const pushTitle = en ? "Suitable opportunities for you" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC \u0634\u0645\u0627";
-  const pushBody = rows.length ? `${rows.length} ${en ? "suitable opportunities; best:" : "\u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u061B \u0628\u0647\u062A\u0631\u06CC\u0646:"} ${en ? rows[0].item.nameEn || rows[0].item.nameFa : rows[0].item.nameFa || rows[0].item.nameEn} (${rows[0].score}%) \u2014 ScholarTips` : en ? "No new suitable opportunity this time. \u2014 ScholarTips" : "\u0627\u06CC\u0646 \u0628\u0627\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u062A\u0627\u0632\u0647\u200C\u0627\u06CC \u0646\u06CC\u0633\u062A. \u2014 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633";
-  return { subject, text, html, pushTitle, pushBody, day, slugs: parseDigestSlugs(rows.map((r) => r.item.slug)) };
+  const pushTitle = profileIncomplete ? en ? "Fresh opportunities \u2014 complete your profile" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u062A\u0627\u0632\u0647 \u2014 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0631\u0627 \u06A9\u0627\u0645\u0644 \u06A9\u0646\u06CC\u062F" : en ? "Suitable opportunities for you" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0628\u0631\u0627\u06CC \u0634\u0645\u0627";
+  const pushBody = !rows.length ? en ? "No new suitable opportunity this time. \u2014 ScholarTips" : "\u0627\u06CC\u0646 \u0628\u0627\u0631 \u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628 \u062A\u0627\u0632\u0647\u200C\u0627\u06CC \u0646\u06CC\u0633\u062A. \u2014 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633" : profileIncomplete ? `${rows.length} ${en ? "fresh opportunities; first:" : "\u0641\u0631\u0635\u062A \u062A\u0627\u0632\u0647\u061B \u0646\u062E\u0633\u062A\u06CC\u0646:"} ${en ? rows[0].item.nameEn || rows[0].item.nameFa : rows[0].item.nameFa || rows[0].item.nameEn}${rowUnknown(rows[0]) ? "" : ` (${rows[0].score}%)`} \u2014 ${completeProfile} \u2014 ScholarTips` : `${rows.length} ${en ? "suitable opportunities; best:" : "\u0641\u0631\u0635\u062A \u0645\u0646\u0627\u0633\u0628\u061B \u0628\u0647\u062A\u0631\u06CC\u0646:"} ${en ? rows[0].item.nameEn || rows[0].item.nameFa : rows[0].item.nameFa || rows[0].item.nameEn} (${rows[0].score}%) \u2014 ScholarTips`;
+  return {
+    subject,
+    text,
+    html,
+    pushTitle,
+    pushBody,
+    day,
+    profileIncomplete,
+    slugs: parseDigestSlugs(rows.map((r) => r.item.slug))
+  };
 }
 function localParts(date, timezone) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(date);
@@ -4897,6 +4910,13 @@ function rankDemandRows(rows) {
 }
 async function handleDemandPriorities(req, env, url) {
   await ensureDemandTables(env);
+  const ipHash = await sha256Hex("demand-priorities:" + ipOf2(req));
+  const hourly = await rateHit2(env, "demand-priorities-h:" + ipHash, 60, 36e5);
+  if (hourly.limited) return json8({
+    ok: false,
+    error: "rate_limited",
+    retryAfterSec: hourly.retryAfterSec
+  }, 429, { "retry-after": String(hourly.retryAfterSec) });
   const days = Math.min(90, Math.max(1, parseInt(url.searchParams.get("days") || "30", 10) || 30));
   const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
   const legacy = await env.DB.prepare(
@@ -4909,7 +4929,7 @@ async function handleDemandPriorities(req, env, url) {
      FROM demand_daily_v2 WHERE day>=? ORDER BY day DESC`
   ).bind(since).all();
   const results = [...legacy.results || [], ...current.results || []];
-  const priorities = rankDemandRows(results).slice(0, 50);
+  const priorities = rankDemandRows(results).slice(0, 50).map(({ sources, resultBands, firstDay, lastDay, ...rest }) => rest);
   return json8({
     ok: true,
     days,
@@ -4917,7 +4937,7 @@ async function handleDemandPriorities(req, env, url) {
     generatedAt: nowIso5(),
     privacy: "aggregate counters only; no raw search text, profile, contact, device or user identifier",
     priorities
-  });
+  }, 200, { "cache-control": "public, max-age=900" });
 }
 async function cleanupDemand(env) {
   await ensureDemandTables(env);
@@ -5100,6 +5120,551 @@ async function handleDemandAdmin(req, env, url, user) {
   return json8({ ok: false, error: "not_found" }, 404);
 }
 
+// src/feed.js
+var FEED_SECTIONS = {
+  scholarships: { key: "items", kind: "array" },
+  events: { key: "events", kind: "array" },
+  ausbildung: { key: "ausbildungItems", kind: "array" },
+  germany: { key: "germanyProgrammes", kind: "array" },
+  country: { key: "countryProgrammes", kind: "array" },
+  phd: { key: "phdItems", kind: "array" },
+  podcast: { key: "podcastItems", kind: "array" },
+  daily: { key: "daily", kind: "object" },
+  meta: { key: "meta", kind: "object" }
+};
+var DAILY_KEYS = ["dailyImage", "dailySentenceOverrides", "dailyArchive"];
+var ARRAY_KEYS = Object.values(FEED_SECTIONS).filter((s) => s.kind === "array").map((s) => s.key);
+var SECTION_MAX_BYTES = 12 * 1024 * 1024;
+var FEED_MAX_BYTES = 24 * 1024 * 1024;
+var CHUNK_CHARS = 262144;
+var SHRINK_FLOOR = 0.6;
+var nowIso6 = () => (/* @__PURE__ */ new Date()).toISOString();
+var byteLen = (s) => new TextEncoder().encode(s).length;
+var jsonRes = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: {
+  "content-type": "application/json; charset=utf-8",
+  "access-control-allow-origin": "*",
+  "access-control-expose-headers": "etag",
+  ...extra
+} });
+var FeedError = class extends Error {
+  constructor(error, status = 400, detail = {}) {
+    super(error);
+    this.error = error;
+    this.status = status;
+    this.detail = detail;
+  }
+};
+var tablesReady4 = false;
+async function ensureFeedTables(env) {
+  if (tablesReady4 && !env.__testDb) return;
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS feed_chunks(
+      section TEXT NOT NULL,revision INTEGER NOT NULL,idx INTEGER NOT NULL,
+      data TEXT NOT NULL,PRIMARY KEY(section,revision,idx))`,
+    `CREATE TABLE IF NOT EXISTS feed_staged(
+      section TEXT NOT NULL,revision INTEGER NOT NULL,count INTEGER NOT NULL,
+      bytes INTEGER NOT NULL,sha256 TEXT NOT NULL,updated_at TEXT NOT NULL,
+      PRIMARY KEY(section,revision))`,
+    `CREATE TABLE IF NOT EXISTS feed_state(
+      id INTEGER PRIMARY KEY,revision INTEGER NOT NULL,
+      manifest_json TEXT NOT NULL,updated_at TEXT NOT NULL)`
+  ];
+  for (const s of stmts) await env.DB.prepare(s).run();
+  tablesReady4 = true;
+}
+function splitFeed(feed) {
+  if (!feed || typeof feed !== "object" || Array.isArray(feed))
+    throw new FeedError("feed_not_object", 400);
+  const sections = {};
+  for (const [name, def] of Object.entries(FEED_SECTIONS))
+    if (def.kind === "array") sections[name] = Array.isArray(feed[def.key]) ? feed[def.key] : [];
+  const daily = {};
+  for (const k of DAILY_KEYS) if (k in feed) daily[k] = feed[k];
+  sections.daily = daily;
+  const meta = {};
+  for (const [k, v] of Object.entries(feed))
+    if (!ARRAY_KEYS.includes(k) && !DAILY_KEYS.includes(k)) meta[k] = v;
+  sections.meta = meta;
+  return {
+    sections,
+    revision: Number.isFinite(+feed.feedRevision) ? +feed.feedRevision : null,
+    updatedAt: typeof feed.updatedAt === "string" ? feed.updatedAt : null
+  };
+}
+function sectionCount(name, value) {
+  if (FEED_SECTIONS[name].kind === "array") return Array.isArray(value) ? value.length : 0;
+  if (name === "daily") return Array.isArray(value?.dailyArchive) ? value.dailyArchive.length : 0;
+  if (name === "meta") return value && typeof value === "object" ? Object.keys(value).length : 0;
+  return 0;
+}
+function scanStrings(value, path, problems) {
+  if (problems.length >= 10) return;
+  if (typeof value === "string") {
+    if (/data:image\//i.test(value)) problems.push({ path, problem: "data_image" });
+    else if (/(^|[\s"'(])http:\/\//i.test(value)) problems.push({ path, problem: "http_link" });
+    else if (/^\s*javascript:/i.test(value)) problems.push({ path, problem: "javascript_link" });
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((v, i) => scanStrings(v, `${path}[${i}]`, problems));
+    return;
+  }
+  if (value && typeof value === "object")
+    for (const [k, v] of Object.entries(value)) scanStrings(v, path ? path + "." + k : k, problems);
+}
+function validateSection(name, value, { liveCount = null, allowShrink = false } = {}) {
+  const def = FEED_SECTIONS[name];
+  if (!def) throw new FeedError("unknown_section", 404, {
+    section: name,
+    sections: Object.keys(FEED_SECTIONS)
+  });
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    if (def.kind === "array" && Array.isArray(value.items)) value = value.items;
+    else if (name === "meta" && value.meta && typeof value.meta === "object") value = value.meta;
+    else if (name === "daily" && DAILY_KEYS.some((k) => k in value)) {
+      const d = {};
+      for (const k of DAILY_KEYS) if (k in value) d[k] = value[k];
+      value = d;
+    } else if (def.kind === "object" && value.data && typeof value.data === "object") value = value.data;
+  }
+  let deduped = [];
+  if (def.kind === "array") {
+    if (!Array.isArray(value)) throw new FeedError("section_not_array", 400, { section: name });
+    for (const it of value)
+      if (!it || typeof it !== "object" || Array.isArray(it))
+        throw new FeedError("section_item_not_object", 400, { section: name });
+    const seen = /* @__PURE__ */ new Set(), kept = [];
+    for (const it of value) {
+      const id = it.slug || it.id;
+      if (id) {
+        if (seen.has(id)) {
+          deduped.push(String(id));
+          continue;
+        }
+        seen.add(id);
+      }
+      kept.push(it);
+    }
+    value = kept;
+  } else if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new FeedError("section_not_object", 400, { section: name });
+  }
+  const problems = [];
+  scanStrings(value, name, problems);
+  if (problems.length) throw new FeedError(
+    "section_validation_failed",
+    422,
+    { section: name, problems }
+  );
+  const count = sectionCount(name, value);
+  if (liveCount != null && liveCount > 0 && !allowShrink) {
+    if (count === 0) throw new FeedError(
+      "section_would_be_emptied",
+      422,
+      { section: name, liveCount }
+    );
+    if (count < liveCount * SHRINK_FLOOR) throw new FeedError(
+      "section_shrink_guard",
+      422,
+      { section: name, liveCount, newCount: count, hint: "pass allowShrink=1 if intentional" }
+    );
+  }
+  return { value, count, deduped };
+}
+async function liveManifest(env) {
+  await ensureFeedTables(env);
+  const row = await env.DB.prepare("SELECT revision,manifest_json,updated_at FROM feed_state WHERE id=1").first();
+  if (!row) return null;
+  try {
+    return {
+      revision: row.revision,
+      manifest: JSON.parse(row.manifest_json),
+      manifestJson: row.manifest_json,
+      updatedAt: row.updated_at
+    };
+  } catch (e) {
+    return null;
+  }
+}
+function chunkString(s) {
+  const out = [];
+  for (let i = 0; i < s.length; ) {
+    let end = Math.min(s.length, i + CHUNK_CHARS);
+    if (end < s.length) {
+      const c = s.charCodeAt(end - 1);
+      if (c >= 55296 && c <= 56319) end--;
+    }
+    out.push(s.slice(i, end));
+    i = end;
+  }
+  return out.length ? out : [""];
+}
+async function stageSection(env, name, value, revision, updatedAt, opts = {}) {
+  const live = await liveManifest(env);
+  const liveCount = live?.manifest?.sections?.[name]?.count ?? null;
+  const { value: clean3, count, deduped } = validateSection(
+    name,
+    value,
+    { liveCount, allowShrink: !!opts.allowShrink }
+  );
+  const def = FEED_SECTIONS[name];
+  const envelope = {
+    section: name,
+    feedKey: name === "daily" ? "dailyImage+dailySentenceOverrides+dailyArchive" : def.key,
+    count,
+    updatedAt: updatedAt || nowIso6(),
+    feedRevision: revision,
+    ...def.kind === "array" ? { items: clean3 } : name === "meta" ? { meta: clean3 } : clean3
+  };
+  const body = JSON.stringify(envelope);
+  const bytes = byteLen(body);
+  if (bytes > SECTION_MAX_BYTES) throw new FeedError(
+    "section_too_large",
+    413,
+    { section: name, bytes, maxBytes: SECTION_MAX_BYTES }
+  );
+  const sha256 = await sha256Hex(body);
+  await env.DB.prepare("DELETE FROM feed_chunks WHERE section=? AND revision=?").bind(name, revision).run();
+  const chunks = chunkString(body);
+  for (let i = 0; i < chunks.length; i++)
+    await env.DB.prepare("INSERT INTO feed_chunks (section,revision,idx,data) VALUES (?,?,?,?)").bind(name, revision, i, chunks[i]).run();
+  await env.DB.prepare(`INSERT INTO feed_staged (section,revision,count,bytes,sha256,updated_at)
+      VALUES (?,?,?,?,?,?) ON CONFLICT(section,revision) DO UPDATE SET
+      count=excluded.count,bytes=excluded.bytes,sha256=excluded.sha256,updated_at=excluded.updated_at`).bind(name, revision, count, bytes, sha256, updatedAt || nowIso6()).run();
+  return { section: name, revision, count, bytes, sha256, deduped, chunks: chunks.length };
+}
+async function readSectionBody(env, name, revision) {
+  const { results } = await env.DB.prepare(
+    "SELECT data FROM feed_chunks WHERE section=? AND revision=? ORDER BY idx"
+  ).bind(name, revision).all();
+  if (!results.length) return null;
+  return results.map((r) => r.data).join("");
+}
+async function commitRevision(env, revision, { updatedAt = null, baseUrl = "" } = {}) {
+  const live = await liveManifest(env);
+  if (live && revision <= live.revision) throw new FeedError(
+    "stale_revision",
+    409,
+    { revision, liveRevision: live.revision }
+  );
+  const sections = {};
+  let missing = [];
+  for (const name of Object.keys(FEED_SECTIONS)) {
+    const staged = await env.DB.prepare(
+      "SELECT count,bytes,sha256,updated_at FROM feed_staged WHERE section=? AND revision=?"
+    ).bind(name, revision).first();
+    if (staged) {
+      sections[name] = {
+        count: staged.count,
+        bytes: staged.bytes,
+        sha256: staged.sha256,
+        etag: '"' + staged.sha256 + '"',
+        revision,
+        updatedAt: staged.updated_at,
+        path: `/feed/${name}.json?v=${staged.sha256.slice(0, 16)}`
+      };
+    } else if (live?.manifest?.sections?.[name]) {
+      sections[name] = live.manifest.sections[name];
+    } else missing.push(name);
+  }
+  if (missing.length) throw new FeedError(
+    "missing_sections",
+    422,
+    { revision, missing, hint: "stage every section (or PUT whole /admin/feed) before commit" }
+  );
+  for (const s of Object.values(sections))
+    s.url = (baseUrl || "") + s.path;
+  const stamp = updatedAt || nowIso6();
+  const manifest = {
+    ok: true,
+    manifestVersion: 1,
+    feedRevision: revision,
+    updatedAt: stamp,
+    generatedAt: nowIso6(),
+    sections,
+    fallback: { feedUrl: env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json" }
+  };
+  const manifestJson = JSON.stringify(manifest);
+  await env.DB.prepare(`INSERT INTO feed_state (id,revision,manifest_json,updated_at)
+      VALUES (1,?,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,
+      manifest_json=excluded.manifest_json,updated_at=excluded.updated_at`).bind(revision, manifestJson, stamp).run();
+  try {
+    for (const name of Object.keys(FEED_SECTIONS)) {
+      const keep = [
+        sections[name].revision,
+        live?.manifest?.sections?.[name]?.revision
+      ].filter((v) => v != null);
+      await env.DB.prepare(
+        `DELETE FROM feed_chunks WHERE section=? AND revision<? AND revision NOT IN (${keep.join(",") || "0"})`
+      ).bind(name, revision).run();
+      await env.DB.prepare(
+        `DELETE FROM feed_staged WHERE section=? AND revision<? AND revision NOT IN (${keep.join(",") || "0"})`
+      ).bind(name, revision).run();
+    }
+  } catch (e) {
+  }
+  return manifest;
+}
+var nextRevision = async (env, supplied) => {
+  const live = await liveManifest(env);
+  if (supplied != null && Number.isFinite(+supplied)) {
+    const rev = Math.floor(+supplied);
+    if (live && rev <= live.revision) throw new FeedError(
+      "stale_revision",
+      409,
+      { revision: rev, liveRevision: live.revision }
+    );
+    return rev;
+  }
+  return Math.max(Date.now(), (live?.revision || 0) + 1);
+};
+async function ingestFeed(env, feed, { allowShrink = false, baseUrl = "" } = {}) {
+  await ensureFeedTables(env);
+  const { sections, revision: feedRev, updatedAt } = splitFeed(feed);
+  const revision = await nextRevision(env, feedRev);
+  const staged = [];
+  for (const name of Object.keys(FEED_SECTIONS))
+    staged.push(await stageSection(env, name, sections[name], revision, updatedAt, { allowShrink }));
+  const manifest = await commitRevision(env, revision, { updatedAt, baseUrl });
+  return { revision, updatedAt: manifest.updatedAt, staged, manifest };
+}
+var seedPromise = null;
+async function ensureSeeded(env, deps = {}) {
+  const live = await liveManifest(env);
+  if (live) return live;
+  if (!seedPromise) {
+    seedPromise = (async () => {
+      const fetchFn = deps.fetchFn || fetch;
+      const url = env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json";
+      const r = await fetchFn(url);
+      if (r && r.ok === false) throw new Error("feed_http_" + r.status);
+      const feed = await r.json();
+      await ingestFeed(env, feed, { baseUrl: (env.PUBLIC_BASE_URL || "").replace(/\/$/, "") });
+    })().catch((e) => {
+      seedPromise = null;
+      throw e;
+    });
+  }
+  await seedPromise;
+  return liveManifest(env);
+}
+async function loadFeedObject(env, deps = {}) {
+  try {
+    const live = await ensureSeeded(env, deps);
+    if (live) {
+      const feed = {};
+      for (const [name, def] of Object.entries(FEED_SECTIONS)) {
+        const entry = live.manifest.sections[name];
+        if (!entry) continue;
+        const body = await readSectionBody(env, name, entry.revision);
+        if (!body) continue;
+        const envObj = JSON.parse(body);
+        if (def.kind === "array") feed[def.key] = envObj.items || [];
+        else if (name === "meta") Object.assign(feed, envObj.meta || envObj.data || {});
+        else for (const k of DAILY_KEYS) if (k in envObj) feed[k] = envObj[k];
+      }
+      feed.feedRevision = live.revision;
+      feed.updatedAt = live.manifest.updatedAt;
+      if (Array.isArray(feed.items)) return feed;
+    }
+  } catch (e) {
+  }
+  try {
+    const fetchFn = deps.fetchFn || fetch;
+    const r = await fetchFn(env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json");
+    if (r && r.ok === false) return null;
+    return await r.json();
+  } catch (e) {
+    return null;
+  }
+}
+var etagMatches = (req, etag) => {
+  const inm = req.headers.get("if-none-match");
+  if (!inm) return false;
+  return inm.split(",").map((s) => s.trim().replace(/^W\//, "")).some((s) => s === "*" || s === etag);
+};
+function cachedJson(req, body, etag, cacheControl) {
+  const headers = {
+    "content-type": "application/json; charset=utf-8",
+    "access-control-allow-origin": "*",
+    "access-control-expose-headers": "etag",
+    "etag": etag,
+    "cache-control": cacheControl,
+    "x-content-type-options": "nosniff"
+  };
+  if (etagMatches(req, etag)) return new Response(null, { status: 304, headers });
+  return new Response(req.method === "HEAD" ? null : body, { status: 200, headers });
+}
+async function handleFeedRead(req, env, url, ctx = null, deps = {}) {
+  let live;
+  try {
+    live = await ensureSeeded(env, deps);
+  } catch (e) {
+    live = null;
+  }
+  if (!live) return jsonRes({
+    ok: false,
+    error: "feed_not_seeded",
+    fallback: { feedUrl: env.FEED_URL || null }
+  }, 503, { "cache-control": "no-store", "retry-after": "60" });
+  const { manifest } = live;
+  if (url.pathname === "/feed/manifest.json") {
+    const etag = '"' + await sha256Hex(live.manifestJson) + '"';
+    return cachedJson(
+      req,
+      live.manifestJson,
+      etag,
+      "public, max-age=60, stale-while-revalidate=300"
+    );
+  }
+  if (url.pathname === "/feed.json") {
+    const feed = await loadFeedObject(env, deps);
+    if (!feed) return jsonRes({ ok: false, error: "feed_unavailable" }, 503);
+    const body2 = JSON.stringify(feed);
+    return cachedJson(
+      req,
+      body2,
+      '"' + await sha256Hex(body2) + '"',
+      "public, max-age=60, stale-while-revalidate=300"
+    );
+  }
+  const m = /^\/feed\/([a-z]+)\.json$/.exec(url.pathname);
+  if (!m || !FEED_SECTIONS[m[1]]) return jsonRes({
+    ok: false,
+    error: "unknown_section",
+    sections: Object.keys(FEED_SECTIONS)
+  }, 404);
+  const name = m[1], entry = manifest.sections[name];
+  if (!entry) return jsonRes({ ok: false, error: "section_missing", section: name }, 404);
+  const versioned = url.searchParams.get("v") === entry.sha256.slice(0, 16);
+  const cacheControl = versioned ? "public, max-age=31536000, immutable" : "public, max-age=300, stale-while-revalidate=86400";
+  if (etagMatches(req, entry.etag))
+    return cachedJson(req, "", entry.etag, cacheControl);
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  if (cache && versioned && req.method === "GET") {
+    try {
+      const hit = await cache.match(req);
+      if (hit) return hit;
+    } catch (e) {
+    }
+  }
+  const body = await readSectionBody(env, name, entry.revision);
+  if (body == null) return jsonRes({
+    ok: false,
+    error: "section_body_missing",
+    section: name,
+    fallback: manifest.fallback
+  }, 503);
+  const res = cachedJson(req, body, entry.etag, cacheControl);
+  if (cache && versioned && req.method === "GET" && res.status === 200) {
+    try {
+      const put = cache.put(req, res.clone());
+      if (ctx?.waitUntil) ctx.waitUntil(put);
+      else await put;
+    } catch (e) {
+    }
+  }
+  return res;
+}
+async function readBodyJson(req, maxBytes) {
+  const declared = +req.headers.get("content-length") || 0;
+  if (declared > maxBytes) throw new FeedError("body_too_large", 413, { maxBytes });
+  const text = await req.text();
+  if (byteLen(text) > maxBytes) throw new FeedError("body_too_large", 413, { maxBytes });
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new FeedError("bad_json", 400);
+  }
+}
+async function handleFeedAdmin(req, env, url, deps = {}) {
+  const baseUrl = (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
+  try {
+    await ensureFeedTables(env);
+    const allowShrink = url.searchParams.get("allowShrink") === "1";
+    if (url.pathname === "/admin/feed" && req.method === "PUT") {
+      const feed = await readBodyJson(req, FEED_MAX_BYTES);
+      const r = await ingestFeed(env, feed, { allowShrink, baseUrl });
+      return jsonRes({
+        ok: true,
+        feedRevision: r.revision,
+        updatedAt: r.updatedAt,
+        sections: Object.fromEntries(r.staged.map((s) => [
+          s.section,
+          { count: s.count, bytes: s.bytes, sha256: s.sha256, deduped: s.deduped }
+        ]))
+      });
+    }
+    const m = /^\/admin\/feed\/sections\/([a-z]+)$/.exec(url.pathname);
+    if (m && req.method === "PUT") {
+      const name = m[1];
+      if (!FEED_SECTIONS[name]) throw new FeedError("unknown_section", 404, { section: name });
+      const value = await readBodyJson(req, SECTION_MAX_BYTES);
+      const revision = await nextRevision(env, url.searchParams.get("revision"));
+      const updatedAt = url.searchParams.get("updatedAt") || nowIso6();
+      const staged = await stageSection(env, name, value, revision, updatedAt, { allowShrink });
+      let manifest = null;
+      if (url.searchParams.get("commit") !== "0")
+        manifest = await commitRevision(env, revision, { updatedAt, baseUrl });
+      return jsonRes({
+        ok: true,
+        section: name,
+        feedRevision: revision,
+        count: staged.count,
+        bytes: staged.bytes,
+        sha256: staged.sha256,
+        deduped: staged.deduped,
+        committed: !!manifest,
+        ...manifest ? { updatedAt: manifest.updatedAt } : {}
+      });
+    }
+    if (url.pathname === "/admin/feed/commit" && req.method === "POST") {
+      const body = await readBodyJson(req, 65536).catch(() => ({}));
+      const revision = body.revision ?? url.searchParams.get("revision");
+      if (revision == null || !Number.isFinite(+revision))
+        throw new FeedError("revision_required", 400);
+      const manifest = await commitRevision(
+        env,
+        Math.floor(+revision),
+        { updatedAt: body.updatedAt || null, baseUrl }
+      );
+      return jsonRes({
+        ok: true,
+        feedRevision: manifest.feedRevision,
+        updatedAt: manifest.updatedAt,
+        sections: manifest.sections
+      });
+    }
+    if (url.pathname === "/admin/feed/import-github" && req.method === "POST") {
+      const fetchFn = deps.fetchFn || fetch;
+      const r = await fetchFn(env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json");
+      if (r && r.ok === false) throw new FeedError("github_feed_fetch_failed", 502, { status: r.status });
+      const feed = await r.json();
+      const out = await ingestFeed(env, feed, { allowShrink, baseUrl });
+      return jsonRes({
+        ok: true,
+        feedRevision: out.revision,
+        updatedAt: out.updatedAt,
+        sections: Object.fromEntries(out.staged.map((s) => [s.section, { count: s.count, bytes: s.bytes }]))
+      });
+    }
+    if (url.pathname === "/admin/feed/status" && req.method === "GET") {
+      const live = await liveManifest(env);
+      return jsonRes({
+        ok: true,
+        seeded: !!live,
+        feedRevision: live?.revision ?? null,
+        updatedAt: live?.manifest?.updatedAt ?? null,
+        sections: live?.manifest?.sections ?? null
+      });
+    }
+    return jsonRes({ ok: false, error: "not_found" }, 404);
+  } catch (e) {
+    if (e instanceof FeedError) return jsonRes({ ok: false, error: e.error, ...e.detail }, e.status);
+    return jsonRes({ ok: false, error: "feed_ingest_failed", detail: String(e).slice(0, 200) }, 500);
+  }
+}
+
 // src/worker.js
 var json9 = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 var page = (title, body, lang = "fa") => {
@@ -5117,7 +5682,7 @@ var rowLang = (row) => {
     return "fa";
   }
 };
-var nowIso6 = () => (/* @__PURE__ */ new Date()).toISOString();
+var nowIso7 = () => (/* @__PURE__ */ new Date()).toISOString();
 var base2 = (env) => (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
 async function byManageToken(env, token) {
   if (!token) return null;
@@ -5149,7 +5714,7 @@ async function handleSubscribe(req, env, deps = {}) {
   const existing = await env.DB.prepare("SELECT * FROM subscribers WHERE email=?").bind(email).first();
   if (existing && existing.status === "confirmed") {
     if (body.manageToken && await sha256Hex(String(body.manageToken)) === existing.manage_token_hash) {
-      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso6(), existing.id).run();
+      await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso7(), existing.id).run();
       return json9({
         ok: true,
         status: "confirmed",
@@ -5160,7 +5725,7 @@ async function handleSubscribe(req, env, deps = {}) {
         consentVersion: CONSENT_VERSION
       });
     }
-    const rescueToken = newToken(), rt = nowIso6();
+    const rescueToken = newToken(), rt = nowIso7();
     await env.DB.prepare("UPDATE subscribers SET confirm_token_hash=?,confirm_expires_at=?,updated_at=? WHERE id=?").bind(await sha256Hex(rescueToken), new Date(Date.now() + 48 * 36e5).toISOString(), rt, existing.id).run();
     const rescueUrl = `${base2(env)}/confirm?token=${rescueToken}&lang=${prefs.lang}`;
     const en2 = prefs.lang === "en";
@@ -5197,7 +5762,7 @@ ${rescueUrl}
     });
   }
   const confirmToken = newToken(), manageToken = newToken();
-  const id = crypto.randomUUID(), t = nowIso6();
+  const id = crypto.randomUUID(), t = nowIso7();
   const expires = new Date(Date.now() + 48 * 36e5).toISOString();
   await env.DB.prepare(`INSERT INTO subscribers
     (id,email,status,prefs_json,confirm_token_hash,confirm_expires_at,manage_token_hash,consent_version,consent_at,created_at,updated_at)
@@ -5266,17 +5831,17 @@ async function handleConfirm(url, env) {
   const h = await sha256Hex(token);
   const row = await env.DB.prepare("SELECT * FROM subscribers WHERE confirm_token_hash=?").bind(h).first();
   const lang = row ? rowLang(row) : url.searchParams.get("lang") === "en" ? "en" : "fa";
-  if (row && row.status === "confirmed" && !(row.confirm_expires_at && row.confirm_expires_at < nowIso6())) {
+  if (row && row.status === "confirmed" && !(row.confirm_expires_at && row.confirm_expires_at < nowIso7())) {
     const rescueToken = newToken();
-    await env.DB.prepare("UPDATE subscribers SET manage_token_hash=?,confirm_token_hash=NULL,confirm_expires_at=NULL,updated_at=? WHERE id=?").bind(await sha256Hex(rescueToken), nowIso6(), row.id).run();
+    await env.DB.prepare("UPDATE subscribers SET manage_token_hash=?,confirm_token_hash=NULL,confirm_expires_at=NULL,updated_at=? WHERE id=?").bind(await sha256Hex(rescueToken), nowIso7(), row.id).run();
     const rescue = "scholartips://subscription?token=" + encodeURIComponent(rescueToken);
     const rescueBtn = (lang === "en" ? '<p style="margin-top:20px"><a href="' + rescue + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">Open ScholarTips to finish</a></p>' : '<p style="margin-top:20px"><a href="' + rescue + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0631\u0627\u06CC \u062A\u06A9\u0645\u06CC\u0644</a></p>') + "<script>setTimeout(function(){location.href=" + JSON.stringify(rescue) + ";},400);<\/script>";
     return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! Your subscription is already active and suitable opportunities will be sent according to your settings." + rescueBtn + "<br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A \u0648 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F." + rescueBtn + "<br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
   }
-  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso6())
+  if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso7())
     return lang === "en" ? page("This link is not valid", "This confirmation link has expired or was already used. Please subscribe again from the app.", "en") : page("\u0644\u06CC\u0646\u06A9 \u0645\u0639\u062A\u0628\u0631 \u0646\u06CC\u0633\u062A", "\u0627\u06CC\u0646 \u0644\u06CC\u0646\u06A9 \u062A\u0627\u06CC\u06CC\u062F \u0645\u0646\u0642\u0636\u06CC \u0634\u062F\u0647 \u06CC\u0627 \u0642\u0628\u0644\u0627\u064B \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F\u0647 \u0627\u0633\u062A. \u0627\u0632 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0634\u062A\u0631\u0627\u06A9 \u0628\u062F\u0647\u06CC\u062F.", "fa");
   const newManageToken = newToken();
-  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,manage_token_hash=?,unsubscribe_token_hash=NULL,confirm_token_hash=NULL,confirm_expires_at=NULL,updated_at=? WHERE id=?").bind(nowIso6(), await sha256Hex(newManageToken), nowIso6(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,manage_token_hash=?,unsubscribe_token_hash=NULL,confirm_token_hash=NULL,confirm_expires_at=NULL,updated_at=? WHERE id=?").bind(nowIso7(), await sha256Hex(newManageToken), nowIso7(), row.id).run();
   const claim = "scholartips://subscription?token=" + encodeURIComponent(newManageToken);
   const claimBtn = (lang === "en" ? '<p style="margin-top:20px"><a href="' + claim + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">Open ScholarTips to finish</a></p>' : '<p style="margin-top:20px"><a href="' + claim + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0631\u0627\u06CC \u062A\u06A9\u0645\u06CC\u0644</a></p>') + "<script>setTimeout(function(){location.href=" + JSON.stringify(claim) + ";},400);<\/script>";
   return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! From now on, suitable opportunities for your profile will be sent according to your settings. You can unsubscribe in every email and in the app." + claimBtn + "<br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A." + claimBtn + "<br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
@@ -5312,7 +5877,7 @@ async function handleUnsubscribe(req, url, env) {
     const action = `/unsubscribe?token=${encodeURIComponent(token)}&lang=${lang}`;
     return lang === "en" ? page("Cancel your subscription?", 'Tap the button below to stop ScholarTips digests. Nothing is cancelled until you tap it.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">Yes, unsubscribe me</button></form>', "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0631\u0627 \u0644\u063A\u0648 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F\u061F", '\u0628\u0631\u0627\u06CC \u062A\u0648\u0642\u0641 \u062E\u0644\u0627\u0635\u0647\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u062A\u0627 \u0648\u0642\u062A\u06CC \u062F\u06A9\u0645\u0647 \u0631\u0627 \u0646\u0632\u0646\u06CC\u062F\u060C \u0686\u06CC\u0632\u06CC \u0644\u063A\u0648 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.<form method="POST" action="' + action + '" style="margin-top:18px"><button type="submit" style="background:#c0392b;color:#fff;border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px">\u0628\u0644\u0647\u060C \u0627\u0634\u062A\u0631\u0627\u06A9\u0645 \u0631\u0627 \u0644\u063A\u0648 \u06A9\u0646</button></form>', "fa");
   }
-  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso6(), nowIso6(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET status='unsubscribed',unsubscribed_at=?,updated_at=? WHERE id=?").bind(nowIso7(), nowIso7(), row.id).run();
   await env.DB.prepare("DELETE FROM push_tokens WHERE subscriber_id=?").bind(row.id).run();
   return wantsJson ? json9({ ok: true, status: "unsubscribed" }) : lang === "en" ? page("Subscription cancelled", "Your subscription has been cancelled and no more digests will be sent. You can activate it again in the app any time.<br><br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0644\u063A\u0648 \u0634\u062F", "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0644\u063A\u0648 \u0634\u062F \u0648 \u062F\u06CC\u06AF\u0631 \u062E\u0644\u0627\u0635\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0648\u0642\u062A \u062E\u0648\u0627\u0633\u062A\u06CC\u062F\u060C \u062F\u0631 \u0627\u067E \u062F\u0648\u0628\u0627\u0631\u0647 \u0641\u0639\u0627\u0644\u0634 \u06A9\u0646\u06CC\u062F.<br><br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
@@ -5326,12 +5891,8 @@ async function handleOpenOpportunities(url, env = {}, deps = {}) {
   if (slugs.length) {
     let bySlug = /* @__PURE__ */ new Map();
     try {
-      const fetchFn = deps.fetchFn || fetch;
-      const fr = await fetchFn(env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json");
-      if (fr && fr.ok !== false) {
-        const feed = await fr.json();
-        bySlug = new Map((Array.isArray(feed.items) ? feed.items : []).map((it) => [it.slug, it]));
-      }
+      const feed = await loadFeedObject(env, { fetchFn: deps.fetchFn || fetch });
+      if (feed) bySlug = new Map((Array.isArray(feed.items) ? feed.items : []).map((it) => [it.slug, it]));
     } catch (e) {
     }
     listHtml = '<div style="margin-top:18px;text-align:' + (en ? "left" : "right") + '">' + slugs.map((slug) => {
@@ -5364,7 +5925,7 @@ async function handlePreferences(req, url, env) {
       pushRegistered: tokens2.length > 0,
       pushDevices: tokens2.length,
       recentSends: logs,
-      serverTime: nowIso6(),
+      serverTime: nowIso7(),
       cronIntervalMinutes: CRON_INTERVAL_MINUTES
     });
   }
@@ -5375,7 +5936,7 @@ async function handlePreferences(req, url, env) {
     return json9({ ok: false, error: "bad_json" }, 400);
   }
   const prefs = cleanPrefs(body.prefs || body);
-  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso6(), row.id).run();
+  await env.DB.prepare("UPDATE subscribers SET prefs_json=?,updated_at=? WHERE id=?").bind(JSON.stringify(prefs), nowIso7(), row.id).run();
   return json9({ ok: true, prefs });
 }
 async function handlePushToken(req, env) {
@@ -5391,7 +5952,7 @@ async function handlePushToken(req, env) {
   const deviceToken = String(body.deviceToken || "");
   if (deviceToken.length < 20) return json9({ ok: false, error: "invalid_device_token" }, 400);
   await env.DB.prepare(`INSERT INTO push_tokens (device_token,subscriber_id,platform,created_at,updated_at)
-    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso6(), nowIso6()).run();
+    VALUES (?,?,?,?,?) ON CONFLICT(device_token) DO UPDATE SET subscriber_id=excluded.subscriber_id,updated_at=excluded.updated_at`).bind(deviceToken, row.id, String(body.platform || "android").slice(0, 20), nowIso7(), nowIso7()).run();
   return json9({ ok: true });
 }
 async function runDaily(env, deps = {}) {
@@ -5407,37 +5968,30 @@ async function runDaily(env, deps = {}) {
   let sent = 0, skipped = subscribers.length - dueList.length, failed = 0, retried = 0, noSuitable = 0, claimed = 0;
   if (!dueList.length)
     return { ok: true, subscribers: subscribers.length, due: 0, sent: 0, skipped, failed: 0, retried: 0, noSuitable: 0, claimed: 0 };
-  const feedUrl = env.FEED_URL || "https://raw.githubusercontent.com/sultani1993/scholartips-app/main/feed.json";
-  let feed;
-  try {
-    const fr = await fetchFn(feedUrl);
-    if (fr && fr.ok === false) throw new Error("feed_http_" + fr.status);
-    feed = await fr.json();
-  } catch (e) {
-    return {
-      ok: false,
-      error: "feed_fetch_failed",
-      detail: String(e).slice(0, 200),
-      subscribers: subscribers.length,
-      due: dueList.length,
-      sent: 0,
-      skipped,
-      failed: 0,
-      retried: 0,
-      noSuitable: 0,
-      claimed: 0
-    };
-  }
+  const feed = await loadFeedObject(env, { fetchFn });
+  if (!feed) return {
+    ok: false,
+    error: "feed_fetch_failed",
+    detail: "sections_and_github_unavailable",
+    subscribers: subscribers.length,
+    due: dueList.length,
+    sent: 0,
+    skipped,
+    failed: 0,
+    retried: 0,
+    noSuitable: 0,
+    claimed: 0
+  };
   const items = Array.isArray(feed.items) ? feed.items : [];
   const logSend = async (row, day, channel, slugs, r) => env.DB.prepare(
     `INSERT INTO sent_log (subscriber_id,day,channel,slugs_json,ok,detail,created_at)
      VALUES (?,?,?,?,?,?,?)
      ON CONFLICT(subscriber_id,day,channel) DO UPDATE SET
        slugs_json=excluded.slugs_json,ok=excluded.ok,detail=excluded.detail,created_at=excluded.created_at`
-  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso6()).run();
+  ).bind(row.id, day, channel, JSON.stringify(slugs), r.ok ? 1 : 0, String(r.detail || "").slice(0, 300), nowIso7()).run();
   const CLAIM_STALE_MS = 20 * 6e4;
   const claimChannel = async (row, day, channel, slugs) => {
-    const stamp = nowIso6();
+    const stamp = nowIso7();
     const ins = await env.DB.prepare(
       `INSERT INTO sent_log (subscriber_id,day,channel,slugs_json,ok,detail,created_at)
        VALUES (?,?,?,?,0,?,?) ON CONFLICT(subscriber_id,day,channel) DO NOTHING`
@@ -5466,7 +6020,7 @@ async function runDaily(env, deps = {}) {
         skipped++;
         continue;
       }
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso6(), row.id).run();
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso7(), row.id).run();
       skipped++;
       continue;
     }
@@ -5538,15 +6092,15 @@ async function runDaily(env, deps = {}) {
     const allDone = wanted.every((c) => doneToday.has(c) || results[c]?.ok || c === "push" && results.push?.detail === "no_device_token" && wanted.includes("email"));
     if (allDone) {
       sent++;
-      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso6(), row.id).run();
+      await env.DB.prepare("UPDATE subscribers SET last_sent_day=?,updated_at=? WHERE id=?").bind(day, nowIso7(), row.id).run();
     }
   }
   return { ok: true, subscribers: subscribers.length, due: dueList.length, sent, skipped, failed, retried, noSuitable, claimed };
 }
 var worker_default = {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type,authorization", "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS" } });
+    if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type,authorization", "access-control-allow-methods": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS" } });
     if (url.pathname === "/health") return json9({
       ok: true,
       service: "scholartips-subscription",
@@ -5558,9 +6112,12 @@ var worker_default = {
       feedback: true,
       analytics: "aggregate",
       demand: "aggregate-only",
+      splitFeed: true,
       packagesEnabled: packagesEnabled(env),
       servicesEnabled: servicesEnabled(env)
     });
+    if ((url.pathname.startsWith("/feed/") || url.pathname === "/feed.json") && (req.method === "GET" || req.method === "HEAD"))
+      return handleFeedRead(req, env, url, ctx);
     if (url.pathname === "/subscribe" && req.method === "POST") return handleSubscribe(req, env);
     if (url.pathname === "/confirm") return handleConfirm(url, env);
     if (url.pathname === "/unsubscribe") return handleUnsubscribe(req, url, env);
@@ -5574,11 +6131,8 @@ var worker_default = {
     if (url.pathname === "/feedback" && req.method === "POST") return handleFeedbackSubmit(req, env);
     if (url.pathname === "/analytics/events" && req.method === "POST") return handleAnalyticsEvents(req, env);
     if (url.pathname === "/demand/signal" && req.method === "POST") return handleDemandSignal(req, env);
-    if (url.pathname === "/demand/priorities" && req.method === "GET") {
-      const auth = await requirePerm(req, env, "demand:view");
-      if (auth.error) return auth.error;
+    if (url.pathname === "/demand/priorities" && req.method === "GET")
       return handleDemandPriorities(req, env, url);
-    }
     if (url.pathname.startsWith("/services/") || url.pathname.startsWith("/admin/services")) return handleServices(req, env, url);
     if (url.pathname.startsWith("/packages/") || url.pathname.startsWith("/admin/packages/")) return handlePackages(req, env, url);
     if (url.pathname.startsWith("/admin/demand")) {
@@ -5589,6 +6143,23 @@ var worker_default = {
     if (url.pathname.startsWith("/admin/feedback") || url.pathname.startsWith("/admin/analytics")) {
       const r = await handleFeedbackAdmin(req, env, url);
       if (r) return r;
+    }
+    if (url.pathname === "/admin/feed" || url.pathname.startsWith("/admin/feed/")) {
+      const supplied = /^Bearer\s+(.+)$/.exec(req.headers.get("authorization") || "")?.[1] || "";
+      let feedUser = null;
+      if (env.ADMIN_TOKEN && timingSafeEqual(supplied, env.ADMIN_TOKEN)) feedUser = { role: "operator" };
+      else {
+        const auth = await requirePerm(req, env, "content:manage");
+        if (auth.error) return auth.error;
+        feedUser = auth.user;
+      }
+      const res = await handleFeedAdmin(req, env, url);
+      await audit(env, req, {
+        user: feedUser?.id ? feedUser : null,
+        action: "feed_ingest",
+        detail: req.method + " " + url.pathname + " status=" + res.status
+      });
+      return res;
     }
     if (url.pathname.startsWith("/admin/")) return handleAdmin(req, env, url);
     if (url.pathname === "/podcast-upload" && req.method === "POST") {
@@ -5615,7 +6186,7 @@ var worker_default = {
     if (url.pathname === "/subscription-stats" && req.method === "GET") {
       if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`)
         return json9({ ok: false, error: "unauthorized" }, 401);
-      const day = nowIso6().slice(0, 10);
+      const day = nowIso7().slice(0, 10);
       const byStatus = await env.DB.prepare("SELECT status,COUNT(*) n FROM subscribers GROUP BY status").all();
       const todayLog = await env.DB.prepare(
         "SELECT channel,ok,COUNT(*) n FROM sent_log WHERE day=? GROUP BY channel,ok"
@@ -5635,7 +6206,7 @@ var worker_default = {
         failuresToday: failDetail.results,
         pushTokens: pushN?.n ?? 0,
         lastSentToday: sentToday?.n ?? 0,
-        serverTime: nowIso6()
+        serverTime: nowIso7()
       });
     }
     if (url.pathname === "/run-daily" && req.method === "POST") {
