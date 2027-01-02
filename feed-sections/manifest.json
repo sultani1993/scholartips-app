@@ -1,0 +1,51 @@
+{
+ "feedRevision": 1798906371000,
+ "updatedAt": "2027-01-02T16:32:31Z",
+ "sections": {
+  "scholarships": {
+   "count": 623,
+   "sha256": "93d088179bedf17a78002b93a79e3655f5eaf1ee14ebb0575d58772a2a55266d",
+   "bytes": 2862640
+  },
+  "events": {
+   "count": 139,
+   "sha256": "71adc03d2eea817dde8618ab306884bedaae37b3e1c45baee8ee4c94ea7718ea",
+   "bytes": 394515
+  },
+  "ausbildung": {
+   "count": 116,
+   "sha256": "96bc3a506c2fef876f66703f2efc3b957200f14e16f24152d6a3f7c9604bef13",
+   "bytes": 392935
+  },
+  "germany": {
+   "count": 77,
+   "sha256": "3c6f3ac344b746d37e98c22a131bd9d48c664760e39c9766b5f4c5b86e28a56a",
+   "bytes": 112848
+  },
+  "country": {
+   "count": 266,
+   "sha256": "57699929127b63b419ca5d6687e0f909c8b272b09aae7675a7b81f09dac86e56",
+   "bytes": 722223
+  },
+  "phd": {
+   "count": 326,
+   "sha256": "ebfa7af4849b2ea1f67867edd9335e72c3c15d53cd80870bfec9e7f0726a0d2d",
+   "bytes": 1051618
+  },
+  "podcast": {
+   "count": 0,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  "daily": {
+   "count": 9,
+   "sha256": "2ea1878a008e70de516b5478c64aeafad7cdf877f60208d601f9c7571aadb5a3",
+   "bytes": 10865
+  },
+  "meta": {
+   "count": 29,
+   "sha256": "1f5bc1aacb3ada0709a9d6dec31caa24c21d7aa80cf75ee439c10bb7d8866873",
+   "bytes": 11662
+  }
+ }
+}
