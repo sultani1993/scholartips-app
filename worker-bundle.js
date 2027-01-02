@@ -4651,8 +4651,42 @@ var DEMAND_NOTE_TAGS = [
   "family",
   "work_allowed",
   "refugee_route",
-  "disability_access"
+  "disability_access",
+  // PhD/postdoc research aggregates (v11.37): categories only, the
+  // research title/keywords text itself is classified on-device.
+  "supervisor_needed",
+  "proposal_needed",
+  "admission_first",
+  "funded_position",
+  "fellowship",
+  "lab_based",
+  "fieldwork",
+  "computational",
+  "clinical",
+  "interdisciplinary",
+  "method_lab",
+  "method_fieldwork",
+  "method_computational",
+  "method_clinical",
+  "method_survey",
+  "method_theoretical",
+  "method_interdisciplinary",
+  "need_supervisor",
+  "need_proposal",
+  "need_admission",
+  "need_funding"
 ];
+var DEMAND_METHODS = [
+  "lab",
+  "fieldwork",
+  "computational",
+  "clinical",
+  "survey",
+  "theoretical",
+  "interdisciplinary",
+  "any"
+];
+var DEMAND_NEEDS = ["supervisor", "proposal", "admission", "funding", "any"];
 var COUNTRY_RE = /^(any|af|ir|pk|tr|de|at|ch|fr|nl|be|se|no|dk|fi|it|es|pt|ie|gb|hu|cz|sk|pl|ee|lv|lt|my|id|th|in|cn|jp|kr|qa|ae|sa|om|iq|kz|uz|tj|europe|asia|middle_east|oceania|north_america)$/;
 var ready2 = false;
 async function ensureDemandTables(env) {
@@ -4707,10 +4741,26 @@ function cleanDemandSignal(body) {
     "contact",
     "deviceId",
     "userId",
+    "device_id",
+    "user_id",
     "gpa",
     "score",
+    "scores",
+    "matchScore",
     "age",
-    "gender"
+    "gender",
+    "location",
+    "lat",
+    "lng",
+    "latitude",
+    "longitude",
+    "raw",
+    "searchText",
+    "researchText",
+    "researchTitle",
+    "title",
+    "keywords",
+    "id"
   ])
     if (k in body) return null;
   const source = pick(body.source, DEMAND_SOURCES, null);
@@ -4727,7 +4777,12 @@ function cleanDemandSignal(body) {
     funding: pick(body.funding, DEMAND_FUNDING, "any"),
     languagePref: pick(body.languagePref, DEMAND_LANGUAGE_PREFS, "any"),
     timing: pick(body.timing, DEMAND_TIMING, "any"),
-    noteTags: [...new Set(Array.isArray(body.noteTags) ? body.noteTags : [])].filter((t) => DEMAND_NOTE_TAGS.includes(t)).slice(0, 4).sort(),
+    noteTags: [.../* @__PURE__ */ new Set([
+      ...Array.isArray(body.noteTags) ? body.noteTags : [],
+      ...Array.isArray(body.researchTags) ? body.researchTags : [],
+      ...DEMAND_METHODS.includes(body.method) && body.method !== "any" ? ["method_" + body.method] : [],
+      ...DEMAND_NEEDS.includes(body.need) && body.need !== "any" ? ["need_" + body.need] : []
+    ])].filter((t) => DEMAND_NOTE_TAGS.includes(t)).slice(0, 8).sort(),
     resultBand: pick(body.resultBand, DEMAND_RESULT_BANDS, "unknown"),
     language: body.language === "en" ? "en" : "fa"
   };
