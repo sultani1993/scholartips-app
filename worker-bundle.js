@@ -1322,7 +1322,7 @@ async function submit(){
 }
 go.onclick=submit;
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!go.disabled)submit();});
-<\/script></body></html>`;
+</script></body></html>`;
   return new Response(html, { headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store",
@@ -5095,15 +5095,44 @@ async function handleSubscribe(req, env, deps = {}) {
         status: "confirmed",
         alreadyConfirmed: true,
         emailSent: false,
+        emailNotNeeded: true,
         manageToken: String(body.manageToken),
         consentVersion: CONSENT_VERSION
       });
     }
+    const rescueToken = newToken(), rt = nowIso6();
+    await env.DB.prepare("UPDATE subscribers SET confirm_token_hash=?,confirm_expires_at=?,updated_at=? WHERE id=?").bind(await sha256Hex(rescueToken), new Date(Date.now() + 48 * 36e5).toISOString(), rt, existing.id).run();
+    const rescueUrl = `${base2(env)}/confirm?token=${rescueToken}&lang=${prefs.lang}`;
+    const en2 = prefs.lang === "en";
+    const mail2 = await sendWithRetry(() => sendEmail(env, {
+      to: email,
+      subject: en2 ? "ScholarTips \u2014 reconnect your subscription" : "\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u2014 \u0627\u062A\u0635\u0627\u0644 \u062F\u0648\u0628\u0627\u0631\u0647 \u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627",
+      text: en2 ? `Hello dear friend,
+
+Your ScholarTips subscription is already confirmed and active. Tap the link below to reconnect the app on this phone:
+${rescueUrl}
+
+If you did not request this, ignore this email; your subscription stays active.
+
+With warm wishes,
+ScholarTips` : `\u0633\u0644\u0627\u0645 \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632\u060C
+
+\u0627\u0634\u062A\u0631\u0627\u06A9 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0634\u0645\u0627 \u0627\u0632 \u0642\u0628\u0644 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F\u0647 \u0648 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A. \u0628\u0631\u0627\u06CC \u0627\u062A\u0635\u0627\u0644 \u062F\u0648\u0628\u0627\u0631\u0647 \u0627\u067E \u062F\u0631 \u0627\u06CC\u0646 \u06AF\u0648\u0634\u06CC \u0631\u0648\u06CC \u0644\u06CC\u0646\u06A9 \u0632\u06CC\u0631 \u0628\u0632\u0646\u06CC\u062F:
+${rescueUrl}
+
+\u0627\u06AF\u0631 \u0634\u0645\u0627 \u0627\u06CC\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0631\u0627 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F\u061B \u0627\u0634\u062A\u0631\u0627\u06A9\u200C\u062A\u0627\u0646 \u0641\u0639\u0627\u0644 \u0645\u06CC\u200C\u0645\u0627\u0646\u062F.
+
+\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C
+\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633`,
+      html: `<div dir="${en2 ? "ltr" : "rtl"}" style="direction:${en2 ? "ltr" : "rtl"};text-align:${en2 ? "left" : "right"};font-family:Tahoma,Arial,sans-serif;color:#163b4e"><h2 style="color:#10364c">${en2 ? "Your subscription is already active" : "\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0627\u0632 \u0642\u0628\u0644 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A"}</h2><p style="line-height:1.9">${en2 ? "Tap the button to reconnect the ScholarTips app on this phone." : "\u0628\u0631\u0627\u06CC \u0627\u062A\u0635\u0627\u0644 \u062F\u0648\u0628\u0627\u0631\u0647 \u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u062F\u0631 \u0627\u06CC\u0646 \u06AF\u0648\u0634\u06CC \u0631\u0648\u06CC \u062F\u06A9\u0645\u0647 \u0628\u0632\u0646\u06CC\u062F."}</p><p style="text-align:center"><a href="${rescueUrl}" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">${en2 ? "Reconnect the app" : "\u0627\u062A\u0635\u0627\u0644 \u062F\u0648\u0628\u0627\u0631\u0647 \u0627\u067E"}</a></p><p style="font-size:13px;color:#6b7f8a">${en2 ? "If you did not request this, ignore this email." : "\u0627\u06AF\u0631 \u0634\u0645\u0627 \u0627\u06CC\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0631\u0627 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F\u060C \u0627\u06CC\u0646 \u0627\u06CC\u0645\u06CC\u0644 \u0631\u0627 \u0646\u0627\u062F\u06CC\u062F\u0647 \u0628\u06AF\u06CC\u0631\u06CC\u062F."} \xB7 scholartips.eu</p></div>`
+    }));
     return json9({
       ok: true,
       status: "confirmed",
       alreadyConfirmed: true,
-      emailSent: false,
+      emailSent: !!mail2.ok,
+      emailSkipped: !!mail2.skipped,
+      reconnectEmail: true,
       consentVersion: CONSENT_VERSION
     });
   }
@@ -5167,6 +5196,7 @@ ${confirmUrl}
     status: "pending_confirmation",
     emailSent: !!mail.ok,
     emailSkipped: !!mail.skipped,
+    emailStatus: mail.status || null,
     manageToken,
     consentVersion: CONSENT_VERSION
   });
@@ -5180,7 +5210,7 @@ async function handleConfirm(url, env) {
     const rescueToken = newToken();
     await env.DB.prepare("UPDATE subscribers SET manage_token_hash=?,updated_at=? WHERE id=?").bind(await sha256Hex(rescueToken), nowIso6(), row.id).run();
     const rescue = "scholartips://subscription?token=" + encodeURIComponent(rescueToken);
-    const rescueBtn = (lang === "en" ? '<p style="margin-top:20px"><a href="' + rescue + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">Open ScholarTips to finish</a></p>' : '<p style="margin-top:20px"><a href="' + rescue + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0631\u0627\u06CC \u062A\u06A9\u0645\u06CC\u0644</a></p>') + "<script>setTimeout(function(){location.href=" + JSON.stringify(rescue) + ";},400);<\/script>";
+    const rescueBtn = (lang === "en" ? '<p style="margin-top:20px"><a href="' + rescue + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">Open ScholarTips to finish</a></p>' : '<p style="margin-top:20px"><a href="' + rescue + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0631\u0627\u06CC \u062A\u06A9\u0645\u06CC\u0644</a></p>') + "<script>setTimeout(function(){location.href=" + JSON.stringify(rescue) + ";},400);</script>";
     return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! Your subscription is already active and suitable opportunities will be sent according to your settings." + rescueBtn + "<br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0627\u0633\u062A \u0648 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F." + rescueBtn + "<br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
   }
   if (!row || row.status !== "pending" || row.confirm_expires_at && row.confirm_expires_at < nowIso6())
@@ -5188,7 +5218,7 @@ async function handleConfirm(url, env) {
   const newManageToken = newToken();
   await env.DB.prepare("UPDATE subscribers SET status='confirmed',confirmed_at=?,manage_token_hash=?,unsubscribe_token_hash=NULL,updated_at=? WHERE id=?").bind(nowIso6(), await sha256Hex(newManageToken), nowIso6(), row.id).run();
   const claim = "scholartips://subscription?token=" + encodeURIComponent(newManageToken);
-  const claimBtn = (lang === "en" ? '<p style="margin-top:20px"><a href="' + claim + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">Open ScholarTips to finish</a></p>' : '<p style="margin-top:20px"><a href="' + claim + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0631\u0627\u06CC \u062A\u06A9\u0645\u06CC\u0644</a></p>') + "<script>setTimeout(function(){location.href=" + JSON.stringify(claim) + ";},400);<\/script>";
+  const claimBtn = (lang === "en" ? '<p style="margin-top:20px"><a href="' + claim + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">Open ScholarTips to finish</a></p>' : '<p style="margin-top:20px"><a href="' + claim + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0631\u0627\u06CC \u062A\u06A9\u0645\u06CC\u0644</a></p>') + "<script>setTimeout(function(){location.href=" + JSON.stringify(claim) + ";},400);</script>";
   return lang === "en" ? page("Your subscription is confirmed \u2705", "Welcome, dear friend! From now on, suitable opportunities for your profile will be sent according to your settings. You can unsubscribe in every email and in the app." + claimBtn + "<br>With warm wishes,<br><b>ScholarTips</b>", "en") : page("\u0627\u0634\u062A\u0631\u0627\u06A9 \u0634\u0645\u0627 \u062A\u0627\u06CC\u06CC\u062F \u0634\u062F \u2705", "\u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F \u062F\u0648\u0633\u062A \u0639\u0632\u06CC\u0632! \u0627\u0632 \u0627\u06CC\u0646 \u067E\u0633 \u062E\u0644\u0627\u0635\u0647 \u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628 \u067E\u0631\u0648\u0641\u0627\u06CC\u0644 \u0634\u0645\u0627 \u0637\u0628\u0642 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u200C\u062A\u0627\u0646 \u0627\u0631\u0633\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0644\u063A\u0648 \u0627\u0634\u062A\u0631\u0627\u06A9 \u062F\u0631 \u0647\u0631 \u0627\u06CC\u0645\u06CC\u0644 \u0648 \u062F\u0631 \u0627\u067E \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A." + claimBtn + "<br>\u0628\u0627 \u0622\u0631\u0632\u0648\u06CC \u0645\u0648\u0641\u0642\u06CC\u062A\u060C<br><b>\u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633</b>", "fa");
 }
 async function handleUnsubscribe(req, url, env) {
@@ -5252,7 +5282,7 @@ async function handleOpenOpportunities(url, env = {}, deps = {}) {
       return '<p style="line-height:1.9">\u2022 <b>' + escHtml(name) + "</b>" + (passed ? en ? " \u2014 deadline passed; check the next cycle on the official page." : " \u2014 \u0645\u0647\u0644\u062A\u0634 \u06AF\u0630\u0634\u062A\u0647 \u0627\u0633\u062A\u061B \u062F\u0648\u0631\u0647 \u0628\u0639\u062F\u06CC \u0631\u0627 \u062F\u0631 \u0635\u0641\u062D\u0647 \u0631\u0633\u0645\u06CC \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F." : "") + (it.url ? ' <a href="' + escHtml(it.url) + '" style="color:#075f98;font-weight:700">' + (en ? "Official link" : "\u0644\u06CC\u0646\u06A9 \u0631\u0633\u0645\u06CC") + "</a>" : "") + "</p>";
     }).join("") + "</div>";
   }
-  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (slugs.length ? en ? "Open these opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0647\u0645\u06CC\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E" : en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + "</a></p>" + listHtml + '<p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);<\/script>";
+  const body = (en ? "Opening the ScholarTips app\u2026 If it does not open, tap the button below. If you do not have the app yet, download it first." : "\u0627\u067E \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633 \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u062F\u2026 \u0627\u06AF\u0631 \u0628\u0627\u0632 \u0646\u0634\u062F\u060C \u062F\u06A9\u0645\u0647 \u0632\u06CC\u0631 \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F. \u0627\u06AF\u0631 \u0647\u0646\u0648\u0632 \u0627\u067E \u0631\u0627 \u0646\u062F\u0627\u0631\u06CC\u062F\u060C \u0627\u0648\u0644 \u0622\u0646 \u0631\u0627 \u062F\u0627\u0646\u0644\u0648\u062F \u06A9\u0646\u06CC\u062F.") + '<p style="margin-top:20px"><a href="' + intent + '" style="display:inline-block;background:#075f98;color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700">' + (slugs.length ? en ? "Open these opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0647\u0645\u06CC\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E" : en ? "Open opportunities in the app" : "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0631\u0635\u062A\u200C\u0647\u0627 \u062F\u0631 \u0627\u067E") + "</a></p>" + listHtml + '<p><a href="https://sultani1993.github.io/scholartips-app/" style="color:#075f98;font-weight:700">' + (en ? "Download the app" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0627\u067E") + "</a></p><script>setTimeout(function(){location.href=" + JSON.stringify(intent) + ";},350);</script>";
   return page(en ? "ScholarTips opportunities" : "\u0641\u0631\u0635\u062A\u200C\u0647\u0627\u06CC \u0627\u0633\u06A9\u0627\u0644\u0631\u200C\u062A\u06CC\u067E\u0633", body, en ? "en" : "fa");
 }
 async function handlePreferences(req, url, env) {
